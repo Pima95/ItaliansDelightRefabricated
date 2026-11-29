@@ -8,11 +8,11 @@ import dev.italiansdelight.common.registry.*;
 import io.netty.buffer.Unpooled;
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.StreamCodec;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.protocol.game.ClientboundContainerSetDataPacket;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -28,21 +28,21 @@ final class NetworkPortChecks {
     static void run(GameTestHelper helper) {
         var level = helper.getLevel();
         var topping = new ItemStack(Items.BEETROOT_SOUP);
-        topping.set(DataComponents.CUSTOM_NAME, Component.literal("Network topping"));
+        topping.setHoverName(Component.literal("Network topping"));
         var application = new PizzaToppingApplication(1L,
             ModRegistries.id("pizza_toppings/tomato_sauce"), topping, 15, 15);
         var composition = new PizzaComposition(1, 0, "north", 2L, 42L, List.of(application));
         var payload = new PizzaItemData(composition, false);
         var raw = new ItemStack(ModItems.RAW_PIZZA);
-        raw.set(ModDataComponents.PIZZA_CONTENTS, payload);
+        ModDataComponents.set(raw, ModDataComponents.PIZZA_CONTENTS, payload);
         var cooked = PizzaBaking.finish(raw, 1200).orElseThrow().cookedPizza();
         var slice = PizzaSliceFactory.create(payload, 0);
         var peel = new ItemStack(ModItems.PIZZA_PEEL);
-        peel.set(ModDataComponents.PEEL_CARGO, new PizzaPeelCargo(cooked));
+        ModDataComponents.set(peel, ModDataComponents.PEEL_CARGO, new PizzaPeelCargo(cooked));
         var wine = new ItemStack(ModItems.WINE_BOTTLE);
-        wine.set(ModDataComponents.WINE_QUALITY, 87);
+        ModDataComponents.set(wine, ModDataComponents.WINE_QUALITY, 87);
         for (var stack : List.of(raw, cooked, slice, peel, wine)) {
-            var received = roundTrip(helper, ItemStack.STREAM_CODEC, stack);
+            var received = roundTrip(helper, stack, (buf, value) -> buf.writeItem(value), FriendlyByteBuf::readItem);
             helper.assertTrue(ItemStack.matches(stack, received),
                 "Item network roundtrip lost data: " + stack);
         }
@@ -60,7 +60,7 @@ final class NetworkPortChecks {
         var pizza = (CookedPizzaBlockEntity) level.getBlockEntity(helper.absolutePos(pos));
         pizza.setPizza(payload);
         pizza.markServed(0);
-        pizza.insertSlice(0, slice.get(ModDataComponents.PIZZA_SLICE_CONTENTS));
+        pizza.insertSlice(0, ModDataComponents.get(slice, ModDataComponents.PIZZA_SLICE_CONTENTS));
         var pizzaMirror = (CookedPizzaBlockEntity) receive(helper, pizza);
         helper.assertTrue(payload.equals(pizzaMirror.pizza()) && pizzaMirror.servedEver()
             && pizza.sliceAt(0).equals(pizzaMirror.sliceAt(0)), "Cooked pizza packet lost served/slice state");
@@ -129,21 +129,21 @@ final class NetworkPortChecks {
     private static BlockEntity receive(GameTestHelper helper, BlockEntity sender) {
         var packet = (ClientboundBlockEntityDataPacket) sender.getUpdatePacket();
         helper.assertTrue(packet != null, "Missing BE packet " + sender.getType());
-        var received = roundTrip(helper, ClientboundBlockEntityDataPacket.STREAM_CODEC, packet);
+        var received = roundTrip(helper, packet, (buf, value) -> value.write(buf), ClientboundBlockEntityDataPacket::new);
         var regs = helper.getLevel().registryAccess();
         helper.assertTrue(received.getType() == sender.getType()
             && received.getPos().equals(sender.getBlockPos())
-            && received.getTag().equals(sender.getUpdateTag(regs)), "Packet/tag mismatch " + sender.getType());
+            && received.getTag().equals(sender.getUpdateTag()), "Packet/tag mismatch " + sender.getType());
         var mirror = received.getType().create(received.getPos(), sender.getBlockState());
         helper.assertTrue(mirror != null, "Unable to construct receiving block entity");
-        mirror.handleUpdateTag(received.getTag(), regs);
+        mirror.handleUpdateTag(received.getTag());
         return mirror;
     }
 
     private static void applyData(GameTestHelper helper, AbstractContainerMenu menu, int[] values) {
         for (int i = 0; i < values.length; i++) {
             var sent = new ClientboundContainerSetDataPacket(menu.containerId, i, values[i]);
-            var decoded = roundTrip(helper, ClientboundContainerSetDataPacket.STREAM_CODEC, sent);
+            var decoded = roundTrip(helper, sent, (buf, value) -> value.write(buf), ClientboundContainerSetDataPacket::new);
             helper.assertTrue(decoded.getContainerId() == menu.containerId
                 && decoded.getId() == i && decoded.getValue() == values[i],
                 "Menu data packet changed index/value");
@@ -151,11 +151,11 @@ final class NetworkPortChecks {
         }
     }
 
-    private static <T> T roundTrip(GameTestHelper helper, StreamCodec<? super RegistryFriendlyByteBuf, T> codec, T value) {
-        var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
+    private static <T> T roundTrip(GameTestHelper helper, T value, BiConsumer<FriendlyByteBuf, T> encode, Function<FriendlyByteBuf, T> decode) {
+        var buf = new FriendlyByteBuf(Unpooled.buffer());
         try {
-            codec.encode(buf, value);
-            T decoded = codec.decode(buf);
+            encode.accept(buf, value);
+            T decoded = decode.apply(buf);
             helper.assertTrue(!buf.isReadable(), "Network codec left unread bytes");
             return decoded;
         } finally {

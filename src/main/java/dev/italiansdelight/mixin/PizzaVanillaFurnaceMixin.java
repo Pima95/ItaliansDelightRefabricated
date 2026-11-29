@@ -17,9 +17,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 /** Forge patches burn into an instance method and assembles using the real input.
  * Return containers only after the actual cooking transaction succeeds. */
 @Mixin(AbstractFurnaceBlockEntity.class)
-public interface PizzaVanillaFurnaceMixin {
+public abstract class PizzaVanillaFurnaceMixin {
     @Invoker("burn")
-    boolean italiansdelight$invokeBurn(RegistryAccess registries, Recipe<?> recipe,
+    public abstract boolean italiansdelight$invokeBurn(RegistryAccess registries, Recipe<?> recipe,
                                      NonNullList<ItemStack> items, int maxStackSize);
 
     @Redirect(method = "serverTick", at = @At(value = "INVOKE",

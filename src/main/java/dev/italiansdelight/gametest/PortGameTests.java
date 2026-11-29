@@ -6,12 +6,11 @@ import dev.italiansdelight.common.pizza.*;
 import dev.italiansdelight.common.registry.ModDataComponents;
 import dev.italiansdelight.common.registry.ModFluids;
 import dev.italiansdelight.common.registry.ModItems;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.fluids.FluidUtil;
+import net.minecraftforge.fluids.FluidUtil;
 import java.util.List;
 import dev.italiansdelight.common.fluid.CompatibleFluidTank;
 import dev.italiansdelight.common.registry.ModBlocks;
@@ -20,10 +19,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /** Development-only smoke checks for the 1.21.1 port. */
 @GameTestHolder("italiansdelight")
@@ -31,10 +30,16 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class PortGameTests {
     private PortGameTests() {}
 
+    private static net.minecraftforge.fluids.capability.IFluidHandler worldFluid(
+            net.minecraft.world.level.Level level, BlockPos pos, net.minecraft.core.Direction side) {
+        var be = level.getBlockEntity(pos);
+        return be == null ? null : be.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER, side).orElse(null);
+    }
+
     @GameTest(template = "port_empty")
     public static void orchardSeasonCompatibility(GameTestHelper helper) {
         boolean expected = Boolean.getBoolean("italiansdelight.portSerene");
-        boolean installed = net.neoforged.fml.ModList.get().isLoaded("sereneseasons");
+        boolean installed = net.minecraftforge.fml.ModList.get().isLoaded("sereneseasons");
         helper.assertTrue(expected == installed, "Unexpected Serene Seasons runtime presence");
         if (installed) {
             SeasonPortChecks.run(helper);
@@ -70,12 +75,12 @@ public final class PortGameTests {
     public static void allPackagedRecipes(GameTestHelper helper) {
         var recipes = helper.getLevel().getRecipeManager();
         var resources = helper.getLevel().getServer().getResourceManager()
-            .listResources("recipe", id -> id.getNamespace().equals("italiansdelight")
+            .listResources("recipes", id -> id.getNamespace().equals("italiansdelight")
                 && id.getPath().endsWith(".json"));
         helper.assertTrue(resources.size() >= 270, "Missing packaged recipe resources");
         for (var file : resources.keySet()) {
             String path = file.getPath();
-            var id = ModRegistries.id(path.substring("recipe/".length(), path.length() - ".json".length()));
+            var id = ModRegistries.id(path.substring("recipes/".length(), path.length() - ".json".length()));
             helper.assertTrue(recipes.byKey(id).isPresent(), "Recipe skipped by reload: " + id);
         }
         helper.succeed();
@@ -84,14 +89,12 @@ public final class PortGameTests {
     @GameTest(template = "port_empty")
     public static void cheeseVatWaterIngredient(GameTestHelper helper) {
         var recipes = helper.getLevel().getRecipeManager();
-        var water = net.minecraft.world.item.alchemy.PotionContents.createItemStack(
-            net.minecraft.world.item.Items.POTION, net.minecraft.world.item.alchemy.Potions.WATER);
-        var healing = net.minecraft.world.item.alchemy.PotionContents.createItemStack(
-            net.minecraft.world.item.Items.POTION, net.minecraft.world.item.alchemy.Potions.HEALING);
+        var water = net.minecraft.world.item.alchemy.PotionUtils.setPotion(new ItemStack(Items.POTION), net.minecraft.world.item.alchemy.Potions.WATER);
+        var healing = net.minecraft.world.item.alchemy.PotionUtils.setPotion(new ItemStack(Items.POTION), net.minecraft.world.item.alchemy.Potions.HEALING);
         for (String id : new String[]{"cheese_vat/bocconcino", "cheese_vat/fresh_provolone", "cheese_vat/rennet"}) {
             var recipe = (dev.italiansdelight.common.crafting.CheeseVatRecipe)
-                recipes.byKey(ModRegistries.id(id)).orElseThrow().value();
-            var ingredient = recipe.getIngredientsList().getLast();
+                recipes.byKey(ModRegistries.id(id)).orElseThrow();
+            var ingredient = recipe.getIngredientsList().get(recipe.getIngredientsList().size() - 1);
             helper.assertTrue(ingredient.test(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WATER_BUCKET)),
                 id + " must accept water bucket");
             helper.assertTrue(ingredient.test(water), id + " must accept water bottle");
@@ -121,7 +124,7 @@ public final class PortGameTests {
     public static void pizzaComponentsAndBaking(GameTestHelper helper) {
         var regs = helper.getLevel().registryAccess();
         var sauce = new ItemStack(Items.BEETROOT_SOUP);
-        sauce.set(DataComponents.CUSTOM_NAME, Component.literal("Test topping"));
+        sauce.setHoverName(Component.literal("Test topping"));
         var application = new PizzaToppingApplication(1L,
             ModRegistries.id("pizza_toppings/tomato_sauce"), sauce, 15, 15);
         var independent = new PizzaToppingApplication(1L,
@@ -133,28 +136,28 @@ public final class PortGameTests {
         var composition = new PizzaComposition(1, 0, "north", 2L, 42L, List.of(application));
         var payload = new PizzaItemData(composition, false);
         var raw = new ItemStack(ModItems.RAW_PIZZA);
-        raw.set(ModDataComponents.PIZZA_CONTENTS, payload);
-        raw.set(DataComponents.CUSTOM_NAME, Component.literal("Test pizza"));
-        var restored = ItemStack.parse(regs, raw.save(regs)).orElseThrow();
+        ModDataComponents.set(raw, ModDataComponents.PIZZA_CONTENTS, payload);
+        raw.setHoverName(Component.literal("Test pizza"));
+        var restored = ItemStack.of(raw.save(new CompoundTag()));
         helper.assertTrue(ItemStack.matches(raw, restored), "Pizza save/reload must retain identical components");
         helper.assertTrue(PizzaBaking.finish(restored, 1199).isEmpty(), "No premature baking");
         var result = PizzaBaking.finish(restored, 1200).orElseThrow();
         helper.assertTrue(result.cookedPizza().is(ModItems.COOKED_PIZZA), "Cooked output");
-        helper.assertTrue(payload.equals(result.cookedPizza().get(ModDataComponents.PIZZA_CONTENTS)), "Toppings survive baking");
-        helper.assertTrue(Component.literal("Test pizza").equals(result.cookedPizza().get(DataComponents.CUSTOM_NAME)), "Custom name survives baking");
-        helper.assertTrue(result.containers().size() == 1 && result.containers().getFirst().is(Items.BOWL)
-            && result.containers().getFirst().getCount() == 1, "One deposited sauce returns one bowl");
+        helper.assertTrue(payload.equals(ModDataComponents.get(result.cookedPizza(), ModDataComponents.PIZZA_CONTENTS)), "Toppings survive baking");
+        helper.assertTrue(Component.literal("Test pizza").equals(result.cookedPizza().getHoverName()), "Custom name survives baking");
+        helper.assertTrue(result.containers().size() == 1 && result.containers().get(0).is(Items.BOWL)
+            && result.containers().get(0).getCount() == 1, "One deposited sauce returns one bowl");
         helper.assertTrue(restored.getCount() == 1 && restored.is(ModItems.RAW_PIZZA), "Preview does not consume input");
         var peel = new ItemStack(ModItems.PIZZA_PEEL);
-        peel.set(ModDataComponents.PEEL_CARGO, new PizzaPeelCargo(result.cookedPizza()));
-        var reloadedPeel = ItemStack.parse(regs, peel.save(regs)).orElseThrow();
+        ModDataComponents.set(peel, ModDataComponents.PEEL_CARGO, new PizzaPeelCargo(result.cookedPizza()));
+        var reloadedPeel = ItemStack.of(peel.save(new CompoundTag()));
         helper.assertTrue(ItemStack.matches(peel, reloadedPeel), "Peel cargo equality after save/reload");
-        helper.assertTrue(peel.get(ModDataComponents.PEEL_CARGO).hashCode()
-            == reloadedPeel.get(ModDataComponents.PEEL_CARGO).hashCode(), "Peel cargo hash");
+        helper.assertTrue(ModDataComponents.get(peel, ModDataComponents.PEEL_CARGO).hashCode()
+            == ModDataComponents.get(reloadedPeel, ModDataComponents.PEEL_CARGO).hashCode(), "Peel cargo hash");
         var first = PizzaSliceFactory.create(payload, 0);
         var second = PizzaSliceFactory.create(payload, 3);
-        helper.assertTrue(first.get(ModDataComponents.PIZZA_SLICE_CONTENTS).equals(
-            second.get(ModDataComponents.PIZZA_SLICE_CONTENTS)), "Same flavor across different quarters");
+        helper.assertTrue(ModDataComponents.get(first, ModDataComponents.PIZZA_SLICE_CONTENTS).equals(
+            ModDataComponents.get(second, ModDataComponents.PIZZA_SLICE_CONTENTS)), "Same flavor across different quarters");
         helper.succeed();
     }
 
@@ -170,7 +173,7 @@ public final class PortGameTests {
         var bottle = FluidUtil.getFluidHandler(new ItemStack(Items.GLASS_BOTTLE)).orElseThrow();
         helper.assertTrue(bottle.fill(fluid, FluidAction.SIMULATE) == 250
             && bottle.getContainer().is(Items.GLASS_BOTTLE), "Simulated bottle fill does not mutate");
-        helper.assertTrue(bottle.fill(fluid.copyWithAmount(249), FluidAction.EXECUTE) == 0, "Reject underfill");
+        helper.assertTrue(bottle.fill(new FluidStack(fluid, 249), FluidAction.EXECUTE) == 0, "Reject underfill");
         helper.assertTrue(bottle.fill(fluid, FluidAction.EXECUTE) == 250
             && bottle.getContainer().is(ModItems.GRAPE_JUICE_BOTTLE), "Bottle fill");
         helper.assertTrue(bottle.drain(249, FluidAction.EXECUTE).isEmpty(), "Reject partial bottle drain");
@@ -181,14 +184,14 @@ public final class PortGameTests {
         helper.assertTrue(bucket.drain(1000, FluidAction.EXECUTE).getAmount() == 1000
             && bucket.getContainer().is(Items.BUCKET), "Storage bucket drain returns container");
         var tank = new CompatibleFluidTank(1000, true, () -> true, () -> {});
-        helper.assertTrue(tank.fill(fluid.copyWithAmount(750), FluidAction.EXECUTE) == 750, "Grape juice tank");
+        helper.assertTrue(tank.fill(new FluidStack(fluid, 750), FluidAction.EXECUTE) == 750, "Grape juice tank");
         helper.assertTrue(tank.fill(new FluidStack(Fluids.WATER, 250), FluidAction.EXECUTE) == 0, "Do not mix fluids");
         var data = new CompoundTag();
-        tank.save(data, helper.getLevel().registryAccess());
+        tank.save(data);
         var restored = new CompatibleFluidTank(1000, true, () -> true, () -> {});
-        restored.load(data, helper.getLevel().registryAccess(), false);
+        restored.load(data, false);
         helper.assertTrue(restored.amountMb() == 750
-            && restored.currentVariant().is(ModFluids.GRAPE_JUICE), "Fluid ID and quantity survive reload");
+            && (restored.currentVariant().getFluid() == ModFluids.GRAPE_JUICE), "Fluid ID and quantity survive reload");
         helper.succeed();
     }
 
@@ -204,10 +207,10 @@ public final class PortGameTests {
         helper.assertTrue(barrel.getJuiceAmount() == 250 && barrel.getItem(BrewingBarrelBlockEntity.INPUT_IN).isEmpty()
             && barrel.getItem(BrewingBarrelBlockEntity.INPUT_OUT).is(Items.GLASS_BOTTLE), "Juice vessel transaction");
         helper.assertTrue(barrel.insertCulture(60), "Insert culture");
-        var data = barrel.saveWithoutMetadata(level.registryAccess());
+        var data = barrel.saveWithoutMetadata();
         data.putInt("BrewTime", BrewingBarrelBlockEntity.BREW_TIME - 1);
         var restored = new BrewingBarrelBlockEntity(pos, state);
-        restored.loadWithComponents(data, level.registryAccess());
+        restored.load(data);
         helper.assertTrue(restored.getJuiceAmount() == 250 && restored.getCultureAmount() == 250
             && restored.getCultureQuality() == 60, "Brewer NBT roundtrip");
         BrewingBarrelBlockEntity.serverTick(level, pos, state, restored);
@@ -219,7 +222,7 @@ public final class PortGameTests {
         BrewingBarrelBlockEntity.serverTick(level, pos, state, restored);
         var wine = restored.getItem(BrewingBarrelBlockEntity.OUTPUT_OUT);
         helper.assertTrue(restored.getWineAmount() == 0 && wine.is(ModItems.WINE_BOTTLE)
-            && wine.getOrDefault(ModDataComponents.WINE_QUALITY, -1) == quality, "Bottled wine retains quality");
+            && ModDataComponents.getOrDefault(wine, ModDataComponents.WINE_QUALITY, -1) == quality, "Bottled wine retains quality");
         helper.succeed();
     }
 
@@ -264,7 +267,7 @@ public final class PortGameTests {
     @GameTest(template = "port_empty")
     public static void optionalThirstIntegration(GameTestHelper helper) {
         String profile = System.getProperty("italiansdelight.portThirst", "none");
-        var mods = net.neoforged.fml.ModList.get();
+        var mods = net.minecraftforge.fml.ModList.get();
         if (profile.equals("none")) {
             helper.succeed();
             return;
@@ -305,7 +308,7 @@ public final class PortGameTests {
                     helper.assertTrue(result == thirst[i], "Unexpected TAN thirst: " + beverages[i]);
                     var hydration = net.minecraft.tags.TagKey.create(
                         net.minecraft.core.registries.Registries.ITEM,
-                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("toughasnails",
+                        new net.minecraft.resources.ResourceLocation("toughasnails",
                             "hydration/" + thirst[i] * 10 + "_hydration_drinks"));
                     helper.assertTrue(beverages[i].is(hydration), "Missing TAN hydration tag: " + beverages[i]);
                 }
@@ -324,13 +327,13 @@ public final class PortGameTests {
         var level = helper.getLevel();
         var relative = new BlockPos(1, 1, 1);
         var pos = helper.absolutePos(relative);
-        var cap = net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK;
+        var cap = net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER;
         var side = net.minecraft.core.Direction.UP;
         // Test actual world capability lookups, as used by NeoForge pipe mods,
         // rather than only testing a detached tank.
         for (var block : new net.minecraft.world.level.block.Block[]{ModBlocks.BARREL, ModBlocks.OLIVE_BARREL}) {
             helper.setBlock(relative, block);
-            var handler = level.getCapability(cap, pos, side);
+            var handler = worldFluid(level, pos, side);
             helper.assertTrue(handler != null, "Missing barrel fluid capability");
             helper.assertTrue(handler.getTankCapacity(0) == 16000, "Barrel capacity");
             var juice = new FluidStack(ModFluids.GRAPE_JUICE, 1000);
@@ -342,13 +345,13 @@ public final class PortGameTests {
             helper.assertTrue(handler.drain(250, FluidAction.SIMULATE).getAmount() == 250
                 && handler.getFluidInTank(0).getAmount() == 1000, "Pipe drain simulation");
             var extracted = handler.drain(250, FluidAction.EXECUTE);
-            helper.assertTrue(extracted.is(ModFluids.GRAPE_JUICE) && extracted.getAmount() == 250
+            helper.assertTrue((extracted.getFluid() == ModFluids.GRAPE_JUICE) && extracted.getAmount() == 250
                 && handler.getFluidInTank(0).getAmount() == 750, "Pipe extraction");
             helper.setBlock(relative, net.minecraft.world.level.block.Blocks.AIR);
-            helper.assertTrue(level.getCapability(cap, pos, side) == null, "Removed barrel must expose no capability");
+            helper.assertTrue(worldFluid(level, pos, side) == null, "Removed barrel must expose no capability");
         }
         helper.setBlock(relative, ModBlocks.FLUID_CAULDRON);
-        var cauldron = level.getCapability(cap, pos, side);
+        var cauldron = worldFluid(level, pos, side);
         helper.assertTrue(cauldron != null && cauldron.getTankCapacity(0) == 1000, "Cauldron capability");
         helper.assertTrue(cauldron.fill(new FluidStack(ModFluids.GRAPE_JUICE, 799), FluidAction.EXECUTE) == 750,
             "Cauldron rounds to quarter buckets");
@@ -358,15 +361,10 @@ public final class PortGameTests {
             "Pipe empties cauldron");
         helper.assertTrue(level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.CAULDRON)
             && level.getBlockEntity(pos) == null, "Empty cauldron restores vanilla block");
-        // NeoForge 1.21.1 registers its own CauldronWrapper for empty vanilla
-        // cauldrons. It must replace the IDR BE capability, not disappear.
-        var vanilla = level.getCapability(cap, pos, side);
-        helper.assertTrue(vanilla != null && vanilla != cauldron
-            && vanilla.getFluidInTank(0).isEmpty(), "Empty vanilla cauldron replaces IDR handler");
-        helper.assertTrue(vanilla.fill(new FluidStack(Fluids.WATER, 1000), FluidAction.SIMULATE) == 1000,
-            "Vanilla water automation remains available");
-        helper.assertTrue(level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.CAULDRON),
-            "Simulation must not change vanilla block");
+        // Forge 1.20.1 uses BE-backed capabilities. The vanilla empty
+        // cauldron has no BE; it must not expose the removed IDR handler.
+        helper.assertTrue(worldFluid(level, pos, side) == null,
+            "Empty vanilla cauldron must not expose the old IDR handler");
         helper.succeed();
     }
 
@@ -376,12 +374,12 @@ public final class PortGameTests {
             helper.succeed();
             return;
         }
-        helper.assertTrue(net.neoforged.fml.ModList.get().isLoaded("create"),
+        helper.assertTrue(net.minecraftforge.fml.ModList.get().isLoaded("create"),
             "Create integration profile must load the actual mod");
         var level = helper.getLevel();
         var blocks = net.minecraft.core.registries.BuiltInRegistries.BLOCK;
-        var pipeId = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("create", "fluid_pipe");
-        var tankId = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("create", "fluid_tank");
+        var pipeId = new net.minecraft.resources.ResourceLocation("create", "fluid_pipe");
+        var tankId = new net.minecraft.resources.ResourceLocation("create", "fluid_tank");
         helper.assertTrue(blocks.containsKey(pipeId) && blocks.containsKey(tankId), "Create blocks not registered");
         var barrelRelative = new BlockPos(1, 1, 1);
         var pipeRelative = new BlockPos(2, 1, 1);
@@ -393,11 +391,11 @@ public final class PortGameTests {
         helper.setBlock(pipeRelative, blocks.get(pipeId));
         helper.setBlock(tankRelative, blocks.get(tankId));
         helper.runAfterDelay(10, () -> {
-            var cap = net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK;
+            var cap = net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER;
             var up = net.minecraft.core.Direction.UP;
             var side = net.minecraft.core.Direction.WEST;
-            var barrel = level.getCapability(cap, barrelPos, side.getOpposite());
-            var target = level.getCapability(cap, tankPos, up);
+            var barrel = worldFluid(level, barrelPos, side.getOpposite());
+            var target = worldFluid(level, tankPos, up);
             var pipe = level.getBlockEntity(pipePos);
             helper.assertTrue(barrel != null && target != null && pipe != null,
                 "IDR barrel/Create pipe/tank failed to initialize");
@@ -419,27 +417,27 @@ public final class PortGameTests {
                 var source = sourceType.getConstructor(faceType).newInstance(face);
                 sourceType.getMethod("manageSource", net.minecraft.world.level.Level.class,
                     net.minecraft.world.level.block.entity.BlockEntity.class).invoke(source, level, pipe);
-                java.util.function.Predicate<FluidStack> filter = stack -> stack.is(ModFluids.GRAPE_JUICE);
+                java.util.function.Predicate<FluidStack> filter = stack -> (stack.getFluid() == ModFluids.GRAPE_JUICE);
                 var probe = (FluidStack) sourceType.getMethod("provideFluid", java.util.function.Predicate.class)
                     .invoke(source, filter);
-                helper.assertTrue(probe.is(ModFluids.GRAPE_JUICE) && probe.getAmount() == 1
+                helper.assertTrue((probe.getFluid() == ModFluids.GRAPE_JUICE) && probe.getAmount() == 1
                     && barrel.getFluidInTank(0).getAmount() == 1000, "Create source probe must not consume fluid");
                 var provider = sourceType.getMethod("provideHandler").invoke(source);
                 helper.assertTrue(provider != null, "Create endpoint cache missing");
                 var providerType = Class.forName("com.simibubi.create.foundation.ICapabilityProvider");
-                var sourceHandler = (net.neoforged.neoforge.fluids.capability.IFluidHandler)
+                var sourceHandler = (net.minecraftforge.fluids.capability.IFluidHandler)
                     providerType.getMethod("getCapability").invoke(provider);
                 helper.assertTrue(sourceHandler != null, "Create endpoint cannot obtain IDR handler");
                 // Real Create tank as destination, transfer using the native
                 // simulate/execute handshake. This does not claim pump kinetics.
                 var simulated = FluidUtil.tryFluidTransfer(target, sourceHandler, 375, false);
-                helper.assertTrue(simulated.is(ModFluids.GRAPE_JUICE) && simulated.getAmount() == 375
+                helper.assertTrue((simulated.getFluid() == ModFluids.GRAPE_JUICE) && simulated.getAmount() == 375
                     && barrel.getFluidInTank(0).getAmount() == 1000 && target.getFluidInTank(0).isEmpty(),
                     "Simulation changed the tanks or rejected a partial amount");
                 var moved = FluidUtil.tryFluidTransfer(target, sourceHandler, 375, true);
-                helper.assertTrue(moved.is(ModFluids.GRAPE_JUICE) && moved.getAmount() == 375
+                helper.assertTrue((moved.getFluid() == ModFluids.GRAPE_JUICE) && moved.getAmount() == 375
                     && barrel.getFluidInTank(0).getAmount() == 625
-                    && target.getFluidInTank(0).is(ModFluids.GRAPE_JUICE)
+                    && (target.getFluidInTank(0).getFluid() == ModFluids.GRAPE_JUICE)
                     && target.getFluidInTank(0).getAmount() == 375,
                     "IDR to Create transfer lost fluid");
                 helper.assertTrue(target.fill(new FluidStack(ModFluids.WHITE_GRAPE_JUICE, 1),
