@@ -1168,7 +1168,7 @@ public final class ModItems {
                 DrinkableItem::new, drinkBottleProperties());
                 GOLDEN_APPLE_JUICE_BOTTLE = register(
                 GOLDEN_APPLE_JUICE_BOTTLE_KEY,
-                DrinkableItem::new, drinkBottleProperties().food(new FoodProperties.Builder().alwaysEdible()
+                DrinkableItem::new, drinkBottleProperties().food(new FoodProperties.Builder().alwaysEat()
                         .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100, 1), 1.0F)
                         .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 2400, 0), 1.0F).build()));
                 GOLDEN_APPLE_JUICE_BUCKET = register(

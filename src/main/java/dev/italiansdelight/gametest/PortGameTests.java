@@ -170,7 +170,7 @@ public final class PortGameTests {
     @GameTest(template = "port_empty")
     public static void nativeFluidContainersAndPersistence(GameTestHelper helper) {
         var fluid = new FluidStack(ModFluids.GRAPE_JUICE, 1000);
-        var bottle = FluidUtil.getFluidHandler(new ItemStack(Items.GLASS_BOTTLE)).orElseThrow();
+        var bottle = FluidUtil.getFluidHandler(new ItemStack(Items.GLASS_BOTTLE)).orElseThrow(() -> new IllegalStateException("Expected item fluid capability"));
         helper.assertTrue(bottle.fill(fluid, FluidAction.SIMULATE) == 250
             && bottle.getContainer().is(Items.GLASS_BOTTLE), "Simulated bottle fill does not mutate");
         helper.assertTrue(bottle.fill(new FluidStack(fluid, 249), FluidAction.EXECUTE) == 0, "Reject underfill");
@@ -179,7 +179,7 @@ public final class PortGameTests {
         helper.assertTrue(bottle.drain(249, FluidAction.EXECUTE).isEmpty(), "Reject partial bottle drain");
         helper.assertTrue(bottle.drain(250, FluidAction.EXECUTE).getAmount() == 250
             && bottle.getContainer().is(Items.GLASS_BOTTLE), "Bottle drain returns container");
-        var bucket = FluidUtil.getFluidHandler(new ItemStack(ModItems.GRAPE_JUICE_BUCKET)).orElseThrow();
+        var bucket = FluidUtil.getFluidHandler(new ItemStack(ModItems.GRAPE_JUICE_BUCKET)).orElseThrow(() -> new IllegalStateException("Expected item fluid capability"));
         helper.assertTrue(bucket.drain(999, FluidAction.SIMULATE).isEmpty(), "Reject partial bucket drain");
         helper.assertTrue(bucket.drain(1000, FluidAction.EXECUTE).getAmount() == 1000
             && bucket.getContainer().is(Items.BUCKET), "Storage bucket drain returns container");

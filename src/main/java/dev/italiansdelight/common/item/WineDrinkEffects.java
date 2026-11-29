@@ -35,7 +35,7 @@ public final class WineDrinkEffects {
 
     private static void durations(LivingEntity user, float q) {
         for (MobEffectInstance old : List.copyOf(user.getActiveEffects())) {
-            if (!old.getEffect().value().isBeneficial() || old.isInfiniteDuration()) continue;
+            if (!old.getEffect().isBeneficial() || old.isInfiniteDuration()) continue;
             int duration = old.getDuration();
             if (q >= 0.5F) {
                 if (duration >= MAX_DURATION) continue;
@@ -51,7 +51,7 @@ public final class WineDrinkEffects {
 
     private static void potency(LivingEntity user, float q) {
         for (MobEffectInstance old : List.copyOf(user.getActiveEffects())) {
-            if (!old.getEffect().value().isBeneficial()) continue;
+            if (!old.getEffect().isBeneficial()) continue;
             if (q >= 0.5F && old.getAmplifier() < MAX_AMPLIFIER) {
                 replace(user, old, old.getDuration(), old.getAmplifier() + 1);
             } else if (q < 0.5F) {

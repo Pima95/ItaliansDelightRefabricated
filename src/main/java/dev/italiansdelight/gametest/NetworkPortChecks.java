@@ -97,7 +97,7 @@ final class NetworkPortChecks {
 
         // Apply the native data packets to the same placeholder menus used by
         // the receiving client; check indices, ranges and read-only outputs.
-        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        var player = helper.makeMockPlayer();
         var inventory = player.getInventory();
         var bm = new BrewingBarrelMenu(1, inventory);
         applyData(helper, bm, new int[]{8000, 250, 1000, 11999, 1, 87, -1, 2, 1});

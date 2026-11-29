@@ -59,7 +59,7 @@ public final class CrushingTubBlockEntity extends BlockEntity {
     /** Insert as many ingredients as will fit, without overwriting a different input. */
     public int insert(ItemStack held) {
         if (held.isEmpty() || CrushingTubRecipes.find(held) == null) return 0;
-        if (!input.isEmpty() && !ItemStack.isSameItemSameComponents(input, held)) return 0;
+        if (!input.isEmpty() && !ItemStack.isSameItemSameTags(input, held)) return 0;
         int n = Math.min(held.getCount(), MAX_ITEMS - input.getCount());
         if (n <= 0) return 0;
         if (input.isEmpty()) { input = held.copy(); input.setCount(n); }

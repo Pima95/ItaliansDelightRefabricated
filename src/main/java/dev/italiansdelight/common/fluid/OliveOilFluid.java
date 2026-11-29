@@ -35,7 +35,7 @@ public abstract class OliveOilFluid extends FlowingFluid {
             .setValue(LiquidBlock.LEVEL, getLegacyLevel(state));
     }
     // Do not consult waterSourceConversion: unlike vanilla water, two sources never generate a third.
-    @Override protected boolean canConvertToSource() { return false; }
+    @Override protected boolean canConvertToSource(net.minecraft.world.level.Level level) { return false; }
     @Override protected void beforeDestroyingBlock(LevelAccessor world, BlockPos pos, BlockState state) {
         Block.dropResources(state, world, pos, world.getBlockEntity(pos));
     }

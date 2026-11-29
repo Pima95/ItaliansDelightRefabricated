@@ -1055,23 +1055,19 @@ public final class ModBlocks {
         FRUIT_CHERRY_CHEESE_AGING_RACK = registerRack("fruit_cherry", FRUIT_CHERRY_PLANKS);
         OLIVE_SIGN = registerBlockOnly(
         OLIVE_SIGN_KEY,
-        new StandingSignBlock(OLIVE_WOOD_TYPE, Block.Properties.copy(Blocks.OAK_SIGN)
-            )
+        new StandingSignBlock(Block.Properties.copy(Blocks.OAK_SIGN), OLIVE_WOOD_TYPE)
     );
         OLIVE_WALL_SIGN = registerBlockOnly(
         OLIVE_WALL_SIGN_KEY,
-        new WallSignBlock(OLIVE_WOOD_TYPE, Block.Properties.copy(Blocks.OAK_WALL_SIGN)
-            )
+        new WallSignBlock(Block.Properties.copy(Blocks.OAK_WALL_SIGN), OLIVE_WOOD_TYPE)
     );
         OLIVE_HANGING_SIGN = registerBlockOnly(
         OLIVE_HANGING_SIGN_KEY,
-        new CeilingHangingSignBlock(OLIVE_WOOD_TYPE, Block.Properties.copy(Blocks.OAK_HANGING_SIGN)
-            )
+        new CeilingHangingSignBlock(Block.Properties.copy(Blocks.OAK_HANGING_SIGN), OLIVE_WOOD_TYPE)
     );
         OLIVE_WALL_HANGING_SIGN = registerBlockOnly(
         OLIVE_WALL_HANGING_SIGN_KEY,
-        new WallHangingSignBlock(OLIVE_WOOD_TYPE, Block.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN)
-            )
+        new WallHangingSignBlock(Block.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN), OLIVE_WOOD_TYPE)
     );
         OLIVE_CABINET = register(
         OLIVE_CABINET_KEY,
@@ -1079,43 +1075,35 @@ public final class ModBlocks {
     );
         ALMOND_SIGN = registerBlockOnly(
         ALMOND_SIGN_KEY,
-        new StandingSignBlock(ALMOND_WOOD_TYPE, Block.Properties.copy(Blocks.OAK_SIGN)
-            )
+        new StandingSignBlock(Block.Properties.copy(Blocks.OAK_SIGN), ALMOND_WOOD_TYPE)
     );
         ALMOND_WALL_SIGN = registerBlockOnly(
         ALMOND_WALL_SIGN_KEY,
-        new WallSignBlock(ALMOND_WOOD_TYPE, Block.Properties.copy(Blocks.OAK_WALL_SIGN)
-            )
+        new WallSignBlock(Block.Properties.copy(Blocks.OAK_WALL_SIGN), ALMOND_WOOD_TYPE)
     );
         ALMOND_HANGING_SIGN = registerBlockOnly(
         ALMOND_HANGING_SIGN_KEY,
-        new CeilingHangingSignBlock(ALMOND_WOOD_TYPE, Block.Properties.copy(Blocks.OAK_HANGING_SIGN)
-            )
+        new CeilingHangingSignBlock(Block.Properties.copy(Blocks.OAK_HANGING_SIGN), ALMOND_WOOD_TYPE)
     );
         ALMOND_WALL_HANGING_SIGN = registerBlockOnly(
         ALMOND_WALL_HANGING_SIGN_KEY,
-        new WallHangingSignBlock(ALMOND_WOOD_TYPE, Block.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN)
-            )
+        new WallHangingSignBlock(Block.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN), ALMOND_WOOD_TYPE)
     );
         FRUIT_CHERRY_SIGN = registerBlockOnly(
         FRUIT_CHERRY_SIGN_KEY,
-        new StandingSignBlock(FRUIT_CHERRY_WOOD_TYPE, Block.Properties.copy(Blocks.OAK_SIGN)
-            )
+        new StandingSignBlock(Block.Properties.copy(Blocks.OAK_SIGN), FRUIT_CHERRY_WOOD_TYPE)
     );
         FRUIT_CHERRY_WALL_SIGN = registerBlockOnly(
         FRUIT_CHERRY_WALL_SIGN_KEY,
-        new WallSignBlock(FRUIT_CHERRY_WOOD_TYPE, Block.Properties.copy(Blocks.OAK_WALL_SIGN)
-            )
+        new WallSignBlock(Block.Properties.copy(Blocks.OAK_WALL_SIGN), FRUIT_CHERRY_WOOD_TYPE)
     );
         FRUIT_CHERRY_HANGING_SIGN = registerBlockOnly(
         FRUIT_CHERRY_HANGING_SIGN_KEY,
-        new CeilingHangingSignBlock(FRUIT_CHERRY_WOOD_TYPE, Block.Properties.copy(Blocks.OAK_HANGING_SIGN)
-            )
+        new CeilingHangingSignBlock(Block.Properties.copy(Blocks.OAK_HANGING_SIGN), FRUIT_CHERRY_WOOD_TYPE)
     );
         FRUIT_CHERRY_WALL_HANGING_SIGN = registerBlockOnly(
         FRUIT_CHERRY_WALL_HANGING_SIGN_KEY,
-        new WallHangingSignBlock(FRUIT_CHERRY_WOOD_TYPE, Block.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN)
-            )
+        new WallHangingSignBlock(Block.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN), FRUIT_CHERRY_WOOD_TYPE)
     );
         ALMOND_CABINET = register(
         ALMOND_CABINET_KEY,
@@ -1360,7 +1348,7 @@ public final class ModBlocks {
                 .copy(Blocks.IRON_BLOCK)
                 
                 .noOcclusion()
-                .noTerrainParticles()
+
                 .strength(5.0F, 6.0F)
         )
     );
@@ -1384,7 +1372,7 @@ public final class ModBlocks {
                     
                     .noCollission()
                     .noOcclusion()
-                    .noTerrainParticles()
+
                     .noLootTable()
                     .strength(-1.0F, 3600000.0F)
             )
@@ -1407,7 +1395,7 @@ public final class ModBlocks {
                     .copy(Blocks.CAKE)
                     
                     .noOcclusion()
-                    .noTerrainParticles()
+
                     .strength(0.2F)
             )
         );
@@ -1534,114 +1522,114 @@ public final class ModBlocks {
         // Vanilla-style log stripping and fire spread: performed only after
         // the registered block fields are initialized.
         MinecraftForge.EVENT_BUS.addListener(ModBlocks::stripLog);
-        FireBlock fire = (FireBlock) Blocks.FIRE;
-        fire.setFlammable(OLIVE_LOG, 5, 5);
-        fire.setFlammable(OLIVE_WOOD, 5, 5);
-        fire.setFlammable(STRIPPED_OLIVE_LOG, 5, 5);
-        fire.setFlammable(STRIPPED_OLIVE_WOOD, 5, 5);
-        fire.setFlammable(OLIVE_PLANKS, 5, 20);
-        fire.setFlammable(ALMOND_LOG, 5, 5);
-        fire.setFlammable(STRIPPED_ALMOND_LOG, 5, 5);
-        fire.setFlammable(ALMOND_PLANKS, 5, 20);
-        fire.setFlammable(ALMOND_WOOD, 5, 5);
-        fire.setFlammable(STRIPPED_ALMOND_WOOD, 5, 5);
-        fire.setFlammable(FRUIT_CHERRY_LOG, 5, 5);
-        fire.setFlammable(FRUIT_CHERRY_WOOD, 5, 5);
-        fire.setFlammable(STRIPPED_FRUIT_CHERRY_LOG, 5, 5);
-        fire.setFlammable(STRIPPED_FRUIT_CHERRY_WOOD, 5, 5);
-        fire.setFlammable(FRUIT_CHERRY_PLANKS, 5, 20);
-        fire.setFlammable(FRUIT_CHERRY_STAIRS, 5, 20);
-        fire.setFlammable(FRUIT_CHERRY_SLAB, 5, 20);
-        fire.setFlammable(FRUIT_CHERRY_FENCE, 5, 20);
-        fire.setFlammable(FRUIT_CHERRY_FENCE_GATE, 5, 20);
-        fire.setFlammable(FRUIT_CHERRY_BUTTON, 5, 20);
-        fire.setFlammable(FRUIT_CHERRY_PRESSURE_PLATE, 5, 20);
-        fire.setFlammable(FRUIT_CHERRY_DOOR, 5, 20);
-        fire.setFlammable(FRUIT_CHERRY_TRAPDOOR, 5, 20);
-        fire.setFlammable(ALMOND_STAIRS, 5, 20);
-        fire.setFlammable(ALMOND_SLAB, 5, 20);
-        fire.setFlammable(ALMOND_FENCE, 5, 20);
-        fire.setFlammable(ALMOND_FENCE_GATE, 5, 20);
-        fire.setFlammable(ALMOND_BUTTON, 5, 20);
-        fire.setFlammable(ALMOND_PRESSURE_PLATE, 5, 20);
-        fire.setFlammable(ALMOND_DOOR, 5, 20);
-        fire.setFlammable(ALMOND_TRAPDOOR, 5, 20);
-        fire.setFlammable(FRUIT_CHERRY_LEAVES, 30, 60);
-        fire.setFlammable(ALMOND_LEAVES, 30, 60);
-        fire.setFlammable(OLIVE_LEAVES, 30, 60);
-        fire.setFlammable(OLIVE_STAIRS, 5, 20);
-        fire.setFlammable(OLIVE_SLAB, 5, 20);
-        fire.setFlammable(OLIVE_FENCE, 5, 20);
-        fire.setFlammable(OLIVE_FENCE_GATE, 5, 20);
-        fire.setFlammable(OLIVE_BUTTON, 5, 20);
-        fire.setFlammable(OLIVE_PRESSURE_PLATE, 5, 20);
-        fire.setFlammable(OLIVE_DOOR, 5, 20);
-        fire.setFlammable(OLIVE_TRAPDOOR, 5, 20);
-        fire.setFlammable(OLIVE_CABINET, 5, 20);
-        fire.setFlammable(ALMOND_CABINET, 5, 20);
-        fire.setFlammable(FRUIT_CHERRY_CABINET, 5, 20);
-        fire.setFlammable(OLIVE_CRATE, 5, 20);
-        fire.setFlammable(ALMOND_CRATE, 5, 20);
-        fire.setFlammable(CHERRY_CRATE, 5, 20);
-        fire.setFlammable(BASIL_CRATE, 5, 20);
-        fire.setFlammable(CARDOON_CRATE, 5, 20);
-        fire.setFlammable(GRAPE_CRATE, 5, 20);
-        fire.setFlammable(WHITE_GRAPE_CRATE, 5, 20);
-        fire.setFlammable(CHILI_PEPPER_CRATE, 5, 20);
-        fire.setFlammable(GHOST_PEPPER_CRATE, 5, 20);
-        fire.setFlammable(CROP_STAKE, 5, 20);
-        fire.setFlammable(SPRUCE_CROP_STAKE, 5, 20);
-        fire.setFlammable(BIRCH_CROP_STAKE, 5, 20);
-        fire.setFlammable(JUNGLE_CROP_STAKE, 5, 20);
-        fire.setFlammable(ACACIA_CROP_STAKE, 5, 20);
-        fire.setFlammable(DARK_OAK_CROP_STAKE, 5, 20);
-        fire.setFlammable(MANGROVE_CROP_STAKE, 5, 20);
-        fire.setFlammable(CHERRY_CROP_STAKE, 5, 20);
-        fire.setFlammable(BAMBOO_CROP_STAKE, 5, 20);
-        fire.setFlammable(CRIMSON_CROP_STAKE, 5, 20);
-        fire.setFlammable(WARPED_CROP_STAKE, 5, 20);
-        fire.setFlammable(OLIVE_CROP_STAKE, 5, 20);
-        fire.setFlammable(ALMOND_CROP_STAKE, 5, 20);
-        fire.setFlammable(FRUIT_CHERRY_CROP_STAKE, 5, 20);
-        fire.setFlammable(BREWING_BARREL, 5, 20);
-        fire.setFlammable(SPRUCE_BREWING_BARREL, 5, 20);
-        fire.setFlammable(BIRCH_BREWING_BARREL, 5, 20);
-        fire.setFlammable(JUNGLE_BREWING_BARREL, 5, 20);
-        fire.setFlammable(ACACIA_BREWING_BARREL, 5, 20);
-        fire.setFlammable(DARK_OAK_BREWING_BARREL, 5, 20);
-        fire.setFlammable(MANGROVE_BREWING_BARREL, 5, 20);
-        fire.setFlammable(CHERRY_BREWING_BARREL, 5, 20);
-        fire.setFlammable(BAMBOO_BREWING_BARREL, 5, 20);
-        fire.setFlammable(CRIMSON_BREWING_BARREL, 5, 20);
-        fire.setFlammable(WARPED_BREWING_BARREL, 5, 20);
-        fire.setFlammable(OLIVE_BREWING_BARREL, 5, 20);
-        fire.setFlammable(ALMOND_BREWING_BARREL, 5, 20);
-        fire.setFlammable(FRUIT_CHERRY_BREWING_BARREL, 5, 20);
-        fire.setFlammable(SPRUCE_BARREL, 5, 20);
-        fire.setFlammable(SPRUCE_CRUSHING_TUB, 5, 20);
-        fire.setFlammable(BIRCH_BARREL, 5, 20);
-        fire.setFlammable(BIRCH_CRUSHING_TUB, 5, 20);
-        fire.setFlammable(JUNGLE_BARREL, 5, 20);
-        fire.setFlammable(JUNGLE_CRUSHING_TUB, 5, 20);
-        fire.setFlammable(ACACIA_BARREL, 5, 20);
-        fire.setFlammable(ACACIA_CRUSHING_TUB, 5, 20);
-        fire.setFlammable(DARK_OAK_BARREL, 5, 20);
-        fire.setFlammable(DARK_OAK_CRUSHING_TUB, 5, 20);
-        fire.setFlammable(MANGROVE_BARREL, 5, 20);
-        fire.setFlammable(MANGROVE_CRUSHING_TUB, 5, 20);
-        fire.setFlammable(CHERRY_BARREL, 5, 20);
-        fire.setFlammable(CHERRY_CRUSHING_TUB, 5, 20);
-        fire.setFlammable(BAMBOO_BARREL, 5, 20);
-        fire.setFlammable(BAMBOO_CRUSHING_TUB, 5, 20);
-        fire.setFlammable(CRIMSON_BARREL, 5, 20);
-        fire.setFlammable(CRIMSON_CRUSHING_TUB, 5, 20);
-        fire.setFlammable(WARPED_BARREL, 5, 20);
-        fire.setFlammable(WARPED_CRUSHING_TUB, 5, 20);
-        fire.setFlammable(OLIVE_BARREL, 5, 20);
-        fire.setFlammable(OLIVE_CRUSHING_TUB, 5, 20);
-        fire.setFlammable(ALMOND_BARREL, 5, 20);
-        fire.setFlammable(ALMOND_CRUSHING_TUB, 5, 20);
-        fire.setFlammable(FRUIT_CHERRY_BARREL, 5, 20);
-        fire.setFlammable(FRUIT_CHERRY_CRUSHING_TUB, 5, 20);
+        dev.italiansdelight.mixin.FireBlockInvoker fire = (dev.italiansdelight.mixin.FireBlockInvoker) Blocks.FIRE;
+        fire.italiansdelight$setFlammable(OLIVE_LOG, 5, 5);
+        fire.italiansdelight$setFlammable(OLIVE_WOOD, 5, 5);
+        fire.italiansdelight$setFlammable(STRIPPED_OLIVE_LOG, 5, 5);
+        fire.italiansdelight$setFlammable(STRIPPED_OLIVE_WOOD, 5, 5);
+        fire.italiansdelight$setFlammable(OLIVE_PLANKS, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_LOG, 5, 5);
+        fire.italiansdelight$setFlammable(STRIPPED_ALMOND_LOG, 5, 5);
+        fire.italiansdelight$setFlammable(ALMOND_PLANKS, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_WOOD, 5, 5);
+        fire.italiansdelight$setFlammable(STRIPPED_ALMOND_WOOD, 5, 5);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_LOG, 5, 5);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_WOOD, 5, 5);
+        fire.italiansdelight$setFlammable(STRIPPED_FRUIT_CHERRY_LOG, 5, 5);
+        fire.italiansdelight$setFlammable(STRIPPED_FRUIT_CHERRY_WOOD, 5, 5);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_PLANKS, 5, 20);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_STAIRS, 5, 20);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_SLAB, 5, 20);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_FENCE, 5, 20);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_FENCE_GATE, 5, 20);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_BUTTON, 5, 20);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_PRESSURE_PLATE, 5, 20);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_DOOR, 5, 20);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_TRAPDOOR, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_STAIRS, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_SLAB, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_FENCE, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_FENCE_GATE, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_BUTTON, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_PRESSURE_PLATE, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_DOOR, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_TRAPDOOR, 5, 20);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_LEAVES, 30, 60);
+        fire.italiansdelight$setFlammable(ALMOND_LEAVES, 30, 60);
+        fire.italiansdelight$setFlammable(OLIVE_LEAVES, 30, 60);
+        fire.italiansdelight$setFlammable(OLIVE_STAIRS, 5, 20);
+        fire.italiansdelight$setFlammable(OLIVE_SLAB, 5, 20);
+        fire.italiansdelight$setFlammable(OLIVE_FENCE, 5, 20);
+        fire.italiansdelight$setFlammable(OLIVE_FENCE_GATE, 5, 20);
+        fire.italiansdelight$setFlammable(OLIVE_BUTTON, 5, 20);
+        fire.italiansdelight$setFlammable(OLIVE_PRESSURE_PLATE, 5, 20);
+        fire.italiansdelight$setFlammable(OLIVE_DOOR, 5, 20);
+        fire.italiansdelight$setFlammable(OLIVE_TRAPDOOR, 5, 20);
+        fire.italiansdelight$setFlammable(OLIVE_CABINET, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_CABINET, 5, 20);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_CABINET, 5, 20);
+        fire.italiansdelight$setFlammable(OLIVE_CRATE, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_CRATE, 5, 20);
+        fire.italiansdelight$setFlammable(CHERRY_CRATE, 5, 20);
+        fire.italiansdelight$setFlammable(BASIL_CRATE, 5, 20);
+        fire.italiansdelight$setFlammable(CARDOON_CRATE, 5, 20);
+        fire.italiansdelight$setFlammable(GRAPE_CRATE, 5, 20);
+        fire.italiansdelight$setFlammable(WHITE_GRAPE_CRATE, 5, 20);
+        fire.italiansdelight$setFlammable(CHILI_PEPPER_CRATE, 5, 20);
+        fire.italiansdelight$setFlammable(GHOST_PEPPER_CRATE, 5, 20);
+        fire.italiansdelight$setFlammable(CROP_STAKE, 5, 20);
+        fire.italiansdelight$setFlammable(SPRUCE_CROP_STAKE, 5, 20);
+        fire.italiansdelight$setFlammable(BIRCH_CROP_STAKE, 5, 20);
+        fire.italiansdelight$setFlammable(JUNGLE_CROP_STAKE, 5, 20);
+        fire.italiansdelight$setFlammable(ACACIA_CROP_STAKE, 5, 20);
+        fire.italiansdelight$setFlammable(DARK_OAK_CROP_STAKE, 5, 20);
+        fire.italiansdelight$setFlammable(MANGROVE_CROP_STAKE, 5, 20);
+        fire.italiansdelight$setFlammable(CHERRY_CROP_STAKE, 5, 20);
+        fire.italiansdelight$setFlammable(BAMBOO_CROP_STAKE, 5, 20);
+        fire.italiansdelight$setFlammable(CRIMSON_CROP_STAKE, 5, 20);
+        fire.italiansdelight$setFlammable(WARPED_CROP_STAKE, 5, 20);
+        fire.italiansdelight$setFlammable(OLIVE_CROP_STAKE, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_CROP_STAKE, 5, 20);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_CROP_STAKE, 5, 20);
+        fire.italiansdelight$setFlammable(BREWING_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(SPRUCE_BREWING_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(BIRCH_BREWING_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(JUNGLE_BREWING_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(ACACIA_BREWING_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(DARK_OAK_BREWING_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(MANGROVE_BREWING_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(CHERRY_BREWING_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(BAMBOO_BREWING_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(CRIMSON_BREWING_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(WARPED_BREWING_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(OLIVE_BREWING_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_BREWING_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_BREWING_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(SPRUCE_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(SPRUCE_CRUSHING_TUB, 5, 20);
+        fire.italiansdelight$setFlammable(BIRCH_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(BIRCH_CRUSHING_TUB, 5, 20);
+        fire.italiansdelight$setFlammable(JUNGLE_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(JUNGLE_CRUSHING_TUB, 5, 20);
+        fire.italiansdelight$setFlammable(ACACIA_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(ACACIA_CRUSHING_TUB, 5, 20);
+        fire.italiansdelight$setFlammable(DARK_OAK_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(DARK_OAK_CRUSHING_TUB, 5, 20);
+        fire.italiansdelight$setFlammable(MANGROVE_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(MANGROVE_CRUSHING_TUB, 5, 20);
+        fire.italiansdelight$setFlammable(CHERRY_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(CHERRY_CRUSHING_TUB, 5, 20);
+        fire.italiansdelight$setFlammable(BAMBOO_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(BAMBOO_CRUSHING_TUB, 5, 20);
+        fire.italiansdelight$setFlammable(CRIMSON_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(CRIMSON_CRUSHING_TUB, 5, 20);
+        fire.italiansdelight$setFlammable(WARPED_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(WARPED_CRUSHING_TUB, 5, 20);
+        fire.italiansdelight$setFlammable(OLIVE_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(OLIVE_CRUSHING_TUB, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(ALMOND_CRUSHING_TUB, 5, 20);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_BARREL, 5, 20);
+        fire.italiansdelight$setFlammable(FRUIT_CHERRY_CRUSHING_TUB, 5, 20);
     }
 }

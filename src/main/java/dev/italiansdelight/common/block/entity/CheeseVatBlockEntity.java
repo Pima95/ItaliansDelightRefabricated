@@ -354,7 +354,7 @@ public class CheeseVatBlockEntity
 
             if (
                 !provided.isEmpty()
-                && ItemStack.isSameItemSameComponents(
+                && ItemStack.isSameItemSameTags(
                     provided,
                     required
                 )
@@ -399,7 +399,7 @@ public class CheeseVatBlockEntity
             return Optional.empty();
         }
 
-        Optional<Recipe<?>> hinted =
+        Optional<? extends Recipe<?>> hinted =
             recipeManager.byKey(
                 cookingRecipe
             );
@@ -445,7 +445,7 @@ public class CheeseVatBlockEntity
                 .copy();
 
         if (
-            ItemStack.isSameItemSameComponents(
+            ItemStack.isSameItemSameTags(
                 provided,
                 required
             )
@@ -489,7 +489,7 @@ public class CheeseVatBlockEntity
 
         // Preserve the recipe already in progress when it is still valid.
         if (cookingRecipe != null) {
-            Optional<Recipe<?>> hinted =
+            Optional<? extends Recipe<?>> hinted =
                 recipeManager.byKey(
                     cookingRecipe
                 );
@@ -642,8 +642,8 @@ public class CheeseVatBlockEntity
 
         ItemStack pending = items.get(PREVIEW_SLOT);
         ItemStack pendingContainer = items.get(PENDING_CONTAINER_SLOT);
-        return ItemStack.isSameItemSameComponents(pending, result)
-            && ItemStack.isSameItemSameComponents(pendingContainer, required)
+        return ItemStack.isSameItemSameTags(pending, result)
+            && ItemStack.isSameItemSameTags(pendingContainer, required)
             && pendingContainer.getCount() == required.getCount()
             && pendingBatchSize == result.getCount()
             && pending.getCount() + result.getCount() <= pending.getMaxStackSize();
@@ -659,7 +659,7 @@ public class CheeseVatBlockEntity
             return true;
         }
 
-        return ItemStack.isSameItemSameComponents(output, result)
+        return ItemStack.isSameItemSameTags(output, result)
             && output.getCount() + result.getCount()
                 <= output.getMaxStackSize();
     }
@@ -668,7 +668,7 @@ public class CheeseVatBlockEntity
         ItemStack provided = items.get(CONTAINER_SLOT);
 
         return !provided.isEmpty()
-            && ItemStack.isSameItemSameComponents(provided, required)
+            && ItemStack.isSameItemSameTags(provided, required)
             && provided.getCount() >= required.getCount();
     }
 
@@ -825,11 +825,11 @@ public class CheeseVatBlockEntity
             return ItemStack.EMPTY;
         }
         ItemStack required = items.get(PENDING_CONTAINER_SLOT);
-        if (required.isEmpty() || !ItemStack.isSameItemSameComponents(held, required)
+        if (required.isEmpty() || !ItemStack.isSameItemSameTags(held, required)
             || held.getCount() < required.getCount()) {
             return ItemStack.EMPTY;
         }
-        held.consume(required.getCount(), player);
+        if (!player.getAbilities().instabuild) held.shrink(required.getCount());
         ItemStack serving = removePendingServing();
         awardExperience();
         setChanged();

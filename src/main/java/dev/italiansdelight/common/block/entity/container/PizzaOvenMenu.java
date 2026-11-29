@@ -114,7 +114,7 @@ public final class PizzaOvenMenu extends AbstractContainerMenu {
             }
         } else {
             if (stack.is(ModItems.RAW_PIZZA)
-                    && stack.get(ModDataComponents.PIZZA_CONTENTS) != null
+                    && ModDataComponents.get(stack, ModDataComponents.PIZZA_CONTENTS) != null
                     && container.canPlaceItem(PizzaOvenBlockEntity.INPUT, stack)) {
                 if (!moveItemStackTo(stack, PizzaOvenBlockEntity.INPUT,
                         PizzaOvenBlockEntity.INPUT + 1, false)) {
