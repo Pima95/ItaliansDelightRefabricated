@@ -3,10 +3,10 @@ package dev.italiansdelight.common.block;
 import dev.italiansdelight.common.block.entity.FluidCauldronBlockEntity;
 import dev.italiansdelight.common.registry.ModBlocks;
 import dev.italiansdelight.common.fluid.FluidTransferBridge;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -28,7 +28,7 @@ public final class FluidCauldronInteractions {
     private FluidCauldronInteractions() {}
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(FluidCauldronInteractions::onRightClick);
+        MinecraftForge.EVENT_BUS.addListener(FluidCauldronInteractions::onRightClick);
     }
 
     private static void onRightClick(PlayerInteractEvent.RightClickBlock event) {

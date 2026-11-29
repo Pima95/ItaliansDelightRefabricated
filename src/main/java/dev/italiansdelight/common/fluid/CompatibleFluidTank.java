@@ -1,17 +1,16 @@
 package dev.italiansdelight.common.fluid;
 
 import java.util.function.BooleanSupplier;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.templates.FluidTank;
 
-/** Native NeoForge tank; amounts are millibuckets. Unknown legacy fluids
+/** Native Forge tank; amounts are millibuckets. Unknown legacy fluids
  * remain isolated in the virtual ID store and never enter capabilities.
  */
 public final class CompatibleFluidTank extends FluidTank {
@@ -43,7 +42,7 @@ public final class CompatibleFluidTank extends FluidTank {
     @Override public int fill(FluidStack resource, FluidAction action) {
         if (!isFluidValid(resource)) return 0;
         int n = allowed(Math.min(resource.getAmount(), capacity - getFluidAmount()));
-        return n > 0 ? super.fill(resource.copyWithAmount(n), action) : 0;
+        return n > 0 ? super.fill(new FluidStack(resource, n), action) : 0;
     }
 
     @Override public FluidStack drain(int requested, FluidAction action) {
@@ -53,7 +52,7 @@ public final class CompatibleFluidTank extends FluidTank {
     }
 
     @Override public FluidStack drain(FluidStack resource, FluidAction action) {
-        if (resource.isEmpty() || !FluidStack.isSameFluidSameComponents(resource, fluid))
+        if (resource.isEmpty() || !resource.isFluidEqual(fluid))
             return FluidStack.EMPTY;
         return drain(resource.getAmount(), action);
     }
@@ -108,24 +107,24 @@ public final class CompatibleFluidTank extends FluidTank {
         return drain(volume, FluidAction.EXECUTE).getAmount() == volume;
     }
 
-    public void save(CompoundTag output, HolderLookup.Provider registries) {
+    public void save(CompoundTag output) {
         output.putString("FluidId", id());
         output.putInt("Amount", amountMb());
-        if (!fluid.isEmpty()) output.put("Fluid", fluid.save(registries));
+        if (!fluid.isEmpty()) output.put("Fluid", fluid.writeToNBT(new CompoundTag()));
     }
 
-    public void load(CompoundTag input, HolderLookup.Provider registries, boolean oliveLegacy) {
+    public void load(CompoundTag input, boolean oliveLegacy) {
         // Legacy amounts were droplets (81 per mB); 1.21.1 NeoForge stores mB.
         int original = input.contains("Amount", Tag.TAG_ANY_NUMERIC)
             ? input.getInt("Amount") : oliveLegacy ? input.getInt("OliveOilAmount") : 0;
         long requested = input.contains("AmountDroplets", Tag.TAG_ANY_NUMERIC)
             ? input.getLong("AmountDroplets") / 81L : original;
-        int volume = (int) Math.clamp(requested, 0L, (long) capacity);
+        int volume = (int) Math.max(0L, Math.min(requested, (long) capacity));
         String id = input.contains("FluidId", Tag.TAG_STRING) ? input.getString("FluidId")
             : oliveLegacy && original > 0 ? "italiansdelight:olive_oil" : "";
         if ("italiansdelight:cow_milk".equals(id)) id = "minecraft:milk";
-        FluidStack loaded = input.contains("Fluid")
-            ? FluidStack.parse(registries, input.get("Fluid")).orElse(FluidStack.EMPTY)
+        FluidStack loaded = input.contains("Fluid", Tag.TAG_COMPOUND)
+            ? FluidStack.loadFluidStackFromNBT(input.getCompound("Fluid"))
             : FluidStack.EMPTY;
         if (!loaded.isEmpty()) {
             volume = Math.min(capacity, loaded.getAmount());
@@ -133,7 +132,7 @@ public final class CompatibleFluidTank extends FluidTank {
             // Recover known legacy IDs. Downgrading 26.3 worlds is not supported.
             loaded = known(id, volume);
         }
-        setFluid(loaded.isEmpty() ? FluidStack.EMPTY : loaded.copyWithAmount(volume));
+        setFluid(loaded.isEmpty() ? FluidStack.EMPTY : new FluidStack(loaded, volume));
         virtualAmount = loaded.isEmpty() && !id.isBlank() ? volume : 0;
         virtualId = virtualAmount > 0 ? id : "";
     }

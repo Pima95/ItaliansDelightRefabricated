@@ -9,7 +9,6 @@ import org.slf4j.LoggerFactory;
 
 import dev.italiansdelight.common.registry.ModItems;
 import dev.italiansdelight.common.registry.ModFluids;
-import dev.italiansdelight.common.fluid.FluidTransferBridge;
 import dev.italiansdelight.common.fluid.NeoForgeFluidItemContainers;
 import dev.italiansdelight.common.registry.ModCompostables;
 import dev.italiansdelight.common.registry.ModBlocks;
@@ -59,8 +58,6 @@ public class ItaliansDelight {
         modBus.addListener(ModItems::onRegister);
         modBus.addListener(ModBlocks::onRegister);
         modBus.addListener(ModBlockEntities::onRegister);
-        modBus.addListener(FluidTransferBridge::register);
-        modBus.addListener(NeoForgeFluidItemContainers::register);
         // Common initialization runs after all registry events.
         modBus.addListener(this::onCommonSetup);
     }
@@ -76,6 +73,7 @@ public class ItaliansDelight {
         // This ensures BlockEntities, menus, recipes, and events can already find
         // all registered items and blocks when they are configured.
         ModBlockEntities.addValidBlocks();
+        NeoForgeFluidItemContainers.register();
         ModBlocks.register();
         // Pure, read-only registry. The toppings will be wired to pizza interactions later.
         PizzaToppingCatalog.register();

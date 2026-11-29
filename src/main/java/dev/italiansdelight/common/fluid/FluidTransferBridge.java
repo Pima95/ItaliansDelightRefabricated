@@ -1,38 +1,34 @@
 package dev.italiansdelight.common.fluid;
 
-import dev.italiansdelight.common.registry.ModBlockEntities;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidUtil;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidUtil;
+import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluids;
 
-/** Native NeoForge fluid capabilities and inventory-safe hand transfers. */
+/** Native Forge fluid capabilities and inventory-safe hand transfers. */
 public final class FluidTransferBridge {
     private FluidTransferBridge() {}
 
-    public static void register(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
-            ModBlockEntities.BARREL, (be, side) -> be.getFluidStorage());
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
-            ModBlockEntities.FLUID_CAULDRON, (be, side) -> be.getFluidStorage());
+    private static net.minecraft.world.item.ItemStack single(Player player, InteractionHand hand) {
+        var stack = player.getItemInHand(hand).copy();
+        stack.setCount(1);
+        return stack;
     }
 
     public static IFluidHandlerItem itemStorage(Player player, InteractionHand hand) {
         // Capabilities for stackable containers must be queried on one item.
-        return FluidUtil.getFluidHandler(player.getItemInHand(hand).copyWithCount(1)).orElse(null);
+        return FluidUtil.getFluidHandler(single(player, hand)).orElse(null);
     }
 
     public static boolean transfer(Player player, InteractionHand hand, CompatibleFluidTank tank) {
         if (itemStorage(player, hand) == null) return false;
         FluidStack source = heldSource(player, hand);
-        if (!source.isEmpty() && (source.is(Fluids.LAVA) || source.is(Fluids.FLOWING_LAVA))) return false;
+        if (!source.isEmpty() && (source.getFluid() == Fluids.LAVA || source.getFluid() == Fluids.FLOWING_LAVA)) return false;
         // A vanilla bucket or fixed bottle cannot encode arbitrary fluid components.
-        if (!tank.currentVariant().isComponentsPatchEmpty() &&
+        if (tank.currentVariant().hasTag() &&
             (player.getItemInHand(hand).is(Items.BUCKET) ||
              player.getItemInHand(hand).is(Items.GLASS_BOTTLE))) return false;
         return FluidUtil.interactWithFluidHandler(player, hand, tank);

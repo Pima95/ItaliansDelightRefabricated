@@ -4,7 +4,6 @@ import dev.italiansdelight.common.fluid.CompatibleFluidTank;
 import dev.italiansdelight.common.registry.ModBlockEntities;
 import dev.italiansdelight.common.block.FluidCauldronBlock;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -13,7 +12,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraft.core.Direction;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /** Four 250mB levels in the original vanilla-iron shell. */
 public final class FluidCauldronBlockEntity extends BlockEntity {
@@ -24,6 +30,24 @@ public final class FluidCauldronBlockEntity extends BlockEntity {
 
     public FluidCauldronBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FLUID_CAULDRON, pos, state);
+    }
+
+    private LazyOptional<IFluidHandler> fluidCapability = LazyOptional.of(() -> tank);
+
+    @Override public <T> @NotNull LazyOptional<T> getCapability(
+            @NotNull Capability<T> capability, @Nullable Direction side) {
+        if (capability == ForgeCapabilities.FLUID_HANDLER) return fluidCapability.cast();
+        return super.getCapability(capability, side);
+    }
+
+    @Override public void invalidateCaps() {
+        super.invalidateCaps();
+        fluidCapability.invalidate();
+    }
+
+    @Override public void reviveCaps() {
+        super.reviveCaps();
+        fluidCapability = LazyOptional.of(() -> tank);
     }
 
     public CompatibleFluidTank getFluidStorage() { return tank; }
@@ -48,16 +72,16 @@ public final class FluidCauldronBlockEntity extends BlockEntity {
             }
         }
     }
-    @Override protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
-        tank.save(output, registries);
+    @Override protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
+        tank.save(output);
     }
-    @Override protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
-        tank.load(input, registries, false);
+    @Override public void load(CompoundTag input) {
+        super.load(input);
+        tank.load(input, false);
     }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
-        return saveWithoutMetadata(lookup);
+    @Override public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);

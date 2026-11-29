@@ -82,7 +82,7 @@ public final class FluidCauldronBlock extends BaseEntityBlock {
             if (FluidTransferBridge.transfer(player, hand, storage.getFluidStorage()))
                 return InteractionResult.SUCCESS;
             if (!FluidTransferBridge.heldSource(player, hand).isEmpty()
-                || !storage.getFluidVariant().isComponentsPatchEmpty())
+                || storage.getFluidVariant().hasTag())
                 return InteractionResult.SUCCESS;
             // Empty vanilla container + virtual fluid uses the legacy adapter.
         }

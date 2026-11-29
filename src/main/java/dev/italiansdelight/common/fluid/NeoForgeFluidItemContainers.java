@@ -6,10 +6,18 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.capabilities.ICapabilityProvider;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
@@ -21,36 +29,52 @@ public final class NeoForgeFluidItemContainers {
     private record Portion(Item full, Item empty, Fluid fluid, int amount) {}
     private static final Map<Fluid, Portion> BOTTLES = new IdentityHashMap<>();
 
-    public static void register(RegisterCapabilitiesEvent event) {
-        storageOnly(event, ModFluids.SHEEP_MILK, ModItems.SHEEP_MILK_BUCKET, ModItems.SHEEP_MILK_BOTTLE);
-        storageOnly(event, ModFluids.WHEY, ModItems.WHEY_BUCKET, ModItems.WHEY_BOTTLE);
-        storageOnly(event, ModFluids.RENNET, ModItems.RENNET_BUCKET, ModItems.RENNET);
-        storageOnly(event, ModFluids.APPLE_CIDER_VINEGAR, ModItems.APPLE_CIDER_VINEGAR_BUCKET, ModItems.APPLE_CIDER_VINEGAR);
-        storageOnly(event, ModFluids.CHERRY_JUICE, ModItems.CHERRY_JUICE_BUCKET, ModItems.CHERRY_JUICE_BOTTLE);
-        storageOnly(event, ModFluids.RED_WINE_VINEGAR, ModItems.RED_WINE_VINEGAR_BUCKET, ModItems.RED_WINE_VINEGAR_BOTTLE);
-        bottle(event, ModFluids.OLIVE_OIL_STILL, ModItems.OLIVE_OIL_BOTTLE);
-        bottle(event, ModFluids.APPLE_JUICE_STILL, ModItems.APPLE_JUICE_BOTTLE);
-        storageOnly(event, ModFluids.GOLDEN_APPLE_JUICE, ModItems.GOLDEN_APPLE_JUICE_BUCKET, ModItems.GOLDEN_APPLE_JUICE_BOTTLE);
-        storageOnly(event, ModFluids.GRAPE_JUICE, ModItems.GRAPE_JUICE_BUCKET, ModItems.GRAPE_JUICE_BOTTLE);
-        storageOnly(event, ModFluids.WHITE_GRAPE_JUICE, ModItems.WHITE_GRAPE_JUICE_BUCKET, ModItems.WHITE_GRAPE_JUICE_BOTTLE);
-        event.registerItem(Capabilities.FluidHandler.ITEM,
-            (stack, ctx) -> new FixedContainer(stack, null, 250), Items.GLASS_BOTTLE);
+    private static final Map<Item, Portion> FULL = new IdentityHashMap<>();
+
+    public static void register() {
+        storageOnly(ModFluids.SHEEP_MILK, ModItems.SHEEP_MILK_BUCKET, ModItems.SHEEP_MILK_BOTTLE);
+        storageOnly(ModFluids.WHEY, ModItems.WHEY_BUCKET, ModItems.WHEY_BOTTLE);
+        storageOnly(ModFluids.RENNET, ModItems.RENNET_BUCKET, ModItems.RENNET);
+        storageOnly(ModFluids.APPLE_CIDER_VINEGAR, ModItems.APPLE_CIDER_VINEGAR_BUCKET, ModItems.APPLE_CIDER_VINEGAR);
+        storageOnly(ModFluids.CHERRY_JUICE, ModItems.CHERRY_JUICE_BUCKET, ModItems.CHERRY_JUICE_BOTTLE);
+        storageOnly(ModFluids.RED_WINE_VINEGAR, ModItems.RED_WINE_VINEGAR_BUCKET, ModItems.RED_WINE_VINEGAR_BOTTLE);
+        bottle(ModFluids.OLIVE_OIL_STILL, ModItems.OLIVE_OIL_BOTTLE);
+        bottle(ModFluids.APPLE_JUICE_STILL, ModItems.APPLE_JUICE_BOTTLE);
+        storageOnly(ModFluids.GOLDEN_APPLE_JUICE, ModItems.GOLDEN_APPLE_JUICE_BUCKET, ModItems.GOLDEN_APPLE_JUICE_BOTTLE);
+        storageOnly(ModFluids.GRAPE_JUICE, ModItems.GRAPE_JUICE_BUCKET, ModItems.GRAPE_JUICE_BOTTLE);
+        storageOnly(ModFluids.WHITE_GRAPE_JUICE, ModItems.WHITE_GRAPE_JUICE_BUCKET, ModItems.WHITE_GRAPE_JUICE_BOTTLE);
+        MinecraftForge.EVENT_BUS.addGenericListener(ItemStack.class, NeoForgeFluidItemContainers::attach);
     }
 
-    private static void storageOnly(RegisterCapabilitiesEvent event, Fluid fluid, Item fullBucket, Item fullBottle) {
-        full(event, new Portion(fullBucket, Items.BUCKET, fluid, 1000));
-        bottle(event, fluid, fullBottle);
+    private static void storageOnly(Fluid fluid, Item fullBucket, Item fullBottle) {
+        full(new Portion(fullBucket, Items.BUCKET, fluid, 1000));
+        bottle(fluid, fullBottle);
     }
 
-    private static void bottle(RegisterCapabilitiesEvent event, Fluid fluid, Item item) {
+    private static void bottle(Fluid fluid, Item item) {
         Portion portion = new Portion(item, Items.GLASS_BOTTLE, fluid, 250);
         BOTTLES.put(fluid, portion);
-        full(event, portion);
+        full(portion);
     }
 
-    private static void full(RegisterCapabilitiesEvent event, Portion portion) {
-        event.registerItem(Capabilities.FluidHandler.ITEM,
-            (stack, ctx) -> new FixedContainer(stack, portion, portion.amount()), portion.full());
+    private static void full(Portion portion) {
+        FULL.put(portion.full(), portion);
+    }
+
+    private static void attach(AttachCapabilitiesEvent<ItemStack> event) {
+        ItemStack stack = event.getObject();
+        Portion portion = FULL.get(stack.getItem());
+        if (portion == null && !stack.is(Items.GLASS_BOTTLE)) return;
+        var handler = LazyOptional.<IFluidHandlerItem>of(() ->
+                new FixedContainer(stack, portion, portion == null ? 250 : portion.amount()));
+        event.addCapability(new ResourceLocation("italiansdelight", "fixed_fluid_container"),
+                new ICapabilityProvider() {
+                    @Override public <T> @NotNull LazyOptional<T> getCapability(
+                            @NotNull Capability<T> capability, @Nullable Direction side) {
+                        return capability == ForgeCapabilities.FLUID_HANDLER_ITEM ? handler.cast() : LazyOptional.empty();
+                    }
+                });
+        event.addListener(handler::invalidate);
     }
 
     private static final class FixedContainer implements IFluidHandlerItem {
@@ -71,7 +95,7 @@ public final class NeoForgeFluidItemContainers {
             return portion == null ? FluidStack.EMPTY : new FluidStack(portion.fluid(), portion.amount());
         }
         @Override public boolean isFluidValid(int tank, FluidStack fluid) {
-            return capacity == 250 && !fluid.isEmpty() && fluid.isComponentsPatchEmpty()
+            return capacity == 250 && !fluid.isEmpty() && !fluid.hasTag()
                 && BOTTLES.containsKey(fluid.getFluid());
         }
         @Override public int fill(FluidStack fluid, FluidAction action) {
@@ -85,7 +109,7 @@ public final class NeoForgeFluidItemContainers {
             return capacity;
         }
         @Override public FluidStack drain(FluidStack fluid, FluidAction action) {
-            if (fluid.isEmpty() || !FluidStack.isSameFluidSameComponents(fluid, getFluidInTank(0)))
+            if (fluid.isEmpty() || !fluid.isFluidEqual(getFluidInTank(0)))
                 return FluidStack.EMPTY;
             return drain(fluid.getAmount(), action);
         }

@@ -123,7 +123,7 @@ public final class BarrelBlock extends BaseEntityBlock implements SimpleWaterlog
             // A registered fluid-bearing container must not fall through into
             // the legacy ID-only path, which would lose its component patch.
             if (!FluidTransferBridge.heldSource(player, hand).isEmpty()
-                || !storage.getFluidVariant().isComponentsPatchEmpty())
+                || storage.getFluidVariant().hasTag())
                 return InteractionResult.SUCCESS;
             // Empty bucket/bottle + legacy virtual fluid: let the original
             // 250/1000 mB item-specific logic fill that container.
@@ -163,7 +163,7 @@ public final class BarrelBlock extends BaseEntityBlock implements SimpleWaterlog
         List<ItemStack> drops = super.getDrops(state, params);
         if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof BarrelBlockEntity tank)
             for (ItemStack stack : drops)
-                if (stack.is(asItem())) tank.preserveContents(stack, params.getLevel().registryAccess());
+                if (stack.is(asItem())) tank.preserveContents(stack);
         return drops;
     }
 }
