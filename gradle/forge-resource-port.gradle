@@ -1,0 +1,202 @@
+import groovy.json.JsonSlurper
+import groovy.json.JsonOutput
+
+// Backport generated output only; the approved source recipes, counts and art stay intact.
+tasks.named('processResources') {
+    inputs.property('forgeLegacyJsonSchema', 1)
+    doLast {
+        def slurper = new JsonSlurper()
+        def write = { File f, Object value ->
+            f.parentFile.mkdirs()
+            f.setText(JsonOutput.prettyPrint(JsonOutput.toJson(value)) + '\n', 'UTF-8')
+        }
+        def itemId = { String id -> id == 'minecraft:iron_chain' ? 'minecraft:chain' : id }
+        def aliases = [
+            'c:tools/knife':'forge:tools/knives',
+            'c:tools/knives':'forge:tools/knives',
+            'c:foods/pasta':'forge:pasta/raw_pasta',
+            'c:foods/dough':'forge:dough/wheat',
+            'c:foods/rice':'forge:grain/rice',
+            'c:foods/raw_bacon':'forge:raw_bacon',
+            'c:foods/raw_beef':'forge:raw_beef',
+            'c:foods/raw_pork':'forge:raw_pork',
+            'c:foods/raw_chicken':'forge:raw_chicken',
+            'c:foods/raw_mutton':'forge:raw_mutton',
+            'c:foods/cooked_bacon':'forge:cooked_bacon',
+            'c:foods/bread':'forge:bread',
+            'c:foods/egg':'forge:eggs'
+        ]
+        def ingredient
+        ingredient = { value ->
+            if (value instanceof String) {
+                if (value.startsWith('#')) {
+                    def id = value.substring(1)
+                    return [tag: aliases.getOrDefault(id, id)]
+                }
+                return [item: itemId(value)]
+            }
+            if (value instanceof List) {
+                if (value.isEmpty()) throw new GradleException('Empty ingredient alternatives')
+                return value.collect { ingredient(it) }.collectMany { it instanceof List ? it : [it] }
+            }
+            if (!(value instanceof Map)) throw new GradleException("Unsupported ingredient: " + value)
+            def out = new LinkedHashMap(value)
+            if (out['fabric:type'] == 'fabric:any') return ingredient(out.ingredients)
+            if (out['fabric:type'] == 'fabric:components') {
+                // Water bottle, not any potion. Legacy Forge partial NBT preserves the predicate.
+                if (out.base == 'minecraft:potion' && out.components == ['minecraft:potion_contents':[potion:'minecraft:water']])
+                    return [type:'forge:partial_nbt', item:'minecraft:potion', nbt:[Potion:'minecraft:water']]
+                throw new GradleException("Unported component ingredient: " + out)
+            }
+            if (out['fabric:type'] == 'farmersdelight:item_ability' || out.type == 'farmersdelight:item_ability') {
+                def action = out.ability ?: out.action
+                if (!(action instanceof String)) throw new GradleException("Missing tool action: " + out)
+                return [type:'farmersdelight:tool_action', action: action]
+            }
+            if (out.containsKey('fabric:type')) throw new GradleException("Unported Fabric ingredient: " + out)
+            if (out.item instanceof String) out.item = itemId(out.item)
+            if (out.tag instanceof String) out.tag = aliases.getOrDefault(out.tag, out.tag)
+            if (out.children instanceof List) out.children = out.children.collect { ingredient(it) }
+            return out
+        }
+        def resultStack = { value ->
+            if (value instanceof String) return [item:itemId(value)]
+            if (!(value instanceof Map)) throw new GradleException("Unsupported result stack: " + value)
+            def out = new LinkedHashMap(value)
+            if (out.id instanceof String) out.item = out.remove('id')
+            if (!(out.item instanceof String)) throw new GradleException("Missing result item: " + value)
+            out.item = itemId(out.item)
+            if (out.containsKey('components')) throw new GradleException("Unported result components: " + value)
+            return out
+        }
+        def recipes = fileTree(destinationDir) { include 'data/**/recipes/**/*.json' }
+        recipes.each { File file ->
+            def data = slurper.parse(file)
+            if (data.key instanceof Map) data.key = data.key.collectEntries { k,v -> [(k):ingredient(v)] }
+            if (data.containsKey('ingredient')) data.ingredient = ingredient(data.ingredient)
+            if (data.ingredients instanceof List) data.ingredients = data.ingredients.collect { ingredient(it) }
+            ['tool','base','addition','template'].each { key -> if (data.containsKey(key)) data[key] = ingredient(data[key]) }
+            if (data.type == 'farmersdelight:cutting') {
+                if (!(data.result instanceof List)) throw new GradleException("Invalid cutting results: " + file)
+                data.result = data.result.collect { value ->
+                    if (value.item instanceof Map) {
+                        def nested = resultStack(value.item)
+                        def out = new LinkedHashMap(value)
+                        out.remove('item')
+                        nested.each { k,v -> out[k] = v }
+                        return out
+                    }
+                    return resultStack(value)
+                }
+                if (data.sound instanceof Map) data.sound = data.sound.sound_id
+            } else if (data.containsKey('result')) {
+                def result = resultStack(data.result)
+                if (data.type in ['minecraft:smelting','minecraft:smoking','minecraft:blasting','minecraft:campfire_cooking','italiansdelight:pizza_smelting','italiansdelight:pizza_smoking']) {
+                    if ((result.count ?: 1) != 1 || result.containsKey('nbt')) throw new GradleException("Cannot flatten cooking result: " + file)
+                    data.result = result.item
+                } else data.result = result
+            }
+            if (data.container instanceof Map) data.container = resultStack(data.container)
+            write(file, data)
+        }
+        // Keep the modern common tags available for IDR and add native optional aliases.
+        // Optional references never make another mod a required dependency.
+        def addAlias = { String target, String source ->
+            def parts = target.split(':',2)
+            File file = new File(destinationDir, "data/${parts[0]}/tags/items/${parts[1]}.json")
+            def data = file.isFile() ? slurper.parse(file) : [replace:false,values:[]]
+            def entry = [id:'#' + source,required:false]
+            if (!data.values.contains(entry)) data.values.add(entry)
+            write(file, data)
+        }
+        addAlias('c:drinks/milk','forge:milk')
+        addAlias('forge:milk','c:buckets/milk')
+        addAlias('forge:cheese','c:foods/cheese')
+        addAlias('forge:dusts/salt','c:dusts/salt')
+        addAlias('forge:storage_blocks','c:storage_blocks')
+        addAlias('forge:crops','c:crops')
+        addAlias('forge:seeds','c:seeds')
+        def itemPredicate = { Map p ->
+            if (p.items instanceof String) {
+                if (p.items.startsWith('#')) p.tag = p.remove('items').substring(1)
+                else p.items = [itemId(p.items)]
+            }
+            if (p.predicates instanceof Map) {
+                def predicates = p.remove('predicates')
+                if (predicates.containsKey('minecraft:enchantments')) {
+                    p.enchantments = predicates.remove('minecraft:enchantments').collect { e ->
+                        def out = new LinkedHashMap(e)
+                        if (out.enchantments instanceof String) out.enchantment = out.remove('enchantments')
+                        return out
+                    }
+                }
+                if (!predicates.isEmpty()) throw new GradleException("Unported item predicates: " + predicates)
+            }
+            return p
+        }
+        fileTree(destinationDir) { include 'data/**/advancements/**/*.json' }.each { File file ->
+            def data = slurper.parse(file)
+            data.criteria?.values()?.each { c ->
+                if (c.trigger == 'minecraft:recipe_unlocked' && c.conditions?.recipes instanceof String)
+                    c.conditions.recipe = c.conditions.remove('recipes')
+                if (c.trigger == 'minecraft:inventory_changed') c.conditions?.items?.each { itemPredicate(it) }
+            }
+            write(file, data)
+        }
+        def condition
+        def lootFunction
+        def node
+        condition = { value ->
+            def out = new LinkedHashMap(value)
+            if (out.type instanceof String) out.condition = out.remove('type')
+            if (out.condition == 'minecraft:any_of') out.condition = 'minecraft:alternative'
+            if (out.condition == 'farmersdelight:can_item_perform_ability') {
+                out.condition = 'forge:can_tool_perform_action'
+                if (out.ability instanceof String) out.action = out.remove('ability')
+            }
+            if (out.condition == 'minecraft:match_block') {
+                if (!(out.blocks instanceof String) || out.blocks.startsWith('#'))
+                    throw new GradleException("Unported match_block: " + out)
+                out.condition = 'minecraft:block_state_property'
+                out.block = out.remove('blocks')
+                out.properties = out.remove('state') ?: [:]
+            }
+            if (out.condition == 'minecraft:match_tool' && out.predicate instanceof Map)
+                out.predicate = itemPredicate(out.predicate)
+            if (out.term instanceof Map) out.term = condition(out.term)
+            if (out.terms instanceof List) out.terms = out.terms.collect { condition(it) }
+            return out
+        }
+        lootFunction = { value ->
+            def out = new LinkedHashMap(value)
+            if (out.type instanceof String) out.function = out.remove('type')
+            return node(out)
+        }
+        node = { value ->
+            def out = new LinkedHashMap(value)
+            def conditions = []
+            if (out.conditions instanceof List) conditions.addAll(out.remove('conditions'))
+            if (out.condition instanceof Map) conditions.add(out.remove('condition'))
+            if (!conditions.isEmpty()) out.conditions = conditions.collect { condition(it) }
+            def functions = []
+            if (out.functions instanceof List) functions.addAll(out.remove('functions'))
+            if (out.modifier instanceof List) functions.addAll(out.remove('modifier'))
+            if (out.modifier instanceof Map) functions.add(out.remove('modifier'))
+            if (!functions.isEmpty()) out.functions = functions.collect { lootFunction(it) }
+            ['pools','entries','children'].each { key ->
+                if (out[key] instanceof List) out[key] = out[key].collect { node(it) }
+            }
+            return out
+        }
+        fileTree(destinationDir) { include 'data/**/loot_tables/**/*.json' }.each { File file ->
+            write(file, node(slurper.parse(file)))
+        }
+        fileTree(destinationDir) { include 'data/**/forge/biome_modifier/**/*.json' }.each { File file ->
+            def data = slurper.parse(file)
+            if (data.type instanceof String && data.type.startsWith('neoforge:'))
+                data.type = 'forge:' + data.type.substring('neoforge:'.length())
+            write(file, data)
+        }
+        logger.lifecycle("Backported " + recipes.files.size() + " recipe resources for Forge 1.20.1")
+    }
+}

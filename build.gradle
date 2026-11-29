@@ -78,6 +78,7 @@ processResources {
              .replaceFirst(/^data\/([^\/]+)\/tags\/entity_type\//, 'data/$1/tags/entity_types/')
              .replaceFirst(/^data\/([^\/]+)\/tags\/fluid\//, 'data/$1/tags/fluids/')
              .replaceFirst(/^data\/([^\/]+)\/structure\//, 'data/$1/structures/')
+             .replaceFirst(/^data\/([^\/]+)\/neoforge\/biome_modifier\//, 'data/$1/forge/biome_modifier/')
         details.path = p
     }
     duplicatesStrategy = DuplicatesStrategy.FAIL
@@ -127,3 +128,5 @@ jar {
     from('docs/FDR_CRATES_LICENSE.md') { into('META-INF') }
     finalizedBy 'reobfJar'
 }
+
+apply from: 'gradle/forge-resource-port.gradle'
