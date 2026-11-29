@@ -5,10 +5,10 @@ import dev.italiansdelight.common.registry.ModBlocks;
 import java.util.ArrayDeque;
 import java.util.IdentityHashMap;
 import java.util.Map;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.ChunkEvent;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
-import net.neoforged.neoforge.event.level.LevelEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.level.ChunkEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.level.LevelEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
@@ -35,9 +35,9 @@ public final class LegacyOilCauldronMigration {
     private LegacyOilCauldronMigration() {}
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(LegacyOilCauldronMigration::chunkLoaded);
-        NeoForge.EVENT_BUS.addListener(LegacyOilCauldronMigration::afterLevelTick);
-        NeoForge.EVENT_BUS.addListener(LegacyOilCauldronMigration::levelUnloaded);
+        MinecraftForge.EVENT_BUS.addListener(LegacyOilCauldronMigration::chunkLoaded);
+        MinecraftForge.EVENT_BUS.addListener(LegacyOilCauldronMigration::afterLevelTick);
+        MinecraftForge.EVENT_BUS.addListener(LegacyOilCauldronMigration::levelUnloaded);
     }
 
     private static void chunkLoaded(ChunkEvent.Load event) {
@@ -45,8 +45,9 @@ public final class LegacyOilCauldronMigration {
             onChunkLoad(level, chunk);
     }
 
-    private static void afterLevelTick(LevelTickEvent.Post event) {
-        if (event.getLevel() instanceof ServerLevel level) onLevelTick(level);
+    private static void afterLevelTick(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        if (event.level instanceof ServerLevel level) onLevelTick(level);
     }
 
     private static void levelUnloaded(LevelEvent.Unload event) {

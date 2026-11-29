@@ -5,9 +5,9 @@ import java.util.Map;
 
 import dev.italiansdelight.common.registry.ModBlocks;
 
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.ChunkEvent;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.level.ChunkEvent;
+import net.minecraftforge.event.TickEvent;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
@@ -35,12 +35,13 @@ public final class SaltCauldronManager {
     // Registers the two system entry points: dimension ticks and loaded-chunk
     // scanning used to recover cauldrons that already exist.
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(SaltCauldronManager::afterLevelTick);
-        NeoForge.EVENT_BUS.addListener(SaltCauldronManager::chunkLoaded);
+        MinecraftForge.EVENT_BUS.addListener(SaltCauldronManager::afterLevelTick);
+        MinecraftForge.EVENT_BUS.addListener(SaltCauldronManager::chunkLoaded);
     }
 
-    private static void afterLevelTick(LevelTickEvent.Post event) {
-        if (event.getLevel() instanceof ServerLevel level) tickLevel(level);
+    private static void afterLevelTick(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        if (event.level instanceof ServerLevel level) tickLevel(level);
     }
 
     private static void chunkLoaded(ChunkEvent.Load event) {

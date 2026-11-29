@@ -11,7 +11,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
+import net.minecraftforge.client.model.BakedModelWrapper;
 
 /** Preserve the approved empty and loaded geometry and render actual cargo in hand only. */
 public final class PizzaPeelItemModel extends BakedModelWrapper<BakedModel> {

@@ -54,3 +54,5 @@ Java 17, Mojang mappings, Forge 47.4.10, FG 6 ([6.0,6.2)), Gradle 8.8. Versioni 
 - Decimo lotto: normalizzatore output Forge per ricette (ingredienti legacy, alternative, acqua con partial NBT, tool action FD, risultati cooking/cutting), alias tag, advancement, loot e biome modifier. Verificati esempi sorgente FD 1.20. Mantiene i file sorgente e fallisce esplicitamente su componenti/predicati non convertiti; richiede verifica processResources e reload in gioco, inclusi eventuali tag esterni non coperti e modelli legacy. Nessuna ricetta o texture rimossa.
 
 - Converted the 1.21 split item/default interactions to Forge 1.20.1 Block#use, preserving the original interaction helpers and main-hand default fallback. Runtime verification of offhand and empty-hand behavior pending.
+
+- Converted remaining placement, cauldron tick and client event subscriptions to Forge; migrated cheese-vat JEI category from RecipeHolder to direct recipe objects. Compile/runtime checks pending.

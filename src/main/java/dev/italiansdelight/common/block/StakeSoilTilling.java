@@ -1,8 +1,8 @@
 package dev.italiansdelight.common.block;
 
 import dev.italiansdelight.common.registry.ModBlocks;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -31,7 +31,7 @@ public final class StakeSoilTilling {
     }
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(StakeSoilTilling::onRightClick);
+        MinecraftForge.EVENT_BUS.addListener(StakeSoilTilling::onRightClick);
     }
 
     private static void onRightClick(PlayerInteractEvent.RightClickBlock event) {

@@ -7,8 +7,8 @@ import dev.italiansdelight.common.block.entity.PizzaDoughBlockEntity;
 import dev.italiansdelight.common.block.entity.CookedPizzaBlockEntity;
 import dev.italiansdelight.common.registry.ModDataComponents;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -32,7 +32,7 @@ public final class PizzaDoughPlacement {
     }
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(PizzaDoughPlacement::onRightClick);
+        MinecraftForge.EVENT_BUS.addListener(PizzaDoughPlacement::onRightClick);
     }
 
     private static void onRightClick(PlayerInteractEvent.RightClickBlock event) {

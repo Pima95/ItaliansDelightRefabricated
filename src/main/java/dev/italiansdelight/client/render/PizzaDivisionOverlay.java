@@ -12,8 +12,8 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.RenderType;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -50,7 +50,7 @@ public final class PizzaDivisionOverlay {
     }
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(PizzaDivisionOverlay::render);
+        MinecraftForge.EVENT_BUS.addListener(PizzaDivisionOverlay::render);
     }
 
     private static boolean isRelevantHeldItem(ItemStack stack) {
