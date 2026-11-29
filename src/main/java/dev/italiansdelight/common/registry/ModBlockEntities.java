@@ -12,11 +12,8 @@ import dev.italiansdelight.common.block.entity.CheeseAgingRackBlockEntity;
 import dev.italiansdelight.common.block.entity.CheeseHookBlockEntity;
 import dev.italiansdelight.common.block.entity.AgingCheeseBlockEntity;
 
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.neoforged.neoforge.registries.RegisterEvent;
-import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraftforge.registries.RegisterEvent;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 /**
@@ -51,24 +48,29 @@ public final class ModBlockEntities {
     public static BlockEntityType<CheeseAgingRackBlockEntity> CHEESE_AGING_RACK;
 
     private static <T extends net.minecraft.world.level.block.entity.BlockEntity> BlockEntityType<T> register(
-        String name,
-        BlockEntityType.BlockEntitySupplier<? extends T> entityFactory,
+        RegisterEvent event, String name,
+        BlockEntityType.BlockEntitySupplier<T> entityFactory,
         net.minecraft.world.level.block.Block... blocks
     ) {
-        return Registry.register(
-            BuiltInRegistries.BLOCK_ENTITY_TYPE,
-            ModRegistries.id(name),
+        return registerEntry(event, Registries.BLOCK_ENTITY_TYPE, ModRegistries.id(name),
             BlockEntityType.Builder.<T>of(entityFactory, blocks).build(null)
         );
     }
 
+    private static <T, V extends T> V registerEntry(RegisterEvent event,
+            net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>> registry,
+            net.minecraft.resources.ResourceLocation id, V value) {
+        event.register(registry, id, () -> value);
+        return value;
+    }
+
     public static void onRegister(RegisterEvent event) {
         if (!event.getRegistryKey().equals(Registries.BLOCK_ENTITY_TYPE)) return;
-        PIZZA_DOUGH = register("pizza_dough", PizzaDoughBlockEntity::new, ModBlocks.PIZZA_DOUGH);
-        COOKED_PIZZA = register("cooked_pizza", CookedPizzaBlockEntity::new, ModBlocks.COOKED_PIZZA);
-        PIZZA_OVEN = register("pizza_oven", PizzaOvenBlockEntity::new, ModBlocks.PIZZA_OVEN);
-        CRUSHING_TUB = register("crushing_tub", CrushingTubBlockEntity::new, ModBlocks.CRUSHING_TUB, ModBlocks.SPRUCE_CRUSHING_TUB, ModBlocks.BIRCH_CRUSHING_TUB, ModBlocks.JUNGLE_CRUSHING_TUB, ModBlocks.ACACIA_CRUSHING_TUB, ModBlocks.DARK_OAK_CRUSHING_TUB, ModBlocks.MANGROVE_CRUSHING_TUB, ModBlocks.CHERRY_CRUSHING_TUB, ModBlocks.BAMBOO_CRUSHING_TUB, ModBlocks.CRIMSON_CRUSHING_TUB, ModBlocks.WARPED_CRUSHING_TUB, ModBlocks.OLIVE_CRUSHING_TUB, ModBlocks.ALMOND_CRUSHING_TUB, ModBlocks.FRUIT_CHERRY_CRUSHING_TUB);
-        BREWING_BARREL = register("brewing_barrel", BrewingBarrelBlockEntity::new, ModBlocks.BREWING_BARREL,
+        PIZZA_DOUGH = register(event, "pizza_dough", PizzaDoughBlockEntity::new, ModBlocks.PIZZA_DOUGH);
+        COOKED_PIZZA = register(event, "cooked_pizza", CookedPizzaBlockEntity::new, ModBlocks.COOKED_PIZZA);
+        PIZZA_OVEN = register(event, "pizza_oven", PizzaOvenBlockEntity::new, ModBlocks.PIZZA_OVEN);
+        CRUSHING_TUB = register(event, "crushing_tub", CrushingTubBlockEntity::new, ModBlocks.CRUSHING_TUB, ModBlocks.SPRUCE_CRUSHING_TUB, ModBlocks.BIRCH_CRUSHING_TUB, ModBlocks.JUNGLE_CRUSHING_TUB, ModBlocks.ACACIA_CRUSHING_TUB, ModBlocks.DARK_OAK_CRUSHING_TUB, ModBlocks.MANGROVE_CRUSHING_TUB, ModBlocks.CHERRY_CRUSHING_TUB, ModBlocks.BAMBOO_CRUSHING_TUB, ModBlocks.CRIMSON_CRUSHING_TUB, ModBlocks.WARPED_CRUSHING_TUB, ModBlocks.OLIVE_CRUSHING_TUB, ModBlocks.ALMOND_CRUSHING_TUB, ModBlocks.FRUIT_CHERRY_CRUSHING_TUB);
+        BREWING_BARREL = register(event, "brewing_barrel", BrewingBarrelBlockEntity::new, ModBlocks.BREWING_BARREL,
             ModBlocks.SPRUCE_BREWING_BARREL,
             ModBlocks.BIRCH_BREWING_BARREL,
             ModBlocks.JUNGLE_BREWING_BARREL,
@@ -82,25 +84,21 @@ public final class ModBlockEntities {
             ModBlocks.OLIVE_BREWING_BARREL,
             ModBlocks.ALMOND_BREWING_BARREL,
             ModBlocks.FRUIT_CHERRY_BREWING_BARREL);
-        BARREL = register("barrel", BarrelBlockEntity::new, ModBlocks.BARREL, ModBlocks.SPRUCE_BARREL, ModBlocks.BIRCH_BARREL, ModBlocks.JUNGLE_BARREL, ModBlocks.ACACIA_BARREL, ModBlocks.DARK_OAK_BARREL, ModBlocks.MANGROVE_BARREL, ModBlocks.CHERRY_BARREL, ModBlocks.BAMBOO_BARREL, ModBlocks.CRIMSON_BARREL, ModBlocks.WARPED_BARREL, ModBlocks.OLIVE_BARREL, ModBlocks.ALMOND_BARREL, ModBlocks.FRUIT_CHERRY_BARREL);
-        FLUID_CAULDRON = register("fluid_cauldron", FluidCauldronBlockEntity::new, ModBlocks.FLUID_CAULDRON);
-        CHEESE_VAT = register(
-            "cheese_vat",
+        BARREL = register(event, "barrel", BarrelBlockEntity::new, ModBlocks.BARREL, ModBlocks.SPRUCE_BARREL, ModBlocks.BIRCH_BARREL, ModBlocks.JUNGLE_BARREL, ModBlocks.ACACIA_BARREL, ModBlocks.DARK_OAK_BARREL, ModBlocks.MANGROVE_BARREL, ModBlocks.CHERRY_BARREL, ModBlocks.BAMBOO_BARREL, ModBlocks.CRIMSON_BARREL, ModBlocks.WARPED_BARREL, ModBlocks.OLIVE_BARREL, ModBlocks.ALMOND_BARREL, ModBlocks.FRUIT_CHERRY_BARREL);
+        FLUID_CAULDRON = register(event, "fluid_cauldron", FluidCauldronBlockEntity::new, ModBlocks.FLUID_CAULDRON);
+        CHEESE_VAT = register(event, "cheese_vat",
             CheeseVatBlockEntity::new,
             ModBlocks.CHEESE_VAT
         );
-        AGING_CHEESE = register(
-            "aging_cheese",
+        AGING_CHEESE = register(event, "aging_cheese",
             AgingCheeseBlockEntity::new,
             ModBlocks.AGING_CHEESE
         );
-        CHEESE_HOOK = register(
-            "cheese_hook",
+        CHEESE_HOOK = register(event, "cheese_hook",
             CheeseHookBlockEntity::new,
             ModBlocks.CHEESE_HOOK
         );
-        CHEESE_AGING_RACK = register(
-            "cheese_aging_rack",
+        CHEESE_AGING_RACK = register(event, "cheese_aging_rack",
             CheeseAgingRackBlockEntity::new,
             ModBlocks.OAK_CHEESE_AGING_RACK,
             ModBlocks.SPRUCE_CHEESE_AGING_RACK,
@@ -119,14 +117,20 @@ public final class ModBlockEntities {
         );
     }
 
-    public static void addValidBlocks(BlockEntityTypeAddBlocksEvent event) {
-        event.modify(BlockEntityType.SIGN, ModBlocks.OLIVE_SIGN, ModBlocks.OLIVE_WALL_SIGN,
+    public static void addValidBlocks() {
+        addBlocks(BlockEntityType.SIGN, ModBlocks.OLIVE_SIGN, ModBlocks.OLIVE_WALL_SIGN,
             ModBlocks.ALMOND_SIGN, ModBlocks.ALMOND_WALL_SIGN,
             ModBlocks.FRUIT_CHERRY_SIGN, ModBlocks.FRUIT_CHERRY_WALL_SIGN);
-        event.modify(BlockEntityType.HANGING_SIGN, ModBlocks.OLIVE_HANGING_SIGN, ModBlocks.OLIVE_WALL_HANGING_SIGN,
+        addBlocks(BlockEntityType.HANGING_SIGN, ModBlocks.OLIVE_HANGING_SIGN, ModBlocks.OLIVE_WALL_HANGING_SIGN,
             ModBlocks.ALMOND_HANGING_SIGN, ModBlocks.ALMOND_WALL_HANGING_SIGN,
             ModBlocks.FRUIT_CHERRY_HANGING_SIGN, ModBlocks.FRUIT_CHERRY_WALL_HANGING_SIGN);
-        event.modify(vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CABINET.get(),
+        addBlocks(vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CABINET.get(),
             ModBlocks.OLIVE_CABINET, ModBlocks.ALMOND_CABINET, ModBlocks.FRUIT_CHERRY_CABINET);
+    }
+    private static void addBlocks(BlockEntityType<?> type, net.minecraft.world.level.block.Block... blocks) {
+        var access = (dev.italiansdelight.mixin.BlockEntityTypeAccessor) type;
+        var valid = new java.util.HashSet<>(access.italiansdelight$getValidBlocks());
+        java.util.Collections.addAll(valid, blocks);
+        access.italiansdelight$setValidBlocks(java.util.Set.copyOf(valid));
     }
 }

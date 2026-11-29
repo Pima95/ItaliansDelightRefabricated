@@ -3,7 +3,6 @@ package dev.italiansdelight.common.registry;
 import java.util.function.Function;
 
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -15,13 +14,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.MilkBucketItem;
 import net.minecraft.core.registries.Registries;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraftforge.registries.RegisterEvent;
 import vectorwing.farmersdelight.common.item.DrinkableItem;
 import vectorwing.farmersdelight.common.item.MilkBottleItem;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.core.Registry;
 
 import dev.italiansdelight.ItaliansDelight;
 import dev.italiansdelight.common.aging.AgingCheeseType;
@@ -50,7 +48,7 @@ public final class ModItems {
         }
 
         public static final ResourceKey<Item> CHEESE_GRATER_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("cheese_grater"));
 
         public static Item CHEESE_GRATER;
@@ -58,7 +56,7 @@ public final class ModItems {
         // Formed raw pizza item: retains only the full ingredient composition.
         // Baking progress is held by the oven and never by this ItemStack.
         public static final ResourceKey<Item> RAW_PIZZA_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("raw_pizza"));
 
         public static Item RAW_PIZZA;
@@ -69,7 +67,7 @@ public final class ModItems {
         // four quarters by PizzaDisplayNames. Mixed pizzas deliberately keep
         // the original Margherita icon, without changing the saved ingredients.
         public static final ResourceKey<Item> COOKED_PIZZA_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("cooked_pizza"));
 
         public static Item COOKED_PIZZA;
@@ -80,7 +78,7 @@ public final class ModItems {
          * The original ingredient data is persisted for localized names/tooltips.
          */
         public static final ResourceKey<Item> PIZZA_SLICE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("pizza_slice"));
 
         public static Item PIZZA_SLICE;
@@ -89,7 +87,7 @@ public final class ModItems {
         // A loaded peel stores one whole pizza in ModDataComponents.PEEL_CARGO.
         // Crafting costs are not yet approved: test via the creative tab.
         public static final ResourceKey<Item> PIZZA_PEEL_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("pizza_peel"));
+                Registries.ITEM, ModRegistries.id("pizza_peel"));
 
         public static Item PIZZA_PEEL;
 
@@ -101,7 +99,7 @@ public final class ModItems {
         // The mattarello remains an ordinary Item, NOT a shovel: only combat
         // attributes are copied, so mining and pizza interactions stay intact.
         public static final ResourceKey<Item> ROLLING_PIN_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("rolling_pin"));
 
         private static final ItemAttributeModifiers ROLLING_PIN_COMBAT_ATTRIBUTES =
@@ -122,14 +120,14 @@ public final class ModItems {
 
         // Pasta with tomato sauce
         public static final ResourceKey<Item> PASTA_WITH_TOMATO_SAUCE_KEY = ResourceKey.create(
-                        BuiltInRegistries.ITEM.key(),
+                        Registries.ITEM,
                         ModRegistries.id("pasta_with_tomato_sauce"));
 
         public static Item PASTA_WITH_TOMATO_SAUCE;
 
         // Risotto with tomato sauce
         public static final ResourceKey<Item> RISOTTO_WITH_TOMATO_SAUCE_KEY = ResourceKey.create(
-                        BuiltInRegistries.ITEM.key(),
+                        Registries.ITEM,
                         ModRegistries.id("risotto_with_tomato_sauce"));
 
         public static Item RISOTTO_WITH_TOMATO_SAUCE;
@@ -157,11 +155,13 @@ public final class ModItems {
         public static Item RISOTTO_WITH_MUSHROOM;
 
         public static final ResourceKey<Item> MOZZARELLA_KEY = ResourceKey.create(
-                        BuiltInRegistries.ITEM.key(),
+                        Registries.ITEM,
                         ModRegistries.id("mozzarella"));
 
         // A whole mozzarella has the same nutrition and saturation as four slices.
         public static Item MOZZARELLA;
+
+        private static RegisterEvent.RegisterHelper<Item> itemRegistration;
 
         private static Item register(ResourceKey<Item> itemKey, Item.Properties properties) {
                 return register(itemKey, Item::new, properties);
@@ -173,7 +173,8 @@ public final class ModItems {
                 Item.Properties properties
         ) {
                 Item item = factory.apply(properties);
-                Registry.register(BuiltInRegistries.ITEM, itemKey.location(), item);
+                if (itemRegistration == null) throw new IllegalStateException("Outside item registry event");
+                itemRegistration.register(itemKey.location(), item);
                 return item;
         }
 
@@ -183,7 +184,7 @@ public final class ModItems {
          */
         private static Item registerSimpleItem(String id, int maxStackSize) {
                 ResourceKey<Item> key = ResourceKey.create(
-                        BuiltInRegistries.ITEM.key(),
+                        Registries.ITEM,
                         ModRegistries.id(id)
                 );
 
@@ -199,7 +200,7 @@ public final class ModItems {
                 float saturation
         ) {
                 ResourceKey<Item> key = ResourceKey.create(
-                        BuiltInRegistries.ITEM.key(),
+                        Registries.ITEM,
                         ModRegistries.id(id)
                 );
 
@@ -209,7 +210,7 @@ public final class ModItems {
                                 .food(
                                         new FoodProperties.Builder()
                                                 .nutrition(nutrition)
-                                                .saturationModifier(saturation)
+                                                .saturationMod(saturation)
                                                 .build()
                                 )
                                 .stacksTo(64)
@@ -227,7 +228,7 @@ public final class ModItems {
 
         private static FoodProperties meal(int nutrition, float saturation, int duration) {
                 FoodProperties.Builder builder = new FoodProperties.Builder()
-                        .nutrition(nutrition).saturationModifier(saturation);
+                        .nutrition(nutrition).saturationMod(saturation);
                 if (duration > 0) builder.effect(() -> FoodValues.nourishment(duration), 1.0F);
                 return builder.build();
         }
@@ -239,7 +240,7 @@ public final class ModItems {
                 int duration
         ) {
                 ResourceKey<Item> key = ResourceKey.create(
-                        BuiltInRegistries.ITEM.key(),
+                        Registries.ITEM,
                         ModRegistries.id(id)
                 );
 
@@ -255,14 +256,14 @@ public final class ModItems {
 
         // Mozzarella slices
         public static final ResourceKey<Item> MOZZARELLA_SLICE_KEY = ResourceKey.create(
-                        BuiltInRegistries.ITEM.key(),
+                        Registries.ITEM,
                         ModRegistries.id("mozzarella_slice"));
 
         public static Item MOZZARELLA_SLICE;
 
         // Tomato slices
         public static final ResourceKey<Item> TOMATO_SLICE_KEY = ResourceKey.create(
-                        BuiltInRegistries.ITEM.key(),
+                        Registries.ITEM,
                         ModRegistries.id("tomato_slice"));
         
         public static Item TOMATO_SLICE;
@@ -272,46 +273,46 @@ public final class ModItems {
         // These are the only approved carrot/potato pizza forms. Whole
         // minecraft:carrot and minecraft:potato remain explicitly excluded.
         public static final ResourceKey<Item> CARROT_SLICE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("carrot_slice"));
 
         public static Item CARROT_SLICE;
 
         public static final ResourceKey<Item> POTATO_SLICE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("potato_slice"));
 
         public static Item POTATO_SLICE;
 
         // Rennet
         public static final ResourceKey<Item> RENNET_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("rennet"));
 
         public static Item RENNET;
 
         // Four 250 mB rennet bottles combine into one 1000 mB bucket.
         public static final ResourceKey<Item> RENNET_BUCKET_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("rennet_bucket"));
+                Registries.ITEM, ModRegistries.id("rennet_bucket"));
         public static Item RENNET_BUCKET;
 
         // Curd
         public static final ResourceKey<Item> CURD_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("curd"));
 
         public static Item CURD;
 
         // Cream Bowl
         public static final ResourceKey<Item> CREAM_BOWL_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("cream_bowl"));
 
         public static Item CREAM_BOWL;
 
         // Blue Mold Culture
         public static final ResourceKey<Item> BLUE_MOLD_CULTURE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("blue_mold_culture"));
 
         public static Item BLUE_MOLD_CULTURE;
@@ -321,19 +322,19 @@ public final class ModItems {
         // The production recipe belongs to the wine/barrel development branch.
         // As a Cheese Vat ingredient it returns its glass bottle normally.
         public static final ResourceKey<Item> APPLE_CIDER_VINEGAR_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("apple_cider_vinegar"));
 
         public static Item APPLE_CIDER_VINEGAR;
 
         // Four 250 mB apple_cider_vinegar bottles combine into one 1000 mB bucket.
         public static final ResourceKey<Item> APPLE_CIDER_VINEGAR_BUCKET_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("apple_cider_vinegar_bucket"));
+                Registries.ITEM, ModRegistries.id("apple_cider_vinegar_bucket"));
         public static Item APPLE_CIDER_VINEGAR_BUCKET;
 
         // Ricotta
         public static final ResourceKey<Item> RICOTTA_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("ricotta"));
 
         public static Item RICOTTA;
@@ -342,7 +343,7 @@ public final class ModItems {
         // Mirrors Farmer's Delight Refabricated Milk Bottle behavior:
         // drinking removes one compatible random status effect.
         public static final ResourceKey<Item> SHEEP_MILK_BOTTLE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("sheep_milk_bottle"));
 
         public static Item SHEEP_MILK_BOTTLE;
@@ -351,14 +352,14 @@ public final class ModItems {
         // Uses the same consumable component as vanilla milk, clearing all
         // active status effects and converting back to an empty bucket.
         public static final ResourceKey<Item> SHEEP_MILK_BUCKET_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("sheep_milk_bucket"));
 
         public static Item SHEEP_MILK_BUCKET;
 
         // Whey bottle: 250 mB of whey. It is a processing resource, not a drink.
         public static final ResourceKey<Item> WHEY_BOTTLE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("whey_bottle"));
 
         public static Item WHEY_BOTTLE;
@@ -366,7 +367,7 @@ public final class ModItems {
         // Whey bucket: 1000 mB of whey. It is not placeable as a world fluid;
         // cauldron interaction will be handled explicitly when that system is added.
         public static final ResourceKey<Item> WHEY_BUCKET_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("whey_bucket"));
 
         public static Item WHEY_BUCKET;
@@ -380,114 +381,114 @@ public final class ModItems {
 
         // Bocconcino
         public static final ResourceKey<Item> BOCCONCINO_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("bocconcino"));
 
         public static Item BOCCONCINO;
 
         // Parmigiano Reggiano: fresh wheel -> aged wheel -> wedge / grated.
         public static final ResourceKey<Item> FRESH_PARMIGIANO_REGGIANO_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("fresh_parmigiano_reggiano"));
 
         public static Item FRESH_PARMIGIANO_REGGIANO;
 
         public static final ResourceKey<Item> PARMIGIANO_REGGIANO_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("parmigiano_reggiano"));
 
         public static Item PARMIGIANO_REGGIANO;
 
         public static final ResourceKey<Item> PARMIGIANO_REGGIANO_WEDGE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("parmigiano_reggiano_wedge"));
 
         public static Item PARMIGIANO_REGGIANO_WEDGE;
 
         public static final ResourceKey<Item> GRATED_PARMIGIANO_REGGIANO_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("grated_parmigiano_reggiano"));
 
         public static Item GRATED_PARMIGIANO_REGGIANO;
 
         // Pecorino Romano: fresh wheel -> aged wheel -> wedge / grated.
         public static final ResourceKey<Item> FRESH_PECORINO_ROMANO_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("fresh_pecorino_romano"));
 
         public static Item FRESH_PECORINO_ROMANO;
 
         public static final ResourceKey<Item> PECORINO_ROMANO_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("pecorino_romano"));
 
         public static Item PECORINO_ROMANO;
 
         public static final ResourceKey<Item> PECORINO_ROMANO_WEDGE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("pecorino_romano_wedge"));
 
         public static Item PECORINO_ROMANO_WEDGE;
 
         public static final ResourceKey<Item> GRATED_PECORINO_ROMANO_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("grated_pecorino_romano"));
 
         public static Item GRATED_PECORINO_ROMANO;
 
         // Gorgonzola: fresh wheel -> aged wheel -> wedge.
         public static final ResourceKey<Item> FRESH_GORGONZOLA_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("fresh_gorgonzola"));
 
         public static Item FRESH_GORGONZOLA;
 
         public static final ResourceKey<Item> GORGONZOLA_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("gorgonzola"));
 
         public static Item GORGONZOLA;
 
         public static final ResourceKey<Item> GORGONZOLA_WEDGE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("gorgonzola_wedge"));
 
         public static Item GORGONZOLA_WEDGE;
 
         // Provolone: fresh whole cheese -> aged whole cheese -> slices.
         public static final ResourceKey<Item> FRESH_PROVOLONE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("fresh_provolone"));
 
         public static Item FRESH_PROVOLONE;
 
         public static final ResourceKey<Item> PROVOLONE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("provolone"));
 
         public static Item PROVOLONE;
 
         public static final ResourceKey<Item> PROVOLONE_SLICE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("provolone_slice"));
 
         public static Item PROVOLONE_SLICE;
 
         // Scamorza: fresh intermediate -> dried cheese; smoked variant included.
         public static final ResourceKey<Item> FRESH_SCAMORZA_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("fresh_scamorza"));
 
         public static Item FRESH_SCAMORZA;
 
         public static final ResourceKey<Item> SCAMORZA_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("scamorza"));
 
         public static Item SCAMORZA;
 
         public static final ResourceKey<Item> SMOKED_SCAMORZA_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("smoked_scamorza"));
 
         public static Item SMOKED_SCAMORZA;
@@ -496,27 +497,27 @@ public final class ModItems {
         // Scamorza slices: four slices preserve the whole cheese's exact
         // nutrition/saturation budget. The tied Lead is returned by the Cutting Board.
         public static final ResourceKey<Item> SCAMORZA_SLICE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("scamorza_slice"));
 
         public static Item SCAMORZA_SLICE;
 
         public static final ResourceKey<Item> SMOKED_SCAMORZA_SLICE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("smoked_scamorza_slice"));
 
         public static Item SMOKED_SCAMORZA_SLICE;
 
         // Burrata
         public static final ResourceKey<Item> BURRATA_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("burrata"));
 
         public static Item BURRATA;
 
         // Mascarpone is served in a bowl and returns it after consumption.
         public static final ResourceKey<Item> MASCARPONE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("mascarpone"));
 
         public static Item MASCARPONE;
@@ -628,68 +629,68 @@ public final class ModItems {
         public static Item CHERRY_TART_SLICE;
 
         public static final ResourceKey<Item> WINE_BUCKET_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("wine_bucket"));
+                Registries.ITEM, ModRegistries.id("wine_bucket"));
         public static Item WINE_BUCKET;
 
         public static final ResourceKey<Item> WINE_BOTTLE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("wine_bottle"));
+                Registries.ITEM, ModRegistries.id("wine_bottle"));
         public static Item WINE_BOTTLE;
 
         // Grape juice: a real Fabric storage fluid, intentionally not world-placeable.
         // The buckets and bottles participate in the existing Barrel/Cauldron API.
         public static final ResourceKey<Item> GRAPE_JUICE_BUCKET_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("grape_juice_bucket"));
+                Registries.ITEM, ModRegistries.id("grape_juice_bucket"));
         public static Item GRAPE_JUICE_BUCKET;
         public static final ResourceKey<Item> GRAPE_JUICE_BOTTLE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("grape_juice_bottle"));
+                Registries.ITEM, ModRegistries.id("grape_juice_bottle"));
         public static Item GRAPE_JUICE_BOTTLE;
 
         // White grape juice uses a distinct, non-placeable fluid ID while
         // its bottle remains interchangeable with the fluid transfer API.
         public static final ResourceKey<Item> WHITE_GRAPE_JUICE_BUCKET_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("white_grape_juice_bucket"));
+                Registries.ITEM, ModRegistries.id("white_grape_juice_bucket"));
         public static Item WHITE_GRAPE_JUICE_BUCKET;
         public static final ResourceKey<Item> WHITE_GRAPE_JUICE_BOTTLE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("white_grape_juice_bottle"));
+                Registries.ITEM, ModRegistries.id("white_grape_juice_bottle"));
         public static Item WHITE_GRAPE_JUICE_BOTTLE;
 
         // Apple juice: a placeable fluid bucket and a drinkable bottle.
         public static final ResourceKey<Item> APPLE_JUICE_BUCKET_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("apple_juice_bucket"));
+                Registries.ITEM, ModRegistries.id("apple_juice_bucket"));
         public static Item APPLE_JUICE_BUCKET;
 
         public static final ResourceKey<Item> APPLE_JUICE_BOTTLE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("apple_juice_bottle"));
+                Registries.ITEM, ModRegistries.id("apple_juice_bottle"));
         public static Item APPLE_JUICE_BOTTLE;
 
         // Golden apple juice is non-placeable; drinking grants the NORMAL
         // golden apple effects, not the enchanted golden apple effects.
         public static final ResourceKey<Item> GOLDEN_APPLE_JUICE_BOTTLE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("golden_apple_juice_bottle"));
+                Registries.ITEM, ModRegistries.id("golden_apple_juice_bottle"));
         public static Item GOLDEN_APPLE_JUICE_BOTTLE;
 
         // These are NON-PLACEABLE container items: no BucketItem.placeLiquid.
         // They still exchange 1000 mB in the Crushing Tub, Barrel and Cauldron.
         public static final ResourceKey<Item> GOLDEN_APPLE_JUICE_BUCKET_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("golden_apple_juice_bucket"));
+                Registries.ITEM, ModRegistries.id("golden_apple_juice_bucket"));
         public static Item GOLDEN_APPLE_JUICE_BUCKET;
 
         // Existing virtual honey uses minecraft:honey, NOT a new registered
         // world fluid. Its bucket is handled by the legacy liquid containers.
         public static final ResourceKey<Item> HONEY_BUCKET_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("honey_bucket"));
+                Registries.ITEM, ModRegistries.id("honey_bucket"));
         public static Item HONEY_BUCKET;
 
         public static final ResourceKey<Item> OLIVE_OIL_BUCKET_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("olive_oil_bucket"));
+                Registries.ITEM, ModRegistries.id("olive_oil_bucket"));
         public static Item OLIVE_OIL_BUCKET;
         public static final ResourceKey<Item> OLIVE_OIL_BOTTLE_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(), ModRegistries.id("olive_oil_bottle"));
+                Registries.ITEM, ModRegistries.id("olive_oil_bottle"));
         public static Item OLIVE_OIL_BOTTLE;
 
         // Salt
         public static final ResourceKey<Item> SALT_KEY = ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 ModRegistries.id("salt"));
 
         public static Item SALT;
@@ -710,7 +711,13 @@ public final class ModItems {
         public static Item RED_WINE_VINEGAR_BUCKET;
 
         public static void onRegister(RegisterEvent event) {
-                if (!event.getRegistryKey().equals(Registries.ITEM)) return;
+                event.register(Registries.ITEM, helper -> {
+                    itemRegistration = helper;
+                    try { registerItems(); } finally { itemRegistration = null; }
+                });
+        }
+
+        private static void registerItems() {
                 CHEESE_GRATER = register(
                 CHEESE_GRATER_KEY,
                 properties -> new Item(properties) {
@@ -741,7 +748,7 @@ public final class ModItems {
                 new Item.Properties()
                         .stacksTo(16)
                         .food(new FoodProperties.Builder()
-                                .nutrition(1).saturationModifier(0.5f).build())
+                                .nutrition(1).saturationMod(0.5f).build())
                         .component(ModDataComponents.PIZZA_SLICE_CONTENTS, PizzaSliceData.empty()));
                 PIZZA_PEEL = register(
                 PIZZA_PEEL_KEY, PizzaPeelItem::new,
@@ -763,7 +770,7 @@ public final class ModItems {
                                         .food(
                                                 new FoodProperties.Builder()
                                                         .nutrition(8)
-                                                        .saturationModifier(0.7f).effect(() -> FoodValues.nourishment(FoodValues.SHORT_DURATION), 1.0F)
+                                                        .saturationMod(0.7f).effect(() -> FoodValues.nourishment(FoodValues.SHORT_DURATION), 1.0F)
                                                         .build()
                                         )
                                         
@@ -776,7 +783,7 @@ public final class ModItems {
                                         .food(
                                                 new FoodProperties.Builder()
                                                         .nutrition(8)
-                                                        .saturationModifier(0.7f).effect(() -> FoodValues.nourishment(FoodValues.SHORT_DURATION), 1.0F)
+                                                        .saturationMod(0.7f).effect(() -> FoodValues.nourishment(FoodValues.SHORT_DURATION), 1.0F)
                                                         .build()
                                         )
                                         
@@ -795,35 +802,35 @@ public final class ModItems {
                         new Item.Properties().food(
                                         new FoodProperties.Builder()
                                                         .nutrition(4)
-                                                        .saturationModifier(0.3f)
+                                                        .saturationMod(0.3f)
                                                         .build()));
                 MOZZARELLA_SLICE = register(
                         MOZZARELLA_SLICE_KEY,
                         new Item.Properties().food(
                                         new FoodProperties.Builder()
                                                         .nutrition(1)
-                                                        .saturationModifier(0.3f)
+                                                        .saturationMod(0.3f)
                                                         .build()));
                 TOMATO_SLICE = register(
                         TOMATO_SLICE_KEY,
                         new Item.Properties().food(
                                         new FoodProperties.Builder()
                                                         .nutrition(1)
-                                                        .saturationModifier(0.2f)
+                                                        .saturationMod(0.2f)
                                                         .build()));
                 CARROT_SLICE = register(
                 CARROT_SLICE_KEY,
                 new Item.Properties().food(
                         new FoodProperties.Builder()
                                 .nutrition(1)
-                                .saturationModifier(0.2f)
+                                .saturationMod(0.2f)
                                 .build()));
                 POTATO_SLICE = register(
                 POTATO_SLICE_KEY,
                 new Item.Properties().food(
                         new FoodProperties.Builder()
                                 .nutrition(1)
-                                .saturationModifier(0.2f)
+                                .saturationMod(0.2f)
                                 .build()));
                 RENNET = register(
                 RENNET_KEY,
@@ -838,7 +845,7 @@ public final class ModItems {
                         .food(
                                 new FoodProperties.Builder()
                                         .nutrition(2)
-                                        .saturationModifier(0.2f)
+                                        .saturationMod(0.2f)
                                         .build()
                         )
                         .craftRemainder(net.minecraft.world.item.Items.BOWL)
@@ -849,7 +856,7 @@ public final class ModItems {
                         .food(
                                 new FoodProperties.Builder()
                                         .nutrition(3)
-                                        .saturationModifier(0.3f)
+                                        .saturationMod(0.3f)
                                         .build()
                         )
                         .craftRemainder(net.minecraft.world.item.Items.BOWL)
@@ -872,7 +879,7 @@ public final class ModItems {
                         .food(
                                 new FoodProperties.Builder()
                                         .nutrition(5)
-                                        .saturationModifier(0.4f)
+                                        .saturationMod(0.4f)
                                         .build()
                         )
                         .craftRemainder(net.minecraft.world.item.Items.BOWL)
@@ -908,7 +915,7 @@ public final class ModItems {
                         .food(
                                 new FoodProperties.Builder()
                                         .nutrition(2)
-                                        .saturationModifier(0.3f)
+                                        .saturationMod(0.3f)
                                         .build()
                         )
                         .stacksTo(64));
@@ -929,7 +936,7 @@ public final class ModItems {
                         .food(
                                 new FoodProperties.Builder()
                                         .nutrition(4)
-                                        .saturationModifier(0.5f)
+                                        .saturationMod(0.5f)
                                         .build()
                         )
                         .stacksTo(64));
@@ -953,7 +960,7 @@ public final class ModItems {
                         .food(
                                 new FoodProperties.Builder()
                                         .nutrition(4)
-                                        .saturationModifier(0.5f)
+                                        .saturationMod(0.5f)
                                         .build()
                         )
                         .stacksTo(64));
@@ -977,7 +984,7 @@ public final class ModItems {
                         .food(
                                 new FoodProperties.Builder()
                                         .nutrition(4)
-                                        .saturationModifier(0.4f)
+                                        .saturationMod(0.4f)
                                         .build()
                         )
                         .stacksTo(64));
@@ -998,7 +1005,7 @@ public final class ModItems {
                         .food(
                                 new FoodProperties.Builder()
                                         .nutrition(3)
-                                        .saturationModifier(0.4f)
+                                        .saturationMod(0.4f)
                                         .build()
                         )
                         .stacksTo(64));
@@ -1013,7 +1020,7 @@ public final class ModItems {
                         .food(
                                 new FoodProperties.Builder()
                                         .nutrition(8)
-                                        .saturationModifier(0.3f)
+                                        .saturationMod(0.3f)
                                         .build()
                         )
                         .stacksTo(16));
@@ -1024,7 +1031,7 @@ public final class ModItems {
                         .food(
                                 new FoodProperties.Builder()
                                         .nutrition(8)
-                                        .saturationModifier(0.5f)
+                                        .saturationMod(0.5f)
                                         .build()
                         )
                         .stacksTo(16));
@@ -1034,7 +1041,7 @@ public final class ModItems {
                         .food(
                                 new FoodProperties.Builder()
                                         .nutrition(2)
-                                        .saturationModifier(0.3f)
+                                        .saturationMod(0.3f)
                                         .build()
                         )
                         .stacksTo(64));
@@ -1044,7 +1051,7 @@ public final class ModItems {
                         .food(
                                 new FoodProperties.Builder()
                                         .nutrition(2)
-                                        .saturationModifier(0.5f)
+                                        .saturationMod(0.5f)
                                         .build()
                         )
                         .stacksTo(64));
@@ -1054,7 +1061,7 @@ public final class ModItems {
                         .food(
                                 new FoodProperties.Builder()
                                         .nutrition(7)
-                                        .saturationModifier(0.5f)
+                                        .saturationMod(0.5f)
                                         .build()
                         )
                         .stacksTo(16));
@@ -1063,7 +1070,7 @@ public final class ModItems {
                         .food(
                                 new FoodProperties.Builder()
                                         .nutrition(5)
-                                        .saturationModifier(0.5f)
+                                        .saturationMod(0.5f)
                                         .build()
                         )
                         .craftRemainder(Items.BOWL)
@@ -1102,7 +1109,7 @@ public final class ModItems {
                 OLIVE_SEED = registerSimpleItem("olive_seed", 64);
                 OLIVE_PITTED = registerFoodItem("olive_pitted", 1, 0.2f);
                 OLIVE_PATE = register(
-                ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("olive_pate")),
+                ResourceKey.create(Registries.ITEM, ModRegistries.id("olive_pate")),
                 new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16));
                 BRUSCHETTA = registerFoodItem("bruschetta", 5, 0.6f);
                 OLIVE_BRUSCHETTA = registerFoodItem("olive_bruschetta", 5, 0.6f);
@@ -1110,10 +1117,10 @@ public final class ModItems {
                 ALMONDS = registerSimpleItem("almonds", 64);
                 CHOPPED_ALMONDS = registerSimpleItem("chopped_almonds", 64);
                 ALMOND_PESTO = register(
-                ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("almond_pesto")),
+                ResourceKey.create(Registries.ITEM, ModRegistries.id("almond_pesto")),
                 new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16));
                 BASIL_PESTO = register(
-                ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("basil_pesto")),
+                ResourceKey.create(Registries.ITEM, ModRegistries.id("basil_pesto")),
                 new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16));
                 ALMOND_CAKE_SLICE = registerFoodItem("almond_cake_slice", 4, 0.5f);
                 PASTA_WITH_PESTO = registerBowlFoodItem("pasta_with_pesto", 10, 0.7f,
@@ -1133,7 +1140,7 @@ public final class ModItems {
                 ALMOND_BISCUITS = registerFoodItem("almond_biscuits", 3, 0.3f);
                 CHERRIES = registerFoodItem("cherries", 2, 0.2f);
                 CHERRY_JAM_BOTTLE = register(
-                ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("cherry_jam_bottle")),
+                ResourceKey.create(Registries.ITEM, ModRegistries.id("cherry_jam_bottle")),
                 new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
                 CHERRY_JAM_TOAST = registerFoodItem("cherry_jam_toast", 5, 0.6f);
                 CHERRY_TART_SLICE = registerFoodItem("cherry_tart_slice", 4, 0.5f);
@@ -1187,17 +1194,17 @@ public final class ModItems {
                 SALT_KEY,
                 new Item.Properties()
                         .stacksTo(64));
-                CHERRY_JUICE_BOTTLE = register(ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("cherry_juice_bottle")), DrinkableItem::new, drinkBottleProperties());
-                CHERRY_JUICE_BUCKET = register(ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("cherry_juice_bucket")), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET));
-                WHITE_WINE_BOTTLE = register(ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("white_wine_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE).component(ModDataComponents.WINE_QUALITY, 0));
-                WHITE_WINE_BUCKET = register(ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("white_wine_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET).component(ModDataComponents.WINE_QUALITY, 0));
-                CHERRY_WINE_BOTTLE = register(ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("cherry_wine_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE).component(ModDataComponents.WINE_QUALITY, 0));
-                CHERRY_WINE_BUCKET = register(ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("cherry_wine_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET).component(ModDataComponents.WINE_QUALITY, 0));
-                MEAD_BOTTLE = register(ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("mead_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE).component(ModDataComponents.WINE_QUALITY, 0));
-                MEAD_BUCKET = register(ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("mead_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET).component(ModDataComponents.WINE_QUALITY, 0));
-                CIDER_BOTTLE = register(ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("cider_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE).component(ModDataComponents.WINE_QUALITY, 0));
-                CIDER_BUCKET = register(ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("cider_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET).component(ModDataComponents.WINE_QUALITY, 0));
-                RED_WINE_VINEGAR_BOTTLE = register(ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("red_wine_vinegar_bottle")), new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE));
-                RED_WINE_VINEGAR_BUCKET = register(ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("red_wine_vinegar_bucket")), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET));
+                CHERRY_JUICE_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cherry_juice_bottle")), DrinkableItem::new, drinkBottleProperties());
+                CHERRY_JUICE_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cherry_juice_bucket")), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET));
+                WHITE_WINE_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("white_wine_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE).component(ModDataComponents.WINE_QUALITY, 0));
+                WHITE_WINE_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("white_wine_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET).component(ModDataComponents.WINE_QUALITY, 0));
+                CHERRY_WINE_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cherry_wine_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE).component(ModDataComponents.WINE_QUALITY, 0));
+                CHERRY_WINE_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cherry_wine_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET).component(ModDataComponents.WINE_QUALITY, 0));
+                MEAD_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("mead_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE).component(ModDataComponents.WINE_QUALITY, 0));
+                MEAD_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("mead_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET).component(ModDataComponents.WINE_QUALITY, 0));
+                CIDER_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cider_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE).component(ModDataComponents.WINE_QUALITY, 0));
+                CIDER_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cider_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET).component(ModDataComponents.WINE_QUALITY, 0));
+                RED_WINE_VINEGAR_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("red_wine_vinegar_bottle")), new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE));
+                RED_WINE_VINEGAR_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("red_wine_vinegar_bucket")), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET));
         }
 }

@@ -1,10 +1,8 @@
 package dev.italiansdelight.common.worldgen;
 
 import dev.italiansdelight.common.registry.ModRegistries;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.neoforged.neoforge.registries.RegisterEvent;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraftforge.registries.RegisterEvent;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 
@@ -28,48 +26,39 @@ public final class ModTreePlacers {
 
     public static FoliagePlacerType<FruitCherryFoliagePlacer> FRUIT_CHERRY_FOLIAGE;
 
+    private static <T, V extends T> V registerEntry(RegisterEvent event,
+            net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>> registry,
+            net.minecraft.resources.ResourceLocation id, V value) {
+        event.register(registry, id, () -> value);
+        return value;
+    }
+
     public static void onRegister(RegisterEvent event) {
         if (event.getRegistryKey().equals(Registries.TRUNK_PLACER_TYPE)) {
-            OLIVE_TRUNK = Registry.register(
-                    BuiltInRegistries.TRUNK_PLACER_TYPE,
-                    ModRegistries.id("olive_trunk_placer"),
+            OLIVE_TRUNK = registerEntry(event, Registries.TRUNK_PLACER_TYPE, ModRegistries.id("olive_trunk_placer"),
                     new TrunkPlacerType<>(OliveTrunkPlacer.CODEC)
                 );
-            ANCIENT_OLIVE_TRUNK = Registry.register(
-                    BuiltInRegistries.TRUNK_PLACER_TYPE,
-                    ModRegistries.id("ancient_olive_trunk_placer"),
+            ANCIENT_OLIVE_TRUNK = registerEntry(event, Registries.TRUNK_PLACER_TYPE, ModRegistries.id("ancient_olive_trunk_placer"),
                     new TrunkPlacerType<>(AncientOliveTrunkPlacer.CODEC)
                 );
-            ALMOND_TRUNK = Registry.register(
-                    BuiltInRegistries.TRUNK_PLACER_TYPE,
-                    ModRegistries.id("almond_trunk_placer"),
+            ALMOND_TRUNK = registerEntry(event, Registries.TRUNK_PLACER_TYPE, ModRegistries.id("almond_trunk_placer"),
                     new TrunkPlacerType<>(AlmondTrunkPlacer.CODEC)
                 );
-            FRUIT_CHERRY_TRUNK = Registry.register(
-                    BuiltInRegistries.TRUNK_PLACER_TYPE,
-                    ModRegistries.id("fruit_cherry_trunk_placer"),
+            FRUIT_CHERRY_TRUNK = registerEntry(event, Registries.TRUNK_PLACER_TYPE, ModRegistries.id("fruit_cherry_trunk_placer"),
                     new TrunkPlacerType<>(FruitCherryTrunkPlacer.CODEC)
                 );
         }
         if (event.getRegistryKey().equals(Registries.FOLIAGE_PLACER_TYPE)) {
-            OLIVE_FOLIAGE = Registry.register(
-                    BuiltInRegistries.FOLIAGE_PLACER_TYPE,
-                    ModRegistries.id("olive_foliage_placer"),
+            OLIVE_FOLIAGE = registerEntry(event, Registries.FOLIAGE_PLACER_TYPE, ModRegistries.id("olive_foliage_placer"),
                     new FoliagePlacerType<>(OliveFoliagePlacer.CODEC)
                 );
-            ANCIENT_OLIVE_FOLIAGE = Registry.register(
-                    BuiltInRegistries.FOLIAGE_PLACER_TYPE,
-                    ModRegistries.id("ancient_olive_foliage_placer"),
+            ANCIENT_OLIVE_FOLIAGE = registerEntry(event, Registries.FOLIAGE_PLACER_TYPE, ModRegistries.id("ancient_olive_foliage_placer"),
                     new FoliagePlacerType<>(AncientOliveFoliagePlacer.CODEC)
                 );
-            ALMOND_FOLIAGE = Registry.register(
-                    BuiltInRegistries.FOLIAGE_PLACER_TYPE,
-                    ModRegistries.id("almond_foliage_placer"),
+            ALMOND_FOLIAGE = registerEntry(event, Registries.FOLIAGE_PLACER_TYPE, ModRegistries.id("almond_foliage_placer"),
                     new FoliagePlacerType<>(AlmondFoliagePlacer.CODEC)
                 );
-            FRUIT_CHERRY_FOLIAGE = Registry.register(
-                    BuiltInRegistries.FOLIAGE_PLACER_TYPE,
-                    ModRegistries.id("fruit_cherry_foliage_placer"),
+            FRUIT_CHERRY_FOLIAGE = registerEntry(event, Registries.FOLIAGE_PLACER_TYPE, ModRegistries.id("fruit_cherry_foliage_placer"),
                     new FoliagePlacerType<>(FruitCherryFoliagePlacer.CODEC)
                 );
         }

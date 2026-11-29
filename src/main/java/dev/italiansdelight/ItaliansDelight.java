@@ -61,7 +61,6 @@ public class ItaliansDelight {
         modBus.addListener(ModItems::onRegister);
         modBus.addListener(ModBlocks::onRegister);
         modBus.addListener(ModBlockEntities::onRegister);
-        modBus.addListener(ModBlockEntities::addValidBlocks);
         modBus.addListener(FluidTransferBridge::register);
         modBus.addListener(NeoForgeFluidItemContainers::register);
         // Common initialization runs after all registry events.
@@ -78,6 +77,7 @@ public class ItaliansDelight {
         // Registries are initialized before the systems that depend on them.
         // This ensures BlockEntities, menus, recipes, and events can already find
         // all registered items and blocks when they are configured.
+        ModBlockEntities.addValidBlocks();
         ModBlocks.register();
         // Pure, read-only registry. The toppings will be wired to pizza interactions later.
         PizzaToppingCatalog.register();

@@ -1,9 +1,7 @@
 package dev.italiansdelight.common.item.group;
 
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraftforge.registries.RegisterEvent;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
@@ -31,7 +29,7 @@ public final class ModItemGroups {
 
     public static final ResourceKey<CreativeModeTab> ITALIANS_DELIGHT_GROUP_KEY =
             ResourceKey.create(
-                    BuiltInRegistries.CREATIVE_MODE_TAB.key(),
+                    Registries.CREATIVE_MODE_TAB,
                     ModRegistries.id("italiansdelight_group")
             );
 
@@ -423,12 +421,9 @@ public final class ModItemGroups {
     }
 
     public static void onRegister(RegisterEvent event) {
-        if (!event.getRegistryKey().equals(Registries.CREATIVE_MODE_TAB)) return;
-        ITALIANS_DELIGHT_GROUP = createTab();
-        Registry.register(
-                BuiltInRegistries.CREATIVE_MODE_TAB,
-                ITALIANS_DELIGHT_GROUP_KEY.location(),
-                ITALIANS_DELIGHT_GROUP
-        );
+        event.register(Registries.CREATIVE_MODE_TAB, helper -> {
+            ITALIANS_DELIGHT_GROUP = createTab();
+            helper.register(ITALIANS_DELIGHT_GROUP_KEY.location(), ITALIANS_DELIGHT_GROUP);
+        });
     }
 }

@@ -7,10 +7,8 @@ import dev.italiansdelight.common.crafting.PizzaSmeltingRecipe;
 import dev.italiansdelight.common.crafting.PizzaSmokingRecipe;
 import dev.italiansdelight.common.crafting.PizzaCraftingRecipe;
 
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraftforge.registries.RegisterEvent;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -47,55 +45,44 @@ public final class ModRecipes {
     // rather than generating a fixed generic raw_pizza from a JSON result.
     public static RecipeSerializer<PizzaCraftingRecipe> PIZZA_CRAFTING_SERIALIZER;
 
+    private static <T, V extends T> V registerEntry(RegisterEvent event,
+            net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>> registry,
+            net.minecraft.resources.ResourceLocation id, V value) {
+        event.register(registry, id, () -> value);
+        return value;
+    }
+
     public static void onRegister(RegisterEvent event) {
         if (event.getRegistryKey().equals(Registries.RECIPE_SERIALIZER)) {
-            CHEESE_VAT_SERIALIZER = Registry.register(
-                        BuiltInRegistries.RECIPE_SERIALIZER,
-                        ModRegistries.id("cheese_vat"),
+            CHEESE_VAT_SERIALIZER = registerEntry(event, Registries.RECIPE_SERIALIZER, ModRegistries.id("cheese_vat"),
                         CheeseVatRecipe.SERIALIZER
                     );
-            CHEESE_AGING_SERIALIZER = Registry.register(
-                        BuiltInRegistries.RECIPE_SERIALIZER,
-                        ModRegistries.id("cheese_aging"),
+            CHEESE_AGING_SERIALIZER = registerEntry(event, Registries.RECIPE_SERIALIZER, ModRegistries.id("cheese_aging"),
                         CheeseAgingRecipe.SERIALIZER
                     );
-            CHEESE_DRYING_SERIALIZER = Registry.register(
-                        BuiltInRegistries.RECIPE_SERIALIZER,
-                        ModRegistries.id("cheese_drying"),
+            CHEESE_DRYING_SERIALIZER = registerEntry(event, Registries.RECIPE_SERIALIZER, ModRegistries.id("cheese_drying"),
                         CheeseDryingRecipe.SERIALIZER
                     );
-            PIZZA_SMELTING_SERIALIZER = Registry.register(
-                        BuiltInRegistries.RECIPE_SERIALIZER,
-                        ModRegistries.id("pizza_smelting"),
+            PIZZA_SMELTING_SERIALIZER = registerEntry(event, Registries.RECIPE_SERIALIZER, ModRegistries.id("pizza_smelting"),
                         PizzaSmeltingRecipe.SERIALIZER
                     );
-            PIZZA_SMOKING_SERIALIZER = Registry.register(
-                        BuiltInRegistries.RECIPE_SERIALIZER,
-                        ModRegistries.id("pizza_smoking"),
+            PIZZA_SMOKING_SERIALIZER = registerEntry(event, Registries.RECIPE_SERIALIZER, ModRegistries.id("pizza_smoking"),
                         PizzaSmokingRecipe.SERIALIZER
                     );
-            PIZZA_CRAFTING_SERIALIZER = Registry.register(
-                        BuiltInRegistries.RECIPE_SERIALIZER,
-                        ModRegistries.id("pizza_crafting"),
+            PIZZA_CRAFTING_SERIALIZER = registerEntry(event, Registries.RECIPE_SERIALIZER, ModRegistries.id("pizza_crafting"),
                         PizzaCraftingRecipe.SERIALIZER
                     );
         }
         if (event.getRegistryKey().equals(Registries.RECIPE_TYPE)) {
-            CHEESE_VAT_TYPE = Registry.register(
-                        BuiltInRegistries.RECIPE_TYPE,
-                        ModRegistries.id("cheese_vat"),
+            CHEESE_VAT_TYPE = registerEntry(event, Registries.RECIPE_TYPE, ModRegistries.id("cheese_vat"),
                         new RecipeType<>() {
                         }
                     );
-            CHEESE_AGING_TYPE = Registry.register(
-                        BuiltInRegistries.RECIPE_TYPE,
-                        ModRegistries.id("cheese_aging"),
+            CHEESE_AGING_TYPE = registerEntry(event, Registries.RECIPE_TYPE, ModRegistries.id("cheese_aging"),
                         new RecipeType<>() {
                         }
                     );
-            CHEESE_DRYING_TYPE = Registry.register(
-                        BuiltInRegistries.RECIPE_TYPE,
-                        ModRegistries.id("cheese_drying"),
+            CHEESE_DRYING_TYPE = registerEntry(event, Registries.RECIPE_TYPE, ModRegistries.id("cheese_drying"),
                         new RecipeType<>() {
                         }
                     );

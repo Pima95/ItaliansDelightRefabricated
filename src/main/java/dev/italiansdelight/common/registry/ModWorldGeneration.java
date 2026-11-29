@@ -3,7 +3,7 @@ package dev.italiansdelight.common.registry;
 import dev.italiansdelight.common.worldgen.WildGrapeFeature;
 import dev.italiansdelight.common.worldgen.InOrderFeature;
 import net.minecraft.core.registries.Registries;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraftforge.registries.RegisterEvent;
 
 public final class ModWorldGeneration {
     private ModWorldGeneration() {}
