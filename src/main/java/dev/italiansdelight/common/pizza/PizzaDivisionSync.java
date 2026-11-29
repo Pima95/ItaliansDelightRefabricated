@@ -7,8 +7,8 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
 
 /** Reconcile the division shadow once after a pizza block entity is loaded. */
 public final class PizzaDivisionSync {
@@ -16,15 +16,15 @@ public final class PizzaDivisionSync {
     private PizzaDivisionSync() {}
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(PizzaDivisionSync::afterTick);
+        MinecraftForge.EVENT_BUS.addListener(PizzaDivisionSync::afterTick);
     }
 
     public static void queue(ServerLevel level, BlockPos pos) {
         PENDING.computeIfAbsent(level, unused -> new HashSet<>()).add(pos.immutable());
     }
 
-    private static void afterTick(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel level)) return;
+    private static void afterTick(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) return;
         Set<BlockPos> pending = PENDING.remove(level);
         if (pending == null) return;
         for (BlockPos pos : pending) {

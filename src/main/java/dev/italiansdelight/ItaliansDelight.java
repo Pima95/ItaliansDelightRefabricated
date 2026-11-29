@@ -1,8 +1,9 @@
 package dev.italiansdelight;
 
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -45,7 +46,8 @@ public class ItaliansDelight {
     public static final String MOD_ID = "italiansdelight";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    public ItaliansDelight(IEventBus modBus) {
+    public ItaliansDelight() {
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         modBus.addListener(ModDataComponents::onRegister);
         modBus.addListener(ModMenuTypes::onRegister);
         modBus.addListener(ModParticles::onRegister);

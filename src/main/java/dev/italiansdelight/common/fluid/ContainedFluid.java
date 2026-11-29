@@ -1,7 +1,7 @@
 package dev.italiansdelight.common.fluid;
 
 import java.util.function.Supplier;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.minecraftforge.fluids.FluidType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;

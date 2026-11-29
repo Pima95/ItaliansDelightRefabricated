@@ -4,10 +4,8 @@ import dev.italiansdelight.common.block.entity.container.CheeseVatMenu;
 import dev.italiansdelight.common.block.entity.container.BrewingBarrelMenu;
 import dev.italiansdelight.common.block.entity.container.PizzaOvenMenu;
 
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraftforge.registries.RegisterEvent;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
@@ -32,21 +30,19 @@ public final class ModMenuTypes {
     public static MenuType<PizzaOvenMenu> PIZZA_OVEN;
 
     private static <T extends AbstractContainerMenu> MenuType<T> register(
-        String name,
+        RegisterEvent.RegisterHelper<MenuType<?>> helper, String name,
         MenuType.MenuSupplier<T> constructor
     ) {
-        return Registry.register(
-            BuiltInRegistries.MENU,
-            ModRegistries.id(name),
-            new MenuType<>(constructor, FeatureFlags.DEFAULT_FLAGS)
-        );
+        MenuType<T> menu = new MenuType<>(constructor, FeatureFlags.DEFAULT_FLAGS);
+        helper.register(ModRegistries.id(name), menu);
+        return menu;
     }
 
     public static void onRegister(RegisterEvent event) {
-        if (event.getRegistryKey().equals(Registries.MENU)) {
-            BREWING_BARREL = register("brewing_barrel", BrewingBarrelMenu::new);
-            CHEESE_VAT = register("cheese_vat", CheeseVatMenu::new);
-            PIZZA_OVEN = register("pizza_oven", PizzaOvenMenu::new);
-        }
+        event.register(Registries.MENU, helper -> {
+            BREWING_BARREL = register(helper, "brewing_barrel", BrewingBarrelMenu::new);
+            CHEESE_VAT = register(helper, "cheese_vat", CheeseVatMenu::new);
+            PIZZA_OVEN = register(helper, "pizza_oven", PizzaOvenMenu::new);
+        });
     }
 }

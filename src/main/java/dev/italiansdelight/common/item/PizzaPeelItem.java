@@ -31,6 +31,17 @@ public final class PizzaPeelItem extends Item {
     public static final ItemAttributeModifiers EMPTY_PEEL_WEAPON_ATTRIBUTES =
             SkilletItem.createAttributes(SkilletItem.SKILLET_TIER, 5.0F, -3.1F);
 
+    @Override
+    public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+        consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+            private dev.italiansdelight.client.render.PizzaPeelItemModel.Renderer renderer;
+            @Override public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (renderer == null) renderer = new dev.italiansdelight.client.render.PizzaPeelItemModel.Renderer();
+                return renderer;
+            }
+        });
+    }
+
     public PizzaPeelItem(Properties properties) {
         super(properties);
     }

@@ -3,13 +3,14 @@ package dev.italiansdelight.common.registry;
 import dev.italiansdelight.common.fluid.OliveOilFluid;
 import dev.italiansdelight.common.fluid.AppleJuiceFluid;
 import dev.italiansdelight.common.fluid.ContainedFluid;
-import net.minecraft.core.Registry;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
-import net.neoforged.neoforge.registries.RegisterEvent;
-import net.neoforged.neoforge.fluids.FluidType;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.minecraft.resources.ResourceLocation;
+import java.util.function.Consumer;
+import net.minecraftforge.registries.RegisterEvent;
+import net.minecraftforge.fluids.FluidType;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.material.Fluid;
@@ -104,99 +105,90 @@ public final class ModFluids {
 
     private static final Map<String, FluidType> TYPES = new LinkedHashMap<>();
     static {
-        TYPES.put("sheep_milk", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.sheep_milk").canConvertToSource(false)));
-        TYPES.put("whey", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.whey").canConvertToSource(false)));
-        TYPES.put("rennet", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.rennet").canConvertToSource(false)));
-        TYPES.put("honey", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.honey").canConvertToSource(false)));
-        TYPES.put("olive_oil", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.olive_oil").canConvertToSource(false)));
-        TYPES.put("apple_juice", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.apple_juice").canConvertToSource(false)));
-        TYPES.put("golden_apple_juice", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.golden_apple_juice").canConvertToSource(false)));
-        TYPES.put("grape_juice", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.grape_juice").canConvertToSource(false)));
-        TYPES.put("white_grape_juice", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.white_grape_juice").canConvertToSource(false)));
-        TYPES.put("cherry_juice", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.cherry_juice").canConvertToSource(false)));
-        TYPES.put("wine", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.wine").canConvertToSource(false)));
-        TYPES.put("white_wine", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.white_wine").canConvertToSource(false)));
-        TYPES.put("cherry_wine", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.cherry_wine").canConvertToSource(false)));
-        TYPES.put("mead", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.mead").canConvertToSource(false)));
-        TYPES.put("cider", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.cider").canConvertToSource(false)));
-        TYPES.put("apple_cider_vinegar", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.apple_cider_vinegar").canConvertToSource(false)));
-        TYPES.put("red_wine_vinegar", new FluidType(FluidType.Properties.create()
-            .descriptionId("fluid.italiansdelight.red_wine_vinegar").canConvertToSource(false)));
+        TYPES.put("sheep_milk", clientTexturedType("sheep_milk", "block/fluids/sheep_milk_still", "block/fluids/sheep_milk_still", null));
+        TYPES.put("whey", clientTexturedType("whey", "block/fluids/whey_still", "block/fluids/whey_still", null));
+        TYPES.put("rennet", clientTexturedType("rennet", "block/fluids/rennet_still", "block/fluids/rennet_still", null));
+        TYPES.put("honey", clientTexturedType("honey", "block/fluids/booze/mead_still", "block/fluids/booze/mead_still", null));
+        TYPES.put("olive_oil", clientTexturedType("olive_oil", "block/fluids/olive_oil_still", "block/fluids/olive_oil_flow", "block/fluids/olive_oil_overlay"));
+        TYPES.put("apple_juice", clientTexturedType("apple_juice", "block/fluids/apple_juice_still", "block/fluids/apple_juice_flow", "block/fluids/apple_juice_overlay"));
+        TYPES.put("golden_apple_juice", clientTexturedType("golden_apple_juice", "block/fluids/golden_apple_juice_still", "block/fluids/golden_apple_juice_still", null));
+        TYPES.put("grape_juice", clientTexturedType("grape_juice", "block/fluids/grape_juice_still", "block/fluids/grape_juice_still", null));
+        TYPES.put("white_grape_juice", clientTexturedType("white_grape_juice", "block/fluids/white_grape_juice_still", "block/fluids/white_grape_juice_still", null));
+        TYPES.put("cherry_juice", clientTexturedType("cherry_juice", "block/fluids/booze/cherry_juice_still", "block/fluids/booze/cherry_juice_still", null));
+        TYPES.put("wine", clientTexturedType("wine", "block/fluids/booze/wine_still", "block/fluids/booze/wine_still", null));
+        TYPES.put("white_wine", clientTexturedType("white_wine", "block/fluids/booze/white_wine_still", "block/fluids/booze/white_wine_still", null));
+        TYPES.put("cherry_wine", clientTexturedType("cherry_wine", "block/fluids/booze/cherry_wine_still", "block/fluids/booze/cherry_wine_still", null));
+        TYPES.put("mead", clientTexturedType("mead", "block/fluids/booze/mead_still", "block/fluids/booze/mead_still", null));
+        TYPES.put("cider", clientTexturedType("cider", "block/fluids/booze/cider_still", "block/fluids/booze/cider_still", null));
+        TYPES.put("apple_cider_vinegar", clientTexturedType("apple_cider_vinegar", "block/fluids/booze/cider_still", "block/fluids/booze/cider_still", null));
+        TYPES.put("red_wine_vinegar", clientTexturedType("red_wine_vinegar", "block/fluids/booze/red_wine_vinegar_still", "block/fluids/booze/red_wine_vinegar_still", null));
+    }
+
+    // Forge 47 attaches client rendering extensions to the FluidType itself.
+    private static FluidType clientTexturedType(String id, String still, String flow, String overlay) {
+        return new FluidType(FluidType.Properties.create()
+                .descriptionId("fluid.italiansdelight." + id).canConvertToSource(false)) {
+            @Override
+            public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
+                consumer.accept(new IClientFluidTypeExtensions() {
+                    @Override public ResourceLocation getStillTexture() { return ModRegistries.id(still); }
+                    @Override public ResourceLocation getFlowingTexture() { return ModRegistries.id(flow); }
+                    @Override public ResourceLocation getOverlayTexture() {
+                        return overlay == null ? null : ModRegistries.id(overlay);
+                    }
+                });
+            }
+        };
+    }
+
+    private static <T extends Fluid> T register(RegisterEvent.RegisterHelper<Fluid> helper,
+            ResourceLocation id, T fluid) {
+        helper.register(id, fluid);
+        return fluid;
     }
 
     public static FluidType type(String id) { return TYPES.get(id); }
 
     public static void onRegister(RegisterEvent event) {
-        if (event.getRegistryKey().equals(NeoForgeRegistries.Keys.FLUID_TYPES)) {
-            TYPES.forEach((id, type) -> event.register(NeoForgeRegistries.Keys.FLUID_TYPES,
+        if (event.getRegistryKey().equals(ForgeRegistries.Keys.FLUID_TYPES)) {
+            TYPES.forEach((id, type) -> event.register(ForgeRegistries.Keys.FLUID_TYPES,
                     ModRegistries.id(id), () -> type));
         }
-        if (event.getRegistryKey().equals(Registries.FLUID)) {
-            SHEEP_MILK = Registry.register(
-                    BuiltInRegistries.FLUID, SHEEP_MILK_KEY.location(),
+        event.register(Registries.FLUID, helper -> {
+            SHEEP_MILK = register(helper, SHEEP_MILK_KEY.location(),
                     new ContainedFluid(() -> type("sheep_milk"), () -> ModItems.SHEEP_MILK_BUCKET));
-            WHEY = Registry.register(
-                    BuiltInRegistries.FLUID, WHEY_KEY.location(),
+            WHEY = register(helper, WHEY_KEY.location(),
                     new ContainedFluid(() -> type("whey"), () -> ModItems.WHEY_BUCKET));
-            RENNET = Registry.register(
-                    BuiltInRegistries.FLUID, RENNET_KEY.location(),
+            RENNET = register(helper, RENNET_KEY.location(),
                     new ContainedFluid(() -> type("rennet"), () -> ModItems.RENNET_BUCKET));
-            HONEY = Registry.register(
-                    BuiltInRegistries.FLUID, HONEY_KEY.location(),
+            HONEY = register(helper, HONEY_KEY.location(),
                     new ContainedFluid(() -> type("honey"), () -> ModItems.HONEY_BUCKET));
-            OLIVE_OIL_STILL = Registry.register(BuiltInRegistries.FLUID, OLIVE_OIL_STILL_KEY.location(), new OliveOilFluid.Source());
-            OLIVE_OIL_FLOWING = Registry.register(BuiltInRegistries.FLUID, OLIVE_OIL_FLOWING_KEY.location(), new OliveOilFluid.Flowing());
-            APPLE_JUICE_STILL = Registry.register(BuiltInRegistries.FLUID, APPLE_JUICE_STILL_KEY.location(), new AppleJuiceFluid.Source());
-            APPLE_JUICE_FLOWING = Registry.register(BuiltInRegistries.FLUID, APPLE_JUICE_FLOWING_KEY.location(), new AppleJuiceFluid.Flowing());
-            GOLDEN_APPLE_JUICE = Registry.register(
-                    BuiltInRegistries.FLUID, GOLDEN_APPLE_JUICE_KEY.location(),
+            OLIVE_OIL_STILL = register(helper, OLIVE_OIL_STILL_KEY.location(), new OliveOilFluid.Source());
+            OLIVE_OIL_FLOWING = register(helper, OLIVE_OIL_FLOWING_KEY.location(), new OliveOilFluid.Flowing());
+            APPLE_JUICE_STILL = register(helper, APPLE_JUICE_STILL_KEY.location(), new AppleJuiceFluid.Source());
+            APPLE_JUICE_FLOWING = register(helper, APPLE_JUICE_FLOWING_KEY.location(), new AppleJuiceFluid.Flowing());
+            GOLDEN_APPLE_JUICE = register(helper, GOLDEN_APPLE_JUICE_KEY.location(),
                     new ContainedFluid(() -> type("golden_apple_juice"), () -> ModItems.GOLDEN_APPLE_JUICE_BUCKET));
-            GRAPE_JUICE = Registry.register(
-                    BuiltInRegistries.FLUID, GRAPE_JUICE_KEY.location(),
+            GRAPE_JUICE = register(helper, GRAPE_JUICE_KEY.location(),
                     new ContainedFluid(() -> type("grape_juice"), () -> ModItems.GRAPE_JUICE_BUCKET));
-            WHITE_GRAPE_JUICE = Registry.register(
-                    BuiltInRegistries.FLUID, WHITE_GRAPE_JUICE_KEY.location(),
+            WHITE_GRAPE_JUICE = register(helper, WHITE_GRAPE_JUICE_KEY.location(),
                     new ContainedFluid(() -> type("white_grape_juice"), () -> ModItems.WHITE_GRAPE_JUICE_BUCKET));
-            CHERRY_JUICE = Registry.register(
-                    BuiltInRegistries.FLUID, CHERRY_JUICE_KEY.location(),
+            CHERRY_JUICE = register(helper, CHERRY_JUICE_KEY.location(),
                     new ContainedFluid(() -> type("cherry_juice"), () -> ModItems.CHERRY_JUICE_BUCKET));
-            WINE = Registry.register(
-                    BuiltInRegistries.FLUID, WINE_KEY.location(),
+            WINE = register(helper, WINE_KEY.location(),
                     new ContainedFluid(() -> type("wine"), () -> ModItems.WINE_BUCKET));
-            WHITE_WINE = Registry.register(
-                    BuiltInRegistries.FLUID, WHITE_WINE_KEY.location(),
+            WHITE_WINE = register(helper, WHITE_WINE_KEY.location(),
                     new ContainedFluid(() -> type("white_wine"), () -> ModItems.WHITE_WINE_BUCKET));
-            CHERRY_WINE = Registry.register(
-                    BuiltInRegistries.FLUID, CHERRY_WINE_KEY.location(),
+            CHERRY_WINE = register(helper, CHERRY_WINE_KEY.location(),
                     new ContainedFluid(() -> type("cherry_wine"), () -> ModItems.CHERRY_WINE_BUCKET));
-            MEAD = Registry.register(
-                    BuiltInRegistries.FLUID, MEAD_KEY.location(),
+            MEAD = register(helper, MEAD_KEY.location(),
                     new ContainedFluid(() -> type("mead"), () -> ModItems.MEAD_BUCKET));
-            CIDER = Registry.register(
-                    BuiltInRegistries.FLUID, CIDER_KEY.location(),
+            CIDER = register(helper, CIDER_KEY.location(),
                     new ContainedFluid(() -> type("cider"), () -> ModItems.CIDER_BUCKET));
-            APPLE_CIDER_VINEGAR = Registry.register(
-                    BuiltInRegistries.FLUID, APPLE_CIDER_VINEGAR_KEY.location(),
+            APPLE_CIDER_VINEGAR = register(helper, APPLE_CIDER_VINEGAR_KEY.location(),
                     new ContainedFluid(() -> type("apple_cider_vinegar"), () -> ModItems.APPLE_CIDER_VINEGAR_BUCKET));
-            RED_WINE_VINEGAR = Registry.register(
-                    BuiltInRegistries.FLUID, RED_WINE_VINEGAR_KEY.location(),
+            RED_WINE_VINEGAR = register(helper, RED_WINE_VINEGAR_KEY.location(),
                     new ContainedFluid(() -> type("red_wine_vinegar"), () -> ModItems.RED_WINE_VINEGAR_BUCKET));
-        }
+        });
     }
 }

@@ -7,8 +7,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.event.TickEvent;
 
 /** Opt-in development smoke test: initial client resources and representative baked models. */
 public final class ClientPortSmoke {
@@ -17,8 +17,8 @@ public final class ClientPortSmoke {
 
     private ClientPortSmoke() {}
 
-    public static void tick(ClientTickEvent.Post event) {
-        if (finished) return;
+    public static void tick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || finished) return;
         var mc = Minecraft.getInstance();
         // Fresh installations can show accessibility onboarding instead of the title.
         if (mc.getOverlay() != null || mc.screen == null
@@ -67,7 +67,7 @@ public final class ClientPortSmoke {
                 var model = mc.getBlockRenderer().getBlockModel(state);
                 require(model != missing, "Missing transparent plant model: " + state);
                 var layers = model.getRenderTypes(state, net.minecraft.util.RandomSource.create(42L),
-                    net.neoforged.neoforge.client.model.data.ModelData.EMPTY);
+                    net.minecraftforge.client.model.data.ModelData.EMPTY);
                 require(layers.contains(net.minecraft.client.renderer.RenderType.cutout())
                     && !layers.contains(net.minecraft.client.renderer.RenderType.solid()),
                     "Plant model must use cutout, not solid: " + state);
