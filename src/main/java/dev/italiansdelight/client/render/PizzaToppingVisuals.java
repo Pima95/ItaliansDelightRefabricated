@@ -300,11 +300,11 @@ public final class PizzaToppingVisuals {
     ) {
         float x = 0.5F + visual.rightX() * u + visual.frontX() * v;
         float z = 0.5F + visual.rightZ() * u + visual.frontZ() * v;
-        out.addVertex(pose, x, y, z)
-                .setColor(0xFFFFFFFF)
-                .setUv(texU, texV)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(light)
-                .setNormal(pose, 0F, 1F, 0F);
+        out.vertex(pose.pose(), x, y, z)
+                .color(255, 255, 255, 255)
+                .uv(texU, texV)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(light)
+                .normal(pose.normal(), 0F, 1F, 0F).endVertex();
     }
 }

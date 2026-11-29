@@ -22,12 +22,6 @@ public final class PizzaOvenScreen extends AbstractContainerScreen<PizzaOvenMenu
     private static final ResourceLocation BACKGROUND =
             ResourceLocation.fromNamespaceAndPath(
                     "minecraft", "textures/gui/container/furnace.png");
-    private static final ResourceLocation FLAME =
-            ResourceLocation.fromNamespaceAndPath(
-                    "minecraft", "container/furnace/lit_progress");
-    private static final ResourceLocation ARROW =
-            ResourceLocation.fromNamespaceAndPath(
-                    "minecraft", "container/furnace/burn_progress");
 
     public PizzaOvenScreen(PizzaOvenMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -54,21 +48,15 @@ public final class PizzaOvenScreen extends AbstractContainerScreen<PizzaOvenMenu
         // Vanilla furnace flame sprite is 14x14, filled upwards.
         int flameHeight = menu.getBurnProgressionScaled();
         if (flameHeight > 0) {
-            graphics.blitSprite(
-                    FLAME,
-                    14, 14, 0, 14 - flameHeight,
-                    leftPos + 56, topPos + 36 + 14 - flameHeight,
-                    14, flameHeight);
+            graphics.blit(BACKGROUND, leftPos + 56, topPos + 36 + 14 - flameHeight,
+                    176, 14 - flameHeight, 14, flameHeight);
         }
 
         // Vanilla furnace progress arrow is 24x16, filled left-to-right.
         int progress = menu.getCookProgressionScaled();
         if (progress > 0) {
-            graphics.blitSprite(
-                    ARROW,
-                    24, 16, 0, 0,
-                    leftPos + 79, topPos + 34,
-                    progress, 16);
+            graphics.blit(BACKGROUND, leftPos + 79, topPos + 34,
+                    176, 14, progress, 16);
         }
     }
 }

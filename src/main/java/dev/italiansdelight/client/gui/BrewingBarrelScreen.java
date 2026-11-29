@@ -20,27 +20,27 @@ public final class BrewingBarrelScreen extends AbstractContainerScreen<BrewingBa
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
         "italiansdelight", "textures/gui/brewing_barrel.png");
     private static final ResourceLocation PURPLE = ResourceLocation.fromNamespaceAndPath(
-        "italiansdelight", "fluids/grape_juice_still");
+        "italiansdelight", "block/fluids/grape_juice_still");
     private static final ResourceLocation WHITE = ResourceLocation.fromNamespaceAndPath(
-        "italiansdelight", "fluids/white_grape_juice_still");
+        "italiansdelight", "block/fluids/white_grape_juice_still");
     private static final ResourceLocation APPLE = ResourceLocation.fromNamespaceAndPath(
-        "italiansdelight", "fluids/apple_juice_still");
+        "italiansdelight", "block/fluids/apple_juice_still");
     private static final ResourceLocation VINEGAR = ResourceLocation.fromNamespaceAndPath(
-        "italiansdelight", "fluids/apple_cider_vinegar_still");
+        "italiansdelight", "block/fluids/booze/cider_still");
     private static final ResourceLocation WINE = ResourceLocation.fromNamespaceAndPath(
-        "italiansdelight", "fluids/wine_still");
+        "italiansdelight", "block/fluids/booze/wine_still");
     private static final ResourceLocation CHERRY_JUICE = ResourceLocation.fromNamespaceAndPath(
-        "italiansdelight", "fluids/cherry_juice_still");
+        "italiansdelight", "block/fluids/booze/cherry_juice_still");
     private static final ResourceLocation WHITE_WINE = ResourceLocation.fromNamespaceAndPath(
-        "italiansdelight", "fluids/white_wine_still");
+        "italiansdelight", "block/fluids/booze/white_wine_still");
     private static final ResourceLocation CHERRY_WINE = ResourceLocation.fromNamespaceAndPath(
-        "italiansdelight", "fluids/cherry_wine_still");
+        "italiansdelight", "block/fluids/booze/cherry_wine_still");
     private static final ResourceLocation MEAD = ResourceLocation.fromNamespaceAndPath(
-        "italiansdelight", "fluids/mead_still");
+        "italiansdelight", "block/fluids/booze/mead_still");
     private static final ResourceLocation CIDER = ResourceLocation.fromNamespaceAndPath(
-        "italiansdelight", "fluids/cider_still");
+        "italiansdelight", "block/fluids/booze/cider_still");
     private static final ResourceLocation WINE_VINEGAR = ResourceLocation.fromNamespaceAndPath(
-        "italiansdelight", "fluids/red_wine_vinegar_still");
+        "italiansdelight", "block/fluids/booze/red_wine_vinegar_still");
 
     // Both modern 16x16 silhouettes are drawn from the spare sprite cells in
     // the SAME 256x256 brewing_barrel.png GUI texture, at u=176, v=54/70.
@@ -123,7 +123,7 @@ public final class BrewingBarrelScreen extends AbstractContainerScreen<BrewingBa
                       int x, int y, int height, int amount, int capacity,
                       int surfaceColor, int backingColor) {
         if (amount <= 0) return;
-        int level = Math.clamp((int) Math.ceil(amount * height / (double) capacity), 1, height);
+        int level = net.minecraft.util.Mth.clamp((int) Math.ceil(amount * height / (double) capacity), 1, height);
         int absoluteX = leftPos + x;
         int absoluteY = topPos + y;
         int surfaceY = absoluteY + height - level;
@@ -138,7 +138,7 @@ public final class BrewingBarrelScreen extends AbstractContainerScreen<BrewingBa
                     absoluteX + TANK_WIDTH, absoluteY + height, backingColor);
             }
             for (int row = 0; row < height; row += FLUID_FRAME_SIZE) {
-                graphics.blitSprite(sprite,
+                LegacyFluidGui.blit(graphics, sprite,
                     absoluteX, absoluteY + row, FLUID_FRAME_SIZE, FLUID_FRAME_SIZE);
             }
         } finally {

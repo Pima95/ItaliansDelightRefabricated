@@ -73,7 +73,7 @@ public final class PizzaCraftingRecipeCategory
     public void createRecipeExtras(IRecipeExtrasBuilder builder,
                                    PizzaCraftingJeiRecipe recipe, IFocusGroup focuses) {
         // Identical arrow widget position/alignment to JEI's CraftingRecipeCategory.
-        builder.addRecipeArrowWidget()
+        builder.addRecipeArrow()
                 .setPosition(61, 0, WIDTH - 61, HEIGHT,
                         HorizontalAlignment.LEFT, VerticalAlignment.CENTER);
     }

@@ -80,9 +80,9 @@ public final class PizzaBakingRecipeCategory
     public void createRecipeExtras(IRecipeExtrasBuilder builder,
                                    PizzaBakingJeiRecipe recipe, IFocusGroup focuses) {
         // Reuse the very same JEI 26.2 widgets as vanilla Smelting / Smoking.
-        builder.addAnimatedRecipeArrowWidget(recipe.cookingTicks())
+        builder.addAnimatedRecipeArrow(recipe.cookingTicks())
                 .setPosition(26, 17);
-        builder.addAnimatedRecipeFlameWidget(300)
+        builder.addAnimatedRecipeFlame(300)
                 .setPosition(1, 20);
 
         // Reuse the native translated duration label and its alignment.

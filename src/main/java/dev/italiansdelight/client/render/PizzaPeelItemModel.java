@@ -15,8 +15,8 @@ import net.minecraftforge.client.model.BakedModelWrapper;
 
 /** Preserve the approved empty and loaded geometry and render actual cargo in hand only. */
 public final class PizzaPeelItemModel extends BakedModelWrapper<BakedModel> {
-    public static final ModelResourceLocation BASE = ModelResourceLocation.inventory(ModRegistries.id("pizza_peel"));
-    public static final ModelResourceLocation LOADED = ModelResourceLocation.standalone(ModRegistries.id("item/pizza_peel_loaded"));
+    public static final ModelResourceLocation BASE = new ModelResourceLocation(ModRegistries.id("pizza_peel"), "inventory");
+    public static final net.minecraft.resources.ResourceLocation LOADED = ModRegistries.id("item/pizza_peel_loaded");
     public PizzaPeelItemModel(BakedModel original) { super(original); }
 
     @Override public boolean isCustomRenderer() { return true; }
