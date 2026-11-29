@@ -187,7 +187,7 @@ public final class PizzaDoughBlock extends Block implements EntityBlock {
                 entity == null ? PizzaComposition.empty() : entity.composition();
         ItemStack stack = new ItemStack(ModItems.RAW_PIZZA);
         PizzaItemData data = new PizzaItemData(composition, state.getValue(MOZZARELLA));
-        stack.set(ModDataComponents.PIZZA_CONTENTS, data);
+        ModDataComponents.set(stack, ModDataComponents.PIZZA_CONTENTS, data);
         PizzaDisplayNames.nameWholeStack(stack, data);
         return stack;
     }

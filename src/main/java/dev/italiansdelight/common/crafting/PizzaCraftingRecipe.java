@@ -67,7 +67,7 @@ public final class PizzaCraftingRecipe extends CustomRecipe {
         PizzaItemData data = new PizzaItemData(
                 base.withApplications(marked, base.nextApplicationId()), false);
         ItemStack pizza = new ItemStack(ModItems.RAW_PIZZA);
-        pizza.set(ModDataComponents.PIZZA_CONTENTS, data);
+        ModDataComponents.set(pizza, ModDataComponents.PIZZA_CONTENTS, data);
         PizzaDisplayNames.nameWholeStack(pizza, data);
         return pizza;
     }

@@ -29,17 +29,17 @@ import vectorwing.farmersdelight.common.utility.ItemUtils;
  */
 @Mixin(CuttingBoardBlockEntity.class)
 public abstract class PizzaCuttingBoardMixin {
-    @Inject(method = "processStoredItemUsingTool", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "processStoredItemUsingTool", at = @At("HEAD"), cancellable = true, remap = false)
     private void italiansdelight$cutPizzaWithKnife(
             ItemStack tool, Player player, CallbackInfoReturnable<Boolean> cir) {
         CuttingBoardBlockEntity board = (CuttingBoardBlockEntity) (Object) this;
         ItemStack stored = board.getStoredItem();
         if (board.isItemCarvingBoard() || !stored.is(ModItems.COOKED_PIZZA)
-                || !tool.is(CommonTags.Items.TOOLS_KNIFE)) {
+                || !tool.is(CommonTags.Items.TOOLS_KNIVES)) {
             return;
         }
 
-        PizzaItemData pizza = stored.get(ModDataComponents.PIZZA_CONTENTS);
+        PizzaItemData pizza = ModDataComponents.get(stored, ModDataComponents.PIZZA_CONTENTS);
         if (pizza == null) {
             // Never silently turn corrupt old data into four blank slices.
             return;
@@ -78,11 +78,11 @@ public abstract class PizzaCuttingBoardMixin {
                     direction.getStepZ() * 0.2F);
         }
 
-        tool.hurtAndBreak(1, serverLevel, serverPlayer, item -> {});
+        tool.hurtAndBreak(1, serverPlayer, user -> user.broadcastBreakEvent(net.minecraft.world.entity.EquipmentSlot.MAINHAND));
         serverPlayer.awardStat(Stats.ITEM_USED.get(tool.getItem()));
         board.spawnCuttingParticles(serverLevel, board.getBlockPos(), taken);
-        board.playProcessingSound(null, tool, taken);
-        ModAdvancements.USE_CUTTING_BOARD.get().trigger(serverPlayer);
+        board.playProcessingSound("", tool, taken);
+        ModAdvancements.CUTTING_BOARD.trigger(serverPlayer);
         cir.setReturnValue(true);
     }
 }

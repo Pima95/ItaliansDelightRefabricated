@@ -66,15 +66,15 @@ public final class BrewingBarrelBlockEntity extends BlockEntity implements Conta
         }
         @Override public void set(int index, int value) {
             switch (index) {
-                case 0 -> juiceAmount = Math.clamp(value, 0, CAPACITY);
-                case 1 -> wineAmount = Math.clamp(value, 0, CAPACITY);
-                case 2 -> cultureAmount = Math.clamp(value, 0, CULTURE_CAPACITY);
-                case 3 -> progress = Math.clamp(value, 0, BREW_TIME);
-                case 4 -> juiceKind = Math.clamp(value, JUICE_PURPLE, JUICE_CIDER);
-                case 5 -> wineQuality = Math.clamp(value, 0, 100);
-                case 6 -> cultureQuality = Math.clamp(value, -1, 100);
-                case 7 -> outputKind = Math.clamp(value, OUTPUT_WINE, OUTPUT_WINE_VINEGAR);
-                case 8 -> cultureWineKind = Math.clamp(value, 0, 2);
+                case 0 -> juiceAmount = net.minecraft.util.Mth.clamp(value, 0, CAPACITY);
+                case 1 -> wineAmount = net.minecraft.util.Mth.clamp(value, 0, CAPACITY);
+                case 2 -> cultureAmount = net.minecraft.util.Mth.clamp(value, 0, CULTURE_CAPACITY);
+                case 3 -> progress = net.minecraft.util.Mth.clamp(value, 0, BREW_TIME);
+                case 4 -> juiceKind = net.minecraft.util.Mth.clamp(value, JUICE_PURPLE, JUICE_CIDER);
+                case 5 -> wineQuality = net.minecraft.util.Mth.clamp(value, 0, 100);
+                case 6 -> cultureQuality = net.minecraft.util.Mth.clamp(value, -1, 100);
+                case 7 -> outputKind = net.minecraft.util.Mth.clamp(value, OUTPUT_WINE, OUTPUT_WINE_VINEGAR);
+                case 8 -> cultureWineKind = net.minecraft.util.Mth.clamp(value, 0, 2);
                 default -> {}
             }
         }
@@ -209,13 +209,13 @@ public final class BrewingBarrelBlockEntity extends BlockEntity implements Conta
 
     public static ItemStack wineBottle(int quality) {
         ItemStack result = new ItemStack(ModItems.WINE_BOTTLE);
-        result.set(ModDataComponents.WINE_QUALITY, Math.clamp(quality, 0, 100));
+        ModDataComponents.set(result, ModDataComponents.WINE_QUALITY, net.minecraft.util.Mth.clamp(quality, 0, 100));
         return result;
     }
 
     public static ItemStack wineBucket(int quality) {
         ItemStack result = new ItemStack(ModItems.WINE_BUCKET);
-        result.set(ModDataComponents.WINE_QUALITY, Math.clamp(quality, 0, 100));
+        ModDataComponents.set(result, ModDataComponents.WINE_QUALITY, net.minecraft.util.Mth.clamp(quality, 0, 100));
         return result;
     }
 
@@ -297,7 +297,7 @@ public final class BrewingBarrelBlockEntity extends BlockEntity implements Conta
         if (auxiliaryAmount <= 0 || auxiliaryQuality < 0) {
             return 5 + random.nextInt(71);
         }
-        return Math.clamp(auxiliaryQuality
+        return net.minecraft.util.Mth.clamp(auxiliaryQuality
             + QUALITY_CHANGE_MIN
             + random.nextInt(QUALITY_CHANGE_MAX - QUALITY_CHANGE_MIN + 1), 0, 100);
     }
@@ -323,7 +323,7 @@ public final class BrewingBarrelBlockEntity extends BlockEntity implements Conta
     }
 
     private static boolean canReturn(ItemStack slot, ItemStack result) {
-        return slot.isEmpty() || (ItemStack.isSameItemSameComponents(slot, result)
+        return slot.isEmpty() || (ItemStack.isSameItemSameTags(slot, result)
                 && slot.getCount() < slot.getMaxStackSize());
     }
 
@@ -388,7 +388,7 @@ public final class BrewingBarrelBlockEntity extends BlockEntity implements Conta
             default -> bucket ? ModItems.WINE_BUCKET : ModItems.WINE_BOTTLE;
         });
         if (hasQuality(kind))
-            stack.set(ModDataComponents.WINE_QUALITY, Math.clamp(quality, 0, 100));
+            ModDataComponents.set(stack, ModDataComponents.WINE_QUALITY, net.minecraft.util.Mth.clamp(quality, 0, 100));
         return stack;
     }
 
@@ -443,7 +443,7 @@ public final class BrewingBarrelBlockEntity extends BlockEntity implements Conta
             case 2 -> bucket ? ModItems.CHERRY_WINE_BUCKET : ModItems.CHERRY_WINE_BOTTLE;
             default -> bucket ? ModItems.WINE_BUCKET : ModItems.WINE_BOTTLE;
         });
-        filled.set(ModDataComponents.WINE_QUALITY, Math.clamp(quality, 0, 100));
+        ModDataComponents.set(filled, ModDataComponents.WINE_QUALITY, net.minecraft.util.Mth.clamp(quality, 0, 100));
         return filled;
     }
 
@@ -456,7 +456,7 @@ public final class BrewingBarrelBlockEntity extends BlockEntity implements Conta
             || vessel.is(ModItems.WHITE_WINE_BUCKET) || vessel.is(ModItems.CHERRY_WINE_BUCKET);
         if (incomingWineKind >= 0) {
             int amount = wineBucket ? BUCKET_AMOUNT : BOTTLE_AMOUNT;
-            int quality = Math.clamp(vessel.getOrDefault(ModDataComponents.WINE_QUALITY, 0), 0, 100);
+            int quality = net.minecraft.util.Mth.clamp(ModDataComponents.getOrDefault(vessel, ModDataComponents.WINE_QUALITY, 0), 0, 100);
             ItemStack empty = new ItemStack(wineBucket ? Items.BUCKET : Items.GLASS_BOTTLE);
             if (cultureAmount <= CULTURE_CAPACITY - amount
                     && (cultureAmount == 0 || (cultureQuality == quality && cultureWineKind == incomingWineKind))
@@ -523,21 +523,21 @@ public final class BrewingBarrelBlockEntity extends BlockEntity implements Conta
         super.loadAdditional(input, registries);
         items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(input, items, registries);
-        juiceKind = Math.clamp(PortNbt.intOr(input, "JuiceKind", JUICE_PURPLE), JUICE_PURPLE, JUICE_CIDER);
-        outputKind = Math.clamp(PortNbt.intOr(input, "OutputKind", OUTPUT_WINE),
+        juiceKind = net.minecraft.util.Mth.clamp(PortNbt.intOr(input, "JuiceKind", JUICE_PURPLE), JUICE_PURPLE, JUICE_CIDER);
+        outputKind = net.minecraft.util.Mth.clamp(PortNbt.intOr(input, "OutputKind", OUTPUT_WINE),
             OUTPUT_WINE, OUTPUT_WINE_VINEGAR);
-        juiceAmount = Math.clamp(PortNbt.intOr(input, "JuiceAmount", 0), 0, CAPACITY);
-        wineAmount = Math.clamp(PortNbt.intOr(input, "WineAmount", 0), 0, CAPACITY);
-        wineQuality = Math.clamp(PortNbt.intOr(input, "WineQuality", 0), 0, 100);
-        cultureQuality = Math.clamp(PortNbt.intOr(input, "CultureQuality", -1), -1, 100);
-        cultureWineKind = Math.clamp(PortNbt.intOr(input, "CultureWineKind", 0), 0, 2);
+        juiceAmount = net.minecraft.util.Mth.clamp(PortNbt.intOr(input, "JuiceAmount", 0), 0, CAPACITY);
+        wineAmount = net.minecraft.util.Mth.clamp(PortNbt.intOr(input, "WineAmount", 0), 0, CAPACITY);
+        wineQuality = net.minecraft.util.Mth.clamp(PortNbt.intOr(input, "WineQuality", 0), 0, 100);
+        cultureQuality = net.minecraft.util.Mth.clamp(PortNbt.intOr(input, "CultureQuality", -1), -1, 100);
+        cultureWineKind = net.minecraft.util.Mth.clamp(PortNbt.intOr(input, "CultureWineKind", 0), 0, 2);
         // Older saved barrels stored only the quality of a 250 mB culture
         // bottle. Migrate it without discarding the player's existing wine.
-        cultureAmount = Math.clamp(PortNbt.intOr(input, "CultureAmount",
+        cultureAmount = net.minecraft.util.Mth.clamp(PortNbt.intOr(input, "CultureAmount",
             cultureQuality >= 0 ? BOTTLE_AMOUNT : 0), 0, CULTURE_CAPACITY);
         if (cultureAmount == 0) cultureQuality = -1;
         if (cultureAmount > 0 && cultureQuality < 0) cultureAmount = 0;
-        progress = Math.clamp(PortNbt.intOr(input, "BrewTime", 0), 0, BREW_TIME - 1);
+        progress = net.minecraft.util.Mth.clamp(PortNbt.intOr(input, "BrewTime", 0), 0, BREW_TIME - 1);
         if (wineAmount == 0) wineQuality = 0;
         if (!hasMatchingRecipe()) progress = 0;
     }

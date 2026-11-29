@@ -215,7 +215,7 @@ public static final IntegerProperty REMAINING = IntegerProperty.create("remainin
         for (int slot = 0; slot < 36; slot++) {
             ItemStack current = player.getInventory().getItem(slot);
             if (!current.isEmpty()
-                    && ItemStack.isSameItemSameComponents(current, slice)
+                    && ItemStack.isSameItemSameTags(current, slice)
                     && current.getCount() < current.getMaxStackSize()) {
                 return true;
             }
@@ -233,7 +233,7 @@ public static final IntegerProperty REMAINING = IntegerProperty.create("remainin
         int mask = state.getValue(REMAINING);
         if (mask == PizzaQuarterSelection.ALL_QUARTERS && !entity.servedEver()) {
             ItemStack whole = new ItemStack(ModItems.COOKED_PIZZA);
-            whole.set(ModDataComponents.PIZZA_CONTENTS, pizza);
+            ModDataComponents.set(whole, ModDataComponents.PIZZA_CONTENTS, pizza);
             PizzaDisplayNames.nameWholeStack(whole, pizza);
             return List.of(whole);
         }

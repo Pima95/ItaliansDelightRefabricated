@@ -52,7 +52,7 @@ public final class PizzaModelProperties {
     }
 
     private static float whole(ItemStack stack, boolean cooked) {
-        var data = stack.get(ModDataComponents.PIZZA_CONTENTS);
+        var data = ModDataComponents.get(stack, ModDataComponents.PIZZA_CONTENTS);
         return data == null ? 0.0F : value(PizzaDisplayNames.wholeItemModel(data, cooked),
                 cooked ? "cooked_pizza" : "raw_pizza");
     }
@@ -64,7 +64,7 @@ public final class PizzaModelProperties {
             ItemProperties.register(ModItems.COOKED_PIZZA, PRESET,
                 (stack, level, entity, seed) -> whole(stack, true));
             ItemProperties.register(ModItems.PIZZA_SLICE, PRESET, (stack, level, entity, seed) -> {
-                var data = stack.get(ModDataComponents.PIZZA_SLICE_CONTENTS);
+                var data = ModDataComponents.get(stack, ModDataComponents.PIZZA_SLICE_CONTENTS);
                 return data == null ? 0.0F : value(PizzaDisplayNames.sliceItemModel(data), "pizza_slice");
             });
         });

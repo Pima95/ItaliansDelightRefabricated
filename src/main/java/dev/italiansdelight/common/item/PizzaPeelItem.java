@@ -5,13 +5,17 @@ import java.util.List;
 import dev.italiansdelight.common.pizza.PizzaPeelCargo;
 import dev.italiansdelight.common.pizza.PizzaDisplayNames;
 import dev.italiansdelight.common.registry.ModDataComponents;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
+import com.google.common.collect.ImmutableMultimap;
+import com.google.common.collect.Multimap;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Tiers;
+import java.util.UUID;
 import org.jetbrains.annotations.Nullable;
-import vectorwing.farmersdelight.common.item.SkilletItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -28,8 +32,16 @@ import net.minecraft.world.item.TooltipFlag;
  * has no durability or skillet cooking/flip abilities.
  */
 public final class PizzaPeelItem extends Item {
-    public static final ItemAttributeModifiers EMPTY_PEEL_WEAPON_ATTRIBUTES =
-            SkilletItem.createAttributes(SkilletItem.SKILLET_TIER, 5.0F, -3.1F);
+    public static final Multimap<Attribute, AttributeModifier> EMPTY_PEEL_WEAPON_ATTRIBUTES =
+            ImmutableMultimap.<Attribute, AttributeModifier>builder()
+                .put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID,
+                        "Tool modifier", 5.0F + Tiers.IRON.getAttackDamageBonus(), AttributeModifier.Operation.ADDITION))
+                .put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID,
+                        "Tool modifier", -3.1F, AttributeModifier.Operation.ADDITION))
+                .put(Attributes.ATTACK_KNOCKBACK, new AttributeModifier(
+                        UUID.fromString("e56350e0-8756-464d-92f9-54289ab41e0a"),
+                        "Tool modifier", 1.0, AttributeModifier.Operation.ADDITION))
+                .build();
 
     @Override
     public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
@@ -46,45 +58,27 @@ public final class PizzaPeelItem extends Item {
         super(properties);
     }
 
-    /**
-     * Call immediately after every cargo change, including failed transactions.
-     * Attribute components, just like peel_cargo, are synced/persisted on the
-     * real ItemStack; the main-hand stats change without replacing the item.
-     *
-     * <p>Do NOT remove ATTRIBUTE_MODIFIERS on unload: removing a prototype
-     * component can leave no modifiers at all. Explicitly restore the same
-     * attributes as the registered empty peel.
-     */
     public static void setCargo(ItemStack peel, @Nullable PizzaPeelCargo cargo) {
-        if (cargo == null) {
-            peel.remove(ModDataComponents.PEEL_CARGO);
-        } else {
-            peel.set(ModDataComponents.PEEL_CARGO, cargo);
-        }
-        syncCombatAttributes(peel);
+        if (cargo == null) ModDataComponents.remove(peel, ModDataComponents.PEEL_CARGO);
+        else ModDataComponents.set(peel, ModDataComponents.PEEL_CARGO, cargo);
     }
 
-    /** Also repairs older, pre-weapon pizza peels loaded from saved inventories. */
-    public static void syncCombatAttributes(ItemStack peel) {
-        ItemAttributeModifiers expected = peel.has(ModDataComponents.PEEL_CARGO)
-                ? ItemAttributeModifiers.EMPTY : EMPTY_PEEL_WEAPON_ATTRIBUTES;
-        if (!expected.equals(peel.get(DataComponents.ATTRIBUTE_MODIFIERS))) {
-            peel.set(DataComponents.ATTRIBUTE_MODIFIERS, expected);
-        }
+    /** Legacy NBT is authoritative; Forge evaluates attributes on the actual stack. */
+    @Override
+    public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {
+        if (slot != EquipmentSlot.MAINHAND) return super.getAttributeModifiers(slot, stack);
+        // Even a malformed cargo tag must not turn a loaded peel into a weapon.
+        var root = stack.getTagElement("italiansdelight");
+        return root != null && root.contains("peel_cargo")
+                ? ImmutableMultimap.of() : EMPTY_PEEL_WEAPON_ATTRIBUTES;
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity owner, int slot, boolean selected) {
-        if (!level.isClientSide) syncCombatAttributes(stack);
-        super.inventoryTick(stack, level, owner, slot, selected);
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context,
+    public void appendHoverText(ItemStack stack, @Nullable Level level,
                                 List<Component> tooltip,
                                 TooltipFlag type) {
-        super.appendHoverText(stack, context, tooltip, type);
-        PizzaPeelCargo cargo = stack.get(ModDataComponents.PEEL_CARGO);
+        super.appendHoverText(stack, level, tooltip, type);
+        PizzaPeelCargo cargo = ModDataComponents.get(stack, ModDataComponents.PEEL_CARGO);
         if (cargo == null) {
             tooltip.add(Component.translatable("item.italiansdelight.pizza_peel.empty")
                     .withStyle(ChatFormatting.GRAY));

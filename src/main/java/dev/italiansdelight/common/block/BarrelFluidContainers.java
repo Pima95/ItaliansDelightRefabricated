@@ -1,14 +1,13 @@
 package dev.italiansdelight.common.block;
 
 import dev.italiansdelight.common.registry.ModItems;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
@@ -64,7 +63,7 @@ public final class BarrelFluidContainers {
         if (stack.is(ModItems.WHEY_BOTTLE))
             return new Portion("italiansdelight:whey", 250, Items.GLASS_BOTTLE);
         if (stack.is(Items.POTION) &&
-            stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).is(Potions.WATER))
+            PotionUtils.getPotion(stack) == Potions.WATER)
             return new Portion("minecraft:water", 250, Items.GLASS_BOTTLE);
         if (stack.is(Items.MILK_BUCKET))
             return new Portion("minecraft:milk", 1000, Items.BUCKET);

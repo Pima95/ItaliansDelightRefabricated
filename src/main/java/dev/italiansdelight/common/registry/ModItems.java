@@ -2,11 +2,12 @@ package dev.italiansdelight.common.registry;
 
 import java.util.function.Function;
 
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.EquipmentSlotGroup;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.entity.EquipmentSlot;
+import com.google.common.collect.ImmutableMultimap;
+import com.google.common.collect.Multimap;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BucketItem;
@@ -102,19 +103,21 @@ public final class ModItems {
                 Registries.ITEM,
                 ModRegistries.id("rolling_pin"));
 
-        private static final ItemAttributeModifiers ROLLING_PIN_COMBAT_ATTRIBUTES =
-                ItemAttributeModifiers.builder()
-                        .add(Attributes.ATTACK_DAMAGE,
-                                new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID,
-                                        1.5F + Tiers.WOOD.getAttackDamageBonus(),
-                                        AttributeModifier.Operation.ADD_VALUE),
-                                EquipmentSlotGroup.MAINHAND)
-                        .add(Attributes.ATTACK_SPEED,
-                                new AttributeModifier(Item.BASE_ATTACK_SPEED_ID,
-                                        -3.0F,
-                                        AttributeModifier.Operation.ADD_VALUE),
-                                EquipmentSlotGroup.MAINHAND)
-                        .build();
+        private static final class RollingPinItem extends Item {
+            private static final Multimap<Attribute, AttributeModifier> COMBAT =
+                ImmutableMultimap.<Attribute, AttributeModifier>builder()
+                    .put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID,
+                        "Tool modifier", 1.5F + Tiers.WOOD.getAttackDamageBonus(), AttributeModifier.Operation.ADDITION))
+                    .put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID,
+                        "Tool modifier", -3.0F, AttributeModifier.Operation.ADDITION)).build();
+
+            private RollingPinItem(Properties properties) { super(properties); }
+
+            @Override
+            public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
+                return slot == EquipmentSlot.MAINHAND ? COMBAT : super.getDefaultAttributeModifiers(slot);
+            }
+        }
 
         public static Item ROLLING_PIN;
 
@@ -734,35 +737,30 @@ public final class ModItems {
                 RAW_PIZZA_KEY,
                 properties -> new PizzaNamedItem(properties, false),
                 new Item.Properties()
-                        .stacksTo(1)
-                        .component(ModDataComponents.PIZZA_CONTENTS, PizzaItemData.empty()));
+                        .stacksTo(1));
                 COOKED_PIZZA = register(
                 COOKED_PIZZA_KEY,
                 properties -> new PizzaNamedItem(properties, false),
                 new Item.Properties()
-                        .stacksTo(1)
-                        .component(ModDataComponents.PIZZA_CONTENTS, PizzaItemData.empty()));
+                        .stacksTo(1));
                 PIZZA_SLICE = register(
                 PIZZA_SLICE_KEY,
                 properties -> new PizzaNamedItem(properties, true),
                 new Item.Properties()
                         .stacksTo(16)
                         .food(new FoodProperties.Builder()
-                                .nutrition(1).saturationMod(0.5f).build())
-                        .component(ModDataComponents.PIZZA_SLICE_CONTENTS, PizzaSliceData.empty()));
+                                .nutrition(1).saturationMod(0.5f).build()));
                 PIZZA_PEEL = register(
                 PIZZA_PEEL_KEY, PizzaPeelItem::new,
                 // Same damage, speed and knockback as the FDR 26.2 skillet,
                 // but only when the peel is EMPTY. A loaded stack overrides
                 // ATTRIBUTE_MODIFIERS with EMPTY; PizzaPeelItem restores them.
                 // No durability: the peel remains endlessly reusable.
-                new Item.Properties().stacksTo(1)
-                        .attributes(PizzaPeelItem.EMPTY_PEEL_WEAPON_ATTRIBUTES));
+                new Item.Properties().stacksTo(1));
                 ROLLING_PIN = register(
-                ROLLING_PIN_KEY,
+                ROLLING_PIN_KEY, RollingPinItem::new,
                 new Item.Properties()
-                        .durability(64)
-                        .attributes(ROLLING_PIN_COMBAT_ATTRIBUTES));
+                        .durability(64));
                 PASTA_WITH_TOMATO_SAUCE = register(
                         PASTA_WITH_TOMATO_SAUCE_KEY,
                         properties -> new ConsumableItem(properties, true),
@@ -1145,14 +1143,10 @@ public final class ModItems {
                 CHERRY_JAM_TOAST = registerFoodItem("cherry_jam_toast", 5, 0.6f);
                 CHERRY_TART_SLICE = registerFoodItem("cherry_tart_slice", 4, 0.5f);
                 WINE_BUCKET = register(WINE_BUCKET_KEY,
-                WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)
-                        .component(ModDataComponents.WINE_QUALITY, 0));
+                WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET));
                 WINE_BOTTLE = register(WINE_BOTTLE_KEY,
                 WineBottleItem::new, new Item.Properties().stacksTo(1)
-                        .craftRemainder(Items.GLASS_BOTTLE)
-                        
-                        
-                        .component(ModDataComponents.WINE_QUALITY, 0));
+                        .craftRemainder(Items.GLASS_BOTTLE));
                 GRAPE_JUICE_BUCKET = register(
                 GRAPE_JUICE_BUCKET_KEY,
                 new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -1196,14 +1190,14 @@ public final class ModItems {
                         .stacksTo(64));
                 CHERRY_JUICE_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cherry_juice_bottle")), DrinkableItem::new, drinkBottleProperties());
                 CHERRY_JUICE_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cherry_juice_bucket")), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET));
-                WHITE_WINE_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("white_wine_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE).component(ModDataComponents.WINE_QUALITY, 0));
-                WHITE_WINE_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("white_wine_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET).component(ModDataComponents.WINE_QUALITY, 0));
-                CHERRY_WINE_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cherry_wine_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE).component(ModDataComponents.WINE_QUALITY, 0));
-                CHERRY_WINE_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cherry_wine_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET).component(ModDataComponents.WINE_QUALITY, 0));
-                MEAD_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("mead_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE).component(ModDataComponents.WINE_QUALITY, 0));
-                MEAD_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("mead_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET).component(ModDataComponents.WINE_QUALITY, 0));
-                CIDER_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cider_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE).component(ModDataComponents.WINE_QUALITY, 0));
-                CIDER_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cider_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET).component(ModDataComponents.WINE_QUALITY, 0));
+                WHITE_WINE_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("white_wine_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE));
+                WHITE_WINE_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("white_wine_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET));
+                CHERRY_WINE_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cherry_wine_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE));
+                CHERRY_WINE_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cherry_wine_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET));
+                MEAD_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("mead_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE));
+                MEAD_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("mead_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET));
+                CIDER_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cider_bottle")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.GLASS_BOTTLE));
+                CIDER_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("cider_bucket")), WineBottleItem::new, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET));
                 RED_WINE_VINEGAR_BOTTLE = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("red_wine_vinegar_bottle")), new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE));
                 RED_WINE_VINEGAR_BUCKET = register(ResourceKey.create(Registries.ITEM, ModRegistries.id("red_wine_vinegar_bucket")), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET));
         }

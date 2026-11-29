@@ -85,7 +85,7 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
         public void set(int index, int value) {
             if (index == 0) energyRemaining = Math.max(0, value);
             if (index == 1) fuelTotal = Math.max(0, value);
-            if (index == 2) cookingProgress = Math.clamp(
+            if (index == 2) cookingProgress = net.minecraft.util.Mth.clamp(
                     value, 0, PizzaBaking.MAX_PROGRESS);
         }
 
@@ -116,7 +116,7 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
         ItemStack input = oven.items.get(INPUT);
         boolean canCook = input.is(ModItems.RAW_PIZZA)
                 && input.getCount() == 1
-                && input.get(ModDataComponents.PIZZA_CONTENTS) != null
+                && ModDataComponents.get(input, ModDataComponents.PIZZA_CONTENTS) != null
                 && oven.items.get(RESULT).isEmpty();
 
         if (canCook && oven.energyRemaining == 0) {
@@ -223,7 +223,7 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
     public boolean insertFromPeel(ItemStack rawPizza) {
         if (rawPizza.isEmpty() || rawPizza.getCount() != 1
                 || !rawPizza.is(ModItems.RAW_PIZZA)
-                || rawPizza.get(ModDataComponents.PIZZA_CONTENTS) == null
+                || ModDataComponents.get(rawPizza, ModDataComponents.PIZZA_CONTENTS) == null
                 || !items.get(INPUT).isEmpty()
                 || !items.get(RESULT).isEmpty()) {
             return false;
@@ -248,7 +248,7 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
             return ItemStack.EMPTY;
         }
         if (items.get(slot).getCount() != 1
-                || items.get(slot).get(ModDataComponents.PIZZA_CONTENTS) == null) {
+                || ModDataComponents.get(items.get(slot), ModDataComponents.PIZZA_CONTENTS) == null) {
             return ItemStack.EMPTY;
         }
         ItemStack taken = removeItem(slot, 1);
@@ -262,7 +262,7 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
     public boolean canPlaceItem(int slot, ItemStack stack) {
         return switch (slot) {
             case INPUT -> stack.is(ModItems.RAW_PIZZA)
-                    && stack.get(ModDataComponents.PIZZA_CONTENTS) != null
+                    && ModDataComponents.get(stack, ModDataComponents.PIZZA_CONTENTS) != null
                     && items.get(RESULT).isEmpty();
             case FUEL -> stack.getBurnTime(net.minecraft.world.item.crafting.RecipeType.SMELTING) > 0;
             default -> false;
@@ -338,7 +338,7 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
         ContainerHelper.loadAllItems(input, items, registries);
         energyRemaining = Math.max(0, PortNbt.intOr(input, "EnergyRemaining", 0));
         fuelTotal = Math.max(0, PortNbt.intOr(input, "FuelTotal", 0));
-        cookingProgress = Math.clamp(
+        cookingProgress = net.minecraft.util.Mth.clamp(
                 PortNbt.intOr(input, "CookTime", 0), 0, PizzaBaking.MAX_PROGRESS);
         // Older oven saves placed progress on the raw pizza, not in the oven:
         // their missing CookTime correctly defaults to 0, just as a new input.
