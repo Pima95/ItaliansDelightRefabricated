@@ -1168,6 +1168,14 @@ public final class ModItems {
         public static final Item GRISSINI = registerFoodItem("grissini", 3, 0.4f);
         public static final Item GRISSINI_WITH_PROSCIUTTO = registerFoodItem("grissini_with_prosciutto", 6, 0.65f);
 
+        // 2.0.0 oven-baked pasta dishes.
+        public static final Item RAW_LASAGNA = registerSimpleItem("raw_lasagna", 16);
+        public static final Item RAW_PASTA_AL_FORNO = registerSimpleItem("raw_pasta_al_forno", 16);
+        public static final Item RAW_CANNELLONI = registerSimpleItem("raw_cannelloni", 16);
+        public static final Item LASAGNA_SERVING = registerBowlFoodItem("lasagna_serving", 14, 0.8f, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION);
+        public static final Item PASTA_AL_FORNO_SERVING = registerBowlFoodItem("pasta_al_forno_serving", 12, 0.8f, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION);
+        public static final Item CANNELLONI = registerBowlFoodItem("cannelloni", 14, 0.8f, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION);
+
         public static final Item ALMOND_BISCUITS = registerFoodItem("almond_biscuits", 3, 0.3f);
         // 2.0.0 Italian desserts.
         public static final Item RAW_CANNOLI_SHELL = registerSimpleItem("raw_cannoli_shell", 64);

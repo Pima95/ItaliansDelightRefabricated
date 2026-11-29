@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:foods/pasta",
+    "#c:foods/pasta",
+    "italiansdelight:ragu",
+    "#c:foods/pasta",
+    "italiansdelight:mozzarella_slice",
+    "#c:foods/pasta",
+    "italiansdelight:ragu",
+    "minecraft:bowl",
+    "italiansdelight:grated_parmigiano_reggiano"
+  ],
+  "result": {
+    "id": "italiansdelight:raw_pasta_al_forno",
+    "count": 1
+  }
+}

@@ -630,5 +630,13 @@
   "item.italiansdelight.raw_cannoli_shell": "Cialda del cannolo cruda",
   "item.italiansdelight.fried_cannoli_shell": "Cialda del cannolo fritta",
   "item.italiansdelight.sicilian_cannoli": "Cannolo siciliano",
-  "item.italiansdelight.cherry_biscuits": "Biscotti alle ciliegie"
+  "item.italiansdelight.cherry_biscuits": "Biscotti alle ciliegie",
+  "item.italiansdelight.raw_lasagna": "Lasagna cruda",
+  "block.italiansdelight.lasagna": "Lasagna",
+  "item.italiansdelight.lasagna_serving": "Porzione di lasagna",
+  "item.italiansdelight.raw_pasta_al_forno": "Pasta al forno cruda",
+  "block.italiansdelight.pasta_al_forno": "Pasta al forno",
+  "item.italiansdelight.pasta_al_forno_serving": "Porzione di pasta al forno",
+  "item.italiansdelight.raw_cannelloni": "Cannelloni crudi",
+  "item.italiansdelight.cannelloni": "Cannelloni"
 }

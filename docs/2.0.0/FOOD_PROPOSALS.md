@@ -160,17 +160,17 @@ Ricotta, mascarpone, panna, mandorle, ciliegie, uva e miele sono già disponibil
 | Ingrediente | Ingredienti principali | Metodo | Decisione |
 | --- | --- | --- | --- |
 | Ragù | Carne macinata (FDR Minced Beef), pomodoro, olio d'oliva | Cooking Pot | Implementato |
-| Besciamella | Latte, farina, burro | Cooking Pot | Da valutare |
-| Burro | Panna | Crafting | Da valutare |
-| Farina | Grano | Crafting | Da valutare |
+| Besciamella | Latte, farina, burro | Cooking Pot | Rinviato |
+| Burro | Panna | Crafting | Rinviato |
+| Farina | Grano | Crafting | Rinviato |
 | Crema pasticciera | Latte vaccino o di pecora (bottiglia o secchio), uovo, zucchero, grano (in sostituzione della farina) | Cooking Pot | Implementato |
 | Pangrattato | Pane, coltello | Cutting Board | Implementato |
 | Salsiccia | Carne di maiale, sale | Crafting | Implementato |
 | Sfoglia di pasta | Wheat Dough (FDR), mattarello | Cutting Board | Implementato |
-| Gnocchi crudi | Patate, farina, uovo | Crafting | Da valutare |
-| Ravioli crudi | Sfoglia di pasta, ricotta | Crafting | Da valutare |
-| Uva passa | Uva | Essiccazione esistente o cottura | Da valutare |
-| Mosto cotto | Succo d'uva | Cooking Pot | Da valutare |
+| Gnocchi crudi | Patate, farina, uovo | Crafting | Rinviato |
+| Ravioli crudi | Sfoglia di pasta, ricotta | Crafting | Rinviato |
+| Uva passa | Uva | Essiccazione esistente o cottura | Rinviato |
+| Mosto cotto | Succo d'uva | Cooking Pot | Rinviato |
 
 Gli ingredienti sono proposte: riutilizzare i sistemi esistenti, senza creare nuove macchine o meccaniche. Verificare la disponibilità di ciascuna materia prima e la fattibilità dei contenitori e delle ricette.
 
@@ -178,11 +178,11 @@ Gli ingredienti sono proposte: riutilizzare i sistemi esistenti, senza creare nu
 
 | Piatto | Ingredienti principali | Difficoltà | Decisione |
 | --- | --- | --- | --- |
-| Lasagne alla bolognese | Sfoglia, ragù, besciamella, parmigiano | Intermedio | Da valutare |
-| Gnocchi alla sorrentina | Gnocchi, pomodoro, mozzarella, basilico | Intermedio | Da valutare |
-| Gnocchi al gorgonzola | Gnocchi, gorgonzola, panna | Intermedio | Da valutare |
-| Ravioli al burro | Ravioli di ricotta, burro, parmigiano | Intermedio | Da valutare |
-| Cannelloni al ragù | Sfoglia, ragù, besciamella, parmigiano | Intermedio | Da valutare |
+| Lasagna | Sfoglia, ragù, mozzarella, parmigiano | Facile | Implementato |
+| Gnocchi alla sorrentina | Gnocchi, pomodoro, mozzarella, basilico | Intermedio | Rinviato |
+| Gnocchi al gorgonzola | Gnocchi, gorgonzola, panna | Intermedio | Rinviato |
+| Ravioli al burro | Ravioli di ricotta, burro, parmigiano | Intermedio | Rinviato |
+| Cannelloni | Sfoglia, ragù, mozzarella, parmigiano | Facile | Implementato |
 | Pasta al forno | Pasta, ragù, mozzarella, parmigiano | Intermedio | Da valutare |
 
 Le difficoltà sono stime riferite all'introduzione delle relative preparazioni intermedie.
@@ -278,3 +278,7 @@ Implementati: grissini cotti + una fetta di prosciutto crudo (crafting shapeless
 ### 2.0.0 – Dolci approvati
 
 Solo cannoli siciliani e biscotti alle ciliegie; panna cotta rinviata. Cialda del cannolo cruda (impasto di grano FDR, cacao, zucchero, resa 2), frittura nel Cooking Pot con una bottiglia di olio e farcitura shapeless con ricotta, zucchero e cacao. Biscotti alle ciliegie ottenuti direttamente con crafting shapeless (impasto, zucchero, marmellata, resa 4), senza preparazione cruda né cottura separata. Cinque texture originali 16×16, di cui quattro attive e una conservata per un aggiornamento futuro: il contorno dei biscotti alle mandorle è conservato, con frolla e bordo tostato distinti e marmellata ripristinata pixel per pixel dalla prima versione. La panna cotta non è registrata: resta soltanto il PNG, da riprendere eventualmente nell'update di Natale. Valori nutrizionali iniziali: cannolo 7/0.65, biscotti 3/0.35. Nessun altro dolce implementato.
+
+### 2.0.0 – Ultimi primi al forno
+
+Approvati soltanto lasagna, cannelloni e pasta al forno; nessun ingrediente di base nuovo. Mozzarella sostituisce la besciamella. Lasagna e pasta al forno: quattro sfoglie/porzioni di pasta, due ragù, mozzarella affettata, parmigiano grattugiato, ciotola; crafting shapeless della preparazione cruda e forno vanilla. Risultato piazzabile con quattro porzioni in ciotola, vassoio FDR, cinque stati; vassoio parzialmente consumato restituisce solo la ciotola. Cannelloni: due sfoglie, ragù, mozzarella, parmigiano, ciotola; preparazione cruda e forno, piatto singolo. Eliminati i dieci crafting alternativi in recipe/fermented, conservate le ricette originali; modello bottiglia succo di ciliegie corretto. Valori nutrizionali e resa in gioco da testare.

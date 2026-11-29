@@ -431,6 +431,16 @@ public final class ModItemGroups {
                 output.accept(ModItems.PASTA_WITH_SALMON);
                 output.accept(ModItems.PASTA_ALLA_ZOZZONA);
 
+                // Oven-baked pasta: raw preparations, platters and servings.
+                output.accept(ModItems.RAW_LASAGNA);
+                output.accept(ModBlocks.LASAGNA);
+                output.accept(ModItems.LASAGNA_SERVING);
+                output.accept(ModItems.RAW_CANNELLONI);
+                output.accept(ModItems.CANNELLONI);
+                output.accept(ModItems.RAW_PASTA_AL_FORNO);
+                output.accept(ModBlocks.PASTA_AL_FORNO);
+                output.accept(ModItems.PASTA_AL_FORNO_SERVING);
+
                 // PREPARED DISHES — risottos and cold dishes.
                 output.accept(ModItems.RISOTTO_WITH_TOMATO_SAUCE);
                 output.accept(ModItems.RISOTTO_WITH_MUSHROOM);

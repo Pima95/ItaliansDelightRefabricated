@@ -630,5 +630,13 @@
   "item.italiansdelight.raw_cannoli_shell": "Raw Cannoli Shell",
   "item.italiansdelight.fried_cannoli_shell": "Fried Cannoli Shell",
   "item.italiansdelight.sicilian_cannoli": "Sicilian Cannolo",
-  "item.italiansdelight.cherry_biscuits": "Cherry Biscuits"
+  "item.italiansdelight.cherry_biscuits": "Cherry Biscuits",
+  "item.italiansdelight.raw_lasagna": "Raw Lasagna",
+  "block.italiansdelight.lasagna": "Lasagna",
+  "item.italiansdelight.lasagna_serving": "Lasagna Serving",
+  "item.italiansdelight.raw_pasta_al_forno": "Raw Baked Pasta",
+  "block.italiansdelight.pasta_al_forno": "Baked Pasta",
+  "item.italiansdelight.pasta_al_forno_serving": "Baked Pasta Serving",
+  "item.italiansdelight.raw_cannelloni": "Raw Cannelloni",
+  "item.italiansdelight.cannelloni": "Cannelloni"
 }
