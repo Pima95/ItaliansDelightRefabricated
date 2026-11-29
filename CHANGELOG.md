@@ -1,6 +1,19 @@
 # Changelog
 
-This branch records the native NeoForge port. The Fabric sections below are historical development notes, not the current publication status of the Fabric project.
+This branch records the native Forge 1.20.1 port. The NeoForge 1.21.1 and Fabric sections below are historical development notes, not current publication status.
+
+## 1.2.0-mc1.20.1-forge — Native 1.20.1 port (unpublished candidate)
+
+**Minecraft 1.20.1 · Forge / NeoForge candidate · Java 17 · Farmer's Delight 1.3.4**
+
+- Native Forge registrations, NBT-based item data, packet and inventory synchronization, legacy crafting and loot formats, fluid capabilities, world generation, client models and GUI rendering.
+- Preserved supported 1.2.0 recipes, assets, IDs and mechanics. Omitted only the unavailable pale oak/poplar machine variants and orchard shelves.
+- Restored the cooked Margherita creative icon, identical-flavor slice stacking, workstation background dimming, native furnace fuel handling, orchard boat/sign rendering and seasonal growth.
+- Author-approved fruit calendar: olives in autumn, almonds in summer/autumn, cherries in spring. Sapling tags are unchanged; new grape/chili fertility tags are deferred to a future update.
+- Optional JEI and Serene Seasons integration; native Create and thirst-mod profiles under validation.
+- Forge manual client validation reported complete. Same JAR server startup verified with Forge 47.4.10 and NeoForge 47.1.106 in prior CI. NeoForge client, optional profiles and final CI are still pending. No new release or tag has been created.
+
+See [release preparation](docs/FORGE_1.20.1_RELEASE.md).
 
 ## 1.2.0-mc1.21.1-neoforge — Native NeoForge port (unpublished candidate)
 

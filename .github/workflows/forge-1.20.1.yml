@@ -64,12 +64,18 @@ jobs:
                   assert pathlib.Path(a).read_bytes() == z.read(b), a
           PY
 
+      - name: Record distributable SHA-256
+        run: |
+          cd build/libs
+          find . -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' -printf '%f\0' | xargs -0 sha256sum > SHA256SUMS.txt
+          cat SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: idr-1.20.1-universal-candidate
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
+            build/libs/SHA256SUMS.txt
           if-no-files-found: error
   legacy-api:
     runs-on: ubuntu-latest
