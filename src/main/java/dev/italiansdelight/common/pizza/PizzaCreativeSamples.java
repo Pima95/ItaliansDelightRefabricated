@@ -25,6 +25,12 @@ public final class PizzaCreativeSamples {
      * One edible, fully data-bearing slice from an actual uniform pizza.
      * The same recipe source is used for Creative whole and slice variants.
      */
+    public static ItemStack createMargherita() {
+        return create(PizzaDisplayNames.allPresets().entrySet().stream()
+                .filter(entry -> entry.getValue().equals("margherita"))
+                .map(java.util.Map.Entry::getKey).findFirst().orElseThrow(), true);
+    }
+
     public static ItemStack createSlice(Set<ResourceLocation> types) {
         ItemStack whole = create(types, true);
         PizzaItemData pizza = ModDataComponents.get(whole, ModDataComponents.PIZZA_CONTENTS);

@@ -158,6 +158,29 @@ public final class PortGameTests {
         var second = PizzaSliceFactory.create(payload, 3);
         helper.assertTrue(ModDataComponents.get(first, ModDataComponents.PIZZA_SLICE_CONTENTS).equals(
             ModDataComponents.get(second, ModDataComponents.PIZZA_SLICE_CONTENTS)), "Same flavor across different quarters");
+        helper.assertTrue(ItemStack.isSameItemSameTags(first, second),
+            "Legacy NBT stacking must ignore the source quarter");
+        var margherita = dev.italiansdelight.common.pizza.PizzaCreativeSamples.createMargherita();
+        var margheritaData = ModDataComponents.get(margherita, ModDataComponents.PIZZA_CONTENTS);
+        helper.assertTrue(margherita.is(ModItems.COOKED_PIZZA)
+            && "margherita".equals(dev.italiansdelight.common.pizza.PizzaDisplayNames.wholePresetId(margheritaData)),
+            "Creative icon must be a cooked Margherita");
+        var a = PizzaSliceFactory.create(margheritaData, 0);
+        for (int q = 1; q < 4; q++)
+            helper.assertTrue(ItemStack.isSameItemSameTags(a, PizzaSliceFactory.create(margheritaData, q)),
+                "All four Margherita slices must stack");
+        var legacy = new ItemStack(ModItems.PIZZA_SLICE);
+        ModDataComponents.set(legacy, ModDataComponents.PIZZA_SLICE_CONTENTS,
+            dev.italiansdelight.common.pizza.PizzaSliceData.fromPizza(margheritaData, 3));
+        helper.assertTrue(PizzaSliceFactory.refreshSavedSlice(legacy)
+            && ItemStack.isSameItemSameTags(a, legacy), "Existing slice NBT migration");
+        helper.assertTrue(!PizzaSliceFactory.refreshSavedSlice(legacy), "Migration must be idempotent");
+        var mixed = dev.italiansdelight.common.pizza.PizzaCreativeSamples.createMixed(true);
+        var mixedData = ModDataComponents.get(mixed, ModDataComponents.PIZZA_CONTENTS);
+        helper.assertTrue(ItemStack.isSameItemSameTags(a, PizzaSliceFactory.create(mixedData, 0)),
+            "Margherita from mixed pizza must stack with uniform Margherita");
+        helper.assertTrue(!ItemStack.isSameItemSameTags(a, PizzaSliceFactory.create(mixedData, 1)),
+            "Different flavors must remain separate");
         helper.succeed();
     }
 

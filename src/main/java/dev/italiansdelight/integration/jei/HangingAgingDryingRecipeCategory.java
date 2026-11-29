@@ -44,7 +44,7 @@ public final class HangingAgingDryingRecipeCategory
     ) {
         this.background =
             guiHelper.createDrawable(
-                ResourceLocation.fromNamespaceAndPath(
+                new ResourceLocation(
                     "italiansdelight",
                     "textures/gui/jei/aging.png"
                 ),

@@ -37,9 +37,8 @@ public final class ModItemGroups {
 
     private static CreativeModeTab createTab() {
         return CreativeModeTab.builder()
-            // The existing cooked_pizza model already uses the approved
-            // italiansdelight:item/pizza_margherita 16x16 sprite.
-            .icon(() -> new ItemStack(ModItems.COOKED_PIZZA))
+            // Use a real cooked Margherita payload, not the empty (Bianca) item.
+            .icon(() -> PizzaCreativeSamples.createMargherita())
             .title(Component.translatable("itemGroup.italiansdelight.main"))
             .displayItems((params, output) -> {
                 // A single complete tab, ordered by gameplay progression.

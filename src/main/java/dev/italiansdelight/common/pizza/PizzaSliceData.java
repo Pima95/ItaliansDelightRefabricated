@@ -3,6 +3,10 @@ package dev.italiansdelight.common.pizza;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import net.minecraft.core.registries.BuiltInRegistries;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
@@ -68,6 +72,45 @@ public record PizzaSliceData(int quarter, List<Topping> toppings, boolean legacy
     @Override
     public int hashCode() {
         return Objects.hash(stackingIngredients(), legacyMozzarella);
+    }
+
+    /**
+     * Canonical inventory representation for legacy NBT equality.
+     * Physical quarter belongs to the placed block, never the edible stack.
+     * Baked sources are not refundable: use a stable native representative
+     * per canonical ingredient instead of preserving raw/cooked/custom NBT.
+     * Preserve the last spread as the visible base for multi-spread pizzas.
+     * The block entity still saves the actual destination quarter separately.
+     */
+    public PizzaSliceData inventoryForm() {
+        Map<ResourceLocation, Topping> unique = new LinkedHashMap<>();
+        ResourceLocation base = null;
+        for (Topping topping : toppings) {
+            ResourceLocation id = topping.canonicalId();
+            unique.putIfAbsent(id, topping);
+            if (PizzaToppingCatalog.findType(id).map(PizzaToppingType::occupiesSauceSlot).orElse(false))
+                base = id;
+        }
+        List<ResourceLocation> ids = new ArrayList<>(unique.keySet());
+        ids.sort(Comparator.comparing(ResourceLocation::toString));
+        if (base != null) {
+            ids.remove(base);
+            ids.add(base);
+        }
+        List<Topping> normalized = new ArrayList<>();
+        for (ResourceLocation id : ids) {
+            ItemStack representative = PizzaToppingCatalog.nativeItems().entrySet().stream()
+                    .filter(entry -> entry.getValue().id().equals(id))
+                    .map(Map.Entry::getKey)
+                    .sorted(Comparator.comparing(ResourceLocation::toString))
+                    .map(BuiltInRegistries.ITEM::getOptional)
+                    .flatMap(java.util.Optional::stream)
+                    .map(ItemStack::new)
+                    .filter(stack -> !stack.isEmpty())
+                    .findFirst().orElseGet(() -> unique.get(id).originalStack());
+            normalized.add(new Topping(id, representative));
+        }
+        return new PizzaSliceData(0, normalized, legacyMozzarella);
     }
 
     public record Topping(ResourceLocation canonicalId, ItemStack originalStack) {

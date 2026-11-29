@@ -46,7 +46,7 @@ public final class CheeseAgingRecipeCategory
     ) {
         this.background =
             guiHelper.createDrawable(
-                ResourceLocation.fromNamespaceAndPath(
+                new ResourceLocation(
                     "italiansdelight",
                     "textures/gui/jei/aging.png"
                 ),

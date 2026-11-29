@@ -37,39 +37,39 @@ public final class PizzaToppingCatalog {
      * their real form before a mapping may be shipped in a datapack.
      */
     private static final Set<ResourceLocation> EXPLICIT_EXCLUSIONS = Set.of(
-            ResourceLocation.parse("italiansdelight:parmigiano_reggiano_wedge"),
-            ResourceLocation.parse("italiansdelight:pecorino_romano_wedge"),
-            ResourceLocation.parse("italiansdelight:mascarpone"),
-            ResourceLocation.parse("italiansdelight:salt"),
-            ResourceLocation.parse("italiansdelight:mozzarella"),
-            ResourceLocation.parse("italiansdelight:burrata"),
-            ResourceLocation.parse("italiansdelight:scamorza"),
-            ResourceLocation.parse("italiansdelight:smoked_scamorza"),
-            ResourceLocation.parse("italiansdelight:olives"),
-            ResourceLocation.parse("italiansdelight:olive_seed"),
-            ResourceLocation.parse("italiansdelight:olive_pate"),
-            ResourceLocation.parse("italiansdelight:almonds"),
-            ResourceLocation.parse("italiansdelight:almond_pesto"),
-            ResourceLocation.parse("italiansdelight:almond_cake"),
-            ResourceLocation.parse("italiansdelight:almond_cake_slice"),
-            ResourceLocation.parse("minecraft:air"),
-            ResourceLocation.parse("minecraft:egg"),
-            ResourceLocation.parse("minecraft:beef"),
-            ResourceLocation.parse("minecraft:cooked_beef"),
-            ResourceLocation.parse("minecraft:chicken"),
-            ResourceLocation.parse("minecraft:cooked_chicken"),
-            ResourceLocation.parse("minecraft:cod"),
-            ResourceLocation.parse("minecraft:cooked_cod"),
-            ResourceLocation.parse("minecraft:salmon"),
-            ResourceLocation.parse("minecraft:cooked_salmon"),
-            ResourceLocation.parse("minecraft:carrot"),
-            ResourceLocation.parse("minecraft:potato"),
-            ResourceLocation.parse("farmersdelight:cabbage"),
-            ResourceLocation.parse("farmersdelight:tomato"),
-            ResourceLocation.parse("farmersdelight:onion"),
-            ResourceLocation.parse("farmersdelight:beef_patty"),
-            ResourceLocation.parse("farmersdelight:ham"),
-            ResourceLocation.parse("farmersdelight:smoked_ham")
+            new ResourceLocation("italiansdelight:parmigiano_reggiano_wedge"),
+            new ResourceLocation("italiansdelight:pecorino_romano_wedge"),
+            new ResourceLocation("italiansdelight:mascarpone"),
+            new ResourceLocation("italiansdelight:salt"),
+            new ResourceLocation("italiansdelight:mozzarella"),
+            new ResourceLocation("italiansdelight:burrata"),
+            new ResourceLocation("italiansdelight:scamorza"),
+            new ResourceLocation("italiansdelight:smoked_scamorza"),
+            new ResourceLocation("italiansdelight:olives"),
+            new ResourceLocation("italiansdelight:olive_seed"),
+            new ResourceLocation("italiansdelight:olive_pate"),
+            new ResourceLocation("italiansdelight:almonds"),
+            new ResourceLocation("italiansdelight:almond_pesto"),
+            new ResourceLocation("italiansdelight:almond_cake"),
+            new ResourceLocation("italiansdelight:almond_cake_slice"),
+            new ResourceLocation("minecraft:air"),
+            new ResourceLocation("minecraft:egg"),
+            new ResourceLocation("minecraft:beef"),
+            new ResourceLocation("minecraft:cooked_beef"),
+            new ResourceLocation("minecraft:chicken"),
+            new ResourceLocation("minecraft:cooked_chicken"),
+            new ResourceLocation("minecraft:cod"),
+            new ResourceLocation("minecraft:cooked_cod"),
+            new ResourceLocation("minecraft:salmon"),
+            new ResourceLocation("minecraft:cooked_salmon"),
+            new ResourceLocation("minecraft:carrot"),
+            new ResourceLocation("minecraft:potato"),
+            new ResourceLocation("farmersdelight:cabbage"),
+            new ResourceLocation("farmersdelight:tomato"),
+            new ResourceLocation("farmersdelight:onion"),
+            new ResourceLocation("farmersdelight:beef_patty"),
+            new ResourceLocation("farmersdelight:ham"),
+            new ResourceLocation("farmersdelight:smoked_ham")
     );
 
     static {
@@ -194,7 +194,7 @@ public final class PizzaToppingCatalog {
         }
         PizzaToppingType type = createType(types, name, category, role, false);
         for (String itemPath : itemPaths) {
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(namespace, itemPath);
+            ResourceLocation id = new ResourceLocation(namespace, itemPath);
             if (nativeItems.putIfAbsent(id, type) != null) {
                 throw new IllegalStateException("Duplicate native pizza topping item: " + id);
             }

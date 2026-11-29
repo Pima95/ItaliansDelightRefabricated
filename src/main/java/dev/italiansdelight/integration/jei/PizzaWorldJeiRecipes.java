@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
  * fake recipes or a second hard-coded Margherita-only example.
  */
 public final class PizzaWorldJeiRecipes {
-    private static final ResourceLocation DOUGH = ResourceLocation.parse("farmersdelight:wheat_dough");
+    private static final ResourceLocation DOUGH = new ResourceLocation("farmersdelight:wheat_dough");
     private PizzaWorldJeiRecipes() {}
 
     public static List<PizzaWorldJeiRecipe> createExamples() {

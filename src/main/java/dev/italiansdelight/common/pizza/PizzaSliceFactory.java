@@ -36,8 +36,9 @@ public final class PizzaSliceFactory {
     /** Reconstitute the exact edible item from a moved/placed slice. */
     public static ItemStack create(PizzaSliceData slice) {
         ItemStack stack = new ItemStack(ModItems.PIZZA_SLICE);
-        ModDataComponents.set(stack, ModDataComponents.PIZZA_SLICE_CONTENTS, slice);
-        PizzaDisplayNames.nameSliceStack(stack, slice);
+        PizzaSliceData normalized = slice.inventoryForm();
+        ModDataComponents.set(stack, ModDataComponents.PIZZA_SLICE_CONTENTS, normalized);
+        PizzaDisplayNames.nameSliceStack(stack, normalized);
         return stack;
     }
 
@@ -60,8 +61,11 @@ public final class PizzaSliceFactory {
             return false;
         }
 
-        // Forge computes nutrition from NBT on demand, so no derived food tag needs repair.
-        return false;
+        // Compare actual encoded NBT, not PizzaSliceData.equals (which
+        // intentionally ignores the historical quarter and raw source).
+        var before = stack.getTag() == null ? null : stack.getTag().copy();
+        ModDataComponents.set(stack, ModDataComponents.PIZZA_SLICE_CONTENTS, data.inventoryForm());
+        return !java.util.Objects.equals(before, stack.getTag());
     }
 
     public static FoodProperties foodFor(PizzaSliceData slice) {

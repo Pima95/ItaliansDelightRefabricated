@@ -51,7 +51,7 @@ public final class CherryTartBlock extends Block {
 public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 3);
     private static final TagKey<Item> KNIVES =
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:tools/knife"));
+            TagKey.create(Registries.ITEM, new ResourceLocation("c:tools/knife"));
     private static final VoxelShape[][] SHAPES = buildShapes();
 
     public CherryTartBlock(Properties properties) {

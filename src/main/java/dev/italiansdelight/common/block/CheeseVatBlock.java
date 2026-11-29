@@ -84,7 +84,7 @@ public class CheeseVatBlock extends BaseEntityBlock {
     private static final TagKey<Block> TRAY_HEAT_SOURCES =
         TagKey.create(
             Registries.BLOCK,
-            ResourceLocation.fromNamespaceAndPath(
+            new ResourceLocation(
                 "farmersdelight",
                 "tray_heat_sources"
             )

@@ -152,7 +152,7 @@ public final class PizzaCraftingJeiRecipes {
     }
 
     private static Optional<ItemStack> stack(String id) {
-        return BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(id))
+        return BuiltInRegistries.ITEM.getOptional(new ResourceLocation(id))
                 .map(ItemStack::new);
     }
 }

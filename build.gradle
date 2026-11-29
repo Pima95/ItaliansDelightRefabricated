@@ -41,6 +41,7 @@ minecraft {
         gameTestServer {
             workingDirectory project.file('run-forge/gametest')
             property 'forge.enabledGameTestNamespaces', 'italiansdelight'
+            property 'italiansdelight.portSerene', providers.gradleProperty('with_serene_seasons').orElse('false').get()
         }
     }
 }
