@@ -56,6 +56,8 @@ dependencies {
         runtimeOnly fg.deobf("mezz.jei:jei-1.20.1-forge:${project.jei_version}")
     }
     compileOnly fg.deobf("curse.maven:serene-seasons-291874:${project.serene_seasons_file_id}")
+    // Serene Seasons 9.1 requires its Forge 1.20.1 GlitchCore config API.
+    compileOnly fg.deobf("curse.maven:glitchcore-955399:5787839")
     // Optional seasons runtime and other integration profiles must be enabled
     // only after their native Forge dependencies are independently verified.
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'

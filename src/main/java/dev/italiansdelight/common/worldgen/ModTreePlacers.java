@@ -36,30 +36,30 @@ public final class ModTreePlacers {
     public static void onRegister(RegisterEvent event) {
         if (event.getRegistryKey().equals(Registries.TRUNK_PLACER_TYPE)) {
             OLIVE_TRUNK = registerEntry(event, Registries.TRUNK_PLACER_TYPE, ModRegistries.id("olive_trunk_placer"),
-                    new TrunkPlacerType<>(OliveTrunkPlacer.CODEC)
+                    new TrunkPlacerType<>(OliveTrunkPlacer.CODEC.codec())
                 );
             ANCIENT_OLIVE_TRUNK = registerEntry(event, Registries.TRUNK_PLACER_TYPE, ModRegistries.id("ancient_olive_trunk_placer"),
-                    new TrunkPlacerType<>(AncientOliveTrunkPlacer.CODEC)
+                    new TrunkPlacerType<>(AncientOliveTrunkPlacer.CODEC.codec())
                 );
             ALMOND_TRUNK = registerEntry(event, Registries.TRUNK_PLACER_TYPE, ModRegistries.id("almond_trunk_placer"),
-                    new TrunkPlacerType<>(AlmondTrunkPlacer.CODEC)
+                    new TrunkPlacerType<>(AlmondTrunkPlacer.CODEC.codec())
                 );
             FRUIT_CHERRY_TRUNK = registerEntry(event, Registries.TRUNK_PLACER_TYPE, ModRegistries.id("fruit_cherry_trunk_placer"),
-                    new TrunkPlacerType<>(FruitCherryTrunkPlacer.CODEC)
+                    new TrunkPlacerType<>(FruitCherryTrunkPlacer.CODEC.codec())
                 );
         }
         if (event.getRegistryKey().equals(Registries.FOLIAGE_PLACER_TYPE)) {
             OLIVE_FOLIAGE = registerEntry(event, Registries.FOLIAGE_PLACER_TYPE, ModRegistries.id("olive_foliage_placer"),
-                    new FoliagePlacerType<>(OliveFoliagePlacer.CODEC)
+                    new FoliagePlacerType<>(OliveFoliagePlacer.CODEC.codec())
                 );
             ANCIENT_OLIVE_FOLIAGE = registerEntry(event, Registries.FOLIAGE_PLACER_TYPE, ModRegistries.id("ancient_olive_foliage_placer"),
-                    new FoliagePlacerType<>(AncientOliveFoliagePlacer.CODEC)
+                    new FoliagePlacerType<>(AncientOliveFoliagePlacer.CODEC.codec())
                 );
             ALMOND_FOLIAGE = registerEntry(event, Registries.FOLIAGE_PLACER_TYPE, ModRegistries.id("almond_foliage_placer"),
-                    new FoliagePlacerType<>(AlmondFoliagePlacer.CODEC)
+                    new FoliagePlacerType<>(AlmondFoliagePlacer.CODEC.codec())
                 );
             FRUIT_CHERRY_FOLIAGE = registerEntry(event, Registries.FOLIAGE_PLACER_TYPE, ModRegistries.id("fruit_cherry_foliage_placer"),
-                    new FoliagePlacerType<>(FruitCherryFoliagePlacer.CODEC)
+                    new FoliagePlacerType<>(FruitCherryFoliagePlacer.CODEC.codec())
                 );
         }
     }

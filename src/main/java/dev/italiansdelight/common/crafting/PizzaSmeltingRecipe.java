@@ -11,12 +11,11 @@ import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SimpleCookingSerializer;
 
 /** Dynamic cooking result retains the pizza's original composition. */
 public final class PizzaSmeltingRecipe extends AbstractCookingRecipe {
     public static final RecipeSerializer<PizzaSmeltingRecipe> SERIALIZER =
-        new SimpleCookingSerializer<>(PizzaSmeltingRecipe::new, 200);
+        new PizzaCookingSerializer<>(PizzaSmeltingRecipe::new, RecipeSerializer.SMELTING);
 
     public PizzaSmeltingRecipe(ResourceLocation id, String group, CookingBookCategory category,
             Ingredient ingredient, ItemStack result, float experience, int cookingTime) {
