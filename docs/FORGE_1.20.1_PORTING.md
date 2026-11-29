@@ -1,0 +1,35 @@
+# Guida permanente al porting Forge — Minecraft 1.20.1
+
+Avvio 29/11/2026; branch esclusivo forge/mc-1.20.1. Base NeoForge 5bc28b227f21461c892b5d2c8049fa8762a972d3 (CI 46053554351 success); riferimento Fabric dd0d7cef35a6d74a3db9448c07172ea57767f64a. Non confondere i risultati NeoForge con quelli Forge. Stato: conversione iniziale, non compilata, non collaudata, non pubblicabile.
+
+## Regole
+- Non modificare main, NeoForge o altri branch; nessun merge, tag o pubblicazione senza approvazione.
+- Forge nativo; niente Fabric API, Sinytra Connector o runtime NeoForge. Conservare mod ID italiansdelight, package dev.italiansdelight, ID dei contenuti, ricette, quantità, bilanciamento, meccaniche, traduzioni e texture approvate.
+- Escludere solo varianti di contenuti realmente assenti in vanilla 1.20.1, motivandole. Le 13 esclusioni del porting NeoForge (pioppo, quercia pallida, mensole) restano valide. Non eliminare alberi IDR, ricette, integrazioni o test per far passare il compilatore. Verificare anche i riferimenti a blocchi/item introdotti in 1.21 (tuff, copper, crafter, trial chambers ecc.) prima di decidere ulteriori esclusioni.
+- Preservare Apache-2.0, NOTICE, CREDIT, THIRD_PARTY_NOTICES e licenza crate. Attribuzioni legacy ancora da verificare prima della distribuzione.
+- Nessuna garanzia di downgrade mondi 26.x/1.21.1; usare un mondo nuovo. Versione 1.2.0-mc1.20.1-forge provvisoria.
+- Riutilizzare i test NeoForge adattandoli alla piattaforma, mantenendo i criteri di verifica; non segnare test non effettuati.
+
+## Toolchain e dipendenze
+Java 17, Mojang mappings, Forge 47.4.10, FG 6 ([6.0,6.2)), Gradle 8.8. Versioni iniziali da collaudare, non range certificati.
+- Farmer's Delight originale 1.3.4 (CF 8765179): obbligatorio. https://www.curseforge.com/minecraft/mc-mods/farmers-delight/files/8765179 ; upstream https://github.com/vectorwing/FarmersDelight/tree/1.20 .
+- JEI 15.20.0.134 (CF 8419086): API opzionale, runtime opt-in. https://www.curseforge.com/minecraft/mc-mods/jei/files/8419086 .
+- Serene Seasons 9.1.0.2 (CF 6398227): compileOnly; verificare GlitchCore e API prima di attivare runtime. https://www.curseforge.com/minecraft/mc-mods/serene-seasons/files/6398227 .
+- Thirst Was Taken, Thirst Was Taken 2, Tough As Nails, Dehydration: cercare versioni native Forge 1.20.1, testare separatamente dati, API, idratazione, consumo e contenitori. Non importare gli artefatti NeoForge. Create/Create Crafts & Additions: mantenere compatibilità dati e capability; test estesi di automazione dopo approvazione, come deciso per NeoForge.
+- Riferimenti: https://docs.minecraftforge.net/en/1.20.1/ ; https://docs.minecraftforge.net/en/fg-6.x/ .
+
+## Conversione
+1. [x] Branch derivato da CI verde, guida permanente.
+2. [x] Prima configurazione ForgeGradle, Java 17, metadata mods.toml, build/run separati, mixin refmap, dipendenze iniziali e CI.
+3. [ ] Inventario completo Java/risorse e differenze rispetto allo snapshot NeoForge e al riferimento Fabric. Verificare ID e parità.
+4. [ ] Entry point FMLJavaModLoadingContext, registri DeferredRegister/RegisterEvent, Forge bus, client separato. Sostituire ResourceLocation.fromNamespaceAndPath/parse con API 1.20.1, costruttori e firme vanilla; Java 21 -> 17.
+5. [ ] Data Components -> NBT tipizzato: pizza intera/cruda, spicchi, cargo pala, qualità vino; preservare copia, stacking, serializzazione, valori e sincronizzazione. PortNbt/BlockEntity/SavedData -> CompoundTag e firme 1.20.1 senza HolderLookup. Non perdere dati o azzerare qualità.
+6. [ ] Fluidi -> Forge FluidType, FluidStack NBT, IFluidHandler/IFluidHandlerItem, LazyOptional, invalidateCaps, capability ITEM/BE, conservare 250/1000 mB, simulazione ed esecuzione, no duplicazione.
+7. [ ] Ricette -> serializers 1.20.1, Ingredient JSON legacy (item/tag/array), result item/count e NBT solo se previsto, remainder; upstream FD Cooking Pot/Cutting Board; adattare custom ingredient e tool action senza cambiare costi. Loot/advancements/worldgen/tags/biome modifiers e formati legacy. I percorsi plurali sono già rimappati solo in output; gli schemi JSON non sono ancora convertiti. Rivedere integralmente il normalizzatore NeoForge storico prima del runtime.
+8. [ ] Rendering e GUI, colori piante, tint e modelli pizza, barche/cartelli (sostituire enumExtensions con equivalente Forge 1.20.1), particelle, fluidi, networking, mixin target e refmap. API JEI 15, Serene Seasons e mod opzionali.
+9. [ ] Build pulito senza classi Forge/NeoForge miste, controlli metadata/JAR/Java 17/attribuzioni. Nessun test escluso per far passare la build.
+10. [ ] GameTest server, client con/senza JEI, crescita e stagioni, pizze e macchine, formaggi, alberi, viti, peperoncini, fluidi/fermentazione, crafting, salvataggi e multiplayer; mod opzionali separate. CI verde non equivale a verifica gameplay.
+11. [ ] README e changelog definitivi, report release e hash del JAR; approvazione utente prima della pubblicazione.
+
+## Registro
+- 29/11/2026: primo lotto toolchain. Il sorgente Java NeoForge e i test sono conservati intenzionalmente: compileJava può fallire finché la conversione non è completata. Le trasformazioni JSON NeoForge sono archiviate nel commit base e non applicate a Forge; vanno convertite con schemi 1.20.1. Conservate le riparazioni tecniche delle texture in output. Nessuna prova client/server eseguita.

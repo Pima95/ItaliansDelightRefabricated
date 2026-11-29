@@ -1,0 +1,59 @@
+name: Forge 1.20.1 port checks
+on:
+  push:
+    branches: ['forge/mc-1.20.1']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: forge-port-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import json, pathlib, tomllib
+          root = pathlib.Path('src/main/resources')
+          for p in root.rglob('*.json'):
+              json.loads(p.read_text(encoding='utf-8'))
+          m = tomllib.loads((root/'META-INF/mods.toml').read_text())
+          assert m['modLoader'] == 'javafml'
+          assert m['mods'][0]['modId'] == 'italiansdelight'
+          assert {d['modId'] for d in m['dependencies']['italiansdelight'] if d['mandatory']} == {'forge','minecraft','farmersdelight'}
+          assert not (root/'META-INF/neoforge.mods.toml').exists()
+          assert not (root/'fabric.mod.json').exists()
+          print('Remaining NeoForge references in Java (migration diagnostic):')
+          for p in pathlib.Path('src/main/java').rglob('*.java'):
+              if 'net.neoforged.' in p.read_text(encoding='utf-8'):
+                  print(p)
+          PY
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: bash ./gradlew clean build --no-daemon --max-workers=2 --console=plain
+      - name: Check packaged metadata and bytecode
+        run: |
+          python3 - <<'PY'
+          import pathlib, zipfile, tomllib
+          jars = [p for p in pathlib.Path('build/libs').glob('*.jar') if not p.name.endswith('-sources.jar')]
+          assert len(jars) == 1, jars
+          with zipfile.ZipFile(jars[0]) as z:
+              m = tomllib.loads(z.read('META-INF/mods.toml').decode())
+              assert m['mods'][0]['modId'] == 'italiansdelight'
+              assert '${' not in m['mods'][0]['version']
+              assert 'META-INF/neoforge.mods.toml' not in z.namelist()
+              assert 'fabric.mod.json' not in z.namelist()
+              assert int.from_bytes(z.read('dev/italiansdelight/ItaliansDelight.class')[6:8],'big') == 61
+              for a,b in {'LICENSE':'LICENSE_italiansdelight','NOTICE':'META-INF/NOTICE','CREDIT.md':'META-INF/CREDIT.md','THIRD_PARTY_NOTICES.md':'META-INF/THIRD_PARTY_NOTICES.md','docs/FDR_CRATES_LICENSE.md':'META-INF/FDR_CRATES_LICENSE.md'}.items():
+                  assert pathlib.Path(a).read_bytes() == z.read(b), a
+          PY

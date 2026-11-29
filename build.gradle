@@ -1,144 +1,88 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'org.spongepowered.mixin' version '0.7-SNAPSHOT'
 }
 
-// Windows IDEs and antivirus scanners can retain handles in the build
-// directory used by the Fabric branches. Keep NeoForge outputs separate.
-// A custom absolute path can be supplied for a locked/synchronized checkout.
 def portBuildDir = providers.gradleProperty('portBuildDir')
 if (portBuildDir.isPresent()) {
     layout.buildDirectory.set(project.file(portBuildDir.get()))
 } else if (System.getProperty('os.name').toLowerCase(Locale.ROOT).contains('windows')) {
-    layout.buildDirectory.set(layout.projectDirectory.dir('build-neoforge'))
+    layout.buildDirectory.set(layout.projectDirectory.dir('build-forge'))
 }
-
 version = project.mod_version
 group = project.maven_group
 base { archivesName = project.archives_base_name }
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
     withSourcesJar()
 }
 tasks.withType(JavaCompile).configureEach {
-    options.release = 21
     options.encoding = 'UTF-8'
-    // During the port, capture every compiler diagnostic rather than only the first 100.
     options.compilerArgs += ['-Xmaxerrs', '2000']
 }
-
-repositories {
-    maven {
-        name = 'CurseForge'
-        url = 'https://www.cursemaven.com'
-        content { includeGroup 'curse.maven' }
-    }
-    maven {
-        name = 'JEI'
-        url = 'https://maven.blamejared.com'
-        content { includeGroup 'mezz.jei' }
-    }
-    maven {
-        name = 'JEI upstream'
-        url = 'https://dvs1.progwml6.com/files/maven/'
-        content { includeGroup 'mezz.jei' }
-    }
-}
-
-// Mutually exclusive optional thirst integrations for development/CI only.
-def withCreate = providers.gradleProperty('with_create').orElse('false').get().toBoolean()
-def thirstProfile = providers.gradleProperty('portThirst').orElse('none').get()
-if (!(thirstProfile in ['none', 'twt', 'twt2', 'tan'])) {
-    throw new GradleException("Unknown portThirst profile: " + thirstProfile)
-}
-
-neoForge {
-    version = project.neo_version
+minecraft {
+    mappings channel: 'official', version: project.minecraft_version
+    copyIdeResources = true
     runs {
-        client {
-            client()
-            gameDirectory = project.file('run-neoforge/client')
-            if (providers.gradleProperty('portClientSmoke').orElse('false').get().toBoolean()) {
-                systemProperty 'italiansdelight.portClientSmoke', 'true'
-                systemProperty 'italiansdelight.portClientSmokeJei', providers.gradleProperty('with_jei').orElse('false').get()
+        configureEach {
+            workingDirectory project.file("run-forge/${name}")
+            property 'forge.logging.console.level', 'info'
+            arg '-mixin.config=italiansdelight.mixins.json'
+            mods {
+                italiansdelight { source sourceSets.main }
             }
         }
-        server {
-            server()
-            gameDirectory = project.file('run-neoforge/server')
-            programArgument '--nogui'
-        }
-        gameTestServer {
-            type = 'gameTestServer'
-            gameDirectory = project.file('run-neoforge/gametest')
-        }
-        configureEach {
-            systemProperty 'neoforge.enabledGameTestNamespaces', 'italiansdelight'
-            systemProperty 'italiansdelight.portThirst', thirstProfile
-            systemProperty 'italiansdelight.portCreate', withCreate.toString()
-            systemProperty 'italiansdelight.portSerene', providers.gradleProperty('with_serene_seasons').orElse('false').get()
-        }
-    }
-    mods {
-        italiansdelight { sourceSet(sourceSets.main) }
+        client {}
+        server { args '--nogui' }
+        gameTestServer { property 'forge.enabledGameTestNamespaces', 'italiansdelight' }
     }
 }
-
-configurations {
-    runtimeClasspath.extendsFrom localRuntime
+mixin {
+    add sourceSets.main, 'italiansdelight.refmap.json'
+    config 'italiansdelight.mixins.json'
 }
-
+repositories {
+    maven { url = 'https://www.cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+    maven { url = 'https://dvs1.progwml6.com/files/maven/'; content { includeGroup 'mezz.jei' } }
+}
 dependencies {
-    // Native NeoForge Farmer's Delight 1.3.4; required.
-    implementation "curse.maven:farmers-delight-398521:${project.fd_file_id}"
-    // Match the upstream approach: compile against APIs, optional runtime.
-    compileOnly "mezz.jei:jei-1.21.1-common-api:${project.jei_version}"
-    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${project.jei_version}"
+    minecraft "net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}"
+    implementation fg.deobf("curse.maven:farmers-delight-398521:${project.fd_file_id}")
+    compileOnly fg.deobf("mezz.jei:jei-1.20.1-common-api:${project.jei_version}")
+    compileOnly fg.deobf("mezz.jei:jei-1.20.1-forge-api:${project.jei_version}")
     if (providers.gradleProperty('with_jei').orElse('false').get().toBoolean()) {
-        localRuntime "mezz.jei:jei-1.21.1-neoforge:${project.jei_version}"
+        runtimeOnly fg.deobf("mezz.jei:jei-1.20.1-forge:${project.jei_version}")
     }
-    // Optional Serene Seasons and its required API dependency.
-    compileOnly "curse.maven:serene-seasons-291874:${project.serene_seasons_file_id}"
-    compileOnly "curse.maven:glitchcore-955399:${project.glitchcore_file_id}"
-    if (providers.gradleProperty('with_serene_seasons').orElse('false').get().toBoolean()) {
-        localRuntime "curse.maven:serene-seasons-291874:${project.serene_seasons_file_id}"
-        localRuntime "curse.maven:glitchcore-955399:${project.glitchcore_file_id}"
-    }
-    if (thirstProfile == 'twt') {
-        localRuntime "curse.maven:thirst-was-taken-679270:${project.twt_file_id}"
-    } else if (thirstProfile == 'twt2') {
-        localRuntime "curse.maven:thirst-was-taken-2-1700787:${project.twt2_file_id}"
-    } else if (thirstProfile == 'tan') {
-        localRuntime "curse.maven:tough-as-nails-246391:${project.tan_file_id}"
-        if (!providers.gradleProperty('with_serene_seasons').orElse('false').get().toBoolean()) {
-            localRuntime "curse.maven:glitchcore-955399:${project.glitchcore_file_id}"
-        }
-    }
-    // Official Create distribution includes its bundled dependencies. The
-    // profile is runtime-only; no Create classes in production code.
-    if (withCreate) {
-        localRuntime "curse.maven:create-328085:${project.create_file_id}"
-    }
-    // Thirst/automation integrations are data-driven unless the port audit proves otherwise.
-    // Do not install Fabric artifacts or make optional integrations mandatory.
+    compileOnly fg.deobf("curse.maven:serene-seasons-291874:${project.serene_seasons_file_id}")
+    // Optional seasons runtime and other integration profiles must be enabled
+    // only after their native Forge dependencies are independently verified.
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
-
 processResources {
-    def props = [version: project.version, neo_version_range: project.neo_version_range,
-                 minecraft_version_range: project.minecraft_version_range,
-                 loader_version_range: project.loader_version_range]
+    def props = [version: project.version, forge_version_range: project.forge_version_range,
+                 minecraft_version_range: project.minecraft_version_range, loader_version_range: project.loader_version_range]
     inputs.properties props
-    filesMatching('META-INF/neoforge.mods.toml') { expand props }
-
-    // The branch shares the recipe vocabulary of the newer Fabric source.
-    // Normalize only ingredient positions; do not rewrite result stacks,
-    // component data, counts, recipe IDs or recipe-specific numeric values.
-    inputs.property('legacyIngredientSchema', 2)
-    inputs.property('legacyAdvancementSchema', 1)
-    inputs.property('legacyLootSchema', 1)
+    filesMatching('META-INF/mods.toml') { expand props }
+    // Preserve the approved source tree. Only output paths are backported here.
+    // JSON schemas and custom serializers still require a dedicated conversion.
+    inputs.property('forgeResourcePaths', 1)
+    eachFile { details ->
+        def p = details.path
+        p = p.replaceFirst(/^data\/([^\/]+)\/recipe\//, 'data/$1/recipes/')
+             .replaceFirst(/^data\/([^\/]+)\/advancement\//, 'data/$1/advancements/')
+             .replaceFirst(/^data\/([^\/]+)\/loot_table\//, 'data/$1/loot_tables/')
+             .replaceFirst(/^data\/([^\/]+)\/tags\/item\//, 'data/$1/tags/items/')
+             .replaceFirst(/^data\/([^\/]+)\/tags\/block\//, 'data/$1/tags/blocks/')
+             .replaceFirst(/^data\/([^\/]+)\/tags\/entity_type\//, 'data/$1/tags/entity_types/')
+             .replaceFirst(/^data\/([^\/]+)\/tags\/fluid\//, 'data/$1/tags/fluids/')
+             .replaceFirst(/^data\/([^\/]+)\/structure\//, 'data/$1/structures/')
+        details.path = p
+    }
+    duplicatesStrategy = DuplicatesStrategy.FAIL
     inputs.property('legacyClientTextures', 2)
     doLast {
-
         // The legacy static whey PNG cannot be decoded by STB or ImageIO.
         // Recreate only that legacy alias from frame zero of the approved,
         // working animated whey texture. The animated asset stays unchanged.
@@ -172,140 +116,14 @@ processResources {
             if (!javax.imageio.ImageIO.write(img, 'PNG', target)) throw new GradleException('PNG writer unavailable')
         }
 
-        def slurper = new groovy.json.JsonSlurper()
-        def convertIngredient
-        convertIngredient = { value ->
-            if (value instanceof String) {
-                if (value == 'minecraft:iron_chain') value = 'minecraft:chain'
-                if (value.startsWith('#')) return [tag: value.substring(1)]
-                return [item: value]
-            }
-            if (value instanceof List) {
-                def children = value.collect { convertIngredient(it) }
-                if (children.isEmpty()) throw new GradleException('Empty recipe ingredient alternatives')
-                return children.size() == 1 ? children[0] : [type: 'neoforge:compound', children: children]
-            }
-            if (value instanceof Map) {
-                def copy = new LinkedHashMap(value)
-                if (copy['fabric:type'] == 'fabric:any') return convertIngredient(copy.ingredients)
-                if (copy['fabric:type'] == 'fabric:components') {
-                    if (!(copy.base instanceof String) || copy.base.startsWith('#') || !(copy.components instanceof Map))
-                        throw new GradleException("Unsupported component ingredient: " + copy)
-                    return [type: 'neoforge:components', items: copy.base,
-                            components: copy.components, strict: false]
-                }
-                if (copy['fabric:type'] == 'farmersdelight:item_ability') {
-                    copy.type = copy.remove('fabric:type')
-                }
-                if (copy.containsKey('fabric:type')) throw new GradleException("Unported ingredient: " + copy)
-                if (copy.item == 'minecraft:iron_chain') copy.item = 'minecraft:chain'
-                if (copy.children instanceof List) copy.children = copy.children.collect { convertIngredient(it) }
-                return copy
-            }
-            throw new GradleException("Unsupported ingredient: " + value)
-        }
-        def recipes = fileTree(destinationDir) {
-            include 'data/**/recipe/**/*.json'
-        }
-        recipes.each { recipeFile ->
-            def data = slurper.parse(recipeFile)
-            if (data.key instanceof Map) data.key = data.key.collectEntries { k, v -> [(k): convertIngredient(v)] }
-            if (data.containsKey('ingredient')) data.ingredient = convertIngredient(data.ingredient)
-            if (data.ingredients instanceof List) data.ingredients = data.ingredients.collect { convertIngredient(it) }
-            if (data.containsKey('tool')) data.tool = convertIngredient(data.tool)
-            if (data.containsKey('base')) data.base = convertIngredient(data.base)
-            if (data.containsKey('addition')) data.addition = convertIngredient(data.addition)
-            if (data.containsKey('template')) data.template = convertIngredient(data.template)
-            if (data.type == 'farmersdelight:cutting' && data.sound instanceof String)
-                data.sound = [sound_id: data.sound]
-            recipeFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data)) + '\n', 'UTF-8')
-        }
-        logger.lifecycle("Normalized " + recipes.files.size() + " recipe resources for NeoForge 1.21.1")
-
-        // 1.21.1 recipe-unlock criteria use singular "recipe".
-        // Inventory predicates reference the old vanilla chain item ID.
-        def advancements = fileTree(destinationDir) {
-            include 'data/italiansdelight/advancement/**/*.json'
-        }
-        advancements.each { advancementFile ->
-            def data = slurper.parse(advancementFile)
-            data.criteria?.values()?.each { criterion ->
-                if (criterion.trigger == 'minecraft:recipe_unlocked' && criterion.conditions?.recipes instanceof String) {
-                    criterion.conditions.recipe = criterion.conditions.remove('recipes')
-                }
-                if (criterion.trigger == 'minecraft:inventory_changed') {
-                    criterion.conditions?.items?.each { predicate ->
-                        if (predicate.items == 'minecraft:iron_chain') predicate.items = 'minecraft:chain'
-                    }
-                }
-            }
-            advancementFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data)) + '\n', 'UTF-8')
-        }
-        logger.lifecycle("Normalized " + advancements.files.size() + " advancements for NeoForge 1.21.1")
-
-        // 1.21.1 loot pools use conditions[] and functions[].
-        // Convert only loot nodes; never touch number providers, item
-        // predicates, counts or probabilities.
-        def condition
-        def lootFunction
-        def node
-        condition = { value ->
-            if (!(value instanceof Map)) throw new GradleException("Invalid loot condition: " + value)
-            def out = new LinkedHashMap(value)
-            if (out.type instanceof String) {
-                out.condition = out.remove('type')
-            }
-            if (out.condition == 'farmersdelight:can_item_perform_ability')
-                out.condition = 'neoforge:can_item_perform_ability'
-            if (out.condition == 'minecraft:match_block') {
-                if (!(out.blocks instanceof String) || out.blocks.startsWith('#'))
-                    throw new GradleException("Unsupported match_block form: " + out)
-                out.condition = 'minecraft:block_state_property'
-                out.block = out.remove('blocks')
-                out.properties = out.remove('state') ?: [:]
-            }
-            if (out.term instanceof Map) out.term = condition(out.term)
-            if (out.terms instanceof List) out.terms = out.terms.collect { condition(it) }
-            return out
-        }
-        lootFunction = { value ->
-            def out = new LinkedHashMap(value)
-            if (out.type instanceof String) out.function = out.remove('type')
-            return node(out)
-        }
-        node = { value ->
-            def out = new LinkedHashMap(value)
-            def conditions = []
-            if (out.conditions instanceof List) conditions.addAll(out.remove('conditions'))
-            if (out.condition instanceof Map) conditions.add(out.remove('condition'))
-            if (!conditions.isEmpty()) out.conditions = conditions.collect { condition(it) }
-            def functions = []
-            if (out.functions instanceof List) functions.addAll(out.remove('functions'))
-            if (out.modifier instanceof List) functions.addAll(out.remove('modifier'))
-            if (out.modifier instanceof Map) functions.add(out.remove('modifier'))
-            if (!functions.isEmpty()) out.functions = functions.collect { lootFunction(it) }
-            ['pools', 'entries', 'children'].each { key ->
-                if (out[key] instanceof List) out[key] = out[key].collect { node(it) }
-            }
-            return out
-        }
-        def lootTables = fileTree(destinationDir) {
-            include 'data/**/loot_table/**/*.json'
-        }
-        lootTables.each { lootFile ->
-            def data = node(slurper.parse(lootFile))
-            lootFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data)) + '\n', 'UTF-8')
-        }
-        logger.lifecycle("Normalized " + lootTables.files.size() + " loot table resources for NeoForge 1.21.1")
-
     }
-
 }
-
 jar {
+    manifest { attributes('MixinConfigs': 'italiansdelight.mixins.json') }
     from('LICENSE') { rename { "${it}_${project.archives_base_name}" } }
     from('NOTICE') { into('META-INF') }
     from('THIRD_PARTY_NOTICES.md') { into('META-INF') }
     from('CREDIT.md') { into('META-INF') }
     from('docs/FDR_CRATES_LICENSE.md') { into('META-INF') }
+    finalizedBy 'reobfJar'
 }
