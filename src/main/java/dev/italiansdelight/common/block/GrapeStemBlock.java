@@ -42,7 +42,7 @@ public final class GrapeStemBlock extends CropBlock {
     // Ages 0-5 are soft seedlings and must still break instantly like wheat.
     // Ages 6-7 use grape_stem_3 (the wooden trunk), which breaks like leaves
     // thanks to the registered 0.2F hardness. Shared by both grape cultivars.
-    @Override protected float getDestroyProgress(BlockState state, Player player,
+    @Override public float getDestroyProgress(BlockState state, Player player,
             BlockGetter level, BlockPos pos) {
         return state.getValue(AGE) < 6 ? 1.0F
             : super.getDestroyProgress(state, player, level, pos);
@@ -76,7 +76,7 @@ public final class GrapeStemBlock extends CropBlock {
 
     // A ripe grapevine must react when a player adds the dedicated horizontal
     // rope afterwards, not only when the random-tick scheduler selects it.
-    @Override protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    @Override public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (direction == Direction.UP && state.getValue(AGE) == MAX_AGE
                 && ropeAxis(neighbor) != null) {
             level.scheduleTick(pos, this, 1);
@@ -99,7 +99,7 @@ public final class GrapeStemBlock extends CropBlock {
     }
 
     @Override public boolean isValidBonemealTarget(LevelReader level, BlockPos pos,
-            BlockState state) {
+            BlockState state, boolean isClient) {
         if (!isMaxAge(state)) return true;
         return ropeAxis(level.getBlockState(pos.above())) != null;
     }

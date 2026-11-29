@@ -82,7 +82,7 @@ public final class AlmondLeavesBlock extends LeavesBlock implements Bonemealable
     }
 
     @Override
-    protected boolean isRandomlyTicking(BlockState state) {
+    public boolean isRandomlyTicking(BlockState state) {
         // Vanilla decay remains active. Mature exposed foliage also ticks to
         // correct stale fruit if a neighboring block changes while unloaded.
         // Season changes must reach EVERY leaf, even enclosed/placed leaves.
@@ -91,7 +91,7 @@ public final class AlmondLeavesBlock extends LeavesBlock implements Bonemealable
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos,
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos,
                               RandomSource random) {
         super.randomTick(state, level, pos, random);
         BlockState current = level.getBlockState(pos);
@@ -132,7 +132,7 @@ public final class AlmondLeavesBlock extends LeavesBlock implements Bonemealable
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         BlockState updated = super.updateShape(state, direction, neighborState, level, pos, neighborPos);
         // A canopy face becoming enclosed immediately hides its flowers/fruit.
         if (updated.is(this) && updated.getValue(STAGE) != 0
@@ -150,7 +150,7 @@ public final class AlmondLeavesBlock extends LeavesBlock implements Bonemealable
      * the same existing Serene Seasons bridge as random-tick growth.
      */
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, boolean isClient) {
         if (!state.is(this)
                 || !canDevelop(state)
                 || !hasAirFace(level, pos)
@@ -176,15 +176,16 @@ public final class AlmondLeavesBlock extends LeavesBlock implements Bonemealable
         // Re-read everything on the server to prevent stale client target
         // or an out-of-season interaction from bypassing growth restrictions.
         BlockState current = level.getBlockState(pos);
-        if (!isValidBonemealTarget(level, pos, current)) {
+        if (!isValidBonemealTarget(level, pos, current, false)) {
             return;
         }
         level.setBlock(pos, current.setValue(STAGE, current.getValue(STAGE) + 1), 2);
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
-                                                Player player, BlockHitResult hit) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos,
+                                                Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        if (hand != net.minecraft.world.InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (state.getValue(STAGE) != RIPE_STAGE
                 || !canDevelop(state)
                 || !hasAirFace(level, pos)) {

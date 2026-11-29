@@ -33,7 +33,7 @@ public final class WildGrapeBlock extends DoublePlantBlock implements Bonemealab
     }
 
     @Override public boolean isValidBonemealTarget(LevelReader level, BlockPos pos,
-            BlockState state) {
+            BlockState state, boolean isClient) {
         return true;
     }
 

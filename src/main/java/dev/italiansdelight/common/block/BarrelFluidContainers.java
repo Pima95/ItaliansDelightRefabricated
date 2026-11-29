@@ -105,7 +105,7 @@ public final class BarrelFluidContainers {
                 return new ItemStack(ModItems.GOLDEN_APPLE_JUICE_BOTTLE);
             if ("italiansdelight:olive_oil".equals(id)) return new ItemStack(ModItems.OLIVE_OIL_BOTTLE);
             if ("italiansdelight:whey".equals(id)) return new ItemStack(ModItems.WHEY_BOTTLE);
-            if ("minecraft:water".equals(id)) return PotionContents.createItemStack(Items.POTION, Potions.WATER);
+            if ("minecraft:water".equals(id)) return PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.WATER);
             return ItemStack.EMPTY;
         }
         if (size != 1000) return ItemStack.EMPTY;

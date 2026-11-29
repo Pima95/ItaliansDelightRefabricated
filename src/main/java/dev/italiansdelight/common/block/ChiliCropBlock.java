@@ -83,7 +83,6 @@ public class ChiliCropBlock extends TomatoBlock {
         return super.canSurvive(state, level, pos);
     }
 
-    @Override
     public BlockState getClimbingState(BlockState above) {
         // FDR's canClimbBlock respects its configured rope tag. Keep the
         // original rope object and replace only the climbing CROP.
@@ -114,8 +113,7 @@ public class ChiliCropBlock extends TomatoBlock {
     /** Let bone meal travel into chili rope segments as it does for tomatoes. */
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos,
-            BlockState state) {
-        if (super.isValidBonemealTarget(level, pos, state)) return true;
+            BlockState state, boolean isClient) {
         if (!isMaxAge(state)) return true;
         for (int height = 1; height < 3; height++) {
             BlockState above = level.getBlockState(pos.above(height));
@@ -144,10 +142,11 @@ public class ChiliCropBlock extends TomatoBlock {
     }
 
     @Override
-    public InteractionResult useWithoutItem(BlockState state, Level level,
-            BlockPos pos, Player player, BlockHitResult hit) {
+    public InteractionResult use(BlockState state, Level level,
+            BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        if (hand != net.minecraft.world.InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (!isMaxAge(state) || player.isSpectator())
-            return super.useWithoutItem(state, level, pos, player, hit);
+            return InteractionResult.PASS;
         if (level instanceof ServerLevel server) {
             BlockState current = server.getBlockState(pos);
             if (!current.is(this) || !isMaxAge(current)) return InteractionResult.PASS;
