@@ -474,11 +474,11 @@ public final class ModItemGroups {
                 output.accept(ModItems.MERLUZZO_GRATINATO);
                 output.accept(ModItems.SCAMORZA_ALLA_PIZZAIOLA);
                 output.accept(ModItems.POLPETTE_AL_SUGO);
-                output.accept(ModItems.INVOLTINI_DI_CARNE);
                 output.accept(ModItems.POLPETTE_DI_RICOTTA);
+                output.accept(ModItems.POLPETTE_FRITTE);
+                output.accept(ModItems.INVOLTINI_DI_CARNE);
                 output.accept(ModItems.COTOLETTA_ALLA_MILANESE);
                 output.accept(ModItems.COTOLETTA_DI_POLLO);
-                output.accept(ModItems.POLPETTE_FRITTE);
                 output.accept(ModItems.MOZZARELLA_IN_CARROZZA);
 
                 // ANTIPASTI — all bruschette and shared boards together.
