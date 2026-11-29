@@ -2,7 +2,7 @@ package dev.italiansdelight.common.registry;
 
 import net.minecraft.world.level.block.ComposterBlock;
 
-/** Minecraft 1.21.1 composting registry. Invoke during enqueued common setup,
+/** Minecraft composting registry. Invoke during enqueued common setup,
  * after all blocks and items have been registered.
  */
 public final class ModCompostables {

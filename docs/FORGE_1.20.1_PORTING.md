@@ -33,3 +33,6 @@ Java 17, Mojang mappings, Forge 47.4.10, FG 6 ([6.0,6.2)), Gradle 8.8. Versioni 
 
 ## Registro
 - 29/11/2026: primo lotto toolchain. Il sorgente Java NeoForge e i test sono conservati intenzionalmente: compileJava può fallire finché la conversione non è completata. Le trasformazioni JSON NeoForge sono archiviate nel commit base e non applicate a Forge; vanno convertite con schemi 1.20.1. Conservate le riparazioni tecniche delle texture in output. Nessuna prova client/server eseguita.
+
+- Primo commit toolchain: 1a957514242f1fdae7bfd01759ae9f77f91f7e9f; inventario strutturale ricorsivo (non troncato): 2799 file, 196 Java, 1914 JSON, 270 recipe JSON nel sorgente, 633 file texture. Questo non è ancora un audit semantico.
+- Secondo lotto: convertiti 8 file Java (helper ResourceLocation, controllo ModList, bus e reload listener delle equivalenze pizza, import RegisterEvent per menu/particelle/ricette, commenti compatibilità). Le registrazioni e i serializer richiedono ancora verifica sul classpath Forge. Non è stato alterato alcun ID, algoritmo, valore, contenuto o texture. Entry point, NBT e registrazioni restanti da convertire; CI non ancora verificata.

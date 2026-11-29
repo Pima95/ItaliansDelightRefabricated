@@ -6,7 +6,7 @@ import dev.italiansdelight.common.block.entity.container.PizzaOvenMenu;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import net.minecraftforge.registries.RegisterEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;

@@ -1,6 +1,6 @@
 package dev.italiansdelight.common.orchard;
 
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 

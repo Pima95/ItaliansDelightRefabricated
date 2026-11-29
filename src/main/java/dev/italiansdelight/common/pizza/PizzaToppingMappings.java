@@ -15,8 +15,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
@@ -47,7 +47,7 @@ public final class PizzaToppingMappings {
     }
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(PizzaToppingMappings::addReloadListener);
+        MinecraftForge.EVENT_BUS.addListener(PizzaToppingMappings::addReloadListener);
     }
 
     private static void addReloadListener(AddReloadListenerEvent event) {
