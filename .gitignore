@@ -2,6 +2,7 @@
 .gradle/
 build/
 build-neoforge/
+build-forge/
 out/
 bin/
 classes/
@@ -14,6 +15,7 @@ __pycache__/
 # Fabric development environment
 run/
 run-neoforge/
+run-forge/
 
 # Eclipse
 .classpath
