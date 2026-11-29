@@ -200,13 +200,13 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
     }
 
     @Override
-    protected NonNullList<ItemStack> getItems() {
-        return items;
+    public boolean isEmpty() {
+        return items.stream().allMatch(ItemStack::isEmpty);
     }
 
     @Override
-    protected void setItems(NonNullList<ItemStack> value) {
-        items = value;
+    public ItemStack getItem(int slot) {
+        return items.get(slot);
     }
 
     @Override
@@ -274,14 +274,16 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
             // cycle. Source ItemStack never retains the previous progress.
             cookingProgress = 0;
         }
-        super.setItem(slot, stack);
+        items.set(slot, stack);
+        if (stack.getCount() > getMaxStackSize()) stack.setCount(getMaxStackSize());
+        setChanged();
     }
 
     @Override
     public ItemStack removeItem(int slot, int amount) {
-        ItemStack taken = super.removeItem(slot, amount);
-        if (slot == INPUT && !taken.isEmpty()) {
-            cookingProgress = 0;
+        ItemStack taken = ContainerHelper.removeItem(items, slot, amount);
+        if (!taken.isEmpty()) {
+            if (slot == INPUT) cookingProgress = 0;
             setChanged();
         }
         return taken;
@@ -289,9 +291,9 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
 
     @Override
     public ItemStack removeItemNoUpdate(int slot) {
-        ItemStack taken = super.removeItemNoUpdate(slot);
-        if (slot == INPUT && !taken.isEmpty()) {
-            cookingProgress = 0;
+        ItemStack taken = ContainerHelper.takeItem(items, slot);
+        if (!taken.isEmpty()) {
+            if (slot == INPUT) cookingProgress = 0;
             setChanged();
         }
         return taken;
@@ -299,7 +301,7 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
 
     @Override
     public void clearContent() {
-        super.clearContent();
+        items.clear();
         cookingProgress = 0;
         setChanged();
     }

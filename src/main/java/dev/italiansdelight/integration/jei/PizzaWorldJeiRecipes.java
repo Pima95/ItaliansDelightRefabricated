@@ -29,7 +29,7 @@ public final class PizzaWorldJeiRecipes {
         for (Map.Entry<java.util.Set<ResourceLocation>, String> preset
                 : PizzaDisplayNames.allPresets().entrySet()) {
             ItemStack raw = PizzaCreativeSamples.create(preset.getKey(), false);
-            PizzaItemData data = raw.get(ModDataComponents.PIZZA_CONTENTS);
+            PizzaItemData data = ModDataComponents.get(raw, ModDataComponents.PIZZA_CONTENTS);
             if (data == null) {
                 throw new IllegalStateException("No data for in-world pizza guide " + preset.getValue());
             }

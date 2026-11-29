@@ -59,7 +59,7 @@ public final class PizzaCraftingJeiRecipes {
         // JEI shows Bianca via baking and the Cutting Board instead.
         Set<String> shown = new HashSet<>();
         for (PizzaCraftingJeiRecipe example : examples) {
-            PizzaItemData pizza = example.result().get(ModDataComponents.PIZZA_CONTENTS);
+            PizzaItemData pizza = ModDataComponents.get(example.result(), ModDataComponents.PIZZA_CONTENTS);
             if (pizza != null) {
                 shown.add(PizzaDisplayNames.wholePresetId(pizza));
             }
@@ -71,7 +71,7 @@ public final class PizzaCraftingJeiRecipes {
             // Native original source items and genuine full data, exactly as
             // in the already approved Creative sample catalogue.
             ItemStack raw = PizzaCreativeSamples.create(preset.getKey(), false);
-            PizzaItemData data = raw.get(ModDataComponents.PIZZA_CONTENTS);
+            PizzaItemData data = ModDataComponents.get(raw, ModDataComponents.PIZZA_CONTENTS);
             var marked = data.composition().applications().stream()
                     .map(a -> PizzaBaking.isBowlBearing(a.canonicalId())
                             ? a.withCraftingBowlReturned() : a)
@@ -79,7 +79,7 @@ public final class PizzaCraftingJeiRecipes {
             PizzaItemData crafted = new PizzaItemData(
                     data.composition().withApplications(marked, data.composition().nextApplicationId()),
                     data.legacyMozzarella());
-            raw.set(ModDataComponents.PIZZA_CONTENTS, crafted);
+            ModDataComponents.set(raw, ModDataComponents.PIZZA_CONTENTS, crafted);
             PizzaDisplayNames.nameWholeStack(raw, crafted);
             List<ItemStack> inputs = new ArrayList<>();
             inputs.add(stack(DOUGH).orElseThrow());
@@ -146,7 +146,7 @@ public final class PizzaCraftingJeiRecipes {
                 .withApplications(applications, sequence);
         PizzaItemData data = new PizzaItemData(composition, false);
         ItemStack output = new ItemStack(ModItems.RAW_PIZZA);
-        output.set(ModDataComponents.PIZZA_CONTENTS, data);
+        ModDataComponents.set(output, ModDataComponents.PIZZA_CONTENTS, data);
         PizzaDisplayNames.nameWholeStack(output, data);
         examples.add(new PizzaCraftingJeiRecipe(ingredients, output));
     }

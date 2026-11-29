@@ -47,7 +47,7 @@ public final class PizzaBakingRecipeCategory
      */
     @Override
     public ResourceLocation getRegistryName(PizzaBakingJeiRecipe recipe) {
-        PizzaItemData data = recipe.rawPizza().get(ModDataComponents.PIZZA_CONTENTS);
+        PizzaItemData data = ModDataComponents.get(recipe.rawPizza(), ModDataComponents.PIZZA_CONTENTS);
         String flavor = data == null ? null : PizzaDisplayNames.wholePresetId(data);
         if (flavor == null) {
             throw new IllegalStateException("Expected a recognized pizza flavor in JEI oven");

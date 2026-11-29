@@ -59,7 +59,7 @@ public final class PizzaCuttingRecipeCategory implements IRecipeCategory<PizzaCu
 
     @Override
     public ResourceLocation getRegistryName(PizzaCuttingJeiRecipe recipe) {
-        PizzaItemData pizza = recipe.whole().get(ModDataComponents.PIZZA_CONTENTS);
+        PizzaItemData pizza = ModDataComponents.get(recipe.whole(), ModDataComponents.PIZZA_CONTENTS);
         String flavor = pizza == null ? null : PizzaDisplayNames.wholePresetId(pizza);
         return ResourceLocation.fromNamespaceAndPath("italiansdelight",
                 "/pizza_cutting/" + (flavor == null ? "mixed" : flavor));

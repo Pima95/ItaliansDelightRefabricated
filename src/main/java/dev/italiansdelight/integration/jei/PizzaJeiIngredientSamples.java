@@ -51,7 +51,7 @@ public final class PizzaJeiIngredientSamples {
 
     /** Stable JEI subtype ID: one flavor per sidebar entry, not per saved placement. */
     public static String wholeSubtype(ItemStack stack) {
-        PizzaItemData data = stack.get(ModDataComponents.PIZZA_CONTENTS);
+        PizzaItemData data = ModDataComponents.get(stack, ModDataComponents.PIZZA_CONTENTS);
         if (data == null) {
             return "unconfigured";
         }
@@ -73,7 +73,7 @@ public final class PizzaJeiIngredientSamples {
 
     /** Same subtype for a recognized slice from a mixed or uniform pizza. */
     public static String sliceSubtype(ItemStack stack) {
-        PizzaSliceData data = stack.get(ModDataComponents.PIZZA_SLICE_CONTENTS);
+        PizzaSliceData data = ModDataComponents.get(stack, ModDataComponents.PIZZA_SLICE_CONTENTS);
         if (data == null) {
             return "unconfigured";
         }

@@ -36,7 +36,7 @@ public final class PizzaWorldRecipeCategory
     public void setRecipe(IRecipeLayoutBuilder builder,
                           PizzaWorldJeiRecipe recipe, IFocusGroup focuses) {
         List<ItemStack> ingredients = recipe.exampleIngredients();
-        ItemStack dough = ingredients.getFirst();
+        ItemStack dough = ingredients.get(0);
         List<ItemStack> toppings = ingredients.subList(1, ingredients.size());
 
         // Index ALL seven stages by the exact data-bearing named pizza.
@@ -78,7 +78,7 @@ public final class PizzaWorldRecipeCategory
             case REMOVE -> {
                 if (!toppings.isEmpty()) {
                     builder.addOutputSlot(76, 7)
-                            .setOutputSlotBackground().addItemStack(toppings.getLast());
+                            .setOutputSlotBackground().addItemStack(toppings.get(toppings.size() - 1));
                 } else {
                     builder.addOutputSlot(76, 7)
                             .setOutputSlotBackground().addItemStack(recipe.examplePizza());
