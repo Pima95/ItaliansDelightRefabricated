@@ -14,7 +14,6 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 
 /**
  * Collects aging and drying recipes for JEI and assigns them to the station
@@ -45,13 +44,13 @@ public final class CheeseAgingJeiRecipes {
             new ArrayList<>();
 
         for (
-            RecipeHolder<CheeseAgingRecipe> holder :
+            CheeseAgingRecipe holder :
             synchronizedRecipes.getAllRecipesFor(
                 ModRecipes.CHEESE_AGING_TYPE
             )
         ) {
             CheeseAgingRecipe recipe =
-                holder.value();
+                holder;
 
             // Provolone is the aging recipe that processes on the Hanging Hook.
             // Other current cheese-aging recipes use a rack or a flat surface.
@@ -85,13 +84,13 @@ public final class CheeseAgingJeiRecipes {
             new ArrayList<>();
 
         for (
-            RecipeHolder<CheeseAgingRecipe> holder :
+            CheeseAgingRecipe holder :
             synchronizedRecipes.getAllRecipesFor(
                 ModRecipes.CHEESE_AGING_TYPE
             )
         ) {
             CheeseAgingRecipe recipe =
-                holder.value();
+                holder;
 
             if (
                 recipe.getIngredient().test(
@@ -109,14 +108,14 @@ public final class CheeseAgingJeiRecipes {
         }
 
         for (
-            RecipeHolder<CheeseDryingRecipe> holder :
+            CheeseDryingRecipe holder :
             synchronizedRecipes.getAllRecipesFor(
                 ModRecipes.CHEESE_DRYING_TYPE
             )
         ) {
             recipes.add(
                 CheeseAgingJeiRecipe.fromDrying(
-                    holder.value()
+                    holder
                 )
             );
         }

@@ -17,9 +17,9 @@ import dev.italiansdelight.common.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -48,7 +48,7 @@ public final class CheeseAgingRackBlockEntity extends BlockEntity {
     private boolean needsVisualSync = true;
 
     private final RecipeManager.CachedCheck<
-        SingleRecipeInput,
+        Container,
         CheeseAgingRecipe
     > quickCheck;
 
@@ -175,7 +175,7 @@ public final class CheeseAgingRackBlockEntity extends BlockEntity {
                 continue;
             }
 
-            Optional<RecipeHolder<CheeseAgingRecipe>>
+            Optional<CheeseAgingRecipe>
                 recipeHolder =
                     rack.findRecipe(
                         level,
@@ -188,7 +188,7 @@ public final class CheeseAgingRackBlockEntity extends BlockEntity {
 
             CheeseAgingRecipe recipe =
                 recipeHolder.get()
-                    .value();
+                    ;
 
             rack.elapsedTicks[slot]++;
 
@@ -217,13 +217,13 @@ public final class CheeseAgingRackBlockEntity extends BlockEntity {
         }
     }
 
-    private Optional<RecipeHolder<CheeseAgingRecipe>>
+    private Optional<CheeseAgingRecipe>
     findRecipe(
         ServerLevel level,
         AgingCheeseType cheeseType
     ) {
         return quickCheck.getRecipeFor(
-            new SingleRecipeInput(
+            new SimpleContainer(
                 cheeseType.freshStack()
             ),
             level
@@ -254,7 +254,7 @@ public final class CheeseAgingRackBlockEntity extends BlockEntity {
             level,
             cheeseType
         ).map(holder ->
-            holder.value()
+            holder
                 .getResultTemplate()
                 .copy()
         ).orElseGet(

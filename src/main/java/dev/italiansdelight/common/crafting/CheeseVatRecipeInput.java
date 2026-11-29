@@ -1,30 +1,16 @@
 package dev.italiansdelight.common.crafting;
 
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeInput;
 
-/**
- * Represents the immutable input passed to the Cheese Vat recipe system.
- */
-
-public record CheeseVatRecipeInput(
-    ItemStack first,
-    ItemStack second,
-    ItemStack third
-) implements RecipeInput {
-
-    @Override
-    public ItemStack getItem(int index) {
-        return switch (index) {
-            case 0 -> this.first;
-            case 1 -> this.second;
-            case 2 -> this.third;
-            default -> ItemStack.EMPTY;
-        };
+/** Three-slot recipe snapshot for the legacy Container recipe contract. */
+public final class CheeseVatRecipeInput extends SimpleContainer {
+    public CheeseVatRecipeInput(ItemStack first, ItemStack second, ItemStack third) {
+        super(first.copy(), second.copy(), third.copy());
     }
 
-    @Override
-    public int size() {
-        return 3;
-    }
+    public ItemStack first() { return getItem(0); }
+    public ItemStack second() { return getItem(1); }
+    public ItemStack third() { return getItem(2); }
+    public int size() { return getContainerSize(); }
 }

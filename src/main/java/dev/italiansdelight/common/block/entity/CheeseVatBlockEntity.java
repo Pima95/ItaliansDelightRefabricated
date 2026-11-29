@@ -37,7 +37,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -170,7 +170,7 @@ public class CheeseVatBlockEntity
         CheeseVatRecipeInput input =
             cheeseVat.createRecipeInput();
 
-        Optional<RecipeHolder<CheeseVatRecipe>> recipe =
+        Optional<CheeseVatRecipe> recipe =
             cheeseVat.findRecipe(
                 input,
                 level
@@ -183,14 +183,14 @@ public class CheeseVatBlockEntity
 
         // Progress belongs to a recipe, including across a world restart.
         // Changing recipes must not reuse time spent on the previous product.
-        if (!recipe.get().id().equals(cheeseVat.cookingRecipe)) {
-            cheeseVat.cookingRecipe = recipe.get().id();
+        if (!recipe.get().getId().equals(cheeseVat.cookingRecipe)) {
+            cheeseVat.cookingRecipe = recipe.get().getId();
             cheeseVat.cookTime = 0;
             cheeseVat.setChanged();
         }
 
         CheeseVatRecipe cheeseVatRecipe =
-            recipe.get().value();
+            recipe.get();
 
         if (!heated || !cheeseVat.canCook(cheeseVatRecipe, input)) {
             cheeseVat.decreaseCookingProgress();
@@ -250,7 +250,7 @@ public class CheeseVatBlockEntity
      * Milk + Bowl select Ricotta while whey is available and fall back to
      * Cream when tank flow is disabled or the resource is unavailable.
      */
-    private Optional<RecipeHolder<CheeseVatRecipe>> findRecipe(
+    private Optional<CheeseVatRecipe> findRecipe(
         CheeseVatRecipeInput input,
         ServerLevel level
     ) {
@@ -268,7 +268,7 @@ public class CheeseVatBlockEntity
             level.getServer()
                 .getRecipeManager();
 
-        Optional<RecipeHolder<CheeseVatRecipe>> wheyRecipe =
+        Optional<CheeseVatRecipe> wheyRecipe =
             findWheyRecipe(
                 input,
                 recipeManager
@@ -294,7 +294,7 @@ public class CheeseVatBlockEntity
      * it and keep its finished serving pending, preserving the existing vat
      * behavior for bowls and bottles.
      */
-    private Optional<RecipeHolder<CheeseVatRecipe>>
+    private Optional<CheeseVatRecipe>
     findNormalRecipe(
         CheeseVatRecipeInput input,
         RecipeManager recipeManager
@@ -302,7 +302,7 @@ public class CheeseVatBlockEntity
         ItemStack provided =
             items.get(CONTAINER_SLOT);
 
-        Optional<RecipeHolder<CheeseVatRecipe>>
+        Optional<CheeseVatRecipe>
             currentRecipe =
                 findCurrentNormalRecipe(
                     input,
@@ -314,19 +314,19 @@ public class CheeseVatBlockEntity
             return currentRecipe;
         }
 
-        Optional<RecipeHolder<CheeseVatRecipe>>
+        Optional<CheeseVatRecipe>
             withoutContainer =
                 Optional.empty();
 
-        Optional<RecipeHolder<CheeseVatRecipe>>
+        Optional<CheeseVatRecipe>
             withContainer =
                 Optional.empty();
 
         // RecipeManager maintains a typed view that is rebuilt automatically
         // on datapack reload. Avoid scanning every vanilla/mod recipe per tick.
-        for (RecipeHolder<CheeseVatRecipe> holder :
+        for (CheeseVatRecipe holder :
                 recipeManager.getAllRecipesFor(ModRecipes.CHEESE_VAT_TYPE)) {
-            CheeseVatRecipe recipe = holder.value();
+            CheeseVatRecipe recipe = holder;
             if (
                 recipe.getWheyAmount() > 0
                 || recipe.findMatchingIngredientSlots(input) == null
@@ -389,7 +389,7 @@ public class CheeseVatBlockEntity
      * is no reason to scan every loaded recipe on every server tick. We only
      * reuse the hint when doing so cannot bypass container-selection priority.
      */
-    private Optional<RecipeHolder<CheeseVatRecipe>>
+    private Optional<CheeseVatRecipe>
     findCurrentNormalRecipe(
         CheeseVatRecipeInput input,
         RecipeManager recipeManager,
@@ -399,14 +399,14 @@ public class CheeseVatBlockEntity
             return Optional.empty();
         }
 
-        Optional<RecipeHolder<?>> hinted =
+        Optional<Recipe<?>> hinted =
             recipeManager.byKey(
                 cookingRecipe
             );
 
         if (
             hinted.isEmpty()
-            || !(hinted.get().value()
+            || !(hinted.get()
                 instanceof CheeseVatRecipe recipe)
             || recipe.getType()
                 != ModRecipes.CHEESE_VAT_TYPE
@@ -462,7 +462,7 @@ public class CheeseVatBlockEntity
         return Optional.empty();
     }
 
-    private Optional<RecipeHolder<CheeseVatRecipe>> findWheyRecipe(
+    private Optional<CheeseVatRecipe> findWheyRecipe(
         CheeseVatRecipeInput input,
         RecipeManager recipeManager
     ) {
@@ -489,14 +489,14 @@ public class CheeseVatBlockEntity
 
         // Preserve the recipe already in progress when it is still valid.
         if (cookingRecipe != null) {
-            Optional<RecipeHolder<?>> hinted =
+            Optional<Recipe<?>> hinted =
                 recipeManager.byKey(
                     cookingRecipe
                 );
 
             if (
                 hinted.isPresent()
-                && hinted.get().value() instanceof CheeseVatRecipe recipe
+                && hinted.get() instanceof CheeseVatRecipe recipe
                 && recipe.getType() == ModRecipes.CHEESE_VAT_TYPE
                 && recipe.getWheyAmount() > 0
                 && canSupplyWhey(
@@ -513,9 +513,9 @@ public class CheeseVatBlockEntity
             }
         }
 
-        for (RecipeHolder<CheeseVatRecipe> holder :
+        for (CheeseVatRecipe holder :
                 recipeManager.getAllRecipesFor(ModRecipes.CHEESE_VAT_TYPE)) {
-            CheeseVatRecipe recipe = holder.value();
+            CheeseVatRecipe recipe = holder;
             if (recipe.getWheyAmount() > 0
                     && canSupplyWhey(recipe, input, wheyItemSlot)) {
                 return Optional.of(holder);
@@ -526,12 +526,11 @@ public class CheeseVatBlockEntity
     }
 
     @SuppressWarnings("unchecked")
-    private static RecipeHolder<CheeseVatRecipe>
+    private static CheeseVatRecipe
     castCheeseVatRecipeHolder(
-        RecipeHolder<?> holder
+        Recipe<?> holder
     ) {
-        return (RecipeHolder<CheeseVatRecipe>)
-            (RecipeHolder<?>) holder;
+        return (CheeseVatRecipe) holder;
     }
 
     /**

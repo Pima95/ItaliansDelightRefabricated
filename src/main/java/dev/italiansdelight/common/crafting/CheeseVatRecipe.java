@@ -3,16 +3,16 @@ package dev.italiansdelight.common.crafting;
 import java.util.List;
 import java.util.Optional;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import dev.italiansdelight.common.registry.ModRecipes;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonSyntaxException;
+import net.minecraft.util.GsonHelper;
+import net.minecraftforge.common.crafting.CraftingHelper;
+import java.util.ArrayList;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -26,56 +26,47 @@ import net.minecraft.world.level.Level;
 
 public class CheeseVatRecipe implements Recipe<CheeseVatRecipeInput> {
 
-    // -------------------- Datapack serialization --------------------
-    public static final MapCodec<CheeseVatRecipe> CODEC =
-        RecordCodecBuilder.mapCodec(instance ->
-            instance.group(
-                Ingredient.CODEC
-                    .listOf(1, 3)
-                    .fieldOf("ingredients")
-                    .forGetter(recipe -> recipe.ingredients),
+    public static final RecipeSerializer<CheeseVatRecipe> SERIALIZER = new RecipeSerializer<>() {
+        @Override public CheeseVatRecipe fromJson(ResourceLocation id, JsonObject json) {
+            List<Ingredient> ingredients = new ArrayList<>();
+            for (var value : GsonHelper.getAsJsonArray(json, "ingredients")) ingredients.add(Ingredient.fromJson(value));
+            if (ingredients.isEmpty() || ingredients.size() > 3) throw new JsonSyntaxException("Cheese vat requires 1..3 ingredients");
+            ItemStack result = CraftingHelper.getItemStack(GsonHelper.getAsJsonObject(json, "result"), true);
+            Optional<ItemStack> container = json.has("container")
+                    ? Optional.of(CraftingHelper.getItemStack(GsonHelper.getAsJsonObject(json, "container"), true))
+                    : Optional.empty();
+            float experience = GsonHelper.getAsFloat(json, "experience", 1.0F);
+            if (!Float.isFinite(experience) || experience < 0) throw new JsonSyntaxException("Invalid vat experience");
+            return new CheeseVatRecipe(id, ingredients, result, container, GsonHelper.getAsInt(json, "cookingtime", 200),
+                    experience, GsonHelper.getAsInt(json, "whey", 0), GsonHelper.getAsInt(json, "whey_output", 0));
+        }
 
-                ItemStack.STRICT_CODEC
-                    .fieldOf("result")
-                    .forGetter(recipe -> recipe.result),
+        @Override public CheeseVatRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
+            int count = buffer.readVarInt();
+            if (count < 1 || count > 3) throw new IllegalArgumentException("Invalid cheese vat ingredient count");
+            List<Ingredient> ingredients = new ArrayList<>(count);
+            for (int i = 0; i < count; i++) ingredients.add(Ingredient.fromNetwork(buffer));
+            ItemStack result = buffer.readItem();
+            Optional<ItemStack> container = buffer.readBoolean() ? Optional.of(buffer.readItem()) : Optional.empty();
+            return new CheeseVatRecipe(id, ingredients, result, container, buffer.readVarInt(), buffer.readFloat(),
+                    buffer.readVarInt(), buffer.readVarInt());
+        }
 
-                ItemStack.STRICT_CODEC
-                    .optionalFieldOf("container")
-                    .forGetter(CheeseVatRecipe::getContainerTemplate),
+        @Override public void toNetwork(FriendlyByteBuf buffer, CheeseVatRecipe recipe) {
+            buffer.writeVarInt(recipe.ingredients.size());
+            for (Ingredient ingredient : recipe.ingredients) ingredient.toNetwork(buffer);
+            buffer.writeItem(recipe.result);
+            buffer.writeBoolean(recipe.container.isPresent());
+            recipe.container.ifPresent(buffer::writeItem);
+            buffer.writeVarInt(recipe.cookingTime);
+            buffer.writeFloat(recipe.experience);
+            buffer.writeVarInt(recipe.wheyAmount);
+            buffer.writeVarInt(recipe.wheyOutput);
+        }
+    };
 
-                Codec.INT
-                    .optionalFieldOf("cookingtime", 200)
-                    .forGetter(CheeseVatRecipe::getCookingTime),
-
-                Codec.floatRange(0.0F, Float.MAX_VALUE)
-                    .optionalFieldOf("experience", 1.0F)
-                    .forGetter(CheeseVatRecipe::getExperience),
-
-                Codec.INT
-                    .optionalFieldOf("whey", 0)
-                    .forGetter(CheeseVatRecipe::getWheyAmount),
-
-                Codec.INT
-                    .optionalFieldOf("whey_output", 0)
-                    .forGetter(CheeseVatRecipe::getWheyOutput)
-            ).apply(instance, CheeseVatRecipe::new)
-        );
-
-    // -------------------- Client-server synchronization --------------------
-    public static final StreamCodec<
-        RegistryFriendlyByteBuf,
-        CheeseVatRecipe
-    > STREAM_CODEC =
-        StreamCodec.of(
-            CheeseVatRecipe::toNetwork,
-            CheeseVatRecipe::fromNetwork
-        );
-
-    public static final RecipeSerializer<CheeseVatRecipe> SERIALIZER =
-        new RecipeSerializer<CheeseVatRecipe>() {
-                @Override public MapCodec<CheeseVatRecipe> codec() { return CODEC; }
-                @Override public StreamCodec<RegistryFriendlyByteBuf, CheeseVatRecipe> streamCodec() { return STREAM_CODEC; }
-            };
+    private final ResourceLocation id;
+    @Override public ResourceLocation getId() { return id; }
 
     // -------------------- Immutable recipe data --------------------
     private final List<Ingredient> ingredients;
@@ -87,7 +78,7 @@ public class CheeseVatRecipe implements Recipe<CheeseVatRecipeInput> {
     private final int wheyOutput;
 
     public CheeseVatRecipe(
-        List<Ingredient> ingredients,
+        ResourceLocation id, List<Ingredient> ingredients,
         ItemStack result,
         Optional<ItemStack> container,
         int cookingTime,
@@ -95,6 +86,7 @@ public class CheeseVatRecipe implements Recipe<CheeseVatRecipeInput> {
         int wheyAmount,
         int wheyOutput
     ) {
+        this.id = id;
         this.ingredients = List.copyOf(ingredients);
         this.result = result.copy();
         this.container = container.map(ItemStack::copy);
@@ -269,6 +261,7 @@ public class CheeseVatRecipe implements Recipe<CheeseVatRecipeInput> {
             && findMatchingIngredientSlots(input) != null;
     }
 
+    @Override
     public ItemStack assemble(
         CheeseVatRecipeInput input
     ) {
@@ -293,13 +286,8 @@ public class CheeseVatRecipe implements Recipe<CheeseVatRecipeInput> {
     }
 
     @Override
-    public ItemStack getResultItem(HolderLookup.Provider registries) {
+    public ItemStack getResultItem() {
         return result.copy();
-    }
-
-    @Override
-    public ItemStack assemble(CheeseVatRecipeInput input, HolderLookup.Provider registries) {
-        return assemble(input);
     }
 
 
@@ -318,59 +306,4 @@ public class CheeseVatRecipe implements Recipe<CheeseVatRecipeInput> {
         return "cheese_vat";
     }
 
-    // -------------------- Network codec --------------------
-    private static CheeseVatRecipe fromNetwork(
-        RegistryFriendlyByteBuf buffer
-    ) {
-        List<Ingredient> ingredients =
-            Ingredient.CONTENTS_STREAM_CODEC
-                .apply(ByteBufCodecs.list())
-                .decode(buffer);
-
-        ItemStack result =
-            ItemStack.STREAM_CODEC.decode(buffer);
-
-        Optional<ItemStack> container =
-            ByteBufCodecs
-                .optional(ItemStack.STREAM_CODEC)
-                .decode(buffer);
-
-        int cookingTime = buffer.readVarInt();
-        float experience = buffer.readFloat();
-        int wheyAmount = buffer.readVarInt();
-        int wheyOutput = buffer.readVarInt();
-
-        return new CheeseVatRecipe(
-            ingredients,
-            result,
-            container,
-            cookingTime,
-            experience,
-            wheyAmount,
-            wheyOutput
-        );
-    }
-
-    private static void toNetwork(
-        RegistryFriendlyByteBuf buffer,
-        CheeseVatRecipe recipe
-    ) {
-        Ingredient.CONTENTS_STREAM_CODEC
-            .apply(ByteBufCodecs.list())
-            .encode(buffer, recipe.ingredients);
-
-        ItemStack.STREAM_CODEC.encode(
-            buffer,
-            recipe.result
-        );
-
-        ByteBufCodecs
-            .optional(ItemStack.STREAM_CODEC)
-            .encode(buffer, recipe.container);
-
-        buffer.writeVarInt(recipe.cookingTime);
-        buffer.writeFloat(recipe.experience);
-        buffer.writeVarInt(recipe.wheyAmount);
-        buffer.writeVarInt(recipe.wheyOutput);
-    }
 }
