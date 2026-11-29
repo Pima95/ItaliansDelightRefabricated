@@ -57,3 +57,83 @@ jobs:
               for a,b in {'LICENSE':'LICENSE_italiansdelight','NOTICE':'META-INF/NOTICE','CREDIT.md':'META-INF/CREDIT.md','THIRD_PARTY_NOTICES.md':'META-INF/THIRD_PARTY_NOTICES.md','docs/FDR_CRATES_LICENSE.md':'META-INF/FDR_CRATES_LICENSE.md'}.items():
                   assert pathlib.Path(a).read_bytes() == z.read(b), a
           PY
+
+  gametest:
+    needs: [audit, compile]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        serene: ['false', 'true']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run existing Forge GameTests
+        run: timeout 20m bash ./gradlew runGameTestServer -Pwith_serene_seasons=${{ matrix.serene }} --no-daemon --max-workers=2 --console=plain
+      - name: Require actual network and seasonal tests
+        run: |
+          grep -F 'IDR_NETWORK_PORT_PASS items=5 block_entities=6 menus=3' run-forge/gametest/logs/latest.log
+          grep -F 'IDR_SEASON_PROFILE_PASS installed=${{ matrix.serene }}' run-forge/gametest/logs/latest.log
+      - name: Reject IDR datapack parse errors
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path('run-forge/gametest/logs/latest.log')
+          lines = log.read_text(encoding='utf-8', errors='replace').splitlines()
+          errors = [line for line in lines if re.search(r"Parsing error loading (?:custom advancement|recipe) italiansdelight:|Couldn't (?:read|load) tag.*italiansdelight|Couldn't (?:parse|load) loot table italiansdelight:", line)]
+          assert not errors, '\n'.join(errors)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forge-gametest-serene-${{ matrix.serene }}
+          path: |
+            run-forge/gametest/logs/
+            run-forge/gametest/crash-reports/
+          if-no-files-found: ignore
+  client-smoke:
+    needs: [audit, compile]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        jei: ['false', 'true']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Boot client with existing smoke test
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: timeout 20m xvfb-run -a -s '-screen 0 1280x720x24' bash ./gradlew runClient -PportClientSmoke=true -Pwith_jei=${{ matrix.jei }} --no-daemon --max-workers=2 --console=plain
+      - name: Require real model, tint and mod-presence checks
+        run: |
+          grep -E 'IDR_CLIENT_SMOKE_PASS states=[1-9][0-9]* jei=${{ matrix.jei }}' run-forge/client/logs/latest.log
+          grep -F 'IDR_POTION_TINT_PASS items=10' run-forge/client/logs/latest.log
+          grep -E 'IDR_CUTOUT_SMOKE_PASS states=[1-9][0-9]*' run-forge/client/logs/latest.log
+      - name: Reject missing IDR models and textures
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          lines = Path('run-forge/client/logs/latest.log').read_text(encoding='utf-8', errors='replace').splitlines()
+          errors = [line for line in lines if 'italiansdelight:' in line and any(m in line for m in ('Unable to load model:', 'missing model for variant:', 'Using missing texture', 'Missing textures in model'))]
+          assert not errors, '\n'.join(errors)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forge-client-jei-${{ matrix.jei }}
+          path: |
+            run-forge/client/logs/
+            run-forge/client/crash-reports/
+          if-no-files-found: ignore

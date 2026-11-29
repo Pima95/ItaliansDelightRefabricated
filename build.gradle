@@ -33,9 +33,16 @@ minecraft {
                 italiansdelight { source sourceSets.main }
             }
         }
-        client {}
+        client {
+            workingDirectory project.file('run-forge/client')
+            property 'italiansdelight.portClientSmoke', providers.gradleProperty('portClientSmoke').orElse('false').get()
+            property 'italiansdelight.portClientSmokeJei', providers.gradleProperty('with_jei').orElse('false').get()
+        }
         server { args '--nogui' }
-        gameTestServer { property 'forge.enabledGameTestNamespaces', 'italiansdelight' }
+        gameTestServer {
+            workingDirectory project.file('run-forge/gametest')
+            property 'forge.enabledGameTestNamespaces', 'italiansdelight'
+        }
     }
 }
 mixin {
@@ -58,8 +65,11 @@ dependencies {
     compileOnly fg.deobf("curse.maven:serene-seasons-291874:${project.serene_seasons_file_id}")
     // Serene Seasons 9.1 requires its Forge 1.20.1 GlitchCore config API.
     compileOnly fg.deobf("curse.maven:glitchcore-955399:5787839")
-    // Optional seasons runtime and other integration profiles must be enabled
-    // only after their native Forge dependencies are independently verified.
+    if (providers.gradleProperty('with_serene_seasons').orElse('false').get().toBoolean()) {
+        runtimeOnly fg.deobf("curse.maven:serene-seasons-291874:${project.serene_seasons_file_id}")
+        runtimeOnly fg.deobf("curse.maven:glitchcore-955399:5787839")
+    }
+    // Thirst/Create runtime profiles still require independent native Forge dependency verification.
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 processResources {
