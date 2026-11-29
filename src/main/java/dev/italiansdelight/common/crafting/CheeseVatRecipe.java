@@ -7,6 +7,7 @@ import java.util.Optional;
 import dev.italiansdelight.common.registry.ModRecipes;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.RegistryAccess;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
 import net.minecraft.util.GsonHelper;
@@ -262,9 +263,11 @@ public class CheeseVatRecipe implements Recipe<CheeseVatRecipeInput> {
     }
 
     @Override
-    public ItemStack assemble(
-        CheeseVatRecipeInput input
-    ) {
+    public ItemStack assemble(CheeseVatRecipeInput input, RegistryAccess registries) {
+        return assemble(input);
+    }
+
+    public ItemStack assemble(CheeseVatRecipeInput input) {
         return result.copy();
     }
 
@@ -286,7 +289,7 @@ public class CheeseVatRecipe implements Recipe<CheeseVatRecipeInput> {
     }
 
     @Override
-    public ItemStack getResultItem() {
+    public ItemStack getResultItem(RegistryAccess registries) {
         return result.copy();
     }
 

@@ -56,3 +56,5 @@ Java 17, Mojang mappings, Forge 47.4.10, FG 6 ([6.0,6.2)), Gradle 8.8. Versioni 
 - Converted the 1.21 split item/default interactions to Forge 1.20.1 Block#use, preserving the original interaction helpers and main-hand default fallback. Runtime verification of offhand and empty-hand behavior pending.
 
 - Converted remaining placement, cauldron tick and client event subscriptions to Forge; migrated cheese-vat JEI category from RecipeHolder to direct recipe objects. Compile/runtime checks pending.
+
+- Verified Forge's upstream 1.20.1 AbstractFurnaceBlockEntity patch: burn is an instance method with RegistryAccess, Recipe, NonNullList and maxStackSize. Port the remainder hook without MixinExtras and restore the RegistryAccess argument in recipe assembly/result contracts. Verify actual Mixin application and furnace/smoker transactions in a running world.

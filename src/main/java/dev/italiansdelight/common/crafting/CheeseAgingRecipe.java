@@ -4,6 +4,7 @@ package dev.italiansdelight.common.crafting;
 import dev.italiansdelight.common.registry.ModRecipes;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.Container;
 import com.google.gson.JsonObject;
 import net.minecraft.util.GsonHelper;
@@ -86,9 +87,11 @@ public final class CheeseAgingRecipe
     }
 
     @Override
-    public ItemStack assemble(
-        Container input
-    ) {
+    public ItemStack assemble(Container input, RegistryAccess registries) {
+        return assemble(input);
+    }
+
+    public ItemStack assemble(Container input) {
         return result.copy();
     }
 
@@ -110,7 +113,7 @@ public final class CheeseAgingRecipe
     }
 
     @Override
-    public ItemStack getResultItem() {
+    public ItemStack getResultItem(RegistryAccess registries) {
         return result.copy();
     }
 

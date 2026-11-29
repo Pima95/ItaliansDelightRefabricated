@@ -2,6 +2,7 @@ package dev.italiansdelight.common.crafting;
 
 import dev.italiansdelight.common.pizza.PizzaBaking;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -22,7 +23,7 @@ public final class PizzaSmeltingRecipe extends AbstractCookingRecipe {
         super(RecipeType.SMELTING, id, group, category, ingredient, result, experience, cookingTime);
     }
 
-    @Override public ItemStack assemble(Container input) {
+    @Override public ItemStack assemble(Container input, RegistryAccess registries) {
         return PizzaBaking.previewCookedPizza(input.getItem(0));
     }
 

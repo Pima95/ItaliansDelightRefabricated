@@ -13,6 +13,7 @@ import java.util.Optional;
 import net.minecraft.world.item.Items;
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
@@ -52,7 +53,7 @@ public final class PizzaCraftingRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingContainer input) {
+    public ItemStack assemble(CraftingContainer input, RegistryAccess registries) {
         Optional<PizzaComposition> composition = compose(input);
         if (composition.isEmpty()) {
             return ItemStack.EMPTY;
