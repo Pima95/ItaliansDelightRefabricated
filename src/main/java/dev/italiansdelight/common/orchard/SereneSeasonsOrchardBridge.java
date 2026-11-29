@@ -17,7 +17,7 @@ final class SereneSeasonsOrchardBridge {
     private SereneSeasonsOrchardBridge() {}
 
     /**
-     * Match Serene Seasons 26.2 SeasonalCropGrowthHandler.isGlassAboveBlock:
+     * Match Serene Seasons 1.20.1 SeasonalCropGrowthHandler.isGlassAboveBlock:
      * any block in the native greenhouse_glass tag 1..16 blocks above
      * the target is enough. The same test applies to leaf canopy and crops.
      */
@@ -31,10 +31,13 @@ final class SereneSeasonsOrchardBridge {
     }
 
     private static boolean usesStandardSeasons(Level level, BlockPos pos) {
-        var biome = level.getBiome(pos);
+        // Exact backport of 26.3 SeasonHelper.usesStandardSeasons:
+        // hasSeasons(level) && !usesTropicalSeasons(level, pos).
+        // BLACKLISTED_BIOMES is a crop/weather rule, not this orchard API.
+        // In particular, temperate beaches/rivers/oceans still follow the
+        // main branch's fruit calendar when seasons are enabled.
         return ModConfig.seasons.isDimensionWhitelisted(level.dimension())
-            && !biome.is(ModTags.Biomes.BLACKLISTED_BIOMES)
-            && !SeasonHelper.usesTropicalSeasons(biome);
+            && !SeasonHelper.usesTropicalSeasons(level.getBiome(pos));
     }
 
     /** Keep autumn/winter foliage visual phases decoupled from fruit stages. */

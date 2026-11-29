@@ -17,9 +17,11 @@ import net.minecraft.world.level.Level;
 public final class OrchardSeasonPolicy {
     public enum Fruit { OLIVE, ALMOND, CHERRY }
 
-    // The installed mod set cannot change while a game process is running.
-    private static final boolean SERENE_SEASONS_LOADED =
-            ModList.get().isLoaded("sereneseasons");
+    // Query the live Forge mod list when the world asks for a season.
+    // Avoid freezing the optional integration state during class loading.
+    private static boolean sereneSeasonsLoaded() {
+        return ModList.get().isLoaded("sereneseasons");
+    }
 
     private OrchardSeasonPolicy() {}
 
@@ -29,7 +31,7 @@ public final class OrchardSeasonPolicy {
      * 1=autumn colors, 2=bare winter twigs.
      */
     public static int foliagePhase(Level level, BlockPos pos, Fruit fruit) {
-        if (fruit == Fruit.OLIVE || !SERENE_SEASONS_LOADED) {
+        if (fruit == Fruit.OLIVE || !sereneSeasonsLoaded()) {
             return 0;
         }
         return SereneSeasonsOrchardBridge.foliagePhase(level, pos, fruit);
@@ -46,7 +48,7 @@ public final class OrchardSeasonPolicy {
     }
 
     public static int maxStage(Level level, BlockPos pos, Fruit fruit, int vanillaMax) {
-        if (!SERENE_SEASONS_LOADED) {
+        if (!sereneSeasonsLoaded()) {
             return vanillaMax;
         }
         // The adapter is not loaded/linked without the optional mod.

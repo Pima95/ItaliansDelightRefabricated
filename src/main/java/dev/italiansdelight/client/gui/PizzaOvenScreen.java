@@ -32,6 +32,8 @@ public final class PizzaOvenScreen extends AbstractContainerScreen<PizzaOvenMenu
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+        // 1.20.1 requires the container to draw the vanilla dimming overlay explicitly.
+        this.renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, delta);
         renderTooltip(graphics, mouseX, mouseY);
     }
