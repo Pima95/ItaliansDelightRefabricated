@@ -27,6 +27,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraftforge.common.ForgeHooks;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -119,7 +121,7 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
 
         if (canCook && oven.energyRemaining == 0) {
             ItemStack fuel = oven.items.get(FUEL);
-            int duration = fuel.getBurnTime(net.minecraft.world.item.crafting.RecipeType.SMELTING);
+            int duration = fuelBurnTime(fuel);
             if (duration > 0) {
                 oven.energyRemaining = duration;
                 oven.fuelTotal = duration;
@@ -256,13 +258,22 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
         return taken;
     }
 
+    /**
+     * Forge 1.20.1 ItemStack#getBurnTime is an override hook, not the
+     * complete furnace fuel lookup. ForgeHooks resolves vanilla defaults
+     * and modded fuel events, just like AbstractFurnaceBlockEntity.
+     */
+    public static int fuelBurnTime(ItemStack stack) {
+        return ForgeHooks.getBurnTime(stack, RecipeType.SMELTING);
+    }
+
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
         return switch (slot) {
             case INPUT -> stack.is(ModItems.RAW_PIZZA)
                     && ModDataComponents.get(stack, ModDataComponents.PIZZA_CONTENTS) != null
                     && items.get(RESULT).isEmpty();
-            case FUEL -> stack.getBurnTime(net.minecraft.world.item.crafting.RecipeType.SMELTING) > 0;
+            case FUEL -> fuelBurnTime(stack) > 0;
             default -> false;
         };
     }

@@ -59,6 +59,67 @@ public final class PortGameTests {
     }
 
     @GameTest(template = "port_empty")
+    public static void pizzaOvenFuel(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        var state = ModBlocks.PIZZA_OVEN.defaultBlockState();
+        level.setBlock(pos, state, net.minecraft.world.level.block.Block.UPDATE_ALL);
+        var oven = (dev.italiansdelight.common.block.entity.PizzaOvenBlockEntity) level.getBlockEntity(pos);
+        helper.assertTrue(oven != null, "Pizza oven block entity missing");
+        var player = helper.makeMockPlayer();
+        var inv = player.getInventory();
+        var serverMenu = oven.createMenu(1, inv, player);
+        var clientMenu = new dev.italiansdelight.common.block.entity.container.PizzaOvenMenu(2, inv);
+        for (var item : new net.minecraft.world.item.Item[]{Items.COAL, Items.CHARCOAL,
+                Items.OAK_PLANKS, Items.LAVA_BUCKET}) {
+            var stack = new ItemStack(item);
+            int vanilla = net.minecraftforge.common.ForgeHooks.getBurnTime(stack,
+                    net.minecraft.world.item.crafting.RecipeType.SMELTING);
+            helper.assertTrue(vanilla > 0
+                    && dev.italiansdelight.common.block.entity.PizzaOvenBlockEntity.fuelBurnTime(stack) == vanilla,
+                    "Incorrect vanilla fuel duration for " + item);
+            helper.assertTrue(serverMenu.getSlot(1).mayPlace(stack) && clientMenu.getSlot(1).mayPlace(stack)
+                    && oven.canPlaceItemThroughFace(1, stack, net.minecraft.core.Direction.NORTH),
+                    "Valid fuel rejected by menu or side hopper: " + item);
+        }
+        var invalid = new ItemStack(Items.COBBLESTONE);
+        helper.assertTrue(!serverMenu.getSlot(1).mayPlace(invalid)
+                && !clientMenu.getSlot(1).mayPlace(invalid)
+                && !oven.canPlaceItemThroughFace(1, invalid, net.minecraft.core.Direction.NORTH),
+                "Non-fuel accepted");
+        inv.setItem(9, new ItemStack(Items.COAL, 2));
+        helper.assertTrue(!serverMenu.quickMoveStack(player, 3).isEmpty()
+                && oven.getItem(1).is(Items.COAL) && oven.getItem(1).getCount() == 2,
+                "Fuel shift-click rejected");
+        dev.italiansdelight.common.block.entity.PizzaOvenBlockEntity.serverTick(level, pos, level.getBlockState(pos), oven);
+        helper.assertTrue(oven.getItem(1).getCount() == 2
+                && !level.getBlockState(pos).getValue(dev.italiansdelight.common.block.PizzaOvenBlock.LIT),
+                "Idle oven spent fuel");
+        var raw = PizzaCreativeSamples.createMixed(false);
+        var expected = PizzaBaking.previewCookedPizza(raw);
+        oven.setItem(0, raw);
+        int ticks = PizzaBaking.MAX_PROGRESS / PizzaBaking.Oven.PIZZA_OVEN.unitsPerTick();
+        for (int tick = 0; tick < ticks; tick++)
+            dev.italiansdelight.common.block.entity.PizzaOvenBlockEntity.serverTick(level, pos, level.getBlockState(pos), oven);
+        helper.assertTrue(oven.getItem(0).isEmpty()
+                && ItemStack.isSameItemSameTags(expected, oven.getItem(2))
+                && oven.getItem(1).getCount() == 1
+                && level.getBlockState(pos).getValue(dev.italiansdelight.common.block.PizzaOvenBlock.LIT),
+                "Coal must ignite and bake the complete pizza with toppings in 400 ticks");
+        // Test a fresh oven for lava rather than reusing the coal's burn time.
+        level.removeBlock(pos, false);
+        level.setBlock(pos, state, net.minecraft.world.level.block.Block.UPDATE_ALL);
+        oven = (dev.italiansdelight.common.block.entity.PizzaOvenBlockEntity) level.getBlockEntity(pos);
+        oven.setItem(0, PizzaCreativeSamples.createMixed(false));
+        oven.setItem(1, new ItemStack(Items.LAVA_BUCKET));
+        dev.italiansdelight.common.block.entity.PizzaOvenBlockEntity.serverTick(level, pos, level.getBlockState(pos), oven);
+        helper.assertTrue(oven.getItem(1).is(Items.BUCKET)
+                && level.getBlockState(pos).getValue(dev.italiansdelight.common.block.PizzaOvenBlock.LIT),
+                "Lava must ignite and leave its empty bucket");
+        helper.succeed();
+    }
+
+    @GameTest(template = "port_empty")
     public static void recipeReload(GameTestHelper helper) {
         var recipes = helper.getLevel().getRecipeManager();
         for (String id : new String[] {

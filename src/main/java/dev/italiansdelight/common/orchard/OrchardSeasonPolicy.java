@@ -64,7 +64,7 @@ public final class OrchardSeasonPolicy {
     public static int stageCap(Fruit fruit, String subSeason) {
         return switch (fruit) {
             case OLIVE -> subSeason.endsWith("_AUTUMN") ? 4 : 0;
-            case ALMOND -> subSeason.endsWith("_SPRING")
+            case ALMOND -> subSeason.endsWith("_SUMMER")
                     || subSeason.endsWith("_AUTUMN") ? 4 : 0;
             case CHERRY -> subSeason.endsWith("_SPRING") ? 5 : 0;
         };

@@ -40,7 +40,7 @@ final class SeasonPortChecks {
         "EARLY_WINTER", "MID_WINTER", "LATE_WINTER"
     };
     private static final int[] OLIVE = {0,0,0,0,0,0,4,4,4,0,0,0};
-    private static final int[] ALMOND = {4,4,4,0,0,0,4,4,4,0,0,0};
+    private static final int[] ALMOND = {0,0,0,4,4,4,4,4,4,0,0,0};
     private static final int[] CHERRY = {5,5,5,0,0,0,0,0,0,0,0,0};
     private static final int[] ALMOND_VISUAL = {0,0,0,0,0,0,0,0,1,2,2,2};
     private static final int[] CHERRY_VISUAL = {0,0,0,0,0,0,1,1,1,2,2,2};
