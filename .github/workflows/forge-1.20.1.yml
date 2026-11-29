@@ -162,3 +162,57 @@ jobs:
             run-forge/client/logs/
             run-forge/client/crash-reports/
           if-no-files-found: ignore
+
+  packaged-server:
+    needs: [audit, compile, legacy-api]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - loader: forge
+            version: '47.4.10'
+            installer: 'https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.10/forge-1.20.1-47.4.10-installer.jar'
+          - loader: neoforge
+            version: '47.1.106'
+            installer: 'https://maven.neoforged.net/releases/net/neoforged/forge/1.20.1-47.1.106/forge-1.20.1-47.1.106-installer.jar'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v4
+        with:
+          name: idr-1.20.1-universal-candidate
+          path: candidate
+      - name: Install real loader and identical candidate JAR
+        env:
+          INSTALLER_URL: ${{ matrix.installer }}
+        run: |
+          mkdir -p packaged-runtime/mods
+          cp candidate/*.jar packaged-runtime/mods/
+          sha256sum packaged-runtime/mods/*.jar
+          fd=$(sed -n 's/^fd_file_id=//p' gradle.properties)
+          curl -fL --retry 3 "https://www.cursemaven.com/curse/maven/farmers-delight-398521/$fd/farmers-delight-398521-$fd.jar" -o packaged-runtime/mods/farmersdelight.jar
+          cd packaged-runtime
+          curl -fL --retry 3 "$INSTALLER_URL" -o installer.jar
+          java -jar installer.jar --installServer
+          test -f run.sh
+          printf 'eula=true\n' > eula.txt
+          printf 'level-type=minecraft:flat\nview-distance=3\nsimulation-distance=3\n' > server.properties
+          printf -- '-Xmx3G\n' > user_jvm_args.txt
+      - name: Start real packaged server and verify IDR initialization
+        working-directory: packaged-runtime
+        run: timeout 15m python3 ../.github/scripts/forge-packaged-server-smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: packaged-server-${{ matrix.loader }}-${{ matrix.version }}
+          path: |
+            packaged-runtime/logs/
+            packaged-runtime/crash-reports/
+            packaged-runtime/server-console.log
+            packaged-runtime/installer.jar.log
+          if-no-files-found: ignore
