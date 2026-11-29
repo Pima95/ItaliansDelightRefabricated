@@ -60,8 +60,7 @@ private static final int MIN_SALT_DROP = 3;
         return new ItemStack(this);
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
+    private InteractionResult useWithoutItem(
         BlockState state,
         Level level,
         BlockPos pos,
@@ -76,19 +75,14 @@ private static final int MIN_SALT_DROP = 3;
     }
 
     @Override
-    protected net.minecraft.world.ItemInteractionResult useItemOn(
-        ItemStack itemStack,
-        BlockState state,
-        Level level,
-        BlockPos pos,
-        Player player,
-        InteractionHand hand,
-        BlockHitResult hit
-    ) {
-        InteractionResult result = interactWithItem(itemStack, state, level, pos, player, hand, hit);
-        if (result == InteractionResult.PASS) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (result == InteractionResult.FAIL) return net.minecraft.world.ItemInteractionResult.FAIL;
-        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+                                 InteractionHand hand, BlockHitResult hit) {
+        ItemStack held = player.getItemInHand(hand);
+        InteractionResult result = held.isEmpty() ? InteractionResult.PASS
+                : interactWithItem(held, state, level, pos, player, hand, hit);
+        if (result == InteractionResult.PASS && hand == InteractionHand.MAIN_HAND)
+            return useWithoutItem(state, level, pos, player, hit);
+        return result;
     }
 
     private InteractionResult interactWithItem(

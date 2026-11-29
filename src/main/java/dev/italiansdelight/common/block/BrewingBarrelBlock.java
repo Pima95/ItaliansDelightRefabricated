@@ -99,12 +99,15 @@ public final class BrewingBarrelBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
 
-    @Override protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state,
-            Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        InteractionResult result = interactWithItem(stack, state, level, pos, player, hand, hit);
-        if (result == InteractionResult.PASS) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (result == InteractionResult.FAIL) return net.minecraft.world.ItemInteractionResult.FAIL;
-        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+                                 InteractionHand hand, BlockHitResult hit) {
+        ItemStack held = player.getItemInHand(hand);
+        InteractionResult result = held.isEmpty() ? InteractionResult.PASS
+                : interactWithItem(held, state, level, pos, player, hand, hit);
+        if (result == InteractionResult.PASS && hand == InteractionHand.MAIN_HAND)
+            return useWithoutItem(state, level, pos, player, hit);
+        return result;
     }
 
     private InteractionResult interactWithItem(ItemStack stack, BlockState state,
@@ -112,7 +115,7 @@ public final class BrewingBarrelBlock extends BaseEntityBlock {
         return openMenu(level, pos, player);
     }
 
-    @Override protected InteractionResult useWithoutItem(BlockState state, Level level,
+    private InteractionResult useWithoutItem(BlockState state, Level level,
             BlockPos pos, Player player, BlockHitResult hit) {
         return openMenu(level, pos, player);
     }
