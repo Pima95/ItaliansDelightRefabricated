@@ -123,7 +123,7 @@ public final class BrewingBarrelBlock extends BaseEntityBlock {
                 instanceof BrewingBarrelBlockEntity barrel)
             for (ItemStack stack : drops)
                 if (stack.is(asItem()))
-                    barrel.preserveContents(stack, params.getLevel().registryAccess());
+                    barrel.preserveContents(stack);
         return drops;
     }
 }

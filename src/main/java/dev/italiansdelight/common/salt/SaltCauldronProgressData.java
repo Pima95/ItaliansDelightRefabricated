@@ -6,7 +6,6 @@ import java.util.Map;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 
@@ -54,19 +53,16 @@ public final class SaltCauldronProgressData extends SavedData {
         );
 
     private static final String DATA_NAME = "italiansdelight_salt_cauldron_progress";
-    private static final SavedData.Factory<SaltCauldronProgressData> FACTORY =
-        new SavedData.Factory<>(SaltCauldronProgressData::new,
-            SaltCauldronProgressData::load, null);
 
-    private static SaltCauldronProgressData load(CompoundTag tag, HolderLookup.Provider registries) {
-        return CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), tag)
-            .getOrThrow();
+    private static SaltCauldronProgressData load(CompoundTag tag) {
+        return CODEC.parse(NbtOps.INSTANCE, tag)
+            .getOrThrow(false, message -> dev.italiansdelight.ItaliansDelight.LOGGER.error("Salt progress codec: {}", message));
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-        var encoded = CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), this)
-            .getOrThrow();
+    public CompoundTag save(CompoundTag tag) {
+        var encoded = CODEC.encodeStart(NbtOps.INSTANCE, this)
+            .getOrThrow(false, message -> dev.italiansdelight.ItaliansDelight.LOGGER.error("Salt progress codec: {}", message));
         if (!(encoded instanceof CompoundTag compound)) {
             throw new IllegalStateException("Salt cauldron progress must encode as a compound");
         }
@@ -98,7 +94,7 @@ public final class SaltCauldronProgressData extends SavedData {
         ServerLevel level
     ) {
         return level.getDataStorage()
-            .computeIfAbsent(FACTORY, DATA_NAME);
+            .computeIfAbsent(SaltCauldronProgressData::load, SaltCauldronProgressData::new, DATA_NAME);
     }
 
     Map<Long, Integer> progressByPosition() {

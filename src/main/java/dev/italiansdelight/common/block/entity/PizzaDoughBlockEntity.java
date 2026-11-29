@@ -11,7 +11,6 @@ import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -94,16 +93,16 @@ public final class PizzaDoughBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
-        composition = PortNbt.read(input, registries, "PizzaComposition", PizzaComposition.CODEC)
+    public void load(CompoundTag input) {
+        super.load(input);
+        composition = PortNbt.read(input, "PizzaComposition", PizzaComposition.CODEC)
                 .orElseGet(PizzaComposition::empty);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
-        PortNbt.write(output, registries, "PizzaComposition", PizzaComposition.CODEC, composition);
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
+        PortNbt.write(output, "PizzaComposition", PizzaComposition.CODEC, composition);
     }
 
     /**
@@ -112,8 +111,8 @@ public final class PizzaDoughBlockEntity extends BlockEntity {
      * stacks. There is no separately mutable visual inventory.
      */
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     /** Current watchers receive updates after each successful interaction. */

@@ -362,8 +362,7 @@ public class CheeseVatBlock extends BaseEntityBlock {
             for (ItemStack stack : drops) {
                 if (stack.is(asItem())) {
                     vat.preservePendingResult(
-                        stack,
-                        params.getLevel().registryAccess()
+                        stack
                     );
                 }
             }

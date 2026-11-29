@@ -17,7 +17,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.Items;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -482,10 +481,10 @@ public final class BrewingBarrelBlockEntity extends BlockEntity implements Conta
         }
     }
 
-    public void preserveContents(ItemStack stack, HolderLookup.Provider registries) {
+    public void preserveContents(ItemStack stack) {
         if (isEmpty() && juiceAmount == 0 && wineAmount == 0 && cultureAmount == 0 && progress == 0) return;
         CompoundTag output = new CompoundTag();
-        saveAdditional(output, registries);
+        saveAdditional(output);
         BlockItem.setBlockEntityData(stack, getType(), output);
     }
 
@@ -497,17 +496,17 @@ public final class BrewingBarrelBlockEntity extends BlockEntity implements Conta
         }
     }
 
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
-        return saveWithoutMetadata(provider);
+    @Override public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
-        ContainerHelper.saveAllItems(output, items, registries);
+    @Override protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
+        ContainerHelper.saveAllItems(output, items);
         output.putInt("JuiceAmount", juiceAmount);
         output.putInt("JuiceKind", juiceKind);
         output.putInt("OutputKind", outputKind);
@@ -519,10 +518,10 @@ public final class BrewingBarrelBlockEntity extends BlockEntity implements Conta
         output.putInt("BrewTime", progress);
     }
 
-    @Override protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    @Override public void load(CompoundTag input) {
+        super.load(input);
         items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(input, items, registries);
+        ContainerHelper.loadAllItems(input, items);
         juiceKind = net.minecraft.util.Mth.clamp(PortNbt.intOr(input, "JuiceKind", JUICE_PURPLE), JUICE_PURPLE, JUICE_CIDER);
         outputKind = net.minecraft.util.Mth.clamp(PortNbt.intOr(input, "OutputKind", OUTPUT_WINE),
             OUTPUT_WINE, OUTPUT_WINE_VINEGAR);

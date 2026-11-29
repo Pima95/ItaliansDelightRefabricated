@@ -1,6 +1,5 @@
 package dev.italiansdelight.common.block.entity;
 
-import net.minecraft.core.HolderLookup;
 
 import net.minecraft.nbt.CompoundTag;
 
@@ -177,10 +176,10 @@ public final class AgingCheeseBlockEntity
     }
 
     @Override
-    protected void loadAdditional(
-        CompoundTag input, HolderLookup.Provider registries
+    public void load(
+        CompoundTag input
     ) {
-        super.loadAdditional(input, registries);
+        super.load(input);
 
         elapsedTicks =
             Math.max(
@@ -191,13 +190,13 @@ public final class AgingCheeseBlockEntity
 
     @Override
     protected void saveAdditional(
-        CompoundTag output, HolderLookup.Provider registries
+        CompoundTag output
     ) {
         output.putInt(
             "ElapsedTicks",
             elapsedTicks
         );
 
-        super.saveAdditional(output, registries);
+        super.saveAdditional(output);
     }
 }

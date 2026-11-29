@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 import dev.italiansdelight.common.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -183,27 +182,27 @@ public final class CookedPizzaBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
-        pizza = PortNbt.read(input, registries, "CookedPizza", PizzaItemData.CODEC)
+    public void load(CompoundTag input) {
+        super.load(input);
+        pizza = PortNbt.read(input, "CookedPizza", PizzaItemData.CODEC)
                 .orElseGet(PizzaItemData::empty);
         servedEver = input.getBoolean("ServedEver");
-        insertedSlices = List.copyOf(PortNbt.read(input, registries, "InsertedSlices", PizzaSliceData.CODEC.listOf())
+        insertedSlices = List.copyOf(PortNbt.read(input, "InsertedSlices", PizzaSliceData.CODEC.listOf())
                 .orElse(List.of()));
         cachedRenderComposition = null;
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
-        PortNbt.write(output, registries, "CookedPizza", PizzaItemData.CODEC, pizza);
+    protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
+        PortNbt.write(output, "CookedPizza", PizzaItemData.CODEC, pizza);
         output.putBoolean("ServedEver", servedEver);
-        PortNbt.write(output, registries, "InsertedSlices", PizzaSliceData.CODEC.listOf(), insertedSlices);
+        PortNbt.write(output, "InsertedSlices", PizzaSliceData.CODEC.listOf(), insertedSlices);
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
 
     @Override

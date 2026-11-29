@@ -4,7 +4,6 @@ import dev.italiansdelight.common.persistence.PortNbt;
 
 import net.minecraft.nbt.CompoundTag;
 
-import net.minecraft.core.HolderLookup;
 
 import dev.italiansdelight.common.block.PizzaOvenBlock;
 import dev.italiansdelight.common.block.entity.container.PizzaOvenMenu;
@@ -332,10 +331,10 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        super.load(input);
         items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(input, items, registries);
+        ContainerHelper.loadAllItems(input, items);
         energyRemaining = Math.max(0, PortNbt.intOr(input, "EnergyRemaining", 0));
         fuelTotal = Math.max(0, PortNbt.intOr(input, "FuelTotal", 0));
         cookingProgress = net.minecraft.util.Mth.clamp(
@@ -345,12 +344,12 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        ContainerHelper.saveAllItems(output, items, registries);
+    protected void saveAdditional(CompoundTag output) {
+        ContainerHelper.saveAllItems(output, items);
         output.putInt("EnergyRemaining", energyRemaining);
         output.putInt("FuelTotal", fuelTotal);
         output.putInt("CookTime", cookingProgress);
-        super.saveAdditional(output, registries);
+        super.saveAdditional(output);
     }
 
     public void dropOnRemoval(BlockPos pos, BlockState state) {

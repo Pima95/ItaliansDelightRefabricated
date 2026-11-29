@@ -14,7 +14,6 @@ import net.minecraft.world.phys.AABB;
 import dev.italiansdelight.common.registry.ModBlockEntities;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -156,23 +155,23 @@ public final class CrushingTubBlockEntity extends BlockEntity {
         }
     }
 
-    @Override protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
-        if (!input.isEmpty()) PortNbt.write(output, registries, "Input", ItemStack.CODEC, input);
+    @Override protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
+        if (!input.isEmpty()) PortNbt.write(output, "Input", ItemStack.CODEC, input);
         output.putString("FluidId", fluidId);
         output.putInt("Amount", amount);
     }
-    @Override protected void loadAdditional(CompoundTag inputData, HolderLookup.Provider registries) {
-        super.loadAdditional(inputData, registries);
-        input = PortNbt.read(inputData, registries, "Input", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+    @Override public void load(CompoundTag inputData) {
+        super.load(inputData);
+        input = PortNbt.read(inputData, "Input", ItemStack.CODEC).orElse(ItemStack.EMPTY);
         if (input.getCount() > MAX_ITEMS) input.setCount(MAX_ITEMS);
-        amount = Math.clamp((inputData.contains("Amount", net.minecraft.nbt.Tag.TAG_ANY_NUMERIC) ? inputData.getInt("Amount") : 0), 0, CAPACITY);
+        amount = net.minecraft.util.Mth.clamp((inputData.contains("Amount", net.minecraft.nbt.Tag.TAG_ANY_NUMERIC) ? inputData.getInt("Amount") : 0), 0, CAPACITY);
         fluidId = inputData.getString("FluidId");
         if (amount == 0 || fluidId.isBlank()) { amount = 0; fluidId = ""; }
     }
 
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    @Override public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);

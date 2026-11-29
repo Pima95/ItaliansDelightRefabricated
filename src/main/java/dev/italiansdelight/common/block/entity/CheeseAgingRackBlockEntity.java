@@ -1,6 +1,5 @@
 package dev.italiansdelight.common.block.entity;
 
-import net.minecraft.core.HolderLookup;
 
 import net.minecraft.nbt.CompoundTag;
 
@@ -325,10 +324,10 @@ public final class CheeseAgingRackBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(
-        CompoundTag input, HolderLookup.Provider registries
+    public void load(
+        CompoundTag input
     ) {
-        super.loadAdditional(input, registries);
+        super.load(input);
         needsVisualSync = true;
 
         cheeseTypes[LOWER_SLOT] =
@@ -362,7 +361,7 @@ public final class CheeseAgingRackBlockEntity extends BlockEntity {
 
     @Override
     protected void saveAdditional(
-        CompoundTag output, HolderLookup.Provider registries
+        CompoundTag output
     ) {
         output.putInt(
             "LowerType",
@@ -398,6 +397,6 @@ public final class CheeseAgingRackBlockEntity extends BlockEntity {
             mature[UPPER_SLOT]
         );
 
-        super.saveAdditional(output, registries);
+        super.saveAdditional(output);
     }
 }

@@ -16,7 +16,6 @@ import dev.italiansdelight.common.registry.ModRecipes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -688,7 +687,7 @@ public class CheeseVatBlockEntity
      * Replacing the vat restores these hidden slots through BlockItem's NBT
      * handling, so the player still has to supply the missing container.
      */
-    public void preservePendingResult(ItemStack vatStack, HolderLookup.Provider registries) {
+    public void preservePendingResult(ItemStack vatStack) {
         if (!hasPendingResult()) {
             return;
         }
@@ -699,7 +698,7 @@ public class CheeseVatBlockEntity
         pendingItems.set(PENDING_CONTAINER_SLOT, items.get(PENDING_CONTAINER_SLOT).copy());
 
         CompoundTag output = new CompoundTag();
-        ContainerHelper.saveAllItems(output, pendingItems, registries);
+        ContainerHelper.saveAllItems(output, pendingItems);
         output.putInt("PendingBatchSize", pendingBatchSize);
         output.putInt("WheySlotLayout", WHEY_SLOT_LAYOUT_VERSION);
         BlockItem.setBlockEntityData(vatStack, getType(), output);
@@ -1389,13 +1388,13 @@ public class CheeseVatBlockEntity
 
     // -------------------- World data persistence --------------------
     @Override
-    protected void loadAdditional(
-        CompoundTag input, HolderLookup.Provider registries
+    public void load(
+        CompoundTag input
     ) {
-        super.loadAdditional(input, registries);
+        super.load(input);
 
         items.clear();
-        ContainerHelper.loadAllItems(input, items, registries);
+        ContainerHelper.loadAllItems(input, items);
 
         // Before the whey-container slot existed, the hidden preview and its
         // pending container occupied slots 5 and 6. Move those legacy values
@@ -1457,9 +1456,9 @@ public class CheeseVatBlockEntity
 
     @Override
     protected void saveAdditional(
-        CompoundTag output, HolderLookup.Provider registries
+        CompoundTag output
     ) {
-        ContainerHelper.saveAllItems(output, items, registries);
+        ContainerHelper.saveAllItems(output, items);
 
         output.putInt(
             "CookTime",
@@ -1478,7 +1477,7 @@ public class CheeseVatBlockEntity
         output.putInt("WheyAmount", wheyAmount);
         output.putInt("WheySlotLayout", WHEY_SLOT_LAYOUT_VERSION);
 
-        super.saveAdditional(output, registries);
+        super.saveAdditional(output);
     }
 
     // -------------------- Menu opening --------------------
