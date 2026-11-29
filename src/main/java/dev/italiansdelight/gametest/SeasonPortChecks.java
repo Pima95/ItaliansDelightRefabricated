@@ -112,6 +112,29 @@ final class SeasonPortChecks {
             assertTag(helper, ModBlocks.ALMOND_SAPLING, "autumn_crops", true);
             assertTag(helper, ModBlocks.FRUIT_CHERRY_SAPLING, "spring_crops", true);
             assertTag(helper, ModBlocks.OLIVE_SAPLING, "year_round_crops", true);
+            // Seed tooltip tags and every growth phase must agree with the
+            // actual Serene Seasons 1.20.1 fertility registry.
+            for (var seed : new net.minecraft.world.item.Item[]{
+                    ModBlocks.GRAPE_SEEDS, ModBlocks.WHITE_GRAPE_SEEDS}) {
+                assertSeedSeason(helper, seed, true, true, true, false);
+            }
+            assertSeedSeason(helper, ModBlocks.CHILI_PEPPER_SEEDS, false, true, false, false);
+            for (Block block : new Block[]{ModBlocks.GRAPE_STEM, ModBlocks.WHITE_GRAPE_STEM,
+                    ModBlocks.GRAPE_LEAVES, ModBlocks.WHITE_GRAPE_LEAVES}) {
+                assertTag(helper, block, "spring_crops", true);
+                assertTag(helper, block, "summer_crops", true);
+                assertTag(helper, block, "autumn_crops", true);
+                assertTag(helper, block, "winter_crops", false);
+                assertTag(helper, block, "unbreakable_infertile_crops", true);
+            }
+            for (Block block : new Block[]{ModBlocks.BUDDING_CHILI, ModBlocks.CHILI_CROP,
+                    ModBlocks.CHILI_ON_ROPE}) {
+                assertTag(helper, block, "spring_crops", false);
+                assertTag(helper, block, "summer_crops", true);
+                assertTag(helper, block, "autumn_crops", false);
+                assertTag(helper, block, "winter_crops", false);
+                assertTag(helper, block, "unbreakable_infertile_crops", true);
+            }
             for (Block block : new Block[]{ModBlocks.BASIL, ModBlocks.CULTIVATED_CARDOON,
                     ModBlocks.OLIVE_SAPLING, ModBlocks.ALMOND_SAPLING, ModBlocks.FRUIT_CHERRY_SAPLING})
                 assertTag(helper, block, "unbreakable_infertile_crops", true);
@@ -162,8 +185,18 @@ final class SeasonPortChecks {
             "Cherry leaf tick failed to apply seasonal visual");
     }
 
+    private static void assertSeedSeason(GameTestHelper helper, net.minecraft.world.item.Item seed,
+                                         boolean spring, boolean summer, boolean autumn, boolean winter) {
+        var stack = new net.minecraft.world.item.ItemStack(seed);
+        helper.assertTrue(stack.is(ModTags.Items.SPRING_CROPS) == spring
+            && stack.is(ModTags.Items.SUMMER_CROPS) == summer
+            && stack.is(ModTags.Items.AUTUMN_CROPS) == autumn
+            && stack.is(ModTags.Items.WINTER_CROPS) == winter,
+            "Unexpected native Serene Seasons seed tooltip tags for " + seed);
+    }
+
     private static void assertTag(GameTestHelper helper, Block block, String name, boolean expected) {
-        var tag = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("sereneseasons", name));
+        var tag = TagKey.create(Registries.BLOCK, new ResourceLocation("sereneseasons", name));
         helper.assertTrue(block.defaultBlockState().is(tag) == expected,
             "Unexpected Serene Seasons fertility tag " + name + " for " + block);
     }
