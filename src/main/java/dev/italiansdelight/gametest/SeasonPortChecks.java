@@ -3,6 +3,10 @@ package dev.italiansdelight.gametest;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.italiansdelight.ItaliansDelight;
 import dev.italiansdelight.common.block.AlmondLeavesBlock;
+import dev.italiansdelight.common.block.OliveLeavesBlock;
+import dev.italiansdelight.common.orchard.OrchardFruitingCycle;
+import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import dev.italiansdelight.common.block.FruitCherryLeavesBlock;
 import dev.italiansdelight.common.orchard.OrchardSeasonPolicy;
 import dev.italiansdelight.common.orchard.OrchardSeasonPolicy.Fruit;
@@ -28,16 +32,16 @@ import sereneseasons.season.SeasonHandler;
 final class SeasonPortChecks {
     private SeasonPortChecks() {}
 
-    // Independent fixtures for the approved Fabric calendar, spring through winter.
+    // Independent fixtures for the user's corrected fruit calendar, spring through winter.
     private static final String[] PERIODS = {
         "EARLY_SPRING", "MID_SPRING", "LATE_SPRING",
         "EARLY_SUMMER", "MID_SUMMER", "LATE_SUMMER",
         "EARLY_AUTUMN", "MID_AUTUMN", "LATE_AUTUMN",
         "EARLY_WINTER", "MID_WINTER", "LATE_WINTER"
     };
-    private static final int[] OLIVE = {0,0,1,2,3,3,4,4,4,0,0,0};
-    private static final int[] ALMOND = {2,3,3,3,3,4,4,4,0,0,0,1};
-    private static final int[] CHERRY = {1,2,3,4,5,5,0,0,0,0,0,0};
+    private static final int[] OLIVE = {0,0,0,0,0,0,4,4,4,0,0,0};
+    private static final int[] ALMOND = {4,4,4,0,0,0,4,4,4,0,0,0};
+    private static final int[] CHERRY = {5,5,5,0,0,0,0,0,0,0,0,0};
     private static final int[] ALMOND_VISUAL = {0,0,0,0,0,0,0,0,1,2,2,2};
     private static final int[] CHERRY_VISUAL = {0,0,0,0,0,0,1,1,1,2,2,2};
 
@@ -69,6 +73,9 @@ final class SeasonPortChecks {
                 assertStage(helper, pos, Fruit.OLIVE, 4, OLIVE[i], 0);
                 assertStage(helper, pos, Fruit.ALMOND, 4, ALMOND[i], ALMOND_VISUAL[i]);
                 assertStage(helper, pos, Fruit.CHERRY, 5, CHERRY[i], CHERRY_VISUAL[i]);
+                verifyFruitGrowth(helper, pos, Fruit.OLIVE, ModBlocks.OLIVE_LEAVES, OliveLeavesBlock.STAGE, 4, OLIVE[i] > 0);
+                verifyFruitGrowth(helper, pos, Fruit.ALMOND, ModBlocks.ALMOND_LEAVES, AlmondLeavesBlock.STAGE, 4, ALMOND[i] > 0);
+                verifyFruitGrowth(helper, pos, Fruit.CHERRY, ModBlocks.FRUIT_CHERRY_LEAVES, FruitCherryLeavesBlock.STAGE, 5, CHERRY[i] > 0);
             }
             // In winter an actual leaf random tick must change the stored
             // seasonal model even on hand-placed foliage.
@@ -163,6 +170,55 @@ final class SeasonPortChecks {
             "Incorrect seasonal fruit cap for " + fruit + " in " + SeasonHelper.getSeasonState(level).getSubSeason());
         helper.assertTrue(OrchardSeasonPolicy.foliagePhase(level, pos, fruit) == visual,
             "Incorrect foliage phase for " + fruit);
+    }
+
+    /** Exercise real natural leaves, not only the calendar helper. */
+    private static void verifyFruitGrowth(GameTestHelper helper, BlockPos origin, Fruit fruit,
+            Block block, IntegerProperty stage, int ripe, boolean fertile) {
+        var level = helper.getLevel();
+        BlockPos pos = null;
+        // The rotating fruiting selection is unchanged; choose an eligible,
+        // exposed leaf position deterministically so the test is not random.
+        for (int x = -2; x <= 2 && pos == null; x++) {
+            for (int z = -2; z <= 2 && pos == null; z++) {
+                BlockPos candidate = origin.offset(x, 3, z);
+                if (level.getBlockState(candidate).isAir()
+                        && level.getBlockState(candidate.above()).isAir()
+                        && OrchardFruitingCycle.isSelected(level, candidate, fruit)) {
+                    boolean glass = false;
+                    for (int h = 1; h <= 16; h++)
+                        glass |= level.getBlockState(candidate.above(h)).is(ModTags.Blocks.GREENHOUSE_GLASS);
+                    if (!glass) pos = candidate;
+                }
+            }
+        }
+        helper.assertTrue(pos != null, "No exposed natural leaf fixture for " + fruit);
+        var previous = level.getBlockState(pos);
+        try {
+            var leaf = block.defaultBlockState()
+                    .setValue(LeavesBlock.PERSISTENT, false)
+                    .setValue(LeavesBlock.DISTANCE, 1)
+                    .setValue(stage, 0);
+            level.setBlock(pos, leaf, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            var bonemeal = (BonemealableBlock) block;
+            helper.assertTrue(bonemeal.isValidBonemealTarget(level, pos, leaf, false) == fertile,
+                    "Wrong fruit bonemeal eligibility for " + fruit);
+            for (int step = 0; step < ripe; step++)
+                bonemeal.performBonemeal(level, level.getRandom(), pos, level.getBlockState(pos));
+            helper.assertTrue(level.getBlockState(pos).getValue(stage) == (fertile ? ripe : 0),
+                    "Real fruit growth outside approved season or failed to ripen: " + fruit);
+            if (!fertile) {
+                // A previously ripe leaf must lose stale fruit on its next
+                // actual random tick after a season change.
+                level.setBlock(pos, leaf.setValue(stage, ripe),
+                        Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                level.getBlockState(pos).randomTick(level, pos, level.getRandom());
+                helper.assertTrue(level.getBlockState(pos).getValue(stage) == 0,
+                        "Stale ripe fruit survived outside season: " + fruit);
+            }
+        } finally {
+            level.setBlock(pos, previous, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
     }
 
     private static void verifyLeafVisuals(GameTestHelper helper, BlockPos pos, int almond, int cherry) {

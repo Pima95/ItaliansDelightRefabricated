@@ -58,10 +58,10 @@ final class SereneSeasonsOrchardBridge {
         if (hasGreenhouseGlass(level, pos)) {
             return fallbackMax;
         }
-        // Dimensions with disabled seasons, and tropical biomes with wet/dry
-        // seasons, keep vanilla orchard behavior until a dedicated tropical
-        // calendar is designed. No false "winter" dormancy in the tropics.
-        if (!usesStandardSeasons(level, pos)) {
+        // Fruit fertility uses the world's season clock even in tropical
+        // biomes: do not accidentally permit year-round olives there.
+        // Dimensions explicitly excluded from seasons keep vanilla behavior.
+        if (!ModConfig.seasons.isDimensionWhitelisted(level.dimension())) {
             return fallbackMax;
         }
 

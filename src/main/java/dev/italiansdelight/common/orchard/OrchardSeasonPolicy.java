@@ -11,8 +11,8 @@ import net.minecraft.world.level.Level;
  * mechanics remain unchanged. There are no direct optional-mod references
  * in this class's signatures or static initializers.
  *
- * <p>The subseason windows are initial agronomic defaults, NOT final
- * random-tick speeds or drop yields (those remain unchanged).
+ * <p>Fruit fertility is independent of sapling growth. The approved
+ * seasonal windows allow the entire normal fruiting cycle; speeds and yields are unchanged.
  */
 public final class OrchardSeasonPolicy {
     public enum Fruit { OLIVE, ALMOND, CHERRY }
@@ -56,37 +56,17 @@ public final class OrchardSeasonPolicy {
     }
 
     /**
-     * Pure calendar: stage caps for each sub-season (12 periods).
-     * Only the stage cap is affected; advancement still uses the vanilla
-     * random ticks and the user's provisional 1/3 chance.
+     * Fruit production window, independent of the sapling tags.
+     * Each fertile season permits all stages (buds, flowers, unripe, ripe).
+     * Outside it, the leaf tick resets the fruit stage and bonemeal/harvest
+     * cannot bypass the cap. No intermediate fruit stages outside the window.
      */
     public static int stageCap(Fruit fruit, String subSeason) {
         return switch (fruit) {
-            case ALMOND -> switch (subSeason) {
-                case "LATE_WINTER" -> 1;                     // Pink buds
-                case "EARLY_SPRING" -> 2;                   // Pink/white flowers
-                case "MID_SPRING", "LATE_SPRING",
-                     "EARLY_SUMMER", "MID_SUMMER" -> 3;     // Green hull
-                case "LATE_SUMMER", "EARLY_AUTUMN",
-                     "MID_AUTUMN" -> 4;                     // Dry-shell almonds
-                default -> 0;                               // Winter dormancy
-            };
-            case CHERRY -> switch (subSeason) {
-                case "EARLY_SPRING" -> 1;                   // White buds
-                case "MID_SPRING" -> 2;                     // First white petals
-                case "LATE_SPRING" -> 3;                    // Full white bloom
-                case "EARLY_SUMMER" -> 4;                   // Small green cherries
-                case "MID_SUMMER", "LATE_SUMMER" -> 5;      // Ripe red cherries
-                default -> 0;
-            };
-            case OLIVE -> switch (subSeason) {
-                case "LATE_SPRING" -> 1;                    // White buds
-                case "EARLY_SUMMER" -> 2;                   // White flowers
-                case "MID_SUMMER", "LATE_SUMMER" -> 3;      // Green drupes
-                case "EARLY_AUTUMN", "MID_AUTUMN",
-                     "LATE_AUTUMN" -> 4;                    // Harvest season
-                default -> 0;
-            };
+            case OLIVE -> subSeason.endsWith("_AUTUMN") ? 4 : 0;
+            case ALMOND -> subSeason.endsWith("_SPRING")
+                    || subSeason.endsWith("_AUTUMN") ? 4 : 0;
+            case CHERRY -> subSeason.endsWith("_SPRING") ? 5 : 0;
         };
     }
 }
