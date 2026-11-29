@@ -11,6 +11,7 @@ bad_resource = re.compile(
     r"Parsing error loading (?:custom advancement|recipe) italiansdelight:"
     r"|Couldn't (?:read|load) tag.*italiansdelight"
     r"|Couldn't (?:parse|load) loot table italiansdelight:"
+    r"|Couldn't parse element loot_tables:italiansdelight:"
 )
 with pathlib.Path("server-console.log").open("w", encoding="utf-8") as log:
     process = subprocess.Popen(

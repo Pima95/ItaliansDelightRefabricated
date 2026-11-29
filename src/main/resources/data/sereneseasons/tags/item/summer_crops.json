@@ -2,9 +2,6 @@
   "replace": false,
   "values": [
     "italiansdelight:basil",
-    "italiansdelight:cultivated_cardoon",
-    "italiansdelight:grape_seeds",
-    "italiansdelight:white_grape_seeds",
-    "italiansdelight:chili_pepper_seeds"
+    "italiansdelight:cultivated_cardoon"
   ]
 }

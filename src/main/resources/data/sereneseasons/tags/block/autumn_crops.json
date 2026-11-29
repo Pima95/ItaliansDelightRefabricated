@@ -2,10 +2,6 @@
   "replace": false,
   "values": [
     "italiansdelight:cultivated_cardoon",
-    "italiansdelight:almond_sapling",
-    "italiansdelight:grape_stem",
-    "italiansdelight:white_grape_stem",
-    "italiansdelight:grape_leaves",
-    "italiansdelight:white_grape_leaves"
+    "italiansdelight:almond_sapling"
   ]
 }

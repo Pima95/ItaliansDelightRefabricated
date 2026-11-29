@@ -2,13 +2,6 @@
   "replace": false,
   "values": [
     "italiansdelight:basil",
-    "italiansdelight:cultivated_cardoon",
-    "italiansdelight:grape_stem",
-    "italiansdelight:white_grape_stem",
-    "italiansdelight:grape_leaves",
-    "italiansdelight:white_grape_leaves",
-    "italiansdelight:budding_chili",
-    "italiansdelight:chili_crop",
-    "italiansdelight:chili_on_rope"
+    "italiansdelight:cultivated_cardoon"
   ]
 }
