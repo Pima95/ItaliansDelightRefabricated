@@ -28,7 +28,6 @@ minecraft {
         configureEach {
             workingDirectory project.file("run-forge/${name}")
             property 'forge.logging.console.level', 'info'
-            arg '-mixin.config=italiansdelight.mixins.json'
             mods {
                 italiansdelight { source sourceSets.main }
             }
