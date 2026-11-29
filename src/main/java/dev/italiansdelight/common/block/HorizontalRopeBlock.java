@@ -50,7 +50,7 @@ public final class HorizontalRopeBlock extends Block {
                     axis == Direction.Axis.X ? pos.east() : pos.south())));
     }
 
-    @Override protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    @Override public BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         Direction.Axis axis = state.getValue(AXIS);
         if ((axis == Direction.Axis.X && direction == Direction.WEST)
                 || (axis == Direction.Axis.Z && direction == Direction.NORTH))

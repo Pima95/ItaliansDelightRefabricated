@@ -44,13 +44,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Real open Rustic liquid barrel: no lid, one fluid at a time. */
 public final class BarrelBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
-    public static final com.mojang.serialization.MapCodec<BarrelBlock> CODEC = simpleCodec(BarrelBlock::new);
-    @Override protected com.mojang.serialization.MapCodec<BarrelBlock> codec() { return CODEC; }
 
     // In 1.21.1 BaseEntityBlock defaults to INVISIBLE. Keep the JSON model
     // visible alongside any dynamic block-entity renderer.
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
@@ -82,7 +80,7 @@ public final class BarrelBlock extends BaseEntityBlock implements SimpleWaterlog
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
-    @Override protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    @Override public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (state.getValue(WATERLOGGED))
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
@@ -158,11 +156,11 @@ public final class BarrelBlock extends BaseEntityBlock implements SimpleWaterlog
     }
 
     // Rain never mixes into barrels holding oil, milk, lava or any other fluid.
-    @Override protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource rng) {
+    @Override public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource rng) {
         if (!state.getValue(WATERLOGGED) && level.isRainingAt(pos.above()) && level.getBlockEntity(pos) instanceof BarrelBlockEntity tank)
             tank.insert("minecraft:water", BarrelBlockEntity.BOTTLE_AMOUNT);
     }
-    @Override protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+    @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         List<ItemStack> drops = super.getDrops(state, params);
         if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof BarrelBlockEntity tank)
             for (ItemStack stack : drops)

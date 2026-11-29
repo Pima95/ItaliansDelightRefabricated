@@ -55,13 +55,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * heat visuals, Farmer's Delight tray support, and the linked BlockEntity.
  */
 public class CheeseVatBlock extends BaseEntityBlock {
-    public static final com.mojang.serialization.MapCodec<CheeseVatBlock> CODEC = simpleCodec(CheeseVatBlock::new);
-    @Override protected com.mojang.serialization.MapCodec<CheeseVatBlock> codec() { return CODEC; }
 
     // In 1.21.1 BaseEntityBlock defaults to INVISIBLE. Keep the JSON model
     // visible alongside any dynamic block-entity renderer.
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
@@ -338,7 +336,7 @@ public class CheeseVatBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected List<ItemStack> getDrops(
+    public List<ItemStack> getDrops(
         BlockState state,
         LootParams.Builder params
     ) {

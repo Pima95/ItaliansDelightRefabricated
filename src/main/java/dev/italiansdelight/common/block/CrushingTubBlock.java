@@ -51,13 +51,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * vanilla's ~0.2-block foot sampling can miss fallOn for such shallow surfaces.
  */
 public final class CrushingTubBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
-    public static final com.mojang.serialization.MapCodec<CrushingTubBlock> CODEC = simpleCodec(CrushingTubBlock::new);
-    @Override protected com.mojang.serialization.MapCodec<CrushingTubBlock> codec() { return CODEC; }
 
     // In 1.21.1 BaseEntityBlock defaults to INVISIBLE. Keep the JSON model
     // visible alongside any dynamic block-entity renderer.
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
@@ -92,7 +90,7 @@ public final class CrushingTubBlock extends BaseEntityBlock implements SimpleWat
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
-    @Override protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    @Override public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (state.getValue(WATERLOGGED))
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
@@ -155,7 +153,7 @@ public final class CrushingTubBlock extends BaseEntityBlock implements SimpleWat
         int inserted = tub.insert(held);
         if (inserted > 0 && !player.getAbilities().instabuild) held.shrink(inserted);
         else if (inserted == 0 && !tub.getInput().isEmpty()
-                && !ItemStack.isSameItemSameComponents(tub.getInput(), held))
+                && !ItemStack.isSameItemSameTags(tub.getInput(), held))
             returnInputs(level, pos, player, tub);
         return InteractionResult.SUCCESS;
     }
@@ -207,7 +205,7 @@ public final class CrushingTubBlock extends BaseEntityBlock implements SimpleWat
                 SoundSource.BLOCKS, 0.5f, 1.0f);
     }
 
-    @Override protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+    @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         List<ItemStack> drops = new ArrayList<>(super.getDrops(state, params));
         if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY)
             instanceof CrushingTubBlockEntity tub && !tub.getInput().isEmpty())

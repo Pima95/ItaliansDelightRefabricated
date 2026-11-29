@@ -47,13 +47,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * for saved-world compatibility and synchronized alongside the appearance.
  */
 public final class CheeseAgingRackBlock extends BaseEntityBlock {
-    public static final com.mojang.serialization.MapCodec<CheeseAgingRackBlock> CODEC = simpleCodec(CheeseAgingRackBlock::new);
-    @Override protected com.mojang.serialization.MapCodec<CheeseAgingRackBlock> codec() { return CODEC; }
 
     // In 1.21.1 BaseEntityBlock defaults to INVISIBLE. Keep the JSON model
     // visible alongside any dynamic block-entity renderer.
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
@@ -316,7 +314,7 @@ public final class CheeseAgingRackBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected List<ItemStack> getDrops(
+    public List<ItemStack> getDrops(
         BlockState state,
         LootParams.Builder params
     ) {

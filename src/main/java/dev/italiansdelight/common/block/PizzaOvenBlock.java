@@ -34,8 +34,6 @@ import net.minecraft.world.phys.BlockHitResult;
  * without changing its inventory, direction, blockstate or save format.
  */
 public final class PizzaOvenBlock extends BaseEntityBlock {
-    public static final com.mojang.serialization.MapCodec<PizzaOvenBlock> CODEC = simpleCodec(PizzaOvenBlock::new);
-    @Override protected com.mojang.serialization.MapCodec<PizzaOvenBlock> codec() { return CODEC; }
 public static final EnumProperty<Direction> FACING =
             BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
@@ -48,7 +46,7 @@ public static final EnumProperty<Direction> FACING =
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         // BaseEntityBlock defaults may be invisible: force the normal
         // furnace model to render until dedicated oven art is approved.
         return RenderShape.MODEL;

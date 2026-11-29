@@ -53,13 +53,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * advance while attached; finished products can be re-attached for decoration.
  */
 public final class CheeseHookBlock extends BaseEntityBlock {
-    public static final com.mojang.serialization.MapCodec<CheeseHookBlock> CODEC = simpleCodec(CheeseHookBlock::new);
-    @Override protected com.mojang.serialization.MapCodec<CheeseHookBlock> codec() { return CODEC; }
 
     // In 1.21.1 BaseEntityBlock defaults to INVISIBLE. Keep the JSON model
     // visible alongside any dynamic block-entity renderer.
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
@@ -145,7 +143,7 @@ private static final VoxelShape HOOK_SHAPE =
     }
 
     @Override
-    protected BlockState rotate(
+    public BlockState rotate(
         BlockState state,
         Rotation rotation
     ) {
@@ -158,7 +156,7 @@ private static final VoxelShape HOOK_SHAPE =
     }
 
     @Override
-    protected BlockState mirror(
+    public BlockState mirror(
         BlockState state,
         Mirror mirror
     ) {
@@ -182,7 +180,7 @@ private static final VoxelShape HOOK_SHAPE =
     }
 
     @Override
-    protected VoxelShape getShape(
+    public VoxelShape getShape(
         BlockState state,
         BlockGetter level,
         BlockPos pos,
@@ -338,7 +336,7 @@ private static final VoxelShape HOOK_SHAPE =
     }
 
     @Override
-    protected boolean canSurvive(
+    public boolean canSurvive(
         BlockState state,
         LevelReader level,
         BlockPos pos
@@ -355,7 +353,7 @@ private static final VoxelShape HOOK_SHAPE =
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction directionToNeighbour, BlockState neighbourState, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+    public BlockState updateShape(BlockState state, Direction directionToNeighbour, BlockState neighbourState, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         if (
             directionToNeighbour == Direction.UP
             && !canSurvive(
@@ -373,7 +371,7 @@ private static final VoxelShape HOOK_SHAPE =
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!canSurvive(state, level, pos)) {
             // The existing loot method yields the hook + attached item.
             // Its removal callback also clears the reserved space below.
@@ -402,7 +400,7 @@ private static final VoxelShape HOOK_SHAPE =
     }
 
     @Override
-    protected List<ItemStack> getDrops(
+    public List<ItemStack> getDrops(
         BlockState state,
         LootParams.Builder params
     ) {

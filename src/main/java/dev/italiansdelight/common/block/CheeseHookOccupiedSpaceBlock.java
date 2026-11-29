@@ -34,14 +34,14 @@ public CheeseHookOccupiedSpaceBlock(
         super(properties);
     }
 @Override
-    protected RenderShape getRenderShape(
+    public RenderShape getRenderShape(
         BlockState state
     ) {
         return RenderShape.INVISIBLE;
     }
 
     @Override
-    protected VoxelShape getShape(
+    public VoxelShape getShape(
         BlockState state,
         BlockGetter level,
         BlockPos pos,
@@ -51,7 +51,7 @@ public CheeseHookOccupiedSpaceBlock(
     }
 
     @Override
-    protected VoxelShape getCollisionShape(
+    public VoxelShape getCollisionShape(
         BlockState state,
         BlockGetter level,
         BlockPos pos,
@@ -61,7 +61,7 @@ public CheeseHookOccupiedSpaceBlock(
     }
 
     @Override
-    protected boolean canBeReplaced(
+    public boolean canBeReplaced(
         BlockState state,
         BlockPlaceContext context
     ) {
@@ -69,7 +69,7 @@ public CheeseHookOccupiedSpaceBlock(
     }
 
     @Override
-    protected boolean canBeReplaced(
+    public boolean canBeReplaced(
         BlockState state,
         Fluid fluid
     ) {
@@ -77,7 +77,7 @@ public CheeseHookOccupiedSpaceBlock(
     }
 
     @Override
-    protected boolean canSurvive(
+    public boolean canSurvive(
         BlockState state,
         LevelReader level,
         BlockPos pos
@@ -96,7 +96,7 @@ public CheeseHookOccupiedSpaceBlock(
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction directionToNeighbour, BlockState neighbourState, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+    public BlockState updateShape(BlockState state, Direction directionToNeighbour, BlockState neighbourState, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         if (
             directionToNeighbour == Direction.UP
             && !canSurvive(

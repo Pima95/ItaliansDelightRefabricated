@@ -33,8 +33,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * All fluids share this ONE technical block and its vanilla iron model.
  */
 public final class FluidCauldronBlock extends BaseEntityBlock {
-    public static final com.mojang.serialization.MapCodec<FluidCauldronBlock> CODEC = simpleCodec(FluidCauldronBlock::new);
-    @Override protected com.mojang.serialization.MapCodec<FluidCauldronBlock> codec() { return CODEC; }
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 1, 4);
     private static final VoxelShape SHAPE =
         Blocks.CAULDRON.defaultBlockState().getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
@@ -60,7 +58,7 @@ public final class FluidCauldronBlock extends BaseEntityBlock {
 
     // Middle-click on the filled state must return the NORMAL vanilla cauldron
     // item; this technical block has no BlockItem and must never return air.
-    @Override public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state) {
+    @Override public ItemStack getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state) {
         return new ItemStack(Items.CAULDRON);
     }
 

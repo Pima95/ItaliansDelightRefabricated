@@ -43,7 +43,7 @@ public final class OliveOilCauldronBlock extends Block {
                                                   CollisionContext ctx) { return SHAPE; }
 
     // Backward compatibility with filled cauldrons saved by earlier mod builds.
-    @Override public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state) {
+    @Override public ItemStack getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state) {
         return new ItemStack(Items.CAULDRON);
     }
 

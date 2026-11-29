@@ -56,7 +56,7 @@ private static final int MIN_SALT_DROP = 3;
      * already represented by the italiansdelight:salt_cauldron block id.
      */
     @Override
-    public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state) {
         return new ItemStack(this);
     }
 

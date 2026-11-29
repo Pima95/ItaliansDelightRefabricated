@@ -70,7 +70,7 @@ public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZO
     }
 
     /** Each model uses the same 12x12x4 pie geometry as Farmer's Delight. */
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos,
+    @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos,
                                             CollisionContext context) {
         return SHAPES[state.getValue(BITES)][state.getValue(FACING).get2DDataValue()];
     }
@@ -152,11 +152,11 @@ public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZO
         return InteractionResult.SUCCESS;
     }
 
-    @Override protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    @Override public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         return level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
     }
 
-    @Override protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    @Override public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (direction == Direction.DOWN && !canSurvive(state, level, pos)) {
             // Scheduled breaking invokes getDrops: no lost or doubled servings.
             level.scheduleTick(pos, this, 1);
@@ -164,11 +164,11 @@ public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZO
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
-    @Override protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    @Override public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!canSurvive(state, level, pos)) level.destroyBlock(pos, true);
     }
 
-    @Override protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+    @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         int remaining = 4 - state.getValue(BITES);
         // Never return a WHOLE cake after any part has been eaten/cut.
         if (remaining == 4) return List.of(new ItemStack(ModBlocks.ALMOND_CAKE));
