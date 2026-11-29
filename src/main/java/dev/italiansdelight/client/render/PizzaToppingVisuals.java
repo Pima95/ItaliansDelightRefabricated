@@ -217,7 +217,7 @@ public final class PizzaToppingVisuals {
     private static ResourceLocation texture(String prefix, String name) {
         String path = prefix + name + ".png";
         return TEXTURE_IDS.computeIfAbsent(path,
-                key -> ResourceLocation.fromNamespaceAndPath("italiansdelight", key));
+                key -> new ResourceLocation("italiansdelight", key));
     }
 
     public static void submit(

@@ -52,7 +52,7 @@ public final class PizzaBakingRecipeCategory
         if (flavor == null) {
             throw new IllegalStateException("Expected a recognized pizza flavor in JEI oven");
         }
-        return ResourceLocation.fromNamespaceAndPath("italiansdelight", "/pizza_oven/" + flavor);
+        return new ResourceLocation("italiansdelight", "/pizza_oven/" + flavor);
     }
 
     @Override

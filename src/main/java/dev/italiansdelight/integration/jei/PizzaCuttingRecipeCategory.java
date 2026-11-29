@@ -29,7 +29,7 @@ import vectorwing.farmersdelight.common.utility.TextUtils;
  * category, using its existing assets without copying sprites.
  */
 public final class PizzaCuttingRecipeCategory implements IRecipeCategory<PizzaCuttingJeiRecipe> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation TEXTURE = new ResourceLocation(
             "farmersdelight", "textures/gui/jei/cutting_board.png");
     private static final int WIDTH = 117;
     private static final int HEIGHT = 57;
@@ -61,7 +61,7 @@ public final class PizzaCuttingRecipeCategory implements IRecipeCategory<PizzaCu
     public ResourceLocation getRegistryName(PizzaCuttingJeiRecipe recipe) {
         PizzaItemData pizza = ModDataComponents.get(recipe.whole(), ModDataComponents.PIZZA_CONTENTS);
         String flavor = pizza == null ? null : PizzaDisplayNames.wholePresetId(pizza);
-        return ResourceLocation.fromNamespaceAndPath("italiansdelight",
+        return new ResourceLocation("italiansdelight",
                 "/pizza_cutting/" + (flavor == null ? "mixed" : flavor));
     }
 

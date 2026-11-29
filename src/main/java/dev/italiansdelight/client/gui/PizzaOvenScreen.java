@@ -20,7 +20,7 @@ import net.minecraft.world.entity.player.Inventory;
  */
 public final class PizzaOvenScreen extends AbstractContainerScreen<PizzaOvenMenu> {
     private static final ResourceLocation BACKGROUND =
-            ResourceLocation.fromNamespaceAndPath(
+            new ResourceLocation(
                     "minecraft", "textures/gui/container/furnace.png");
 
     public PizzaOvenScreen(PizzaOvenMenu menu, Inventory inventory, Component title) {

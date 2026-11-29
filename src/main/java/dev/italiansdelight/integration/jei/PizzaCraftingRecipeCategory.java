@@ -54,7 +54,7 @@ public final class PizzaCraftingRecipeCategory
             id.append(net.minecraft.core.registries.BuiltInRegistries.ITEM
                     .getKey(ingredients.get(i).getItem()).getPath());
         }
-        return ResourceLocation.fromNamespaceAndPath("italiansdelight", id.toString());
+        return new ResourceLocation("italiansdelight", id.toString());
     }
 
     @Override

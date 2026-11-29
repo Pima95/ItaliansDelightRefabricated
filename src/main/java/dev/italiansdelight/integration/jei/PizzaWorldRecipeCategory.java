@@ -28,7 +28,7 @@ public final class PizzaWorldRecipeCategory
 
     @Override
     public ResourceLocation getRegistryName(PizzaWorldJeiRecipe recipe) {
-        return ResourceLocation.fromNamespaceAndPath("italiansdelight",
+        return new ResourceLocation("italiansdelight",
                 "/pizza_world/" + recipe.flavorId() + "/" + recipe.step().id());
     }
 

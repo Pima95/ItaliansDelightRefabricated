@@ -66,7 +66,7 @@ public final class HangingChiliBlock extends ChiliCropBlock {
     }
 
     private boolean restoreRope(Level level, BlockPos pos) {
-        Block rope = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(Configuration.DEFAULT_TOMATO_VINE_ROPE.get()))
+        Block rope = BuiltInRegistries.BLOCK.getOptional(new ResourceLocation(Configuration.DEFAULT_TOMATO_VINE_ROPE.get()))
             .orElse(vectorwing.farmersdelight.common.registry.ModBlocks.ROPE.get());
         BlockState state = rope == vectorwing.farmersdelight.common.registry.ModBlocks.ROPE.get()
             ? RopeBlock.getStateWithConnections(rope.defaultBlockState(), level, pos, Direction.UP)

@@ -6,7 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 /** Draws the same atlas-animated whey in the vat screen and JEI. */
 public final class WheyTankRenderer {
 
-    private static final ResourceLocation SPRITE = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation SPRITE = new ResourceLocation(
         "italiansdelight",
         "block/fluids/whey_still"
     );

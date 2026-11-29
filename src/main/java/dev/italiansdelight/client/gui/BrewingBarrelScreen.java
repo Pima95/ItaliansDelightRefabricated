@@ -17,29 +17,29 @@ import java.util.List;
  * approved texture, while all 16 wood-title variants share the same screen.
  */
 public final class BrewingBarrelScreen extends AbstractContainerScreen<BrewingBarrelMenu> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation TEXTURE = new ResourceLocation(
         "italiansdelight", "textures/gui/brewing_barrel.png");
-    private static final ResourceLocation PURPLE = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation PURPLE = new ResourceLocation(
         "italiansdelight", "block/fluids/grape_juice_still");
-    private static final ResourceLocation WHITE = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation WHITE = new ResourceLocation(
         "italiansdelight", "block/fluids/white_grape_juice_still");
-    private static final ResourceLocation APPLE = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation APPLE = new ResourceLocation(
         "italiansdelight", "block/fluids/apple_juice_still");
-    private static final ResourceLocation VINEGAR = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation VINEGAR = new ResourceLocation(
         "italiansdelight", "block/fluids/booze/cider_still");
-    private static final ResourceLocation WINE = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation WINE = new ResourceLocation(
         "italiansdelight", "block/fluids/booze/wine_still");
-    private static final ResourceLocation CHERRY_JUICE = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation CHERRY_JUICE = new ResourceLocation(
         "italiansdelight", "block/fluids/booze/cherry_juice_still");
-    private static final ResourceLocation WHITE_WINE = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation WHITE_WINE = new ResourceLocation(
         "italiansdelight", "block/fluids/booze/white_wine_still");
-    private static final ResourceLocation CHERRY_WINE = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation CHERRY_WINE = new ResourceLocation(
         "italiansdelight", "block/fluids/booze/cherry_wine_still");
-    private static final ResourceLocation MEAD = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation MEAD = new ResourceLocation(
         "italiansdelight", "block/fluids/booze/mead_still");
-    private static final ResourceLocation CIDER = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation CIDER = new ResourceLocation(
         "italiansdelight", "block/fluids/booze/cider_still");
-    private static final ResourceLocation WINE_VINEGAR = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation WINE_VINEGAR = new ResourceLocation(
         "italiansdelight", "block/fluids/booze/red_wine_vinegar_still");
 
     // Both modern 16x16 silhouettes are drawn from the spare sprite cells in

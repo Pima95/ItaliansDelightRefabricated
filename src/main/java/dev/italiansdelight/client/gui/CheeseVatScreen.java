@@ -19,7 +19,7 @@ public class CheeseVatScreen
     extends AbstractContainerScreen<CheeseVatMenu> {
 
     private static final ResourceLocation TEXTURE =
-        ResourceLocation.fromNamespaceAndPath(
+        new ResourceLocation(
             "italiansdelight",
             "textures/gui/cheese_vat.png"
         );
