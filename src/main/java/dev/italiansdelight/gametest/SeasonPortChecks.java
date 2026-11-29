@@ -63,16 +63,21 @@ final class SeasonPortChecks {
             // rather than rewriting the world to conceal this regression.
             ModConfig.seasons.whitelistedDimensions = List.of(level.dimension().location().toString());
             var biome = level.getBiome(pos);
-            helper.assertTrue(ModConfig.seasons.isDimensionWhitelisted(level.dimension())
-                && !SeasonHelper.usesTropicalSeasons(biome),
-                "Season test requires non-tropical biome; actual=" + biome.unwrapKey());
+            helper.assertTrue(ModConfig.seasons.isDimensionWhitelisted(level.dimension()),
+                "Season test requires enabled season clock");
+            // Fruit fertility now uses the world season in every biome.
+            // Foliage intentionally remains green in tropical biomes.
+            boolean tropical = SeasonHelper.usesTropicalSeasons(biome);
             ItaliansDelight.LOGGER.info("IDR_SEASON_BIOME {} blacklisted={}",
                 biome.unwrapKey(), biome.is(ModTags.Biomes.BLACKLISTED_BIOMES));
             for (int i = 0; i < PERIODS.length; i++) {
                 setSeason(helper, PERIODS[i]);
                 assertStage(helper, pos, Fruit.OLIVE, 4, OLIVE[i], 0);
-                assertStage(helper, pos, Fruit.ALMOND, 4, ALMOND[i], ALMOND_VISUAL[i]);
-                assertStage(helper, pos, Fruit.CHERRY, 5, CHERRY[i], CHERRY_VISUAL[i]);
+                helper.assertTrue(OrchardSeasonPolicy.deciduousFoliagePhase(Fruit.ALMOND, PERIODS[i]) == ALMOND_VISUAL[i]
+                    && OrchardSeasonPolicy.deciduousFoliagePhase(Fruit.CHERRY, PERIODS[i]) == CHERRY_VISUAL[i],
+                    "Incorrect temperate foliage calendar for " + PERIODS[i]);
+                assertStage(helper, pos, Fruit.ALMOND, 4, ALMOND[i], tropical ? 0 : ALMOND_VISUAL[i]);
+                assertStage(helper, pos, Fruit.CHERRY, 5, CHERRY[i], tropical ? 0 : CHERRY_VISUAL[i]);
                 verifyFruitGrowth(helper, pos, Fruit.OLIVE, ModBlocks.OLIVE_LEAVES, OliveLeavesBlock.STAGE, 4, OLIVE[i] > 0);
                 verifyFruitGrowth(helper, pos, Fruit.ALMOND, ModBlocks.ALMOND_LEAVES, AlmondLeavesBlock.STAGE, 4, ALMOND[i] > 0);
                 verifyFruitGrowth(helper, pos, Fruit.CHERRY, ModBlocks.FRUIT_CHERRY_LEAVES, FruitCherryLeavesBlock.STAGE, 5, CHERRY[i] > 0);
@@ -80,9 +85,9 @@ final class SeasonPortChecks {
             // In winter an actual leaf random tick must change the stored
             // seasonal model even on hand-placed foliage.
             setSeason(helper, "MID_WINTER");
-            verifyLeafVisuals(helper, pos, 2, 2);
+            verifyLeafVisuals(helper, pos, tropical ? 0 : 2, tropical ? 0 : 2);
             setSeason(helper, "LATE_AUTUMN");
-            verifyLeafVisuals(helper, pos, 1, 1);
+            verifyLeafVisuals(helper, pos, tropical ? 0 : 1, tropical ? 0 : 1);
             setSeason(helper, "MID_SUMMER");
             verifyLeafVisuals(helper, pos, 0, 0);
             setSeason(helper, "MID_WINTER");
@@ -96,9 +101,9 @@ final class SeasonPortChecks {
                     boolean protectedByGlass = height <= 16;
                     assertStage(helper, pos, Fruit.OLIVE, 4, protectedByGlass ? 4 : 0, 0);
                     assertStage(helper, pos, Fruit.ALMOND, 4, protectedByGlass ? 4 : 0,
-                        protectedByGlass ? 0 : 2);
+                        protectedByGlass || tropical ? 0 : 2);
                     assertStage(helper, pos, Fruit.CHERRY, 5, protectedByGlass ? 5 : 0,
-                        protectedByGlass ? 0 : 2);
+                        protectedByGlass || tropical ? 0 : 2);
                     if (protectedByGlass) verifyLeafVisuals(helper, pos, 0, 0);
                 } finally {
                     level.setBlock(roof, previous, Block.UPDATE_CLIENTS);

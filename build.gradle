@@ -42,6 +42,9 @@ minecraft {
             workingDirectory project.file('run-forge/gametest')
             property 'forge.enabledGameTestNamespaces', 'italiansdelight'
             property 'italiansdelight.portSerene', providers.gradleProperty('with_serene_seasons').orElse('false').get()
+            property 'italiansdelight.portThirst', providers.gradleProperty('with_thirst').orElse('none').get()
+            property 'italiansdelight.portCreate', providers.gradleProperty('with_create').orElse('false').get()
+            property 'italiansdelight.portCreateAddition', providers.gradleProperty('with_createaddition').orElse('false').get()
         }
     }
 }
@@ -69,7 +72,27 @@ dependencies {
         runtimeOnly fg.deobf("curse.maven:serene-seasons-291874:${project.serene_seasons_file_id}")
         runtimeOnly fg.deobf("curse.maven:glitchcore-955399:5787839")
     }
-    // Thirst/Create runtime profiles still require independent native Forge dependency verification.
+    // Optional native 1.20.1 profiles; never bundle these mods into IDR.
+    compileOnly fg.deobf("curse.maven:thirst-was-taken-679270:${project.twt_file_id}")
+    def thirstProfile = providers.gradleProperty('with_thirst').orElse('none').get()
+    if (thirstProfile == 'twt') {
+        runtimeOnly fg.deobf("curse.maven:thirst-was-taken-679270:${project.twt_file_id}")
+    } else if (thirstProfile == 'twt2') {
+        runtimeOnly fg.deobf("curse.maven:thirst-was-taken-2-1700787:${project.twt2_file_id}")
+    } else if (thirstProfile == 'tan') {
+        runtimeOnly fg.deobf("curse.maven:tough-as-nails-246391:${project.tan_file_id}")
+        if (!providers.gradleProperty('with_serene_seasons').orElse('false').get().toBoolean())
+            runtimeOnly fg.deobf("curse.maven:glitchcore-955399:5787839")
+    } else if (thirstProfile != 'none') {
+        throw new GradleException("Unknown with_thirst profile: " + thirstProfile)
+    }
+    if (providers.gradleProperty('with_create').orElse('false').get().toBoolean()
+            || providers.gradleProperty('with_createaddition').orElse('false').get().toBoolean()) {
+        runtimeOnly fg.deobf("curse.maven:create-328085:${project.create_file_id}")
+    }
+    if (providers.gradleProperty('with_createaddition').orElse('false').get().toBoolean()) {
+        runtimeOnly fg.deobf("curse.maven:createaddition-439890:${project.createaddition_file_id}")
+    }
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 processResources {

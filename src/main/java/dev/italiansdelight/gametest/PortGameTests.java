@@ -388,10 +388,24 @@ public final class PortGameTests {
             new ItemStack(ModItems.SHEEP_MILK_BOTTLE),
             new ItemStack(ModItems.WINE_BOTTLE)
         };
-        int[] thirst = {6, 6, 6, 4, 2};
-        int[] quenched = {4, 4, 4, 0, 0};
+        int[] thirst = {6, 6, 4, 2};
+        int[] quenched = {4, 4, 0, 0};
         try {
-            if (profile.equals("twt2")) {
+            if (profile.equals("twt")) {
+                var api = Class.forName("dev.ghen.thirst.api.ThirstHelper");
+                var restores = api.getMethod("itemRestoresThirst", ItemStack.class);
+                var value = api.getMethod("getThirst", ItemStack.class);
+                var saturation = api.getMethod("getQuenched", ItemStack.class);
+                for (int i = 0; i < beverages.length; i++) {
+                    helper.assertTrue(Boolean.TRUE.equals(restores.invoke(null, beverages[i]))
+                        && ((Integer) value.invoke(null, beverages[i])) == thirst[i]
+                        && ((Integer) saturation.invoke(null, beverages[i])) == quenched[i],
+                        "Unexpected TWT hydration: " + beverages[i]);
+                }
+                var oil = new ItemStack(ModItems.OLIVE_OIL_BOTTLE);
+                helper.assertTrue(!Boolean.TRUE.equals(restores.invoke(null, oil))
+                    || ((Integer) value.invoke(null, oil)) == 0, "Oil must not hydrate");
+            } else if (profile.equals("twt2")) {
                 var api = Class.forName("com.thirstwastaken2.api.ThirstApi");
                 var values = api.getMethod("thirstValues", ItemStack.class);
                 for (int i = 0; i < beverages.length; i++) {
@@ -415,8 +429,6 @@ public final class PortGameTests {
                     helper.assertTrue(beverages[i].is(hydration), "Missing TAN hydration tag: " + beverages[i]);
                 }
             }
-            // TWT 2.1.5 has no matching public upstream 1.21.1 source on the
-            // original repository; do not pretend its drink resolution is tested.
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException("Optional thirst API incompatible: " + modId, e);
         }
@@ -472,12 +484,17 @@ public final class PortGameTests {
 
     @GameTest(template = "port_empty", timeoutTicks = 100)
     public static void optionalCreateFluidEndpoint(GameTestHelper helper) {
-        if (!Boolean.getBoolean("italiansdelight.portCreate")) {
+        if (!Boolean.getBoolean("italiansdelight.portCreate")
+                && !Boolean.getBoolean("italiansdelight.portCreateAddition")) {
             helper.succeed();
             return;
         }
         helper.assertTrue(net.minecraftforge.fml.ModList.get().isLoaded("create"),
             "Create integration profile must load the actual mod");
+        if (Boolean.getBoolean("italiansdelight.portCreateAddition")) {
+            helper.assertTrue(net.minecraftforge.fml.ModList.get().isLoaded("createaddition"),
+                "Create Crafts & Additions profile must load the actual mod");
+        }
         var level = helper.getLevel();
         var blocks = net.minecraft.core.registries.BuiltInRegistries.BLOCK;
         var pipeId = new net.minecraft.resources.ResourceLocation("create", "fluid_pipe");
@@ -517,8 +534,7 @@ public final class PortGameTests {
                     .newInstance(pipePos, side);
                 var sourceType = Class.forName("com.simibubi.create.content.fluids.FlowSource$FluidHandler");
                 var source = sourceType.getConstructor(faceType).newInstance(face);
-                sourceType.getMethod("manageSource", net.minecraft.world.level.Level.class,
-                    net.minecraft.world.level.block.entity.BlockEntity.class).invoke(source, level, pipe);
+                sourceType.getMethod("manageSource", net.minecraft.world.level.Level.class).invoke(source, level);
                 java.util.function.Predicate<FluidStack> filter = stack -> (stack.getFluid() == ModFluids.GRAPE_JUICE);
                 var probe = (FluidStack) sourceType.getMethod("provideFluid", java.util.function.Predicate.class)
                     .invoke(source, filter);
@@ -526,9 +542,8 @@ public final class PortGameTests {
                     && barrel.getFluidInTank(0).getAmount() == 1000, "Create source probe must not consume fluid");
                 var provider = sourceType.getMethod("provideHandler").invoke(source);
                 helper.assertTrue(provider != null, "Create endpoint cache missing");
-                var providerType = Class.forName("com.simibubi.create.foundation.ICapabilityProvider");
                 var sourceHandler = (net.minecraftforge.fluids.capability.IFluidHandler)
-                    providerType.getMethod("getCapability").invoke(provider);
+                    ((net.minecraftforge.common.util.LazyOptional<?>) provider).orElse(null);
                 helper.assertTrue(sourceHandler != null, "Create endpoint cannot obtain IDR handler");
                 // Real Create tank as destination, transfer using the native
                 // simulate/execute handshake. This does not claim pump kinetics.

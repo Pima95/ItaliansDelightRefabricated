@@ -58,6 +58,9 @@ public class ItaliansDelight {
         modBus.addListener(ModItems::onRegister);
         modBus.addListener(ModBlocks::onRegister);
         modBus.addListener(ModBlockEntities::onRegister);
+        // Register the optional native TWT listener before its setup event.
+        if (net.minecraftforge.fml.ModList.get().isLoaded("thirst"))
+            dev.italiansdelight.integration.thirst.LegacyThirstBridge.register();
         // Common initialization runs after all registry events.
         modBus.addListener(this::onCommonSetup);
     }
