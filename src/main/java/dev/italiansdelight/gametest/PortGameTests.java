@@ -228,12 +228,30 @@ public final class PortGameTests {
 
     @GameTest(template = "port_empty")
     public static void orchardBoatWood(GameTestHelper helper) {
-        helper.assertTrue(net.minecraft.world.entity.vehicle.Boat.Type.byName("italiansdelight:olive")
-                .getPlanks() == ModBlocks.OLIVE_PLANKS, "Olive boats must drop olive planks");
-        helper.assertTrue(net.minecraft.world.entity.vehicle.Boat.Type.byName("italiansdelight:almond")
-                .getPlanks() == ModBlocks.ALMOND_PLANKS, "Almond boats must drop almond planks");
-        helper.assertTrue(net.minecraft.world.entity.vehicle.Boat.Type.byName("italiansdelight:fruit_cherry")
-                .getPlanks() == ModBlocks.FRUIT_CHERRY_PLANKS, "Fruit cherry boats must drop fruit cherry planks");
+        var level = helper.getLevel();
+        var types = java.util.List.of(
+            dev.italiansdelight.common.registry.ModBoats.OLIVE_BOAT_ENTITY,
+            dev.italiansdelight.common.registry.ModBoats.OLIVE_CHEST_BOAT_ENTITY,
+            dev.italiansdelight.common.registry.ModBoats.ALMOND_BOAT_ENTITY,
+            dev.italiansdelight.common.registry.ModBoats.ALMOND_CHEST_BOAT_ENTITY,
+            dev.italiansdelight.common.registry.ModBoats.FRUIT_CHERRY_BOAT_ENTITY,
+            dev.italiansdelight.common.registry.ModBoats.FRUIT_CHERRY_CHEST_BOAT_ENTITY);
+        var planks = java.util.List.of(ModBlocks.OLIVE_PLANKS, ModBlocks.OLIVE_PLANKS,
+            ModBlocks.ALMOND_PLANKS, ModBlocks.ALMOND_PLANKS, ModBlocks.FRUIT_CHERRY_PLANKS, ModBlocks.FRUIT_CHERRY_PLANKS);
+        var drops = java.util.List.of(
+            dev.italiansdelight.common.registry.ModBoats.OLIVE_BOAT_ITEM,
+            dev.italiansdelight.common.registry.ModBoats.OLIVE_CHEST_BOAT_ITEM,
+            dev.italiansdelight.common.registry.ModBoats.ALMOND_BOAT_ITEM,
+            dev.italiansdelight.common.registry.ModBoats.ALMOND_CHEST_BOAT_ITEM,
+            dev.italiansdelight.common.registry.ModBoats.FRUIT_CHERRY_BOAT_ITEM,
+            dev.italiansdelight.common.registry.ModBoats.FRUIT_CHERRY_CHEST_BOAT_ITEM);
+        for (int i = 0; i < types.size(); i++) {
+            var boat = (net.minecraft.world.entity.vehicle.Boat) types.get(i).create(level);
+            helper.assertTrue(boat != null && boat.getDropItem() == drops.get(i), "Incorrect orchard boat drop");
+            helper.assertTrue(dev.italiansdelight.common.registry.ModBoats.planksFor(boat, net.minecraft.world.level.block.Blocks.OAK_PLANKS)
+                == planks.get(i), "Incorrect orchard boat fall-damage planks");
+            boat.discard();
+        }
         helper.succeed();
     }
 

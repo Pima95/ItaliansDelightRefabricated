@@ -7,7 +7,7 @@ import dev.italiansdelight.common.registry.*;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.entity.BoatRenderer;
+import dev.italiansdelight.client.render.OrchardBoatRenderer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
@@ -18,12 +18,12 @@ import net.minecraftforge.client.event.*;
 @EventBusSubscriber(modid = ItaliansDelight.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ItaliansDelightClient {
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModBoats.OLIVE_BOAT_ENTITY, ctx -> new BoatRenderer(ctx, false));
-        event.registerEntityRenderer(ModBoats.OLIVE_CHEST_BOAT_ENTITY, ctx -> new BoatRenderer(ctx, true));
-        event.registerEntityRenderer(ModBoats.ALMOND_BOAT_ENTITY, ctx -> new BoatRenderer(ctx, false));
-        event.registerEntityRenderer(ModBoats.ALMOND_CHEST_BOAT_ENTITY, ctx -> new BoatRenderer(ctx, true));
-        event.registerEntityRenderer(ModBoats.FRUIT_CHERRY_BOAT_ENTITY, ctx -> new BoatRenderer(ctx, false));
-        event.registerEntityRenderer(ModBoats.FRUIT_CHERRY_CHEST_BOAT_ENTITY, ctx -> new BoatRenderer(ctx, true));
+        event.registerEntityRenderer(ModBoats.OLIVE_BOAT_ENTITY, ctx -> new OrchardBoatRenderer(ctx, false, "olive"));
+        event.registerEntityRenderer(ModBoats.OLIVE_CHEST_BOAT_ENTITY, ctx -> new OrchardBoatRenderer(ctx, true, "olive"));
+        event.registerEntityRenderer(ModBoats.ALMOND_BOAT_ENTITY, ctx -> new OrchardBoatRenderer(ctx, false, "almond"));
+        event.registerEntityRenderer(ModBoats.ALMOND_CHEST_BOAT_ENTITY, ctx -> new OrchardBoatRenderer(ctx, true, "almond"));
+        event.registerEntityRenderer(ModBoats.FRUIT_CHERRY_BOAT_ENTITY, ctx -> new OrchardBoatRenderer(ctx, false, "fruit_cherry"));
+        event.registerEntityRenderer(ModBoats.FRUIT_CHERRY_CHEST_BOAT_ENTITY, ctx -> new OrchardBoatRenderer(ctx, true, "fruit_cherry"));
         event.registerBlockEntityRenderer(ModBlockEntities.PIZZA_DOUGH, PizzaToppingRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.COOKED_PIZZA, CookedPizzaRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BARREL, BarrelFluidRenderer::new);

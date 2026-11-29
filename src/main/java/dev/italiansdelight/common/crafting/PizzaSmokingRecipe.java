@@ -15,7 +15,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 /** Dynamic cooking result retains the pizza's original composition. */
 public final class PizzaSmokingRecipe extends AbstractCookingRecipe {
     public static final RecipeSerializer<PizzaSmokingRecipe> SERIALIZER =
-        new PizzaCookingSerializer<>(PizzaSmokingRecipe::new, RecipeSerializer.SMOKING);
+        new PizzaCookingSerializer<>(PizzaSmokingRecipe::new, RecipeSerializer.SMOKING_RECIPE);
 
     public PizzaSmokingRecipe(ResourceLocation id, String group, CookingBookCategory category,
             Ingredient ingredient, ItemStack result, float experience, int cookingTime) {

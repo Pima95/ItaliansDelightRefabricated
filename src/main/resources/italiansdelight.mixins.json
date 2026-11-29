@@ -7,7 +7,8 @@
     "PizzaVanillaFurnaceMixin",
     "PizzaCuttingBoardMixin",
     "BlockEntityTypeAccessor",
-    "FireBlockInvoker"
+    "FireBlockInvoker",
+    "OrchardBoatMixin"
   ],
   "client": [
     "client.CheeseHookParticlesMixin"

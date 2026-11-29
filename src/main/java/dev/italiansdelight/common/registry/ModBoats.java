@@ -26,7 +26,7 @@ public final class ModBoats {
     private static EntityType<Boat> boat(RegisterEvent event, String id, String wood, Supplier<Item> item) {
         return registerEntry(event, Registries.ENTITY_TYPE, ModRegistries.id(id),
             EntityType.Builder.<Boat>of((type, level) -> new Boat(type, level) {
-                { setVariant(Boat.Type.byName("italiansdelight:" + wood)); }
+                { setVariant(Boat.Type.OAK); }
                 @Override public Item getDropItem() { return item.get(); }
             }, MobCategory.MISC).sized(1.375F, 0.5625F)
                 .clientTrackingRange(10).build(id));
@@ -35,7 +35,7 @@ public final class ModBoats {
     private static EntityType<ChestBoat> chestBoat(RegisterEvent event, String id, String wood, Supplier<Item> item) {
         return registerEntry(event, Registries.ENTITY_TYPE, ModRegistries.id(id),
             EntityType.Builder.<ChestBoat>of((type, level) -> new ChestBoat(type, level) {
-                { setVariant(Boat.Type.byName("italiansdelight:" + wood)); }
+                { setVariant(Boat.Type.OAK); }
                 @Override public Item getDropItem() { return item.get(); }
             }, MobCategory.MISC).sized(1.375F, 0.5625F)
                 .clientTrackingRange(10).build(id));
@@ -46,6 +46,15 @@ public final class ModBoats {
             net.minecraft.resources.ResourceLocation id, V value) {
         event.register(registry, id, () -> value);
         return value;
+    }
+
+    /** Forge 1.20.1 does not extend Boat.Type; the registered entity ID is the wood identity. */
+    public static net.minecraft.world.level.block.Block planksFor(Boat boat, net.minecraft.world.level.block.Block fallback) {
+        var type = boat.getType();
+        if (type == OLIVE_BOAT_ENTITY || type == OLIVE_CHEST_BOAT_ENTITY) return ModBlocks.OLIVE_PLANKS;
+        if (type == ALMOND_BOAT_ENTITY || type == ALMOND_CHEST_BOAT_ENTITY) return ModBlocks.ALMOND_PLANKS;
+        if (type == FRUIT_CHERRY_BOAT_ENTITY || type == FRUIT_CHERRY_CHEST_BOAT_ENTITY) return ModBlocks.FRUIT_CHERRY_PLANKS;
+        return fallback;
     }
 
     public static void onRegister(RegisterEvent event) {
