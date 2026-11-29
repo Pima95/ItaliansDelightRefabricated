@@ -26,7 +26,7 @@ public final class WineDrinkEffects {
         if (!stack.is(ModItems.WINE_BOTTLE)
                 && !stack.is(ModItems.WHITE_WINE_BOTTLE)
                 && !stack.is(ModItems.CHERRY_WINE_BOTTLE)) return;
-        final float q = Math.clamp(stack.getOrDefault(ModDataComponents.WINE_QUALITY, 0), 0, 100) / 100.0F;
+        final float q = net.minecraft.util.Mth.clamp(ModDataComponents.getOrDefault(stack, ModDataComponents.WINE_QUALITY, 0), 0, 100) / 100.0F;
 
         if (stack.is(ModItems.WINE_BOTTLE)) durations(user, q);
         else if (stack.is(ModItems.WHITE_WINE_BOTTLE)) potency(user, q);

@@ -7,7 +7,6 @@ import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 import vectorwing.farmersdelight.common.FoodValues;
@@ -37,10 +36,8 @@ public final class PizzaSliceFactory {
     /** Reconstitute the exact edible item from a moved/placed slice. */
     public static ItemStack create(PizzaSliceData slice) {
         ItemStack stack = new ItemStack(ModItems.PIZZA_SLICE);
-        stack.set(ModDataComponents.PIZZA_SLICE_CONTENTS, slice);
+        ModDataComponents.set(stack, ModDataComponents.PIZZA_SLICE_CONTENTS, slice);
         PizzaDisplayNames.nameSliceStack(stack, slice);
-        FoodProperties food = foodFor(slice);
-        stack.set(DataComponents.FOOD, food);
         return stack;
     }
 
@@ -58,19 +55,13 @@ public final class PizzaSliceFactory {
         if (!stack.is(ModItems.PIZZA_SLICE)) {
             return false;
         }
-        PizzaSliceData data = stack.get(ModDataComponents.PIZZA_SLICE_CONTENTS);
+        PizzaSliceData data = ModDataComponents.get(stack, ModDataComponents.PIZZA_SLICE_CONTENTS);
         if (data == null) {
             return false;
         }
 
-        boolean changed = false;
-        FoodProperties expectedFood = foodFor(data);
-        if (!expectedFood.equals(stack.get(DataComponents.FOOD))) {
-            stack.set(DataComponents.FOOD, expectedFood);
-            changed = true;
-        }
-
-        return changed;
+        // Forge computes nutrition from NBT on demand, so no derived food tag needs repair.
+        return false;
     }
 
     public static FoodProperties foodFor(PizzaSliceData slice) {
@@ -92,7 +83,7 @@ public final class PizzaSliceFactory {
         // Count it as dairy once, unless a modern mozzarella slice already
         // represents that same cheese. The category cap still applies.
         if (slice.legacyMozzarella()
-                && !seenTypes.contains(ResourceLocation.parse(
+                && !seenTypes.contains(new ResourceLocation(
                         "italiansdelight:pizza_toppings/mozzarella_slice"))) {
             counts.merge(NutritionCategory.DAIRY, 1, Integer::sum);
         }
@@ -118,7 +109,7 @@ public final class PizzaSliceFactory {
         // In vanilla Minecraft, FoodProperties uses a saturation MODIFIER,
         // not saturation points: saturationAdded = nutrition * modifier * 2.
         FoodProperties.Builder builder = new FoodProperties.Builder()
-                .nutrition(hunger).saturationModifier(saturation / (2.0f * hunger));
+                .nutrition(hunger).saturationMod(saturation / (2.0f * hunger));
         if (hunger >= NOURISHMENT_MIN_HUNGER)
             builder.effect(() -> FoodValues.nourishment(FoodValues.SHORT_DURATION), 1.0F);
         return builder.build();

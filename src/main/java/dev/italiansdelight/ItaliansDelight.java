@@ -7,7 +7,6 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import dev.italiansdelight.common.registry.ModDataComponents;
 import dev.italiansdelight.common.registry.ModItems;
 import dev.italiansdelight.common.registry.ModFluids;
 import dev.italiansdelight.common.fluid.FluidTransferBridge;
@@ -48,7 +47,6 @@ public class ItaliansDelight {
 
     public ItaliansDelight() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
-        modBus.addListener(ModDataComponents::onRegister);
         modBus.addListener(ModMenuTypes::onRegister);
         modBus.addListener(ModParticles::onRegister);
         modBus.addListener(ModRecipes::onRegister);

@@ -31,7 +31,7 @@ public final class PizzaFurnaceRemainders {
                 // Merging with a renamed/custom bowl would silently discard
                 // the returned bowls' own stack identity.
                 if (!existing.isEmpty()
-                        && !ItemStack.isSameItemSameComponents(existing, left)) {
+                        && !ItemStack.isSameItemSameTags(existing, left)) {
                     continue;
                 }
                 int max = existing.isEmpty() ? left.getMaxStackSize() : existing.getMaxStackSize();

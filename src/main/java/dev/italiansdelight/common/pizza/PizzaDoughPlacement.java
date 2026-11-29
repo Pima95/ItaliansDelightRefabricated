@@ -214,7 +214,7 @@ public final class PizzaDoughPlacement {
                 if (hit.getDirection() != Direction.UP) {
                     return InteractionResult.PASS;
                 }
-                PizzaItemData baked = held.get(ModDataComponents.PIZZA_CONTENTS);
+                PizzaItemData baked = ModDataComponents.get(held, ModDataComponents.PIZZA_CONTENTS);
                 if (baked == null) {
                     return InteractionResult.FAIL;
                 }
@@ -264,7 +264,7 @@ public final class PizzaDoughPlacement {
                 if (hit.getDirection() != Direction.UP) {
                     return InteractionResult.PASS;
                 }
-                PizzaItemData pizzaData = held.get(ModDataComponents.PIZZA_CONTENTS);
+                PizzaItemData pizzaData = ModDataComponents.get(held, ModDataComponents.PIZZA_CONTENTS);
                 if (pizzaData == null) {
                     return InteractionResult.FAIL;
                 }

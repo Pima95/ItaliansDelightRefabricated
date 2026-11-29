@@ -32,10 +32,10 @@ public final class WineBottleItem extends DrinkableItem {
         return super.use(level, player, hand);
     }
 
-    @Override public void appendHoverText(ItemStack stack, TooltipContext context,
+    @Override public void appendHoverText(ItemStack stack, @org.jetbrains.annotations.Nullable Level level,
             List<Component> tooltip, TooltipFlag flag) {
-        super.appendHoverText(stack, context, tooltip, flag);
-        int quality = stack.getOrDefault(ModDataComponents.WINE_QUALITY, 0);
+        super.appendHoverText(stack, level, tooltip, flag);
+        int quality = ModDataComponents.getOrDefault(stack, ModDataComponents.WINE_QUALITY, 0);
         tooltip.add(Component.translatable("tooltip.italiansdelight.wine_quality", quality)
                 .withStyle(ChatFormatting.GOLD));
     }
