@@ -233,6 +233,24 @@
             1
           ],
           "texture": "#platter"
+        },
+        "east": {
+          "uv": [
+            13,
+            12,
+            14,
+            14
+          ],
+          "texture": "#platter"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            1,
+            14
+          ],
+          "texture": "#platter"
         }
       }
     },
@@ -272,6 +290,24 @@
             11,
             14,
             12
+          ],
+          "texture": "#platter"
+        },
+        "east": {
+          "uv": [
+            13,
+            12,
+            14,
+            14
+          ],
+          "texture": "#platter"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            1,
+            14
           ],
           "texture": "#platter"
         }
