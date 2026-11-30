@@ -8,16 +8,15 @@
   },
   "elements": [
     {
-      "name": "base",
       "from": [
         1,
         1,
-        2
+        1
       ],
       "to": [
         15,
         3,
-        14
+        15
       ],
       "faces": {
         "north": {
@@ -29,17 +28,16 @@
           ],
           "texture": "#platter"
         },
-        "east": {
+        "south": {
           "uv": [
-            14,
             0,
-            16,
-            12
+            12,
+            14,
+            14
           ],
-          "rotation": 90,
           "texture": "#platter"
         },
-        "south": {
+        "east": {
           "uv": [
             0,
             12,
@@ -50,12 +48,11 @@
         },
         "west": {
           "uv": [
-            14,
+            0,
             12,
-            16,
-            0
+            14,
+            14
           ],
-          "rotation": 90,
           "texture": "#platter"
         },
         "up": {
@@ -79,78 +76,15 @@
       }
     },
     {
-      "name": "east_support",
-      "from": [
-        11,
-        0,
-        2
-      ],
-      "to": [
-        13,
-        1,
-        14
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            14,
-            15,
-            16,
-            16
-          ],
-          "texture": "#platter"
-        },
-        "east": {
-          "uv": [
-            2,
-            15,
-            14,
-            16
-          ],
-          "texture": "#platter"
-        },
-        "south": {
-          "uv": [
-            0,
-            15,
-            2,
-            16
-          ],
-          "texture": "#platter"
-        },
-        "west": {
-          "uv": [
-            2,
-            15,
-            14,
-            16
-          ],
-          "texture": "#platter"
-        },
-        "down": {
-          "uv": [
-            2,
-            14,
-            14,
-            16
-          ],
-          "rotation": 90,
-          "texture": "#platter",
-          "cullface": "down"
-        }
-      }
-    },
-    {
-      "name": "west_support",
       "from": [
         3,
         0,
-        2
+        1
       ],
       "to": [
         5,
         1,
-        14
+        15
       ],
       "faces": {
         "north": {
@@ -164,7 +98,7 @@
         },
         "east": {
           "uv": [
-            2,
+            0,
             15,
             14,
             16
@@ -182,7 +116,7 @@
         },
         "west": {
           "uv": [
-            2,
+            0,
             15,
             14,
             16
@@ -191,14 +125,237 @@
         },
         "down": {
           "uv": [
-            2,
+            0,
             14,
             14,
             16
           ],
-          "rotation": 90,
           "texture": "#platter",
-          "cullface": "down"
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        0,
+        1
+      ],
+      "to": [
+        13,
+        1,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            15,
+            16,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "east": {
+          "uv": [
+            0,
+            15,
+            14,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "south": {
+          "uv": [
+            0,
+            15,
+            2,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "west": {
+          "uv": [
+            0,
+            15,
+            14,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "down": {
+          "uv": [
+            0,
+            14,
+            14,
+            16
+          ],
+          "texture": "#platter",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        3,
+        1
+      ],
+      "to": [
+        15,
+        6,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            14,
+            14
+          ],
+          "texture": "#platter"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            14,
+            14
+          ],
+          "texture": "#platter"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            14,
+            1
+          ],
+          "texture": "#platter"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        3,
+        14
+      ],
+      "to": [
+        15,
+        6,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            14,
+            14
+          ],
+          "texture": "#platter"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            14,
+            14
+          ],
+          "texture": "#platter"
+        },
+        "up": {
+          "uv": [
+            0,
+            11,
+            14,
+            12
+          ],
+          "texture": "#platter"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        3,
+        2
+      ],
+      "to": [
+        2,
+        6,
+        14
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            12,
+            12,
+            14
+          ],
+          "texture": "#platter"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            12,
+            14
+          ],
+          "texture": "#platter"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1,
+            12
+          ],
+          "texture": "#platter"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        3,
+        2
+      ],
+      "to": [
+        15,
+        6,
+        14
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0,
+            12,
+            12,
+            14
+          ],
+          "texture": "#platter"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            12,
+            14
+          ],
+          "texture": "#platter"
+        },
+        "up": {
+          "uv": [
+            13,
+            0,
+            14,
+            12
+          ],
+          "texture": "#platter"
         }
       }
     },
