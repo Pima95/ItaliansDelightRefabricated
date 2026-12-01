@@ -6,7 +6,9 @@
     "tray_bottom": "farmersdelight:block/tray_bottom",
     "rim": "italiansdelight:block/baking_dish_rim",
     "top": "italiansdelight:block/pasta_al_forno_top",
-    "side": "italiansdelight:block/pasta_al_forno_side"
+    "side": "italiansdelight:block/pasta_al_forno_side",
+    "leftovers": "italiansdelight:block/pasta_al_forno_leftovers",
+    "inner_rim": "italiansdelight:block/pasta_al_forno_inner_rim"
   },
   "elements": [
     {
@@ -65,7 +67,7 @@
             15,
             15
           ],
-          "texture": "#tray_bottom"
+          "texture": "#leftovers"
         },
         "down": {
           "uv": [
@@ -108,7 +110,7 @@
             13,
             9
           ],
-          "texture": "#rim"
+          "texture": "#inner_rim"
         },
         "up": {
           "uv": [
@@ -150,7 +152,7 @@
             13,
             9
           ],
-          "texture": "#rim"
+          "texture": "#inner_rim"
         },
         "up": {
           "uv": [
@@ -192,7 +194,7 @@
             15,
             9
           ],
-          "texture": "#rim"
+          "texture": "#inner_rim"
         },
         "up": {
           "uv": [
@@ -253,7 +255,7 @@
             15,
             9
           ],
-          "texture": "#rim"
+          "texture": "#inner_rim"
         },
         "up": {
           "uv": [

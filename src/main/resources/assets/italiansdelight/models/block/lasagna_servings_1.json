@@ -6,7 +6,9 @@
     "tray_bottom": "farmersdelight:block/tray_bottom",
     "rim": "italiansdelight:block/baking_dish_rim",
     "top": "italiansdelight:block/lasagna_top",
-    "side": "italiansdelight:block/lasagna_side"
+    "side": "italiansdelight:block/lasagna_side",
+    "leftovers": "italiansdelight:block/lasagna_leftovers",
+    "inner_rim": "italiansdelight:block/lasagna_inner_rim"
   },
   "elements": [
     {
@@ -65,7 +67,7 @@
             15,
             15
           ],
-          "texture": "#tray_bottom"
+          "texture": "#leftovers"
         },
         "down": {
           "uv": [
@@ -108,7 +110,7 @@
             13,
             9
           ],
-          "texture": "#rim"
+          "texture": "#inner_rim"
         },
         "up": {
           "uv": [
@@ -150,7 +152,7 @@
             13,
             9
           ],
-          "texture": "#rim"
+          "texture": "#inner_rim"
         },
         "up": {
           "uv": [
@@ -192,7 +194,7 @@
             15,
             9
           ],
-          "texture": "#rim"
+          "texture": "#inner_rim"
         },
         "up": {
           "uv": [
@@ -253,7 +255,7 @@
             15,
             9
           ],
-          "texture": "#rim"
+          "texture": "#inner_rim"
         },
         "up": {
           "uv": [
