@@ -1397,7 +1397,7 @@ public final class ModBlocks {
         return shapes;
     }
 
-    /** Four bowl servings in a square baking dish with a three-pixel raised rim. */
+    /** Four bowl servings on the FDR chicken tray footprint with its rim raised by three pixels. */
     private static Block registerBakedPastaFeast(String id, String servingId, int height) {
         ResourceKey<Block> blockKey = ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id(id));
         ResourceKey<Item> servingKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id(servingId));
@@ -1407,17 +1407,15 @@ public final class ModBlocks {
         stages[0] = current;
         for (int q = 0; q < quarters.length; q++) {
             int[] b = quarters[q];
-            current = net.minecraft.world.phys.shapes.Shapes.or(current, Block.box(b[0], 3, b[1], b[2], 3 + height, b[3]));
+            current = net.minecraft.world.phys.shapes.Shapes.or(current, Block.box(b[0], 1, b[1], b[2], 1 + height, b[3]));
             stages[q + 1] = current;
         }
         var tray = net.minecraft.world.phys.shapes.Shapes.or(
-            Block.box(1, 1, 1, 15, 3, 15),
-            Block.box(3, 0, 1, 5, 1, 15),
-            Block.box(11, 0, 1, 13, 1, 15),
-            Block.box(1, 3, 1, 15, 6, 2),
-            Block.box(1, 3, 14, 15, 6, 15),
-            Block.box(1, 3, 2, 2, 6, 14),
-            Block.box(14, 3, 2, 15, 6, 14));
+            Block.box(1, 0, 1, 15, 1, 15),
+            Block.box(2, 1, 1, 14, 5, 2),
+            Block.box(2, 1, 14, 14, 5, 15),
+            Block.box(1, 1, 1, 2, 5, 15),
+            Block.box(14, 1, 1, 15, 5, 15));
         Block block = registerBlockOnly(blockKey, new RotatedFeastBlock(
             Block.Properties.ofFullCopy(Blocks.CAKE).setId(blockKey).noOcclusion().strength(0.5F),
             servingKey, true, stages, tray));
