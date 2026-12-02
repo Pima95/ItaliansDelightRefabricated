@@ -288,7 +288,7 @@
       }
     },
     {
-      "name": "portion_1",
+      "name": "food_1",
       "from": [
         2,
         1,
@@ -301,58 +301,49 @@
       ],
       "faces": {
         "up": {
+          "texture": "#top",
           "uv": [
             2,
             2,
             8,
             8
-          ],
-          "texture": "#top"
-        },
-        "down": {
-          "uv": [
-            2,
-            2,
-            8,
-            8
-          ],
-          "texture": "#top"
+          ]
         },
         "north": {
+          "texture": "#side",
           "uv": [
-            2,
-            11,
             8,
+            11,
+            14,
             16
-          ],
-          "texture": "#side"
+          ]
         },
         "south": {
+          "texture": "#side",
           "uv": [
             2,
             11,
             8,
             16
-          ],
-          "texture": "#side"
+          ]
         },
         "west": {
+          "texture": "#side",
           "uv": [
             2,
             11,
             8,
             16
-          ],
-          "texture": "#side"
+          ]
         },
         "east": {
+          "texture": "#side",
           "uv": [
-            2,
-            11,
             8,
+            11,
+            14,
             16
-          ],
-          "texture": "#side"
+          ]
         }
       }
     }

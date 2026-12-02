@@ -1401,24 +1401,20 @@ public final class ModBlocks {
     private static Block registerBakedPastaFeast(String id, String servingId, int height) {
         ResourceKey<Block> blockKey = ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id(id));
         ResourceKey<Item> servingKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id(servingId));
-        int[][] quarters = {{2, 2, 8, 8}, {8, 2, 14, 8}, {8, 8, 14, 14}, {2, 8, 8, 14}};
+        // One continuous selection/collision outline for the entire dish.
+        // FDR's plated shape helper inserts its own empty-plate state. Passing an
+        // empty shape as the first food stage shifts every index and can rotate
+        // that empty shape into a full block. Use five complete, non-empty
+        // shapes with no separate plate instead (index == SERVINGS).
         var stages = new net.minecraft.world.phys.shapes.VoxelShape[5];
-        var current = net.minecraft.world.phys.shapes.Shapes.empty();
-        stages[0] = current;
-        for (int q = 0; q < quarters.length; q++) {
-            int[] b = quarters[q];
-            current = net.minecraft.world.phys.shapes.Shapes.or(current, Block.box(b[0], 1, b[1], b[2], 1 + height, b[3]));
-            stages[q + 1] = current;
+        stages[0] = Block.box(1, 0, 1, 15, 5, 15);
+        var filled = Block.box(1, 0, 1, 15, Math.max(5, 1 + height), 15);
+        for (int servings = 1; servings <= 4; servings++) {
+            stages[servings] = filled;
         }
-        var tray = net.minecraft.world.phys.shapes.Shapes.or(
-            Block.box(1, 0, 1, 15, 1, 15),
-            Block.box(2, 1, 1, 14, 5, 2),
-            Block.box(2, 1, 14, 14, 5, 15),
-            Block.box(1, 1, 1, 2, 5, 15),
-            Block.box(14, 1, 1, 15, 5, 15));
         Block block = registerBlockOnly(blockKey, new RotatedFeastBlock(
             Block.Properties.ofFullCopy(Blocks.CAKE).setId(blockKey).noOcclusion().strength(0.5F),
-            servingKey, true, stages, tray));
+            servingKey, true, stages, null));
         ResourceKey<Item> itemKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), blockKey.identifier());
         Registry.register(BuiltInRegistries.ITEM, itemKey,
             new PlaceableItem(block, new Item.Properties().useBlockDescriptionPrefix().setId(itemKey)));
