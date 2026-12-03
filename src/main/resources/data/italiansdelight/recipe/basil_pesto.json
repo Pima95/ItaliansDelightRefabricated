@@ -8,7 +8,7 @@
     "italiansdelight:basil",
     "italiansdelight:grated_parmigiano_reggiano",
     "italiansdelight:olive_oil_bottle",
-    "italiansdelight:salt"
+    "#italiansdelight:salt"
   ],
   "result": {
     "id": "italiansdelight:basil_pesto",

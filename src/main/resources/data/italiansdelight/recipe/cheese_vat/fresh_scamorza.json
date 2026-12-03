@@ -2,7 +2,7 @@
   "type": "italiansdelight:cheese_vat",
   "ingredients": [
     "#c:foods/curd",
-    "#c:dusts/salt"
+    "#italiansdelight:salt"
   ],
   "container": {
     "id": "minecraft:lead",

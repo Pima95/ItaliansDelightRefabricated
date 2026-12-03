@@ -3,7 +3,7 @@
   "ingredients": [
     "#italiansdelight:sheep_milk",
     "#c:rennet",
-    "#c:dusts/salt"
+    "#italiansdelight:salt"
   ],
   "result": {
     "id": "italiansdelight:fresh_pecorino_romano"

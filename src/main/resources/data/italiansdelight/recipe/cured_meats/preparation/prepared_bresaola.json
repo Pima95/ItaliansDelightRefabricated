@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     "#c:foods/raw_beef",
-    "italiansdelight:salt"
+    "#italiansdelight:salt"
   ],
   "result": {
     "id": "italiansdelight:prepared_bresaola",

@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     "#c:foods/raw_pork",
-    "italiansdelight:salt",
+    "#italiansdelight:salt",
     "minecraft:string"
   ],
   "result": {
