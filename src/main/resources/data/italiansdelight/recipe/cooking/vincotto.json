@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.35,
+  "ingredients": [
+    "italiansdelight:grape_juice_bottle",
+    "italiansdelight:grape_juice_bottle"
+  ],
+  "recipe_book_tab": "meals",
+  "container": {
+    "id": "minecraft:glass_bottle",
+    "count": 1
+  },
+  "result": {
+    "id": "italiansdelight:vincotto"
+  }
+}

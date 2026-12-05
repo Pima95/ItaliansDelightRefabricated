@@ -234,6 +234,7 @@ public final class ModItemGroups {
                 output.accept(ModBlocks.WHITE_GRAPE_SEEDS);
                 output.accept(ModBlocks.WILD_WHITE_GRAPE_VINE);
                 output.accept(ModItems.WHITE_GRAPES);
+                output.accept(ModItems.RAISINS);
 
                 // CHILI FAMILY: seed, wild shrub, common and rare fruit.
                 output.accept(ModBlocks.CHILI_PEPPER_SEEDS);
@@ -262,6 +263,7 @@ public final class ModItemGroups {
                 // SWEET SPREADS AND CREAMS.
                 output.accept(ModItems.CHERRY_JAM_BOTTLE);
                 output.accept(ModItems.CUSTARD);
+                output.accept(ModItems.VINCOTTO);
 
                 // COOKING INGREDIENTS AND PREPARED VEGETABLES.
                 output.accept(ModItems.BREADCRUMBS);
@@ -527,7 +529,9 @@ public final class ModItemGroups {
                 output.accept(ModBlocks.CHERRY_TART);
                 output.accept(ModItems.CHERRY_TART_SLICE);
                 output.accept(ModItems.ALMOND_BISCUITS);
+                output.accept(ModItems.RAW_CHERRY_BISCUITS);
                 output.accept(ModItems.CHERRY_BISCUITS);
+                output.accept(ModItems.PANNA_COTTA);
                 output.accept(ModItems.RAW_CANNOLI_SHELL);
                 output.accept(ModItems.FRIED_CANNOLI_SHELL);
                 output.accept(ModItems.SICILIAN_CANNOLI);

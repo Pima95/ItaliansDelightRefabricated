@@ -7,7 +7,7 @@ Registro delle decisioni e checklist di sviluppo.
 - **Branch di origine:** `feature/2.0.0`
 - **Commit di partenza:** `d62a49b8e20dedf08712ca6bc73f5488b80ab1e4`
 - **Versione di Minecraft di partenza:** 26.3 (Fabric)
-- **Stato:** pianificazione; nuove aggiunte natalizie non ancora implementate.
+- **Stato:** sviluppo; primi ingredienti e dolci predisposti implementati, test in gioco pendenti.
 
 ## 1. Perimetro della release
 
@@ -24,8 +24,8 @@ L'analisi del branch ha individuato due alimenti con texture, modello e definizi
 | Panna cotta | `panna_cotta` | Registrazione, ricetta, traduzioni e inventario creativo |
 | Biscotti crudi alle ciliegie | `raw_cherry_biscuits` | Registrazione, preparazione cruda e cottura in `cherry_biscuits`, traduzioni e inventario creativo |
 
-- [ ] Completare la panna cotta.
-- [ ] Completare i biscotti crudi alle ciliegie e adeguare la ricetta dei biscotti cotti.
+- [x] Completare la panna cotta (registrazione, ricetta, traduzioni e inventario; test pendente).
+- [x] Completare i biscotti crudi alle ciliegie e adeguare la ricetta dei biscotti cotti (test pendente).
 
 ## 3. Nuovi contenuti approvati
 
@@ -40,10 +40,10 @@ Panettone e pandoro erano già presenti nella mod Italian's Delight originale. I
 
 ### Ingredienti
 
-- [ ] **Uvetta**.
-- [ ] **Vincotto**.
+- [x] **Uvetta** — essiccazione in fornace di uva rossa o bianca; test pendente.
+- [x] **Vincotto** — riduzione di due bottiglie di succo d'uva rossa nel Cooking Pot; test pendente.
 
-**Decisione:** non aggiungere un item separato per l'impasto dolce. Nei crafting dei dolci utilizzare l'impasto già disponibile e lo zucchero come ingredienti distinti.
+**Decisione:** non aggiungere un item separato per l'impasto dolce. Nei crafting dei dolci utilizzare l'impasto già disponibile e lo zucchero come ingredienti distinti. Non introdurre burro, canditi o vaniglia: l'uvetta è l'unico nuovo ingrediente dei due lievitati; il vincotto resta previsto per le cartellate.
 
 ### Altri piatti
 
@@ -67,8 +67,8 @@ Le seguenti sono proposte operative, non ricette o meccaniche già approvate.
 
 | Contenuto | Da definire / proposta iniziale |
 | --- | --- |
-| Uvetta | Essiccazione dell'uva con una meccanica esistente, se tecnicamente adatta. |
-| Vincotto | Riduzione del succo d'uva nel Cooking Pot; recipiente e quantità da definire. |
+| Uvetta | Fornace, 200 tick; uva rossa o bianca → 1 uvetta. Il gancio di essiccazione è riservato ai prodotti già supportati. |
+| Vincotto | Cooking Pot: due bottiglie di succo d'uva rossa, recipiente di vetro; ingrediente con restituzione della bottiglia nel crafting. |
 | Panettone e pandoro | Preparazione e cottura, numero di porzioni (proposta: quattro), modelli dei blocchi e texture delle fette dopo il recupero degli asset originali. |
 | Torrone | Valutare mandorle, miele, zucchero e uova, senza introdurre ingredienti superflui. |
 | Cartellate | Definire preparazione, frittura e condimento al vincotto; eventuale variante al miele non ancora approvata. |
@@ -106,3 +106,5 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 
 - 2026-12-05 — confermati i contenuti elencati nelle sezioni 2 e 3, il riutilizzo di impasto e zucchero al posto di un nuovo impasto dolce, il recupero delle texture originali di panettone e pandoro e l'inclusione di tutte le novità già sviluppate nel branch di origine.
 - Le ricette esatte, i valori nutrizionali, le porzioni e le varianti non sono ancora definiti. Aggiornare questo documento durante lo sviluppo.
+
+- 2026-12-05 — esclusi burro, canditi, vaniglia e impasto dolce dedicato; completato il primo lotto di item. Panna cotta: panna, latte, zucchero, Cooking Pot e ciotola; biscotti: ricetta originaria produce quattro biscotti crudi, ciascuno cuoce in fornace. Valori nutrizionali e texture nuove provvisori, da verificare in gioco. Panettone e pandoro: asset importati, geometrie originali ancora mancanti.
