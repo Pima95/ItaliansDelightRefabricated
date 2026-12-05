@@ -27,7 +27,7 @@
             12,
             16
           ],
-          "texture": "#crust"
+          "texture": "#shoulder"
         }
       }
     },
@@ -50,7 +50,7 @@
             4,
             16
           ],
-          "texture": "#crust"
+          "texture": "#shoulder"
         }
       }
     },
@@ -257,7 +257,7 @@
             14,
             16
           ],
-          "texture": "#crust"
+          "texture": "#shoulder"
         }
       }
     },
@@ -326,7 +326,7 @@
             4,
             16
           ],
-          "texture": "#crust"
+          "texture": "#shoulder"
         }
       }
     },
@@ -349,7 +349,7 @@
             14,
             16
           ],
-          "texture": "#crust"
+          "texture": "#shoulder"
         }
       }
     },
@@ -372,7 +372,7 @@
             8,
             16
           ],
-          "texture": "#crust"
+          "texture": "#shoulder"
         }
       }
     },
@@ -556,7 +556,7 @@
             12,
             16
           ],
-          "texture": "#crust"
+          "texture": "#shoulder"
         }
       }
     },
