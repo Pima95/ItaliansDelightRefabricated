@@ -538,6 +538,8 @@ public final class ModItemGroups {
                 output.accept(ModItems.PANETTONE_SLICE);
                 output.accept(ModBlocks.PANDORO);
                 output.accept(ModItems.PANDORO_SLICE);
+                output.accept(ModItems.ALMOND_NOUGAT);
+                output.accept(ModItems.CARTELLATE);
             })
             .build();
 

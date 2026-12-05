@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.35,
+  "ingredients": [
+    "italiansdelight:almonds",
+    "italiansdelight:almonds",
+    "minecraft:honey_bottle",
+    "minecraft:sugar",
+    "minecraft:egg"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "italiansdelight:almond_nougat",
+    "count": 2
+  }
+}

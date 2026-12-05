@@ -26,8 +26,8 @@ Panna cotta e biscotti crudi alle ciliegie esclusi su indicazione del maintainer
 - [x] **Panettone** — alimento piazzabile, quattro porzioni, test pendente.
 - [x] **Pandoro** — alimento piazzabile, quattro porzioni, test pendente.
 - [x] **Tiramisù** — porzione da inventario con texture originale, test pendente.
-- [ ] **Torrone alle mandorle**.
-- [ ] **Cartellate**.
+- [x] **Torrone alle mandorle** — Cooking Pot, test pendente.
+- [x] **Cartellate** — Cooking Pot con olio e vincotto, test pendente.
 
 Panettone e pandoro erano già presenti nella mod Italian's Delight originale. Il maintainer recupererà e aggiungerà le relative texture. Prima del riutilizzo verificare provenienza, licenza e attribuzioni applicabili. Non sostituire le risorse recuperate senza una decisione esplicita.
 
@@ -63,8 +63,8 @@ Le seguenti sono proposte operative, non ricette o meccaniche già approvate.
 | Uvetta | Fornace, 200 tick; uva rossa o bianca → 1 uvetta. Il gancio di essiccazione è riservato ai prodotti già supportati. |
 | Vincotto | Cooking Pot: due bottiglie di succo d'uva rossa, recipiente di vetro; ingrediente con restituzione della bottiglia nel crafting. Solo item in bottiglia vanilla; nessun fluido registrato, bucket o integrazione con Brewing Barrel. |
 | Panettone e pandoro | Preparazione e cottura, numero di porzioni (proposta: quattro), modelli dei blocchi e texture delle fette dopo il recupero degli asset originali. |
-| Torrone | Valutare mandorle, miele, zucchero e uova, senza introdurre ingredienti superflui. |
-| Cartellate | Definire preparazione, frittura e condimento al vincotto; eventuale variante al miele non ancora approvata. |
+| Torrone | Cooking Pot: due mandorle, bottiglia di miele, zucchero, uovo → due torroni. |
+| Cartellate | Cooking Pot: due impasti, olio d’oliva in bottiglia e vincotto → due cartellate. Preparazione unica, nessun item crudo aggiuntivo; variante al miele non introdotta. |
 | Pettole | Definire preparazione e cottura; eventuali varianti da concordare. |
 | Arrosto di patate | Confermare composizione esatta, preparazione, recipiente e porzioni; non assumere l'aggiunta di carne. |
 | Cioccolata calda | Valutare latte, cacao vanilla e zucchero; definire recipiente e restituzione. |
@@ -77,7 +77,7 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 
 1. Verificare uvetta e vincotto (implementati, non ancora collaudati).
 2. Collaudare panettone, pandoro e tiramisù (implementati).
-3. Implementare torrone e cartellate.
+3. Collaudare torrone e cartellate (implementati).
 4. Implementare pettole, arrosto di patate, cioccolata calda e zabaione.
 5. Implementare il vassoio natalizio dopo aver definito i dolci che conterrà.
 6. Completare la rifinitura, i test e la preparazione della release.
@@ -112,3 +112,5 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 - Revisione dopo prova in gioco: mantenuta la forma del pandoro e ridisegnata la copertura di zucchero a velo. Tutti i gradini esterni superiori sono coperti, con dissolvenza irregolare negli ultimi due pixel sul fianco inferiore; le superfici di taglio conservano la mollica. Panettone: impronta e pirottino invariati, cupola più bassa e larga (altezza 14, livelli 12/13/14). Aggiornati tutti e quattro gli stati e la hitbox del panettone. UV 1:1 e copertura delle facce verificate; resa in gioco da confermare.
 
 - Revisione proporzioni e zucchero: panettone da 14 a 10 pixel di altezza, diametro 12 invariato, pirottino da 10 a 6 pixel; cupola identica traslata di 4 pixel, verificata anche la corrispondenza dei texel. Riferimento proporzioni: https://www.martesanamilano.com/ e https://www.dolciricorrenze.it/products/panettone-milanese-basso-750-g-tre-marie . Pandoro: stessa geometria e mollica, zucchero a velo meno denso; unica texture laterale con copertura irregolare decrescente, senza cambio netto di materiale fra fasce. Texture 16×16, UV 1:1, tutti gli stati aggiornati. Collaudo visivo in gioco pendente.
+
+- 2026-12-05 — implementati torrone alle mandorle (`almond_nougat`) e cartellate (`cartellate`), texture originali del progetto 16×16, Cooking Pot, traduzioni e inventario creativo. Ricette e valori nutrizionali iniziali da collaudare. Panettone approvato visivamente, pandoro con mollica dorata senza uvetta. Ciambellone: solo sei PNG importati, nessuna implementazione autorizzata per ora.

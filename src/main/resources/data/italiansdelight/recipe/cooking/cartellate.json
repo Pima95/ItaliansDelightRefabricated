@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.35,
+  "ingredients": [
+    "farmersdelight:wheat_dough",
+    "farmersdelight:wheat_dough",
+    "italiansdelight:olive_oil_bottle",
+    "italiansdelight:vincotto"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "italiansdelight:cartellate",
+    "count": 2
+  }
+}
