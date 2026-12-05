@@ -1,0 +1,108 @@
+# Italian's Delight Refabricated — 1.3.0 Christmas Update
+
+Registro delle decisioni e checklist di sviluppo.
+
+- **Versione prevista:** 1.3.0
+- **Branch di lavoro:** `feature/1.3.0`
+- **Branch di origine:** `feature/2.0.0`
+- **Commit di partenza:** `d62a49b8e20dedf08712ca6bc73f5488b80ab1e4`
+- **Versione di Minecraft di partenza:** 26.3 (Fabric)
+- **Stato:** pianificazione; nuove aggiunte natalizie non ancora implementate.
+
+## 1. Perimetro della release
+
+La 1.3.0 includerà tutte le novità già sviluppate nel branch 2.0.0 fino al momento della sua derivazione, oltre ai contenuti natalizi approvati in questo documento. Non è un aggiornamento limitato ai soli contenuti di Natale.
+
+Mantenere gli ID esistenti, le ricette, i modelli, le texture approvate, le integrazioni JEI e la compatibilità dei tag già implementati. In particolare, preservare la compatibilità del sale con `c:dusts/salt`, `c:salt` e `c:salts`. La lasagna e la pasta al forno piazzabili devono ancora essere verificate in gioco. Lo sviluppo futuro della 2.0.0 rimane separato; focacce, nuovo bioma e nuove strutture non rientrano automaticamente in questa release.
+
+## 2. Contenuti già predisposti da completare
+
+L'analisi del branch ha individuato due alimenti con texture, modello e definizione grafica esistenti, ma non ancora registrati come item.
+
+| Contenuto | ID | Lavoro rimanente |
+| --- | --- | --- |
+| Panna cotta | `panna_cotta` | Registrazione, ricetta, traduzioni e inventario creativo |
+| Biscotti crudi alle ciliegie | `raw_cherry_biscuits` | Registrazione, preparazione cruda e cottura in `cherry_biscuits`, traduzioni e inventario creativo |
+
+- [ ] Completare la panna cotta.
+- [ ] Completare i biscotti crudi alle ciliegie e adeguare la ricetta dei biscotti cotti.
+
+## 3. Nuovi contenuti approvati
+
+### Dolci natalizi
+
+- [ ] **Panettone** — alimento piazzabile, con porzioni prelevabili.
+- [ ] **Pandoro** — alimento piazzabile, con porzioni prelevabili.
+- [ ] **Torrone alle mandorle**.
+- [ ] **Cartellate**.
+
+Panettone e pandoro erano già presenti nella mod Italian's Delight originale. Il maintainer recupererà e aggiungerà le relative texture. Prima del riutilizzo verificare provenienza, licenza e attribuzioni applicabili. Non sostituire le risorse recuperate senza una decisione esplicita.
+
+### Ingredienti
+
+- [ ] **Uvetta**.
+- [ ] **Vincotto**.
+
+**Decisione:** non aggiungere un item separato per l'impasto dolce. Nei crafting dei dolci utilizzare l'impasto già disponibile e lo zucchero come ingredienti distinti.
+
+### Altri piatti
+
+- [ ] **Pettole**.
+- [ ] **Arrosto di patate** — portata piazzabile.
+
+### Bevande e creme
+
+- [ ] **Cioccolata calda**.
+- [ ] **Zabaione**.
+
+### Portata natalizia
+
+- [ ] **Vassoio natalizio di dolci** — portata piazzabile, con dolci prelevabili singolarmente.
+
+La composizione del vassoio, il numero di porzioni, i modelli progressivi e l'eventuale vassoio vuoto sono ancora da definire.
+
+## 4. Decisioni tecniche ancora da prendere
+
+Le seguenti sono proposte operative, non ricette o meccaniche già approvate.
+
+| Contenuto | Da definire / proposta iniziale |
+| --- | --- |
+| Uvetta | Essiccazione dell'uva con una meccanica esistente, se tecnicamente adatta. |
+| Vincotto | Riduzione del succo d'uva nel Cooking Pot; recipiente e quantità da definire. |
+| Panettone e pandoro | Preparazione e cottura, numero di porzioni (proposta: quattro), modelli dei blocchi e texture delle fette dopo il recupero degli asset originali. |
+| Torrone | Valutare mandorle, miele, zucchero e uova, senza introdurre ingredienti superflui. |
+| Cartellate | Definire preparazione, frittura e condimento al vincotto; eventuale variante al miele non ancora approvata. |
+| Pettole | Definire preparazione e cottura; eventuali varianti da concordare. |
+| Arrosto di patate | Confermare composizione esatta, preparazione, recipiente e porzioni; non assumere l'aggiunta di carne. |
+| Cioccolata calda | Valutare latte, cacao vanilla e zucchero; definire recipiente e restituzione. |
+| Zabaione | Valutare uova, zucchero e vino già esistente; definire recipiente e consumo. |
+| Vassoio natalizio | Definire dolci inclusi, capacità, ordine di prelievo, residui e crafting. |
+
+Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincotto, o altri alimenti proposti nella discussione preliminare. Eventuali aggiunte richiedono una decisione successiva.
+
+## 5. Ordine di sviluppo proposto
+
+1. Completare gli item già dotati di texture (panna cotta e biscotti crudi alle ciliegie).
+2. Implementare uvetta e vincotto.
+3. Integrare panettone e pandoro quando saranno disponibili le texture originali; implementare torrone e cartellate.
+4. Implementare pettole, arrosto di patate, cioccolata calda e zabaione.
+5. Implementare il vassoio natalizio dopo aver definito i dolci che conterrà.
+6. Completare la rifinitura, i test e la preparazione della release.
+
+## 6. Checklist tecnica per la pubblicazione
+
+- [ ] Registrazioni degli item e dei blocchi, con ID coerenti e stabili.
+- [ ] Texture in stile Minecraft/Farmer's Delight Refabricated, sprite inventario 16×16, modelli e blockstate per le portate.
+- [ ] Ricette, tag comuni compatibili, contenitori restituiti e bilanciamento di fame/saturazione.
+- [ ] Traduzioni almeno in italiano e inglese.
+- [ ] Ordinamento coerente nell'inventario creativo e visualizzazione delle ricette in JEI.
+- [ ] Test delle portate piazzabili: orientamento, hitbox, prelievo delle porzioni, ultimo stato e comportamento alla rottura.
+- [ ] Verificare in Minecraft anche lasagna e pasta al forno ereditate dalla 2.0.0.
+- [ ] Test di regressione delle funzionalità già sviluppate, inclusi crafting e compatibilità del sale.
+- [ ] Aggiornare la versione della mod a 1.3.0 e la documentazione di rilascio quando si procede alla release.
+- [ ] Build e test su Minecraft 26.3; eventuale porting alle altre versioni supportate dopo la validazione della build principale.
+
+## 7. Registro delle decisioni
+
+- 2026-12-05 — confermati i contenuti elencati nelle sezioni 2 e 3, il riutilizzo di impasto e zucchero al posto di un nuovo impasto dolce, il recupero delle texture originali di panettone e pandoro e l'inclusione di tutte le novità già sviluppate nel branch di origine.
+- Le ricette esatte, i valori nutrizionali, le porzioni e le varianti non sono ancora definiti. Aggiornare questo documento durante lo sviluppo.
