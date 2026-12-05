@@ -60,7 +60,7 @@ Le seguenti sono proposte operative, non ricette o meccaniche già approvate.
 | Contenuto | Da definire / proposta iniziale |
 | --- | --- |
 | Uvetta | Fornace, 200 tick; uva rossa o bianca → 1 uvetta. Il gancio di essiccazione è riservato ai prodotti già supportati. |
-| Vincotto | Cooking Pot: due bottiglie di succo d'uva rossa, recipiente di vetro; ingrediente con restituzione della bottiglia nel crafting. |
+| Vincotto | Cooking Pot: due bottiglie di succo d'uva rossa, recipiente di vetro; ingrediente con restituzione della bottiglia nel crafting. Solo item in bottiglia vanilla; nessun fluido registrato, bucket o integrazione con Brewing Barrel. |
 | Panettone e pandoro | Preparazione e cottura, numero di porzioni (proposta: quattro), modelli dei blocchi e texture delle fette dopo il recupero degli asset originali. |
 | Torrone | Valutare mandorle, miele, zucchero e uova, senza introdurre ingredienti superflui. |
 | Cartellate | Definire preparazione, frittura e condimento al vincotto; eventuale variante al miele non ancora approvata. |
@@ -101,3 +101,5 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 
 - 2026-12-05 — esclusi burro, canditi, vaniglia e impasto dolce dedicato; implementati uvetta e vincotto. Valori nutrizionali e texture nuove provvisori, da verificare in gioco. Panettone e pandoro: asset importati, geometrie originali ancora mancanti.
 - 2026-12-05 — su richiesta del maintainer rimossi panna cotta e biscotti crudi alle ciliegie; ripristinato il crafting diretto dei biscotti alle ciliegie. Solo gli 11 contenuti della sezione 3 sono nel perimetro natalizio.
+
+- 2026-12-05 — vincotto: adottata la sagoma della bottiglia vanilla già usata per il succo di ciliegia, conservata la palette del liquido; esclusi bucket, registrazione del fluido e Brewing Barrel.
