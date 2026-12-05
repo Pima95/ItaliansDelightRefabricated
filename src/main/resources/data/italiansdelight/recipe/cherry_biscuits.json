@@ -1,10 +1,13 @@
 {
-  "type": "minecraft:smelting",
-  "category": "food",
-  "cookingtime": 200,
-  "experience": 0.35,
-  "ingredient": "italiansdelight:raw_cherry_biscuits",
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "farmersdelight:wheat_dough",
+    "minecraft:sugar",
+    "italiansdelight:cherry_jam_bottle"
+  ],
   "result": {
-    "id": "italiansdelight:cherry_biscuits"
+    "id": "italiansdelight:cherry_biscuits",
+    "count": 4
   }
 }

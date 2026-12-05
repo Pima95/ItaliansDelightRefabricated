@@ -7,7 +7,7 @@ Registro delle decisioni e checklist di sviluppo.
 - **Branch di origine:** `feature/2.0.0`
 - **Commit di partenza:** `d62a49b8e20dedf08712ca6bc73f5488b80ab1e4`
 - **Versione di Minecraft di partenza:** 26.3 (Fabric)
-- **Stato:** sviluppo; primi ingredienti e dolci predisposti implementati, test in gioco pendenti.
+- **Stato:** sviluppo; uvetta e vincotto implementati, test in gioco pendenti; panettone e pandoro solo asset importati.
 
 ## 1. Perimetro della release
 
@@ -15,17 +15,9 @@ La 1.3.0 includerà tutte le novità già sviluppate nel branch 2.0.0 fino al mo
 
 Mantenere gli ID esistenti, le ricette, i modelli, le texture approvate, le integrazioni JEI e la compatibilità dei tag già implementati. In particolare, preservare la compatibilità del sale con `c:dusts/salt`, `c:salt` e `c:salts`. La lasagna e la pasta al forno piazzabili devono ancora essere verificate in gioco. Lo sviluppo futuro della 2.0.0 rimane separato; focacce, nuovo bioma e nuove strutture non rientrano automaticamente in questa release.
 
-## 2. Contenuti già predisposti da completare
+## 2. Contenuti esclusi
 
-L'analisi del branch ha individuato due alimenti con texture, modello e definizione grafica esistenti, ma non ancora registrati come item.
-
-| Contenuto | ID | Lavoro rimanente |
-| --- | --- | --- |
-| Panna cotta | `panna_cotta` | Registrazione, ricetta, traduzioni e inventario creativo |
-| Biscotti crudi alle ciliegie | `raw_cherry_biscuits` | Registrazione, preparazione cruda e cottura in `cherry_biscuits`, traduzioni e inventario creativo |
-
-- [x] Completare la panna cotta (registrazione, ricetta, traduzioni e inventario; test pendente).
-- [x] Completare i biscotti crudi alle ciliegie e adeguare la ricetta dei biscotti cotti (test pendente).
+Panna cotta e biscotti crudi alle ciliegie esclusi su indicazione del maintainer del 2026-12-05. Rimosse registrazioni, ricette e risorse; ripristinata la ricetta originale dei biscotti cotti alle ciliegie.
 
 ## 3. Nuovi contenuti approvati
 
@@ -82,9 +74,9 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 
 ## 5. Ordine di sviluppo proposto
 
-1. Completare gli item già dotati di texture (panna cotta e biscotti crudi alle ciliegie).
-2. Implementare uvetta e vincotto.
-3. Integrare panettone e pandoro quando saranno disponibili le texture originali; implementare torrone e cartellate.
+1. Verificare uvetta e vincotto (implementati, non ancora collaudati).
+2. Implementare panettone e pandoro piazzabili con le risorse originali già importate; modelli 3D, registrazioni, ricette e porzioni ancora mancanti.
+3. Implementare torrone e cartellate.
 4. Implementare pettole, arrosto di patate, cioccolata calda e zabaione.
 5. Implementare il vassoio natalizio dopo aver definito i dolci che conterrà.
 6. Completare la rifinitura, i test e la preparazione della release.
@@ -104,7 +96,8 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 
 ## 7. Registro delle decisioni
 
-- 2026-12-05 — confermati i contenuti elencati nelle sezioni 2 e 3, il riutilizzo di impasto e zucchero al posto di un nuovo impasto dolce, il recupero delle texture originali di panettone e pandoro e l'inclusione di tutte le novità già sviluppate nel branch di origine.
+- 2026-12-05 — confermati i contenuti elencati nella sezione 3, il riutilizzo di impasto e zucchero al posto di un nuovo impasto dolce, il recupero delle texture originali di panettone e pandoro e l'inclusione di tutte le novità già sviluppate nel branch di origine.
 - Le ricette esatte, i valori nutrizionali, le porzioni e le varianti non sono ancora definiti. Aggiornare questo documento durante lo sviluppo.
 
-- 2026-12-05 — esclusi burro, canditi, vaniglia e impasto dolce dedicato; completato il primo lotto di item. Panna cotta: panna, latte, zucchero, Cooking Pot e ciotola; biscotti: ricetta originaria produce quattro biscotti crudi, ciascuno cuoce in fornace. Valori nutrizionali e texture nuove provvisori, da verificare in gioco. Panettone e pandoro: asset importati, geometrie originali ancora mancanti.
+- 2026-12-05 — esclusi burro, canditi, vaniglia e impasto dolce dedicato; implementati uvetta e vincotto. Valori nutrizionali e texture nuove provvisori, da verificare in gioco. Panettone e pandoro: asset importati, geometrie originali ancora mancanti.
+- 2026-12-05 — su richiesta del maintainer rimossi panna cotta e biscotti crudi alle ciliegie; ripristinato il crafting diretto dei biscotti alle ciliegie. Solo gli 11 contenuti della sezione 3 sono nel perimetro natalizio.
