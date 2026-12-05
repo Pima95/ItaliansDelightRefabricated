@@ -442,6 +442,8 @@ public final class ModItemGroups {
                 output.accept(ModItems.RAW_PASTA_AL_FORNO);
                 output.accept(ModBlocks.PASTA_AL_FORNO);
                 output.accept(ModItems.PASTA_AL_FORNO_SERVING);
+                output.accept(ModBlocks.ROASTED_POTATOES);
+                output.accept(ModItems.ROASTED_POTATOES_SERVING);
 
                 // PREPARED DISHES — risottos and cold dishes.
                 output.accept(ModItems.RISOTTO_WITH_TOMATO_SAUCE);
@@ -540,6 +542,7 @@ public final class ModItemGroups {
                 output.accept(ModItems.PANDORO_SLICE);
                 output.accept(ModItems.ALMOND_NOUGAT);
                 output.accept(ModItems.CARTELLATE);
+                output.accept(ModItems.PETTOLE);
             })
             .build();
 

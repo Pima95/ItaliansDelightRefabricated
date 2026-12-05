@@ -766,6 +766,7 @@ public final class ModBlocks {
     public static final Block FRITTATA_CON_PANCETTA = registerItalianFeast("frittata_con_pancetta", "frittata_con_pancetta_slice", false);
     public static final Block LASAGNA = registerBakedPastaFeast("lasagna", "lasagna_serving", 5);
     public static final Block PASTA_AL_FORNO = registerBakedPastaFeast("pasta_al_forno", "pasta_al_forno_serving", 4);
+    public static final Block ROASTED_POTATOES = registerBakedPastaFeast("roasted_potatoes", "roasted_potatoes_serving", 4);
 
     // Antipasti boards return the eight original crafting ingredients.
     public static final Block COLD_CUTS_BOARD = registerAntipastiBoard("cold_cuts_board", "salame_slice", "prosciutto_crudo_slice", "mortadella_slice", "speck_slice");

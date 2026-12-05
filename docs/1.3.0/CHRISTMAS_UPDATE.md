@@ -40,8 +40,8 @@ Panettone e pandoro erano già presenti nella mod Italian's Delight originale. I
 
 ### Altri piatti
 
-- [ ] **Pettole**.
-- [ ] **Arrosto di patate** — portata piazzabile.
+- [x] **Pettole** — Cooking Pot, test pendente.
+- [x] **Arrosto di patate** — portata piazzabile, quattro porzioni, test pendente.
 
 ### Bevande e creme
 
@@ -64,9 +64,9 @@ Le seguenti sono proposte operative, non ricette o meccaniche già approvate.
 | Vincotto | Cooking Pot: due bottiglie di succo d'uva rossa, recipiente di vetro; ingrediente con restituzione della bottiglia nel crafting. Solo item in bottiglia vanilla; nessun fluido registrato, bucket o integrazione con Brewing Barrel. |
 | Panettone e pandoro | Preparazione e cottura, numero di porzioni (proposta: quattro), modelli dei blocchi e texture delle fette dopo il recupero degli asset originali. |
 | Torrone | Cooking Pot: due mandorle, bottiglia di miele, zucchero, uovo → due torroni. |
-| Cartellate | Cooking Pot: due impasti, olio d’oliva in bottiglia e vincotto → due cartellate. Preparazione unica, nessun item crudo aggiuntivo; variante al miele non introdotta. |
-| Pettole | Definire preparazione e cottura; eventuali varianti da concordare. |
-| Arrosto di patate | Confermare composizione esatta, preparazione, recipiente e porzioni; non assumere l'aggiunta di carne. |
+| Cartellate | Cooking Pot: due sfoglie di pasta (`pasta_sheet`), olio d’oliva in bottiglia e vincotto → due cartellate. Preparazione unica, nessun item crudo aggiuntivo; variante al miele non introdotta. |
+| Pettole | Cooking Pot: impasto, olio d’oliva e sale compatibile → tre pettole. |
+| Arrosto di patate | Crafting: quattro patate cotte (intere o a fette), olio d’oliva, sale e ciotola; tegame piazzabile, quattro porzioni prelevabili con ciotola. Nessuna carne. |
 | Cioccolata calda | Valutare latte, cacao vanilla e zucchero; definire recipiente e restituzione. |
 | Zabaione | Valutare uova, zucchero e vino già esistente; definire recipiente e consumo. |
 | Vassoio natalizio | Definire dolci inclusi, capacità, ordine di prelievo, residui e crafting. |
@@ -78,7 +78,7 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 1. Verificare uvetta e vincotto (implementati, non ancora collaudati).
 2. Collaudare panettone, pandoro e tiramisù (implementati).
 3. Collaudare torrone e cartellate (implementati).
-4. Implementare pettole, arrosto di patate, cioccolata calda e zabaione.
+4. Collaudare pettole e arrosto di patate; implementare cioccolata calda e zabaione.
 5. Implementare il vassoio natalizio dopo aver definito i dolci che conterrà.
 6. Completare la rifinitura, i test e la preparazione della release.
 
@@ -114,3 +114,5 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 - Revisione proporzioni e zucchero: panettone da 14 a 10 pixel di altezza, diametro 12 invariato, pirottino da 10 a 6 pixel; cupola identica traslata di 4 pixel, verificata anche la corrispondenza dei texel. Riferimento proporzioni: https://www.martesanamilano.com/ e https://www.dolciricorrenze.it/products/panettone-milanese-basso-750-g-tre-marie . Pandoro: stessa geometria e mollica, zucchero a velo meno denso; unica texture laterale con copertura irregolare decrescente, senza cambio netto di materiale fra fasce. Texture 16×16, UV 1:1, tutti gli stati aggiornati. Collaudo visivo in gioco pendente.
 
 - 2026-12-05 — implementati torrone alle mandorle (`almond_nougat`) e cartellate (`cartellate`), texture originali del progetto 16×16, Cooking Pot, traduzioni e inventario creativo. Ricette e valori nutrizionali iniziali da collaudare. Panettone approvato visivamente, pandoro con mollica dorata senza uvetta. Ciambellone: solo sei PNG importati, nessuna implementazione autorizzata per ora.
+
+- 2026-12-05 — cartellate: sostituiti esclusivamente i due impasti con due sfoglie già esistenti, ottenibili con mattarello sul Cutting Board. Implementate pettole e arrosto di patate (`roasted_potatoes`), modelli progressivi e tegame della lasagna riutilizzato. Ricette, sprite e valori nutrizionali iniziali da collaudare. Nessuna modifica al torrone, panettone, pandoro, tiramisù o ciambellone.

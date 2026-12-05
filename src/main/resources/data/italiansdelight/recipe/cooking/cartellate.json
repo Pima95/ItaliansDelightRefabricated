@@ -2,8 +2,8 @@
   "type": "farmersdelight:cooking",
   "experience": 0.35,
   "ingredients": [
-    "farmersdelight:wheat_dough",
-    "farmersdelight:wheat_dough",
+    "italiansdelight:pasta_sheet",
+    "italiansdelight:pasta_sheet",
     "italiansdelight:olive_oil_bottle",
     "italiansdelight:vincotto"
   ],

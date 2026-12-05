@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#italiansdelight:cooked_potato_ingredients",
+    "#italiansdelight:cooked_potato_ingredients",
+    "#italiansdelight:cooked_potato_ingredients",
+    "#italiansdelight:cooked_potato_ingredients",
+    "italiansdelight:olive_oil_bottle",
+    "#italiansdelight:salt",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "italiansdelight:roasted_potatoes",
+    "count": 1
+  }
+}
