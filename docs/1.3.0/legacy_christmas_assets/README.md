@@ -15,8 +15,8 @@ Two unmodified 64×64 block atlases, `panettone_texture_block.png` and `pandoro_
 
 ## Remaining implementation
 
-Recover actual block-model JSON with elements and UV mappings (original `assets/italian_delight/models/block/panettone_block.json` and `pandoro_block.json`), then adapt them and create progressively consumed variants, blockstates, hitboxes, loot and item/block registrations. Four servings remain a proposal. Register slices, add translations, creative group, JEI/crafting and test placement and consumption.
+The original geometry was not supplied. Reconstructed models now use the unchanged atlases, with new crumb textures based on the slice palettes, four progressive stages, matching grid hitboxes, registrations, translations, creative group, cutting and crafting. In-game placement, rendering and consumption remain to be tested.
 
 Recipe audit at import: existing `farmersdelight:wheat_dough` is used in cherry biscuits; `minecraft:sugar` and `minecraft:egg` are used in existing recipes. Milk is supported through `#c:drinks/milk`; `italiansdelight:cream_bowl` and grapes exist. Raisins are now implemented using a furnace; butter, candied fruit and vanilla are explicitly excluded by the maintainer. Use existing ingredients such as cream, wheat dough, sugar and eggs. Vincotto remains part of the wider Christmas update. No new sweet dough item. If using a baking stage, dedicated raw panettone/pandoro preparations need separate approval and assets; they are not generic sweet dough.
 
-No Java registration or recipe changes in this asset import. The foods are not yet playable.
+The initial asset import did not include registrations; the subsequent implementation adds them. Build and in-game tests remain pending.

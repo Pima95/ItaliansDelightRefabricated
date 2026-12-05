@@ -640,5 +640,12 @@
   "item.italiansdelight.raw_cannelloni": "Raw Cannelloni",
   "item.italiansdelight.cannelloni": "Cannelloni",
   "item.italiansdelight.raisins": "Raisins",
-  "item.italiansdelight.vincotto": "Vincotto"
+  "item.italiansdelight.vincotto": "Vincotto",
+  "block.italiansdelight.panettone": "Panettone",
+  "item.italiansdelight.panettone": "Panettone",
+  "item.italiansdelight.panettone_slice": "Panettone Slice",
+  "block.italiansdelight.pandoro": "Pandoro",
+  "item.italiansdelight.pandoro": "Pandoro",
+  "item.italiansdelight.pandoro_slice": "Pandoro Slice",
+  "item.italiansdelight.tiramisu": "Tiramisu"
 }

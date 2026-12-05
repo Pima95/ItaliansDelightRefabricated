@@ -1183,6 +1183,9 @@ public final class ModItems {
         public static final Item FRIED_CANNOLI_SHELL = registerSimpleItem("fried_cannoli_shell", 64);
         public static final Item SICILIAN_CANNOLI = registerFoodItem("sicilian_cannoli", 7, 0.65f);
         public static final Item CHERRY_BISCUITS = registerFoodItem("cherry_biscuits", 3, 0.35f);
+        public static final Item PANETTONE_SLICE = registerFoodItem("panettone_slice", 4, 0.5f);
+        public static final Item PANDORO_SLICE = registerFoodItem("pandoro_slice", 4, 0.5f);
+        public static final Item TIRAMISU = registerFoodItem("tiramisu", 7, 0.6f);
         public static final Item VINCOTTO = register(
                 ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("vincotto")),
                 new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "farmersdelight:wheat_dough",
+    "farmersdelight:wheat_dough",
+    "minecraft:sugar",
+    "minecraft:egg",
+    "italiansdelight:cream_bowl",
+    "italiansdelight:raisins"
+  ],
+  "result": {
+    "id": "italiansdelight:panettone",
+    "count": 1
+  }
+}

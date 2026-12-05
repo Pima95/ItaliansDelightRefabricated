@@ -33,6 +33,7 @@ import dev.italiansdelight.common.block.PizzaDoughBlock;
 import dev.italiansdelight.common.block.PizzaOvenBlock;
 import dev.italiansdelight.common.block.CookedPizzaBlock;
 import dev.italiansdelight.common.block.AlmondCakeBlock;
+import dev.italiansdelight.common.block.ChristmasBreadBlock;
 import dev.italiansdelight.common.block.CherryTartBlock;
 
 import net.minecraft.core.Registry;
@@ -735,6 +736,18 @@ public final class ModBlocks {
         new AlmondCakeBlock(Block.Properties.ofFullCopy(Blocks.CAKE)
             .setId(ALMOND_CAKE_KEY).noOcclusion().strength(0.5F))
     );
+
+    // Christmas breads: four edible or knife-cut servings.
+    public static final ResourceKey<Block> PANETTONE_KEY = ResourceKey.create(
+        BuiltInRegistries.BLOCK.key(), ModRegistries.id("panettone"));
+    public static final Block PANETTONE = register(PANETTONE_KEY,
+        new ChristmasBreadBlock(Block.Properties.ofFullCopy(Blocks.CAKE)
+            .setId(PANETTONE_KEY).noOcclusion().strength(0.5F), false));
+    public static final ResourceKey<Block> PANDORO_KEY = ResourceKey.create(
+        BuiltInRegistries.BLOCK.key(), ModRegistries.id("pandoro"));
+    public static final Block PANDORO = register(PANDORO_KEY,
+        new ChristmasBreadBlock(Block.Properties.ofFullCopy(Blocks.CAKE)
+            .setId(PANDORO_KEY).noOcclusion().strength(0.5F), true));
 
     // Placeable cherry tart with four edible or knife-cut servings.
     public static final ResourceKey<Block> CHERRY_TART_KEY = ResourceKey.create(

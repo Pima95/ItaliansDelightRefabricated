@@ -640,5 +640,12 @@
   "item.italiansdelight.raw_cannelloni": "Cannelloni crudi",
   "item.italiansdelight.cannelloni": "Cannelloni",
   "item.italiansdelight.raisins": "Uvetta",
-  "item.italiansdelight.vincotto": "Vincotto"
+  "item.italiansdelight.vincotto": "Vincotto",
+  "block.italiansdelight.panettone": "Panettone",
+  "item.italiansdelight.panettone": "Panettone",
+  "item.italiansdelight.panettone_slice": "Fetta di panettone",
+  "block.italiansdelight.pandoro": "Pandoro",
+  "item.italiansdelight.pandoro": "Pandoro",
+  "item.italiansdelight.pandoro_slice": "Fetta di pandoro",
+  "item.italiansdelight.tiramisu": "Tiramisù"
 }

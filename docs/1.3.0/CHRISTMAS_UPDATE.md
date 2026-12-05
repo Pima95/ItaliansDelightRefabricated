@@ -7,7 +7,7 @@ Registro delle decisioni e checklist di sviluppo.
 - **Branch di origine:** `feature/2.0.0`
 - **Commit di partenza:** `d62a49b8e20dedf08712ca6bc73f5488b80ab1e4`
 - **Versione di Minecraft di partenza:** 26.3 (Fabric)
-- **Stato:** sviluppo; uvetta e vincotto implementati, test in gioco pendenti; panettone e pandoro solo asset importati.
+- **Stato:** sviluppo; uvetta e vincotto implementati, test in gioco pendenti; panettone, pandoro e tiramisù implementati; collaudo in gioco pendente.
 
 ## 1. Perimetro della release
 
@@ -23,8 +23,9 @@ Panna cotta e biscotti crudi alle ciliegie esclusi su indicazione del maintainer
 
 ### Dolci natalizi
 
-- [ ] **Panettone** — alimento piazzabile, con porzioni prelevabili.
-- [ ] **Pandoro** — alimento piazzabile, con porzioni prelevabili.
+- [x] **Panettone** — alimento piazzabile, quattro porzioni, test pendente.
+- [x] **Pandoro** — alimento piazzabile, quattro porzioni, test pendente.
+- [x] **Tiramisù** — porzione da inventario con texture originale, test pendente.
 - [ ] **Torrone alle mandorle**.
 - [ ] **Cartellate**.
 
@@ -75,7 +76,7 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 ## 5. Ordine di sviluppo proposto
 
 1. Verificare uvetta e vincotto (implementati, non ancora collaudati).
-2. Implementare panettone e pandoro piazzabili con le risorse originali già importate; modelli 3D, registrazioni, ricette e porzioni ancora mancanti.
+2. Collaudare panettone, pandoro e tiramisù (implementati).
 3. Implementare torrone e cartellate.
 4. Implementare pettole, arrosto di patate, cioccolata calda e zabaione.
 5. Implementare il vassoio natalizio dopo aver definito i dolci che conterrà.
@@ -100,6 +101,8 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 - Le ricette esatte, i valori nutrizionali, le porzioni e le varianti non sono ancora definiti. Aggiornare questo documento durante lo sviluppo.
 
 - 2026-12-05 — esclusi burro, canditi, vaniglia e impasto dolce dedicato; implementati uvetta e vincotto. Valori nutrizionali e texture nuove provvisori, da verificare in gioco. Panettone e pandoro: asset importati, geometrie originali ancora mancanti.
-- 2026-12-05 — su richiesta del maintainer rimossi panna cotta e biscotti crudi alle ciliegie; ripristinato il crafting diretto dei biscotti alle ciliegie. Solo gli 11 contenuti della sezione 3 sono nel perimetro natalizio.
+- 2026-12-05 — su richiesta del maintainer rimossi panna cotta e biscotti crudi alle ciliegie; ripristinato il crafting diretto dei biscotti alle ciliegie. Solo i contenuti approvati della sezione 3 sono nel perimetro natalizio.
 
 - 2026-12-05 — vincotto: adottata la sagoma della bottiglia vanilla già usata per il succo di ciliegia, conservata la palette del liquido; esclusi bucket, registrazione del fluido e Brewing Barrel.
+
+- 2026-12-05 — approvato il tiramisù e implementati i tre dolci. Panettone/pandoro: quattro porzioni, taglio in mondo o Cutting Board, ricomposizione da quattro fette, ricette dirette come la torta alle mandorle (nessun impasto dedicato). Modelli 3D ricostruiti, non originali: atlanti preservati, interno derivato dalla palette delle fette. Tiramisù: due porzioni da biscotti vanilla, mascarpone, uovo, zucchero, cacao; niente caffè dedicato. Ricette e valori nutrizionali iniziali da collaudare. Provenienza tiramisù: PNG e modello forniti dal maintainer dalla mod originale, attribuzione per file da verificare prima della release.
