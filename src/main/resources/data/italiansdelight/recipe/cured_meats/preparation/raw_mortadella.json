@@ -4,7 +4,7 @@
   "ingredients": [
     "#c:foods/raw_pork",
     "#italiansdelight:salt",
-    "minecraft:egg"
+    "#minecraft:eggs"
   ],
   "result": {
     "id": "italiansdelight:raw_mortadella",
