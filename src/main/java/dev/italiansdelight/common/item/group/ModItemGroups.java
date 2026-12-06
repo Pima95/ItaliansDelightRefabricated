@@ -505,6 +505,7 @@ public final class ModItemGroups {
                 output.accept(ModItems.RAW_PANZEROTTO);
                 output.accept(ModItems.FRIED_PANZEROTTO);
                 output.accept(ModItems.BAKED_PANZEROTTO);
+                output.accept(ModItems.PETTOLE);
                 output.accept(ModItems.RAW_CALZONE);
                 output.accept(ModItems.CALZONE);
                 output.accept(ModItems.RAW_ARANCINO_WITH_RAGU);
@@ -542,7 +543,6 @@ public final class ModItemGroups {
                 output.accept(ModItems.PANDORO_SLICE);
                 output.accept(ModItems.ALMOND_NOUGAT);
                 output.accept(ModItems.CARTELLATE);
-                output.accept(ModItems.PETTOLE);
             })
             .build();
 

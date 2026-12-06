@@ -5,7 +5,7 @@
     "minecraft:cookie",
     "minecraft:cookie",
     "italiansdelight:mascarpone",
-    "minecraft:egg",
+    "#minecraft:eggs",
     "minecraft:sugar",
     "minecraft:cocoa_beans"
   ],

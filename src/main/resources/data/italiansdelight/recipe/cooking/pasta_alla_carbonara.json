@@ -4,7 +4,7 @@
   "ingredients": [
     "#c:foods/pasta",
     "italiansdelight:guanciale_slice",
-    "minecraft:egg",
+    "#minecraft:eggs",
     "italiansdelight:grated_pecorino_romano"
   ],
   "recipe_book_tab": "meals",

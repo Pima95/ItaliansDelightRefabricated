@@ -3,7 +3,7 @@
   "experience": 0.5,
   "ingredients": [
     "#italiansdelight:custard_milk",
-    "minecraft:egg",
+    "#minecraft:eggs",
     "minecraft:sugar",
     "minecraft:wheat"
   ],

@@ -6,7 +6,7 @@
     "italiansdelight:almonds",
     "minecraft:honey_bottle",
     "minecraft:sugar",
-    "minecraft:egg"
+    "#minecraft:eggs"
   ],
   "recipe_book_tab": "meals",
   "result": {

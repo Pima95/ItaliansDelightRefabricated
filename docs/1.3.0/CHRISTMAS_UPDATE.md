@@ -25,7 +25,7 @@ Panna cotta e biscotti crudi alle ciliegie esclusi su indicazione del maintainer
 
 - [x] **Panettone** — alimento piazzabile, quattro porzioni, test pendente.
 - [x] **Pandoro** — alimento piazzabile, quattro porzioni, test pendente.
-- [x] **Tiramisù** — porzione da inventario con texture originale, test pendente.
+- [x] **Tiramisù** — prima implementazione da inventario con texture originale; da trasformare in portata piazzabile dopo l'approvazione delle cinque nuove texture.
 - [x] **Torrone alle mandorle** — Cooking Pot, test pendente.
 - [x] **Cartellate** — Cooking Pot con olio e vincotto, test pendente.
 
@@ -116,3 +116,10 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 - 2026-12-05 — implementati torrone alle mandorle (`almond_nougat`) e cartellate (`cartellate`), texture originali del progetto 16×16, Cooking Pot, traduzioni e inventario creativo. Ricette e valori nutrizionali iniziali da collaudare. Panettone approvato visivamente, pandoro con mollica dorata senza uvetta. Ciambellone: solo sei PNG importati, nessuna implementazione autorizzata per ora.
 
 - 2026-12-05 — cartellate: sostituiti esclusivamente i due impasti con due sfoglie già esistenti, ottenibili con mattarello sul Cutting Board. Implementate pettole e arrosto di patate (`roasted_potatoes`), modelli progressivi e tegame della lasagna riutilizzato. Ricette, sprite e valori nutrizionali iniziali da collaudare. Nessuna modifica al torrone, panettone, pandoro, tiramisù o ciambellone.
+
+## Revisione grafica e prossima modifica del tiramisù
+
+- Rifatte esclusivamente le cinque texture da inventario: torrone, cartellate, pettole, arrosto di patate intero e porzione. Riferimenti interni: biscotti alle mandorle, taralli, panzerotto, fette di patata cotte e recipienti della lasagna. Conservare modello 3D e texture del blocco dell'arrosto fino alla verifica degli sprite in gioco.
+- Pettole spostate nello street food / fast food, accanto ai panzerotti.
+- Compatibilità uova: usare `#minecraft:eggs` al posto di `minecraft:egg` negli ingredienti. Corrette le ricette di pandoro, panettone, tiramisù, torrone, biscotti alle mandorle, crema pasticcera, carbonara e zozzona.
+- Prossimo intervento, dopo l'approvazione delle texture: tiramisù piazzabile nel mondo, ricetta con coppetta e PNG attuale conservato integralmente per le porzioni. Non modificare ancora registrazioni, modello o ricetta del tiramisù (eccetto il tag delle uova); numero di porzioni, forma e gestione del recipiente da definire.

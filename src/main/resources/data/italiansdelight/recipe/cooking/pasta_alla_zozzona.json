@@ -5,7 +5,7 @@
     "#c:foods/pasta",
     "italiansdelight:sausage",
     "italiansdelight:guanciale_slice",
-    "minecraft:egg",
+    "#minecraft:eggs",
     "farmersdelight:tomato_sauce",
     "italiansdelight:grated_pecorino_romano"
   ],
