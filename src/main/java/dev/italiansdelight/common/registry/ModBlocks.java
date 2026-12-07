@@ -766,8 +766,8 @@ public final class ModBlocks {
     public static final Block FRITTATA_CON_PANCETTA = registerItalianFeast("frittata_con_pancetta", "frittata_con_pancetta_slice", false);
     public static final Block LASAGNA = registerBakedPastaFeast("lasagna", "lasagna_serving", 5);
     public static final Block PASTA_AL_FORNO = registerBakedPastaFeast("pasta_al_forno", "pasta_al_forno_serving", 4);
-    public static final Block ROASTED_POTATOES = registerBakedPastaFeast("roasted_potatoes", "roasted_potatoes_serving", 4);
-    public static final Block TIRAMISU = registerBakedPastaFeast("tiramisu", "tiramisu_serving", 4);
+    public static final Block SALSICCIA_FUNGHI_E_PATATE = registerLowTrayFeast("salsiccia_funghi_e_patate", "salsiccia_funghi_e_patate_serving", 4);
+    public static final Block TIRAMISU = registerBakedPastaFeast("tiramisu", "tiramisu_serving", 5);
 
     // Antipasti boards return the eight original crafting ingredients.
     public static final Block COLD_CUTS_BOARD = registerAntipastiBoard("cold_cuts_board", "salame_slice", "prosciutto_crudo_slice", "mortadella_slice", "speck_slice");
@@ -1426,6 +1426,24 @@ public final class ModBlocks {
         var filled = Block.box(1, 0, 1, 15, Math.max(5, 1 + height), 15);
         for (int servings = 1; servings <= 4; servings++) {
             stages[servings] = filled;
+        }
+        Block block = registerBlockOnly(blockKey, new RotatedFeastBlock(
+            Block.Properties.ofFullCopy(Blocks.CAKE).setId(blockKey).noOcclusion().strength(0.5F),
+            servingKey, true, stages, null));
+        ResourceKey<Item> itemKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), blockKey.identifier());
+        Registry.register(BuiltInRegistries.ITEM, itemKey,
+            new PlaceableItem(block, new Item.Properties().useBlockDescriptionPrefix().setId(itemKey)));
+        return block;
+    }
+
+    /** FDR's original low chicken tray, with a collision outline matching this dish. */
+    private static Block registerLowTrayFeast(String id, String servingId, int height) {
+        ResourceKey<Block> blockKey = ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id(id));
+        ResourceKey<Item> servingKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id(servingId));
+        var stages = new net.minecraft.world.phys.shapes.VoxelShape[5];
+        stages[0] = Block.box(1, 0, 1, 15, 2, 15);
+        for (int servings = 1; servings <= 4; servings++) {
+            stages[servings] = Block.box(1, 0, 1, 15, height, 15);
         }
         Block block = registerBlockOnly(blockKey, new RotatedFeastBlock(
             Block.Properties.ofFullCopy(Blocks.CAKE).setId(blockKey).noOcclusion().strength(0.5F),

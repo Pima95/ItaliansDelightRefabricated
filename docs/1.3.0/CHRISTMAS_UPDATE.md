@@ -41,7 +41,7 @@ Panettone e pandoro erano già presenti nella mod Italian's Delight originale. I
 ### Altri piatti
 
 - [x] **Pettole** — Cooking Pot, test pendente.
-- [x] **Arrosto di patate** — portata piazzabile, quattro porzioni, test pendente.
+- [x] **Salsiccia, funghi e patate** — sostituisce l'arrosto di patate; portata piazzabile sul piatto basso FDR, quattro porzioni, test pendente.
 
 ### Bevande e creme
 
@@ -66,7 +66,7 @@ Le seguenti sono proposte operative, non ricette o meccaniche già approvate.
 | Torrone | Cooking Pot: due mandorle, bottiglia di miele, zucchero, uovo → due torroni. |
 | Cartellate | Cooking Pot: due sfoglie di pasta (`pasta_sheet`), olio d’oliva in bottiglia e vincotto → due cartellate. Preparazione unica, nessun item crudo aggiuntivo; variante al miele non introdotta. |
 | Pettole | Cooking Pot: impasto, olio d’oliva e sale compatibile → tre pettole. |
-| Arrosto di patate | Crafting: quattro patate cotte (intere o a fette), olio d’oliva, sale e ciotola; tegame piazzabile, quattro porzioni prelevabili con ciotola. Nessuna carne. |
+| Salsiccia, funghi e patate | Cooking Pot: due salsicce, due patate crude intere o a fette, funghi, olio d’oliva; ciotola come recipiente. Una portata, quattro porzioni. |
 | Cioccolata calda | Valutare latte, cacao vanilla e zucchero; definire recipiente e restituzione. |
 | Zabaione | Valutare uova, zucchero e vino già esistente; definire recipiente e consumo. |
 | Vassoio natalizio | Definire dolci inclusi, capacità, ordine di prelievo, residui e crafting. |
@@ -78,7 +78,7 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 1. Verificare uvetta e vincotto (implementati, non ancora collaudati).
 2. Collaudare panettone, pandoro e tiramisù (implementati).
 3. Collaudare torrone e cartellate (implementati).
-4. Collaudare pettole e arrosto di patate; implementare cioccolata calda e zabaione.
+4. Collaudare pettole e salsiccia, funghi e patate; implementare cioccolata calda e zabaione.
 5. Implementare il vassoio natalizio dopo aver definito i dolci che conterrà.
 6. Completare la rifinitura, i test e la preparazione della release.
 
@@ -124,3 +124,5 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 - Compatibilità uova: usare `#minecraft:eggs` al posto di `minecraft:egg` negli ingredienti. Corrette le ricette di pandoro, panettone, tiramisù, torrone, biscotti alle mandorle, crema pasticcera, carbonara, zozzona e preparazione della mortadella cruda. Controllo completato sui 377 file JSON di ricetta presenti nel branch prima della revisione: 9 file richiedevano la sostituzione del riferimento all’uovo vanilla. I riferimenti già basati sul tag sono rimasti invariati.
 - Tiramisù trasformato in portata piazzabile: crafting precedente con aggiunta di `minecraft:bowl`, risultato 1 portata; quattro porzioni da 4 punti fame (valori provvisori), prelevabili con ciotola, recipiente vuoto a fine consumo. PNG originale conservato byte per byte in `tiramisu_serving.png`. Primo modello 3D con strati di crema e biscotto, cinque stati, UV 1:1, da collaudare insieme all'arrosto di patate. Il modello delle patate non è stato modificato.
 - 2026-12-07 — torrone: mantenuta la forma e rivista la distribuzione irregolare dei dettagli delle mandorle e dei gruppi di pixel.
+
+- 2026-12-07 — sostituito il piatto semplice di patate con `salsiccia_funghi_e_patate` e relativa porzione. Rimosse le vecchie registrazioni e risorse `roasted_potatoes`; la portata individuale `salsiccia_e_patate` resta invariata. Nuova ricetta nel Cooking Pot, valori nutrizionali provvisori (10 punti fame e 0.7 modificatore saturazione per porzione). Piatto FDR originale a bordo basso (2 px), geometria del recipiente recuperata da `roast_chicken_block_leftovers` della dipendenza FDR; niente ossa o dettagli del pollo. Quattro porzioni miste, texture separate 16×16 e residui nuovi sulla texture del vassoio FDR. Fonte geometria e base dei residui: https://github.com/MehVahdJukaar/FarmersDelightRefabricated/tree/fabric/1.21.1-3.0.0/src/main/resources/assets/farmersdelight (Farmer's Delight / Refabricated; verificare attribuzione e licenza asset prima del rilascio). Tiramisù: sprite intero con coppetta visibile, recipiente identico alla lasagna (bordo 5 px), nuovi residui di mascarpone/cacao e strati, porzione originale invariata. Modelli e UV verificati staticamente; compilazione e resa in gioco da testare. I vecchi ID sono rimossi sul branch di sviluppo: nei mondi di prova eventuali esemplari del vecchio arrosto non verranno conservati.

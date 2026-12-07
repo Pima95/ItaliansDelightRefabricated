@@ -4,11 +4,13 @@
     "particle": "farmersdelight:block/tray",
     "tray": "farmersdelight:block/tray",
     "tray_bottom": "farmersdelight:block/tray_bottom",
-    "rim": "italiansdelight:block/baking_dish_rim",
-    "top": "italiansdelight:block/roasted_potatoes_top",
-    "side": "italiansdelight:block/roasted_potatoes_side",
-    "leftovers": "italiansdelight:block/roasted_potatoes_leftovers",
-    "inner_rim": "italiansdelight:block/baking_dish_rim"
+    "leftovers": "italiansdelight:block/salsiccia_funghi_e_patate_leftovers",
+    "sausage_top": "italiansdelight:block/feast_sausage_top",
+    "sausage_side": "italiansdelight:block/feast_sausage_side",
+    "potato_top": "italiansdelight:block/feast_potato_top",
+    "potato_side": "italiansdelight:block/feast_potato_side",
+    "mushroom_cap": "italiansdelight:block/feast_mushroom_cap",
+    "mushroom_stem": "italiansdelight:block/feast_mushroom_stem"
   },
   "elements": [
     {
@@ -90,36 +92,36 @@
       ],
       "to": [
         14,
-        5,
+        2,
         2
       ],
       "faces": {
         "north": {
           "uv": [
-            1,
-            1,
-            13,
-            5
+            2,
+            14,
+            14,
+            15
           ],
-          "texture": "#rim"
+          "texture": "#tray"
         },
         "south": {
           "uv": [
-            1,
-            5,
-            13,
-            9
+            2,
+            14,
+            14,
+            15
           ],
-          "texture": "#inner_rim"
+          "texture": "#tray"
         },
         "up": {
           "uv": [
-            1,
+            2,
             0,
-            13,
+            14,
             1
           ],
-          "texture": "#rim"
+          "texture": "#tray"
         }
       }
     },
@@ -132,36 +134,36 @@
       ],
       "to": [
         14,
-        5,
+        2,
         15
       ],
       "faces": {
-        "south": {
-          "uv": [
-            1,
-            1,
-            13,
-            5
-          ],
-          "texture": "#rim"
-        },
         "north": {
           "uv": [
-            1,
-            5,
-            13,
-            9
+            2,
+            14,
+            14,
+            15
           ],
-          "texture": "#inner_rim"
+          "texture": "#tray"
+        },
+        "south": {
+          "uv": [
+            2,
+            14,
+            14,
+            15
+          ],
+          "texture": "#tray"
         },
         "up": {
           "uv": [
-            1,
-            0,
+            2,
             13,
-            1
+            14,
+            14
           ],
-          "texture": "#rim"
+          "texture": "#tray"
         }
       }
     },
@@ -174,55 +176,54 @@
       ],
       "to": [
         2,
-        5,
+        2,
         15
       ],
       "faces": {
-        "west": {
+        "north": {
           "uv": [
-            1,
-            1,
+            14,
+            14,
             15,
-            5
+            15
           ],
-          "texture": "#rim"
+          "texture": "#tray"
         },
         "east": {
           "uv": [
             1,
-            5,
+            14,
             15,
-            9
+            15
           ],
-          "texture": "#inner_rim"
+          "texture": "#tray"
+        },
+        "south": {
+          "uv": [
+            1,
+            14,
+            2,
+            15
+          ],
+          "texture": "#tray"
+        },
+        "west": {
+          "uv": [
+            1,
+            14,
+            15,
+            15
+          ],
+          "texture": "#tray"
         },
         "up": {
           "uv": [
             1,
             0,
-            15,
-            1
-          ],
-          "texture": "#rim",
-          "rotation": 90
-        },
-        "north": {
-          "uv": [
-            1,
-            1,
             2,
-            5
+            14
           ],
-          "texture": "#rim"
-        },
-        "south": {
-          "uv": [
-            1,
-            1,
-            2,
-            5
-          ],
-          "texture": "#rim"
+          "texture": "#tray"
         }
       }
     },
@@ -235,55 +236,54 @@
       ],
       "to": [
         15,
-        5,
+        2,
         15
       ],
       "faces": {
+        "north": {
+          "uv": [
+            1,
+            14,
+            2,
+            15
+          ],
+          "texture": "#tray"
+        },
         "east": {
           "uv": [
             1,
-            1,
+            14,
             15,
-            5
+            15
           ],
-          "texture": "#rim"
+          "texture": "#tray"
+        },
+        "south": {
+          "uv": [
+            14,
+            14,
+            15,
+            15
+          ],
+          "texture": "#tray"
         },
         "west": {
           "uv": [
             1,
-            5,
+            14,
             15,
-            9
+            15
           ],
-          "texture": "#inner_rim"
+          "texture": "#tray"
         },
         "up": {
           "uv": [
-            1,
+            14,
             0,
             15,
-            1
+            14
           ],
-          "texture": "#rim",
-          "rotation": 90
-        },
-        "north": {
-          "uv": [
-            1,
-            1,
-            2,
-            5
-          ],
-          "texture": "#rim"
-        },
-        "south": {
-          "uv": [
-            1,
-            1,
-            2,
-            5
-          ],
-          "texture": "#rim"
+          "texture": "#tray"
         }
       }
     }

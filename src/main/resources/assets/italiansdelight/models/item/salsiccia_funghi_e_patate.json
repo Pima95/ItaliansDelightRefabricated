@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "italiansdelight:item/roasted_potatoes"
+    "layer0": "italiansdelight:item/salsiccia_funghi_e_patate"
   }
 }
