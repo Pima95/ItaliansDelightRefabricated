@@ -1185,7 +1185,7 @@ public final class ModItems {
         public static final Item CHERRY_BISCUITS = registerFoodItem("cherry_biscuits", 3, 0.35f);
         public static final Item PANETTONE_SLICE = registerFoodItem("panettone_slice", 4, 0.5f);
         public static final Item PANDORO_SLICE = registerFoodItem("pandoro_slice", 4, 0.5f);
-        public static final Item TIRAMISU = registerFoodItem("tiramisu", 7, 0.6f);
+        public static final Item TIRAMISU_SERVING = registerBowlFoodItem("tiramisu_serving", 4, 0.6f, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION);
         public static final Item ALMOND_NOUGAT = registerFoodItem("almond_nougat", 5, 0.5f);
         public static final Item CARTELLATE = registerFoodItem("cartellate", 5, 0.5f);
         public static final Item PETTOLE = registerFoodItem("pettole", 4, 0.4f);

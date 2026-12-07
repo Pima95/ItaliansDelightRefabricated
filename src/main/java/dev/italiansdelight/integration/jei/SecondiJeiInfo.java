@@ -18,6 +18,7 @@ public final class SecondiJeiInfo {
         add(registration, new ItemStack(ModBlocks.FRITTATA_CON_PANCETTA), new ItemStack(ModItems.FRITTATA_CON_PANCETTA_SLICE), false);
         add(registration, new ItemStack(ModBlocks.LASAGNA), new ItemStack(ModItems.LASAGNA_SERVING), true);
         add(registration, new ItemStack(ModBlocks.PASTA_AL_FORNO), new ItemStack(ModItems.PASTA_AL_FORNO_SERVING), true);
+        add(registration, new ItemStack(ModBlocks.TIRAMISU), new ItemStack(ModItems.TIRAMISU_SERVING), true);
         addBoard(registration, new ItemStack(ModBlocks.COLD_CUTS_BOARD));
         addBoard(registration, new ItemStack(ModBlocks.CHEESE_BOARD));
         addBoard(registration, new ItemStack(ModBlocks.MIXED_BOARD));

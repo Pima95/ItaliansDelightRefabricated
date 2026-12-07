@@ -25,7 +25,7 @@ Panna cotta e biscotti crudi alle ciliegie esclusi su indicazione del maintainer
 
 - [x] **Panettone** — alimento piazzabile, quattro porzioni, test pendente.
 - [x] **Pandoro** — alimento piazzabile, quattro porzioni, test pendente.
-- [x] **Tiramisù** — prima implementazione da inventario con texture originale; da trasformare in portata piazzabile dopo l'approvazione delle cinque nuove texture.
+- [x] **Tiramisù** — portata piazzabile, quattro porzioni con ciotola; texture originale conservata per le porzioni, test pendente.
 - [x] **Torrone alle mandorle** — Cooking Pot, test pendente.
 - [x] **Cartellate** — Cooking Pot con olio e vincotto, test pendente.
 
@@ -122,4 +122,5 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 - Rifatte esclusivamente le cinque texture da inventario: torrone, cartellate, pettole, arrosto di patate intero e porzione. Riferimenti interni: biscotti alle mandorle, taralli, panzerotto, fette di patata cotte e recipienti della lasagna. Conservare modello 3D e texture del blocco dell'arrosto fino alla verifica degli sprite in gioco.
 - Pettole spostate nello street food / fast food, accanto ai panzerotti.
 - Compatibilità uova: usare `#minecraft:eggs` al posto di `minecraft:egg` negli ingredienti. Corrette le ricette di pandoro, panettone, tiramisù, torrone, biscotti alle mandorle, crema pasticcera, carbonara, zozzona e preparazione della mortadella cruda. Controllo completato sui 377 file JSON di ricetta presenti nel branch prima della revisione: 9 file richiedevano la sostituzione del riferimento all’uovo vanilla. I riferimenti già basati sul tag sono rimasti invariati.
-- Prossimo intervento, dopo l'approvazione delle texture: tiramisù piazzabile nel mondo, ricetta con coppetta e PNG attuale conservato integralmente per le porzioni. Non modificare ancora registrazioni, modello o ricetta del tiramisù (eccetto il tag delle uova); numero di porzioni, forma e gestione del recipiente da definire.
+- Tiramisù trasformato in portata piazzabile: crafting precedente con aggiunta di `minecraft:bowl`, risultato 1 portata; quattro porzioni da 4 punti fame (valori provvisori), prelevabili con ciotola, recipiente vuoto a fine consumo. PNG originale conservato byte per byte in `tiramisu_serving.png`. Primo modello 3D con strati di crema e biscotto, cinque stati, UV 1:1, da collaudare insieme all'arrosto di patate. Il modello delle patate non è stato modificato.
+- 2026-12-07 — torrone: mantenuta la forma e rivista la distribuzione irregolare dei dettagli delle mandorle e dei gruppi di pixel.

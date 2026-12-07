@@ -7,10 +7,11 @@
     "italiansdelight:mascarpone",
     "#minecraft:eggs",
     "minecraft:sugar",
-    "minecraft:cocoa_beans"
+    "minecraft:cocoa_beans",
+    "minecraft:bowl"
   ],
   "result": {
     "id": "italiansdelight:tiramisu",
-    "count": 2
+    "count": 1
   }
 }
