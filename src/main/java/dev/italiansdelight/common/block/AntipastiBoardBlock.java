@@ -91,8 +91,10 @@ public final class AntipastiBoardBlock extends RiceRollMedleyBlock {
             default -> throw new IllegalArgumentException("Unknown antipasti board: " + boardId);
         };
         VoxelShape[] stages = new VoxelShape[9];
-        VoxelShape current = Shapes.or(Block.box(1, 1, 2, 15, 3, 14),
-            Block.box(11, 0, 2, 13, 1, 14), Block.box(3, 0, 2, 5, 1, 14));
+        VoxelShape current = boardId.equals("christmas_dessert_platter")
+            ? Shapes.or(Block.box(1, 1, 1, 15, 3, 15), Block.box(2, 0, 2, 14, 1, 14))
+            : Shapes.or(Block.box(1, 1, 2, 15, 3, 14),
+                Block.box(11, 0, 2, 13, 1, 14), Block.box(3, 0, 2, 5, 1, 14));
         stages[0] = current;
         for (int i = 0; i < pieces.length; i++) {
             for (int[] b : pieces[i]) {
