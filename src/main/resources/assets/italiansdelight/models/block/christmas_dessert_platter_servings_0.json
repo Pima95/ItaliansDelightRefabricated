@@ -16,7 +16,7 @@
   },
   "elements": [
     {
-      "name": "square_ceramic_surface",
+      "name": "square_wooden_surface",
       "from": [
         1,
         1,
@@ -40,11 +40,11 @@
         "down": {
           "uv": [
             1,
-            2,
+            1,
             15,
-            16
+            15
           ],
-          "texture": "#tray_side"
+          "texture": "#tray_top"
         },
         "north": {
           "uv": [
@@ -67,80 +67,144 @@
         "east": {
           "uv": [
             1,
-            0,
+            2,
             15,
-            2
+            4
           ],
           "texture": "#tray_side"
         },
         "west": {
           "uv": [
-            1,
-            0,
             15,
-            2
+            2,
+            1,
+            4
           ],
           "texture": "#tray_side"
         }
       }
     },
     {
-      "name": "ceramic_bottom",
+      "name": "east_support",
       "from": [
-        2,
+        11,
         0,
-        2
+        1
       ],
       "to": [
-        14,
+        13,
         1,
-        14
+        15
       ],
       "faces": {
-        "down": {
-          "uv": [
-            2,
-            3,
-            14,
-            15
-          ],
-          "texture": "#tray_side"
-        },
         "north": {
           "uv": [
+            0,
+            5,
             2,
-            2,
-            14,
-            3
+            6
           ],
           "texture": "#tray_side"
         },
         "south": {
           "uv": [
             2,
-            2,
-            14,
-            3
+            5,
+            4,
+            6
           ],
           "texture": "#tray_side"
         },
         "east": {
           "uv": [
-            2,
-            2,
-            14,
-            3
+            1,
+            4,
+            15,
+            5
           ],
           "texture": "#tray_side"
         },
         "west": {
           "uv": [
-            2,
-            2,
-            14,
-            3
+            1,
+            4,
+            15,
+            5
           ],
           "texture": "#tray_side"
+        },
+        "down": {
+          "uv": [
+            1,
+            6,
+            15,
+            8
+          ],
+          "texture": "#tray_side",
+          "rotation": 90,
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "west_support",
+      "from": [
+        3,
+        0,
+        1
+      ],
+      "to": [
+        5,
+        1,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            5,
+            2,
+            6
+          ],
+          "texture": "#tray_side"
+        },
+        "south": {
+          "uv": [
+            2,
+            5,
+            4,
+            6
+          ],
+          "texture": "#tray_side"
+        },
+        "east": {
+          "uv": [
+            1,
+            4,
+            15,
+            5
+          ],
+          "texture": "#tray_side"
+        },
+        "west": {
+          "uv": [
+            1,
+            4,
+            15,
+            5
+          ],
+          "texture": "#tray_side"
+        },
+        "down": {
+          "uv": [
+            1,
+            6,
+            15,
+            8
+          ],
+          "texture": "#tray_side",
+          "rotation": 90,
+          "cullface": "down"
         }
       }
     }

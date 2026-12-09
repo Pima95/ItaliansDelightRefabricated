@@ -92,7 +92,7 @@ public final class AntipastiBoardBlock extends RiceRollMedleyBlock {
         };
         VoxelShape[] stages = new VoxelShape[9];
         VoxelShape current = boardId.equals("christmas_dessert_platter")
-            ? Shapes.or(Block.box(1, 1, 1, 15, 3, 15), Block.box(2, 0, 2, 14, 1, 14))
+            ? Shapes.or(Block.box(1, 1, 1, 15, 3, 15), Block.box(11, 0, 1, 13, 1, 15), Block.box(3, 0, 1, 5, 1, 15))
             : Shapes.or(Block.box(1, 1, 2, 15, 3, 14),
                 Block.box(11, 0, 2, 13, 1, 14), Block.box(3, 0, 2, 5, 1, 14));
         stages[0] = current;
