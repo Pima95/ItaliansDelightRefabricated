@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "italiansdelight:panettone_slice",
+    "italiansdelight:pandoro_slice",
+    "italiansdelight:ciambellone_slice",
+    "italiansdelight:almond_nougat",
+    "italiansdelight:cartellate",
+    "italiansdelight:cartellate",
+    "italiansdelight:chocolate_almonds",
+    "italiansdelight:chocolate_almonds",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "italiansdelight:christmas_dessert_platter",
+    "count": 1
+  }
+}

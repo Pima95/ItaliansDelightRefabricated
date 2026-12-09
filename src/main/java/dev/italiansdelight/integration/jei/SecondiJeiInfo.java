@@ -23,6 +23,7 @@ public final class SecondiJeiInfo {
         addBoard(registration, new ItemStack(ModBlocks.COLD_CUTS_BOARD));
         addBoard(registration, new ItemStack(ModBlocks.CHEESE_BOARD));
         addBoard(registration, new ItemStack(ModBlocks.MIXED_BOARD));
+        addBoard(registration, new ItemStack(ModBlocks.CHRISTMAS_DESSERT_PLATTER));
     }
 
     private static void addBoard(IRecipeRegistration registration, ItemStack full) {

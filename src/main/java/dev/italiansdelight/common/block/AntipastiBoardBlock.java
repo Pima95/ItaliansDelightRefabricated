@@ -21,8 +21,14 @@ public final class AntipastiBoardBlock extends RiceRollMedleyBlock {
 
     public AntipastiBoardBlock(Properties properties, String boardId, String... ingredients) {
         super(properties);
-        if (ingredients.length != 4) throw new IllegalArgumentException("Expected four ingredient types");
-        this.ingredients = ingredients.clone();
+        if (ingredients.length == 4) {
+            this.ingredients = new String[8];
+            for (int i = 0; i < 8; i++) this.ingredients[i] = ingredients[i / 2];
+        } else if (ingredients.length == 8) {
+            this.ingredients = ingredients.clone();
+        } else {
+            throw new IllegalArgumentException("Expected four paired or eight individual ingredients");
+        }
         this.servingShapes = buildShapes(boardId);
     }
 
@@ -30,7 +36,7 @@ public final class AntipastiBoardBlock extends RiceRollMedleyBlock {
     public ItemStack getServingItem(BlockState state) {
         int remaining = state.getValue(getServingsProperty());
         if (remaining == 0) return ItemStack.EMPTY;
-        return new ItemStack(BuiltInRegistries.ITEM.getValue(ModRegistries.id(ingredients[(remaining - 1) / 2])));
+        return new ItemStack(BuiltInRegistries.ITEM.getValue(ModRegistries.id(ingredients[remaining - 1])));
     }
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
@@ -71,6 +77,16 @@ public final class AntipastiBoardBlock extends RiceRollMedleyBlock {
                 {{4, 4, 10, 8, 5, 13}},
                 {{9, 3, 7, 11, 5, 9}, {11, 3, 11, 13, 5, 13}},
                 {{12, 3, 8, 14, 5, 10}, {8, 3, 10, 10, 5, 12}}
+            };
+            case "christmas_dessert_platter" -> new int[][][] {
+                {{2, 3, 3, 5, 6, 7}, {3, 6, 3, 5, 7, 6}},
+                {{6, 3, 3, 9, 6, 7}, {6, 6, 4, 8, 7, 6}},
+                {{10, 3, 3, 14, 6, 6}, {11, 3, 6, 14, 6, 7}},
+                {{2, 3, 8, 6, 5, 10}},
+                {{2, 3, 10, 5, 4, 13}, {2, 4, 10, 5, 5, 11}, {2, 4, 12, 5, 5, 13}, {2, 4, 11, 3, 5, 12}, {4, 4, 11, 5, 5, 12}},
+                {{6, 3, 9, 9, 4, 12}, {6, 4, 9, 9, 5, 10}, {6, 4, 11, 9, 5, 12}, {6, 4, 10, 7, 5, 11}, {8, 4, 10, 9, 5, 11}},
+                {{10, 3, 8, 12, 5, 10}, {12, 3, 9, 14, 4, 11}},
+                {{10, 3, 11, 12, 4, 13}, {12, 3, 11, 14, 5, 13}}
             };
             default -> throw new IllegalArgumentException("Unknown antipasti board: " + boardId);
         };

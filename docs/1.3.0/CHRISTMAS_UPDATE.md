@@ -51,9 +51,9 @@ Panettone e pandoro erano già presenti nella mod Italian's Delight originale. I
 
 ### Portata natalizia
 
-- [ ] **Vassoio natalizio di dolci** — portata piazzabile, con dolci prelevabili singolarmente.
+- [x] **Vassoio natalizio di dolci** — portata piazzabile, otto dolci prelevabili singolarmente; prima versione da collaudare.
 
-Le pettole sono escluse dal vassoio. Le mandorle ricoperte di cioccolato sono incluse nella composizione; numero di porzioni, modelli progressivi e vassoio vuoto da definire.
+Prima composizione: una fetta di panettone, una di pandoro, una di ciambellone, un torrone, due cartellate, due mandorle ricoperte di cioccolato, una ciotola vanilla. Otto prelievi, nove stati del modello; pettole escluse. Composizione e resa grafica da confermare.
 
 ## 4. Decisioni tecniche ancora da prendere
 
@@ -134,3 +134,5 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 - 2026-12-09 — su richiesta del maintainer, zabaione rinviato: rimossi tutti i file dedicati, registrazione, inventario e traduzioni; crema pasticciera invariata. Implementato ciambellone con i sei PNG già forniti (nessuna modifica grafica), modello ad anello 14×14×8 con foro 6×6, quattro stati, taglio in mondo e Cutting Board, ricomposizione e drop delle sole fette residue. Ricetta provvisoria: due impasti FDR, zucchero, uovo compatibile e latte vaccino/ovino; fame 4, saturazione 0.5 per fetta. Collaudo in gioco pendente.
 
 - 2026-12-09 — aggiunte mandorle ricoperte di cioccolato (`chocolate_almonds`), sprite originale 16×16 ispirato ai grappoli della foto del maintainer; Cooking Pot con due mandorle, cacao e zucchero, resa 2, fame 4 e saturazione 0.5. Inserite accanto al torrone. Pettole escluse dal vassoio natalizio.
+
+- 2026-12-09 — prima implementazione del vassoio natalizio (`christmas_dessert_platter`): riuso base FDR dei taglieri, otto ingredienti individuali, otto prelievi senza ciotole aggiuntive, ricetta shapeless a nove slot, nove modelli progressivi con hitbox ruotate. Riutilizzate texture dei tre dolci da forno; nuovi atlanti per torrone, cartellate e mandorle. La base vuota segue il comportamento degli altri taglieri; loot intero solo a otto dolci, altrimenti ciotola. Collaudo e revisione grafica pendenti.

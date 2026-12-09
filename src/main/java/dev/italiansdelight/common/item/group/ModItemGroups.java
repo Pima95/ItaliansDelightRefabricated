@@ -548,6 +548,7 @@ public final class ModItemGroups {
                 output.accept(ModItems.CHOCOLATE_ALMONDS);
                 output.accept(ModItems.CARTELLATE);
                 output.accept(ModItems.HOT_CHOCOLATE);
+                output.accept(ModBlocks.CHRISTMAS_DESSERT_PLATTER);
             })
             .build();
 
