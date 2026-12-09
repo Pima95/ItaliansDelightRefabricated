@@ -45,7 +45,7 @@ Panettone e pandoro erano già presenti nella mod Italian's Delight originale. I
 
 ### Bevande e creme
 
-- [ ] **Cioccolata calda**.
+- [x] **Cioccolata calda** — Cooking Pot, ampolla vanilla, idratazione compatibile; collaudo pendente.
 - [ ] **Zabaione**.
 
 ### Portata natalizia
@@ -67,7 +67,7 @@ Le seguenti sono proposte operative, non ricette o meccaniche già approvate.
 | Cartellate | Cooking Pot: due sfoglie di pasta (`pasta_sheet`), olio d’oliva in bottiglia e vincotto → due cartellate. Preparazione unica, nessun item crudo aggiuntivo; variante al miele non introdotta. |
 | Pettole | Cooking Pot: impasto, olio d’oliva e sale compatibile → tre pettole. |
 | Salsiccia, funghi e patate | Cooking Pot: due salsicce, due patate crude intere o a fette, funghi, olio d’oliva; ciotola come recipiente. Una portata, quattro porzioni. |
-| Cioccolata calda | Valutare latte, cacao vanilla e zucchero; definire recipiente e restituzione. |
+| Cioccolata calda | Cooking Pot: latte compatibile, un cacao vanilla, zucchero, ampolla di vetro come recipiente; una bevanda, ampolla restituita al consumo. |
 | Zabaione | Valutare uova, zucchero e vino già esistente; definire recipiente e consumo. |
 | Vassoio natalizio | Definire dolci inclusi, capacità, ordine di prelievo, residui e crafting. |
 
@@ -126,3 +126,5 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 - 2026-12-07 — torrone: mantenuta la forma e rivista la distribuzione irregolare dei dettagli delle mandorle e dei gruppi di pixel.
 
 - 2026-12-07 — sostituito il piatto semplice di patate con `salsiccia_funghi_e_patate` e relativa porzione. Rimosse le vecchie registrazioni e risorse `roasted_potatoes`; la portata individuale `salsiccia_e_patate` resta invariata. Nuova ricetta nel Cooking Pot, valori nutrizionali provvisori (10 punti fame e 0.7 modificatore saturazione per porzione). Piatto FDR originale a bordo basso (2 px), geometria del recipiente recuperata da `roast_chicken_block_leftovers` della dipendenza FDR; niente ossa o dettagli del pollo. Quattro porzioni miste, texture separate 16×16 e residui nuovi sulla texture del vassoio FDR. Fonte geometria e base dei residui: https://github.com/MehVahdJukaar/FarmersDelightRefabricated/tree/fabric/1.21.1-3.0.0/src/main/resources/assets/farmersdelight (Farmer's Delight / Refabricated; verificare attribuzione e licenza asset prima del rilascio). Tiramisù: sprite intero con coppetta visibile, recipiente identico alla lasagna (bordo 5 px), nuovi residui di mascarpone/cacao e strati, porzione originale invariata. Modelli e UV verificati staticamente; compilazione e resa in gioco da testare. I vecchi ID sono rimossi sul branch di sviluppo: nei mondi di prova eventuali esemplari del vecchio arrosto non verranno conservati.
+
+- 2026-12-09 — implementata `hot_chocolate`: bevanda senza fluido dedicato, texture originale a tazza 16×16, ampolla vanilla richiesta e restituita, stack 16, ricetta Cooking Pot con latte vaccino/ovino, un cacao e zucchero (distinta dalla ricetta FDR con due cacao). Idratazione come il latte: TWT2 4/0, Tough As Nails 4/40, Dehydration hydrating_drinks, hydration_items 4; tag c e FDR. Nessun effetto di stato o nutrizione aggiuntiva per ora; test in gioco e bilanciamento pendenti.

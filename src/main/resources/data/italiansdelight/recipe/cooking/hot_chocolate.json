@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.35,
+  "ingredients": [
+    "#italiansdelight:custard_milk",
+    "minecraft:cocoa_beans",
+    "minecraft:sugar"
+  ],
+  "recipe_book_tab": "drinks",
+  "container": {
+    "id": "minecraft:glass_bottle",
+    "count": 1
+  },
+  "result": {
+    "id": "italiansdelight:hot_chocolate"
+  }
+}

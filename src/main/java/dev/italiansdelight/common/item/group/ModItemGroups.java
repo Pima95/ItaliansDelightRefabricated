@@ -298,6 +298,7 @@ public final class ModItemGroups {
                 output.accept(ModItems.WHITE_GRAPE_JUICE_BOTTLE);
                 output.accept(ModItems.CHERRY_JUICE_BUCKET);
                 output.accept(ModItems.CHERRY_JUICE_BOTTLE);
+                output.accept(ModItems.HOT_CHOCOLATE);
 
                 // 3. Wines and other fermented liquids, then vinegar.
                 output.accept(ModItems.WINE_BUCKET);

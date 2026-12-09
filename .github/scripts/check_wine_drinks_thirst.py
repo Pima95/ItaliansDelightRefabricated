@@ -14,7 +14,7 @@ drink_ids = (
     "grape_juice_bottle", "white_grape_juice_bottle",
     "cherry_juice_bottle", "olive_oil_bottle",
     "wine_bottle", "white_wine_bottle", "cherry_wine_bottle",
-    "mead_bottle", "cider_bottle",
+    "mead_bottle", "cider_bottle", "hot_chocolate",
 )
 
 def values(path):
@@ -28,7 +28,7 @@ thirst = values("italiansdelight/thirstwastaken2/drinks/italiansdelight_beverage
 for name in drink_ids:
     key = "italiansdelight:" + name
     assert key in thirst, "Missing Thirst Was Taken 2 entry: " + name
-    assert key in (tag_bottle if name.endswith("_bottle") else tag_bucket), name
+    assert key in (tag_bottle if name.endswith("_bottle") or name == "hot_chocolate" else tag_bucket), name
     assert (key in tag_drinks) == (name != "olive_oil_bottle"), name
     record = thirst[key]
     assert isinstance(record["thirst"], int) and 0 <= record["thirst"] <= 20
@@ -59,4 +59,24 @@ for token in ("durations(", "potency(", "absorption(",
               "MAX_ABSORPTION = 20.0F", "isBeneficial()"):
     assert token in effects, token
 
-print("PASSED: all 13 consumable drinks mapped; TWT2 data and wine-quality effect hooks checked")
+# Hot chocolate is a standalone bottled drink with a cup-shaped sprite.
+key = "italiansdelight:hot_chocolate"
+assert thirst[key] == {"thirst": 4, "quenched": 0}
+for path in ("farmersdelight/tags/item/drinks.json",
+             "dehydration/tags/item/hydrating_drinks.json",
+             "toughasnails/tags/item/thirst/4_thirst_drinks.json",
+             "toughasnails/tags/item/hydration/40_hydration_drinks.json"):
+    assert key in values(path), path
+assert key not in values("dehydration/tags/item/stronger_hydrating_drinks.json")
+hydration = json.loads((root / "italiansdelight/hydration_items/italiansdelight_drinks.json").read_text(encoding="utf-8"))
+assert key in hydration["4"]["items"]
+assert key not in hydration["2"]["items"] and key not in hydration["6"]["items"]
+start = items.index("public static final Item HOT_CHOCOLATE = register(")
+end = items.index(";", start)
+assert "ConsumableItem::new" in items[start:end]
+assert "drinkBottleProperties(Consumables.DEFAULT_DRINK)" in items[start:end]
+recipe = json.loads((root / "italiansdelight/recipe/cooking/hot_chocolate.json").read_text(encoding="utf-8"))
+assert recipe["container"] == {"id": "minecraft:glass_bottle", "count": 1}
+assert recipe["result"]["id"] == key
+assert recipe["ingredients"] == ["#italiansdelight:custard_milk", "minecraft:cocoa_beans", "minecraft:sugar"]
+print("PASSED: all 14 consumable drinks mapped; TWT2, hot chocolate and wine-quality effect hooks checked")

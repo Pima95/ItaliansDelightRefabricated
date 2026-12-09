@@ -1190,6 +1190,12 @@ public final class ModItems {
         public static final Item CARTELLATE = registerFoodItem("cartellate", 5, 0.5f);
         public static final Item PETTOLE = registerFoodItem("pettole", 4, 0.4f);
         public static final Item SALSICCIA_FUNGHI_E_PATATE_SERVING = registerBowlFoodItem("salsiccia_funghi_e_patate_serving", 10, 0.7f, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        // Hot chocolate is a standalone drink, not a registered fluid.
+        public static final Item HOT_CHOCOLATE = register(
+                ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("hot_chocolate")),
+                ConsumableItem::new,
+                drinkBottleProperties(Consumables.DEFAULT_DRINK));
+
         public static final Item VINCOTTO = register(
                 ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("vincotto")),
                 new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
