@@ -75,13 +75,40 @@ public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZO
         {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
         {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
     };
-    private final boolean pandoro;
+    private static final int[][] CIAMBELLONE = {
+        {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+        {0, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 0},
+        {0, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 0},
+        {0, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 0},
+        {0, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 0},
+        {0, 8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 8, 8, 8, 8, 0},
+        {0, 8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 8, 8, 8, 8, 0},
+        {0, 8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 8, 8, 8, 8, 0},
+        {0, 8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 8, 8, 8, 8, 0},
+        {0, 8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 8, 8, 8, 8, 0},
+        {0, 8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 8, 8, 8, 8, 0},
+        {0, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 0},
+        {0, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 0},
+        {0, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 0},
+        {0, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 0},
+        {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+    };
+    public enum Variant { PANETTONE, PANDORO, CIAMBELLONE }
+    private final Variant variant;
     private final VoxelShape[][] shapes;
 
     public ChristmasBreadBlock(Properties properties, boolean pandoro) {
+        this(properties, pandoro ? Variant.PANDORO : Variant.PANETTONE);
+    }
+
+    public ChristmasBreadBlock(Properties properties, Variant variant) {
         super(properties);
-        this.pandoro = pandoro;
-        this.shapes = buildShapes(pandoro ? PANDORO : PANETTONE);
+        this.variant = variant;
+        this.shapes = buildShapes(switch (variant) {
+            case PANETTONE -> PANETTONE;
+            case PANDORO -> PANDORO;
+            case CIAMBELLONE -> CIAMBELLONE;
+        });
         registerDefaultState(stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(BITES, 0));
@@ -132,7 +159,11 @@ public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZO
     }
 
     private Item slice() {
-        return pandoro ? ModItems.PANDORO_SLICE : ModItems.PANETTONE_SLICE;
+        return switch (variant) {
+            case PANETTONE -> ModItems.PANETTONE_SLICE;
+            case PANDORO -> ModItems.PANDORO_SLICE;
+            case CIAMBELLONE -> ModItems.CIAMBELLONE_SLICE;
+        };
     }
 
     @Override protected InteractionResult useItemOn(

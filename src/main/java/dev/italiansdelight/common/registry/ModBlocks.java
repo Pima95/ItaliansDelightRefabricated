@@ -749,6 +749,12 @@ public final class ModBlocks {
         new ChristmasBreadBlock(Block.Properties.ofFullCopy(Blocks.CAKE)
             .setId(PANDORO_KEY).noOcclusion().strength(0.5F), true));
 
+    public static final ResourceKey<Block> CIAMBELLONE_KEY = ResourceKey.create(
+        BuiltInRegistries.BLOCK.key(), ModRegistries.id("ciambellone"));
+    public static final Block CIAMBELLONE = register(CIAMBELLONE_KEY,
+        new ChristmasBreadBlock(Block.Properties.ofFullCopy(Blocks.CAKE)
+            .setId(CIAMBELLONE_KEY).noOcclusion().strength(0.5F), ChristmasBreadBlock.Variant.CIAMBELLONE));
+
     // Placeable cherry tart with four edible or knife-cut servings.
     public static final ResourceKey<Block> CHERRY_TART_KEY = ResourceKey.create(
         BuiltInRegistries.BLOCK.key(), ModRegistries.id("cherry_tart"));

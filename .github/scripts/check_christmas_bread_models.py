@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check all eight Christmas bread models against the runtime height fields."""
+"""Check all twelve Christmas bread models against the runtime height fields."""
 import json
 import re
 import struct
@@ -9,7 +9,7 @@ root = Path(__file__).resolve().parents[2] / "src/main"
 assets = root / "resources/assets/italiansdelight"
 java = (root / "java/dev/italiansdelight/common/block/ChristmasBreadBlock.java").read_text()
 dirs = {"north":(0,0,-1),"south":(0,0,1),"west":(-1,0,0),"east":(1,0,0),"up":(0,1,0),"down":(0,-1,0)}
-for name in ("panettone", "pandoro"):
+for name in ("panettone", "pandoro", "ciambellone"):
     raw = re.search(r"int\[\]\[\] " + name.upper() + r" = (\{.*?\n    \});", java, re.S).group(1)
     heights = json.loads(raw.replace("{","[").replace("}","]"))
     assert len(heights) == 16 and all(len(row) == 16 for row in heights)

@@ -25,6 +25,7 @@ Panna cotta e biscotti crudi alle ciliegie esclusi su indicazione del maintainer
 
 - [x] **Panettone** — alimento piazzabile, quattro porzioni, test pendente.
 - [x] **Pandoro** — alimento piazzabile, quattro porzioni, test pendente.
+- [x] **Ciambellone** — alimento piazzabile, quattro porzioni, sei PNG originali conservati; test pendente.
 - [x] **Tiramisù** — portata piazzabile, quattro porzioni con ciotola; texture originale conservata per le porzioni, test pendente.
 - [x] **Torrone alle mandorle** — Cooking Pot, test pendente.
 - [x] **Cartellate** — Cooking Pot con olio e vincotto, test pendente.
@@ -46,7 +47,6 @@ Panettone e pandoro erano già presenti nella mod Italian's Delight originale. I
 ### Bevande e creme
 
 - [x] **Cioccolata calda** — Cooking Pot, ampolla vanilla, idratazione compatibile; collaudo pendente.
-- [x] **Zabaione** — Cooking Pot, ciotola, test pendente.
 
 ### Portata natalizia
 
@@ -68,7 +68,6 @@ Le seguenti sono proposte operative, non ricette o meccaniche già approvate.
 | Pettole | Cooking Pot: impasto, olio d’oliva e sale compatibile → tre pettole. |
 | Salsiccia, funghi e patate | Cooking Pot: due salsicce, due patate crude intere o a fette, funghi, olio d’oliva; ciotola come recipiente. Una portata, quattro porzioni. |
 | Cioccolata calda | Cooking Pot: latte compatibile, un cacao vanilla, zucchero, ampolla di vetro come recipiente; una bevanda, ampolla restituita al consumo. |
-| Zabaione | Cooking Pot: due uova compatibili, zucchero, una bottiglia di vino bianco o rosso; ciotola restituita al consumo. |
 | Vassoio natalizio | Definire dolci inclusi, capacità, ordine di prelievo, residui e crafting. |
 
 Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincotto, o altri alimenti proposti nella discussione preliminare. Eventuali aggiunte richiedono una decisione successiva.
@@ -78,7 +77,7 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 1. Verificare uvetta e vincotto (implementati, non ancora collaudati).
 2. Collaudare panettone, pandoro e tiramisù (implementati).
 3. Collaudare torrone e cartellate (implementati).
-4. Collaudare pettole e salsiccia, funghi e patate; implementare cioccolata calda e zabaione.
+4. Collaudare pettole e salsiccia, funghi e patate; collaudare cioccolata calda e ciambellone.
 5. Implementare il vassoio natalizio dopo aver definito i dolci che conterrà.
 6. Completare la rifinitura, i test e la preparazione della release.
 
@@ -130,3 +129,5 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 - 2026-12-09 — implementata `hot_chocolate`: bevanda senza fluido dedicato, texture originale a tazza 16×16, ampolla vanilla richiesta e restituita, stack 16, ricetta Cooking Pot con latte vaccino/ovino, un cacao e zucchero (distinta dalla ricetta FDR con due cacao). Idratazione come il latte: TWT2 4/0, Tough As Nails 4/40, Dehydration hydrating_drinks, hydration_items 4; tag c e FDR. Nessun effetto di stato o nutrizione aggiuntiva per ora; test in gioco e bilanciamento pendenti.
 
 - 2026-12-09 — implementato `zabaione`: crema consumabile in ciotola, 4 punti fame, modificatore saturazione 0.5, stack 16, senza effetti aggiuntivi o integrazione sete (alimento solido). Ricetta Cooking Pot con due `#minecraft:eggs`, zucchero e `#italiansdelight:zabaione_wines` (vino rosso o bianco in bottiglia); texture 16×16 con ciotola standard del mascarpone. Test in gioco e bilanciamento pendenti.
+
+- 2026-12-09 — su richiesta del maintainer, zabaione rinviato: rimossi tutti i file dedicati, registrazione, inventario e traduzioni; crema pasticciera invariata. Implementato ciambellone con i sei PNG già forniti (nessuna modifica grafica), modello ad anello 14×14×8 con foro 6×6, quattro stati, taglio in mondo e Cutting Board, ricomposizione e drop delle sole fette residue. Ricetta provvisoria: due impasti FDR, zucchero, uovo compatibile e latte vaccino/ovino; fame 4, saturazione 0.5 per fetta. Collaudo in gioco pendente.

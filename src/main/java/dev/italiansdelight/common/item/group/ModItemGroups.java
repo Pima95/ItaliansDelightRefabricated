@@ -539,11 +539,12 @@ public final class ModItemGroups {
                 output.accept(ModItems.SICILIAN_CANNOLI);
                 output.accept(ModBlocks.TIRAMISU);
                 output.accept(ModItems.TIRAMISU_SERVING);
-                output.accept(ModItems.ZABAIONE);
                 output.accept(ModBlocks.PANETTONE);
                 output.accept(ModItems.PANETTONE_SLICE);
                 output.accept(ModBlocks.PANDORO);
                 output.accept(ModItems.PANDORO_SLICE);
+                output.accept(ModBlocks.CIAMBELLONE);
+                output.accept(ModItems.CIAMBELLONE_SLICE);
                 output.accept(ModItems.ALMOND_NOUGAT);
                 output.accept(ModItems.CARTELLATE);
             })
