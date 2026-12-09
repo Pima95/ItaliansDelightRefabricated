@@ -545,6 +545,7 @@ public final class ModItemGroups {
                 output.accept(ModBlocks.CIAMBELLONE);
                 output.accept(ModItems.CIAMBELLONE_SLICE);
                 output.accept(ModItems.ALMOND_NOUGAT);
+                output.accept(ModItems.CHOCOLATE_ALMONDS);
                 output.accept(ModItems.CARTELLATE);
                 output.accept(ModItems.HOT_CHOCOLATE);
             })

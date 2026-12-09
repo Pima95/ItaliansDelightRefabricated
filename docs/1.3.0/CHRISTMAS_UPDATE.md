@@ -28,6 +28,7 @@ Panna cotta e biscotti crudi alle ciliegie esclusi su indicazione del maintainer
 - [x] **Ciambellone** — alimento piazzabile, quattro porzioni, sei PNG originali conservati; test pendente.
 - [x] **Tiramisù** — portata piazzabile, quattro porzioni con ciotola; texture originale conservata per le porzioni, test pendente.
 - [x] **Torrone alle mandorle** — Cooking Pot, test pendente.
+- [x] **Mandorle ricoperte di cioccolato** — Cooking Pot, test pendente.
 - [x] **Cartellate** — Cooking Pot con olio e vincotto, test pendente.
 
 Panettone e pandoro erano già presenti nella mod Italian's Delight originale. Il maintainer recupererà e aggiungerà le relative texture. Prima del riutilizzo verificare provenienza, licenza e attribuzioni applicabili. Non sostituire le risorse recuperate senza una decisione esplicita.
@@ -52,7 +53,7 @@ Panettone e pandoro erano già presenti nella mod Italian's Delight originale. I
 
 - [ ] **Vassoio natalizio di dolci** — portata piazzabile, con dolci prelevabili singolarmente.
 
-La composizione del vassoio, il numero di porzioni, i modelli progressivi e l'eventuale vassoio vuoto sono ancora da definire.
+Le pettole sono escluse dal vassoio. Le mandorle ricoperte di cioccolato sono incluse nella composizione; numero di porzioni, modelli progressivi e vassoio vuoto da definire.
 
 ## 4. Decisioni tecniche ancora da prendere
 
@@ -131,3 +132,5 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 - 2026-12-09 — implementato `zabaione`: crema consumabile in ciotola, 4 punti fame, modificatore saturazione 0.5, stack 16, senza effetti aggiuntivi o integrazione sete (alimento solido). Ricetta Cooking Pot con due `#minecraft:eggs`, zucchero e `#italiansdelight:zabaione_wines` (vino rosso o bianco in bottiglia); texture 16×16 con ciotola standard del mascarpone. Test in gioco e bilanciamento pendenti.
 
 - 2026-12-09 — su richiesta del maintainer, zabaione rinviato: rimossi tutti i file dedicati, registrazione, inventario e traduzioni; crema pasticciera invariata. Implementato ciambellone con i sei PNG già forniti (nessuna modifica grafica), modello ad anello 14×14×8 con foro 6×6, quattro stati, taglio in mondo e Cutting Board, ricomposizione e drop delle sole fette residue. Ricetta provvisoria: due impasti FDR, zucchero, uovo compatibile e latte vaccino/ovino; fame 4, saturazione 0.5 per fetta. Collaudo in gioco pendente.
+
+- 2026-12-09 — aggiunte mandorle ricoperte di cioccolato (`chocolate_almonds`), sprite originale 16×16 ispirato ai grappoli della foto del maintainer; Cooking Pot con due mandorle, cacao e zucchero, resa 2, fame 4 e saturazione 0.5. Inserite accanto al torrone. Pettole escluse dal vassoio natalizio.
