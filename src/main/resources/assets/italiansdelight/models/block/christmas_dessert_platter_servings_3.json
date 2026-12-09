@@ -7,12 +7,12 @@
     "pandoro": "italiansdelight:block/pandoro_crumb",
     "pandoro_sugar": "italiansdelight:block/pandoro_sugar",
     "ciambellone": "italiansdelight:block/ciambellone_inner",
-    "ciambellone_top": "italiansdelight:block/ciambellone_top",
     "nougat": "italiansdelight:block/christmas/tray_nougat",
     "cartellate": "italiansdelight:block/christmas/tray_cartellate",
     "almonds": "italiansdelight:block/christmas/tray_almonds",
     "tray_top": "italiansdelight:block/christmas/tray_base_top",
-    "tray_side": "italiansdelight:block/christmas/tray_base_side"
+    "tray_side": "italiansdelight:block/christmas/tray_base_side",
+    "ciambellone_crust": "italiansdelight:block/ciambellone_side"
   },
   "elements": [
     {
@@ -213,56 +213,65 @@
       "from": [
         2,
         3,
-        3
+        2
       ],
       "to": [
-        5,
         6,
-        7
+        6,
+        4
       ],
       "faces": {
         "up": {
           "uv": [
-            0,
-            0,
-            3,
+            2,
+            2,
+            6,
             4
           ],
-          "texture": "#panettone_cap"
+          "texture": "#panettone"
+        },
+        "down": {
+          "uv": [
+            0,
+            2,
+            4,
+            4
+          ],
+          "texture": "#panettone"
         },
         "north": {
           "uv": [
-            0,
-            0,
             3,
-            3
+            5,
+            7,
+            8
           ],
-          "texture": "#panettone"
+          "texture": "#panettone_cap"
         },
         "south": {
           "uv": [
             0,
-            0,
-            3,
-            3
-          ],
-          "texture": "#panettone"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
+            2,
             4,
-            3
+            5
           ],
           "texture": "#panettone"
         },
         "west": {
           "uv": [
             0,
+            2,
+            2,
+            5
+          ],
+          "texture": "#panettone"
+        },
+        "east": {
+          "uv": [
             0,
-            4,
-            3
+            2,
+            2,
+            5
           ],
           "texture": "#panettone"
         }
@@ -271,58 +280,205 @@
     {
       "name": "panettone_1_2",
       "from": [
-        3,
+        2,
         6,
-        3
+        2
       ],
       "to": [
-        5,
+        6,
         7,
-        6
+        3
       ],
       "faces": {
         "up": {
           "uv": [
-            0,
-            0,
+            3,
             2,
+            7,
             3
           ],
           "texture": "#panettone_cap"
         },
-        "north": {
+        "down": {
           "uv": [
             0,
-            0,
             2,
-            1
+            4,
+            3
           ],
           "texture": "#panettone"
+        },
+        "north": {
+          "uv": [
+            3,
+            5,
+            7,
+            6
+          ],
+          "texture": "#panettone_cap"
         },
         "south": {
           "uv": [
             0,
-            0,
             2,
-            1
-          ],
-          "texture": "#panettone"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            3,
-            1
+            4,
+            3
           ],
           "texture": "#panettone"
         },
         "west": {
           "uv": [
             0,
+            2,
+            1,
+            3
+          ],
+          "texture": "#panettone"
+        },
+        "east": {
+          "uv": [
             0,
+            2,
+            1,
+            3
+          ],
+          "texture": "#panettone"
+        }
+      }
+    },
+    {
+      "name": "panettone_1_3",
+      "from": [
+        3,
+        3,
+        4
+      ],
+      "to": [
+        6,
+        6,
+        5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            2,
+            7,
+            3
+          ],
+          "texture": "#panettone"
+        },
+        "down": {
+          "uv": [
+            0,
+            2,
             3,
-            1
+            3
+          ],
+          "texture": "#panettone"
+        },
+        "north": {
+          "uv": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "texture": "#panettone"
+        },
+        "south": {
+          "uv": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "texture": "#panettone"
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            1,
+            5
+          ],
+          "texture": "#panettone"
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            1,
+            5
+          ],
+          "texture": "#panettone"
+        }
+      }
+    },
+    {
+      "name": "panettone_1_4",
+      "from": [
+        4,
+        3,
+        5
+      ],
+      "to": [
+        6,
+        5,
+        7
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5,
+            2,
+            7,
+            4
+          ],
+          "texture": "#panettone"
+        },
+        "down": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#panettone"
+        },
+        "north": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#panettone"
+        },
+        "south": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#panettone"
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
+          ],
+          "texture": "#panettone"
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            2,
+            4
           ],
           "texture": "#panettone"
         }
@@ -331,58 +487,67 @@
     {
       "name": "pandoro_2_1",
       "from": [
-        6,
+        10,
         3,
-        3
+        6
       ],
       "to": [
-        9,
+        13,
         6,
-        7
+        9
       ],
       "faces": {
         "up": {
           "uv": [
-            0,
-            0,
+            2,
             3,
-            4
+            5,
+            6
           ],
           "texture": "#pandoro_sugar"
+        },
+        "down": {
+          "uv": [
+            0,
+            3,
+            3,
+            6
+          ],
+          "texture": "#pandoro"
         },
         "north": {
           "uv": [
             0,
-            0,
             3,
-            3
+            3,
+            6
           ],
           "texture": "#pandoro"
         },
         "south": {
           "uv": [
             0,
-            0,
             3,
-            3
-          ],
-          "texture": "#pandoro"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            4,
-            3
+            3,
+            6
           ],
           "texture": "#pandoro"
         },
         "west": {
           "uv": [
             0,
+            3,
+            3,
+            6
+          ],
+          "texture": "#pandoro"
+        },
+        "east": {
+          "uv": [
             0,
-            4,
-            3
+            3,
+            3,
+            6
           ],
           "texture": "#pandoro"
         }
@@ -391,58 +556,205 @@
     {
       "name": "pandoro_2_2",
       "from": [
-        6,
-        6,
-        4
+        11,
+        3,
+        9
       ],
       "to": [
-        8,
-        7,
-        6
+        14,
+        5,
+        10
       ],
       "faces": {
         "up": {
           "uv": [
-            0,
-            0,
-            2,
-            2
+            3,
+            3,
+            6,
+            4
           ],
           "texture": "#pandoro_sugar"
+        },
+        "down": {
+          "uv": [
+            0,
+            3,
+            3,
+            4
+          ],
+          "texture": "#pandoro"
         },
         "north": {
           "uv": [
             0,
-            0,
-            2,
-            1
+            3,
+            3,
+            5
           ],
           "texture": "#pandoro"
         },
         "south": {
           "uv": [
             0,
-            0,
-            2,
-            1
-          ],
-          "texture": "#pandoro"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            2,
-            1
+            3,
+            3,
+            5
           ],
           "texture": "#pandoro"
         },
         "west": {
           "uv": [
             0,
+            3,
+            1,
+            5
+          ],
+          "texture": "#pandoro"
+        },
+        "east": {
+          "uv": [
             0,
+            3,
+            1,
+            5
+          ],
+          "texture": "#pandoro"
+        }
+      }
+    },
+    {
+      "name": "pandoro_2_3",
+      "from": [
+        13,
+        3,
+        7
+      ],
+      "to": [
+        14,
+        6,
+        9
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            3,
+            5,
+            5
+          ],
+          "texture": "#pandoro_sugar"
+        },
+        "down": {
+          "uv": [
+            0,
+            3,
+            1,
+            5
+          ],
+          "texture": "#pandoro"
+        },
+        "north": {
+          "uv": [
+            0,
+            3,
+            1,
+            6
+          ],
+          "texture": "#pandoro"
+        },
+        "south": {
+          "uv": [
+            0,
+            3,
+            1,
+            6
+          ],
+          "texture": "#pandoro"
+        },
+        "west": {
+          "uv": [
+            0,
+            3,
             2,
-            1
+            6
+          ],
+          "texture": "#pandoro"
+        },
+        "east": {
+          "uv": [
+            0,
+            3,
+            2,
+            6
+          ],
+          "texture": "#pandoro"
+        }
+      }
+    },
+    {
+      "name": "pandoro_2_4",
+      "from": [
+        10,
+        6,
+        7
+      ],
+      "to": [
+        12,
+        7,
+        9
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5,
+            3,
+            7,
+            5
+          ],
+          "texture": "#pandoro_sugar"
+        },
+        "down": {
+          "uv": [
+            0,
+            3,
+            2,
+            5
+          ],
+          "texture": "#pandoro"
+        },
+        "north": {
+          "uv": [
+            2,
+            4,
+            4,
+            5
+          ],
+          "texture": "#pandoro_sugar"
+        },
+        "south": {
+          "uv": [
+            0,
+            3,
+            2,
+            4
+          ],
+          "texture": "#pandoro"
+        },
+        "west": {
+          "uv": [
+            3,
+            4,
+            5,
+            5
+          ],
+          "texture": "#pandoro_sugar"
+        },
+        "east": {
+          "uv": [
+            0,
+            3,
+            2,
+            4
           ],
           "texture": "#pandoro"
         }
@@ -451,58 +763,67 @@
     {
       "name": "ciambellone_3_1",
       "from": [
-        10,
+        6,
         3,
-        3
+        10
       ],
       "to": [
-        14,
+        9,
         6,
-        6
+        11
       ],
       "faces": {
         "up": {
           "uv": [
-            1,
-            1,
+            2,
+            8,
             5,
-            4
+            9
           ],
-          "texture": "#ciambellone_top"
+          "texture": "#ciambellone_crust"
+        },
+        "down": {
+          "uv": [
+            2,
+            9,
+            5,
+            10
+          ],
+          "texture": "#ciambellone"
         },
         "north": {
           "uv": [
-            1,
-            8,
+            2,
+            9,
             5,
-            11
+            12
           ],
           "texture": "#ciambellone"
         },
         "south": {
           "uv": [
-            1,
-            8,
+            2,
+            9,
             5,
-            11
-          ],
-          "texture": "#ciambellone"
-        },
-        "east": {
-          "uv": [
-            1,
-            8,
-            4,
-            11
+            12
           ],
           "texture": "#ciambellone"
         },
         "west": {
           "uv": [
-            1,
-            8,
-            4,
-            11
+            2,
+            9,
+            3,
+            12
+          ],
+          "texture": "#ciambellone_crust"
+        },
+        "east": {
+          "uv": [
+            2,
+            9,
+            3,
+            12
           ],
           "texture": "#ciambellone"
         }
@@ -511,58 +832,136 @@
     {
       "name": "ciambellone_3_2",
       "from": [
-        11,
+        6,
         3,
-        6
+        11
       ],
       "to": [
-        14,
+        10,
         6,
-        7
+        13
       ],
       "faces": {
         "up": {
           "uv": [
-            1,
-            1,
-            4,
-            2
+            2,
+            8,
+            6,
+            10
           ],
-          "texture": "#ciambellone_top"
+          "texture": "#ciambellone_crust"
+        },
+        "down": {
+          "uv": [
+            2,
+            9,
+            6,
+            11
+          ],
+          "texture": "#ciambellone"
         },
         "north": {
           "uv": [
-            1,
-            8,
-            4,
-            11
+            2,
+            9,
+            6,
+            12
           ],
           "texture": "#ciambellone"
         },
         "south": {
           "uv": [
-            1,
-            8,
-            4,
-            11
-          ],
-          "texture": "#ciambellone"
-        },
-        "east": {
-          "uv": [
-            1,
-            8,
             2,
-            11
+            9,
+            6,
+            12
           ],
           "texture": "#ciambellone"
         },
         "west": {
           "uv": [
-            1,
-            8,
             2,
-            11
+            9,
+            4,
+            12
+          ],
+          "texture": "#ciambellone_crust"
+        },
+        "east": {
+          "uv": [
+            2,
+            9,
+            4,
+            12
+          ],
+          "texture": "#ciambellone"
+        }
+      }
+    },
+    {
+      "name": "ciambellone_3_3",
+      "from": [
+        7,
+        3,
+        13
+      ],
+      "to": [
+        10,
+        6,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            8,
+            5,
+            9
+          ],
+          "texture": "#ciambellone_crust"
+        },
+        "down": {
+          "uv": [
+            2,
+            9,
+            5,
+            10
+          ],
+          "texture": "#ciambellone"
+        },
+        "north": {
+          "uv": [
+            2,
+            9,
+            5,
+            12
+          ],
+          "texture": "#ciambellone"
+        },
+        "south": {
+          "uv": [
+            2,
+            9,
+            5,
+            12
+          ],
+          "texture": "#ciambellone_crust"
+        },
+        "west": {
+          "uv": [
+            2,
+            9,
+            3,
+            12
+          ],
+          "texture": "#ciambellone_crust"
+        },
+        "east": {
+          "uv": [
+            2,
+            9,
+            3,
+            12
           ],
           "texture": "#ciambellone"
         }

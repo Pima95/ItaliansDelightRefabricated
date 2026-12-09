@@ -7,12 +7,12 @@
     "pandoro": "italiansdelight:block/pandoro_crumb",
     "pandoro_sugar": "italiansdelight:block/pandoro_sugar",
     "ciambellone": "italiansdelight:block/ciambellone_inner",
-    "ciambellone_top": "italiansdelight:block/ciambellone_top",
     "nougat": "italiansdelight:block/christmas/tray_nougat",
     "cartellate": "italiansdelight:block/christmas/tray_cartellate",
     "almonds": "italiansdelight:block/christmas/tray_almonds",
     "tray_top": "italiansdelight:block/christmas/tray_base_top",
-    "tray_side": "italiansdelight:block/christmas/tray_base_side"
+    "tray_side": "italiansdelight:block/christmas/tray_base_side",
+    "ciambellone_crust": "italiansdelight:block/ciambellone_side"
   },
   "elements": [
     {
