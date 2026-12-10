@@ -121,7 +121,7 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
 
         if (canCook && oven.energyRemaining == 0) {
             ItemStack fuel = oven.items.get(FUEL);
-            int duration = fuel.getBurnTime(net.minecraft.world.item.crafting.RecipeType.SMELTING);
+            int duration = net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.getFuel().getOrDefault(fuel.getItem(), 0);
             if (duration > 0) {
                 oven.energyRemaining = duration;
                 oven.fuelTotal = duration;
@@ -264,7 +264,7 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
             case INPUT -> stack.is(ModItems.RAW_PIZZA)
                     && stack.get(ModDataComponents.PIZZA_CONTENTS) != null
                     && items.get(RESULT).isEmpty();
-            case FUEL -> stack.getBurnTime(net.minecraft.world.item.crafting.RecipeType.SMELTING) > 0;
+            case FUEL -> net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.getFuel().getOrDefault(stack.getItem(), 0) > 0;
             default -> false;
         };
     }

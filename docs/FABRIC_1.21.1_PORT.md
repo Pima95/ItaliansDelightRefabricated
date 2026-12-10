@@ -29,3 +29,5 @@ Previous CI: 753 Java errors (down from 1,415). Apply tested vanilla 1.21.1 bloc
 
 ## Stage 5
 Native Fabric callbacks for server ticks, chunk load, resource reload and interactions. Backport client registrations, tint, fluid render handlers, pizza preset properties and actual cargo rendering using the Fabric built-in item renderer. Boat entities keep individual stable IDs and custom render textures; vanilla boat movement model is reused rather than extending a vanilla enum. Verify orchard boat drops and visuals in playtest. Build and runtime remain pending.
+
+CI after stage 4: 190 Java diagnostics, down from 753. Adapt remaining loader-specific fuel and recipe-remainder calls, use Fabric creative-tab API and Fabric block-entity load callback, replace NeoForge destruction hook with the existing rope restoration path, and add compile-time optional Serene Seasons config API. No runtime test yet.

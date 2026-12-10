@@ -27,7 +27,7 @@ public final class WineBottleItem extends DrinkableItem {
 
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
-        if (!held.getCraftingRemainingItem().is(Items.GLASS_BOTTLE))
+        if (held.getItem().getCraftingRemainingItem() != Items.GLASS_BOTTLE)
             return InteractionResultHolder.pass(held);
         return super.use(level, player, hand);
     }

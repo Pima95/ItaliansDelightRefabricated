@@ -912,7 +912,7 @@ public class CheeseVatBlockEntity
         }
 
         ItemStack remainder =
-            stack.getCraftingRemainingItem();
+            stack.getItem().hasCraftingRemainingItem() ? new ItemStack(stack.getItem().getCraftingRemainingItem()) : ItemStack.EMPTY;
 
         // Farmer's Delight behavior:
         // the remainder is ejected from the machine instead of

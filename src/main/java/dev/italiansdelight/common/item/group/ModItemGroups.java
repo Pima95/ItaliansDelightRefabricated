@@ -1,6 +1,6 @@
 package dev.italiansdelight.common.item.group;
 
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -34,7 +34,7 @@ public final class ModItemGroups {
                     ModRegistries.id("italiansdelight_group")
             );
 
-    public static final CreativeModeTab ITALIANS_DELIGHT_GROUP = FabricCreativeModeTab.builder()
+    public static final CreativeModeTab ITALIANS_DELIGHT_GROUP = FabricItemGroup.builder()
             // The existing cooked_pizza model already uses the approved
             // italiansdelight:item/pizza_margherita 16x16 sprite.
             .icon(() -> new ItemStack(ModItems.COOKED_PIZZA))

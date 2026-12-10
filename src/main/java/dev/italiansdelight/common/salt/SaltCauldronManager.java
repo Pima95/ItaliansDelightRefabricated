@@ -200,7 +200,7 @@ public final class SaltCauldronManager {
         // These conditions are level-wide, so evaluate them once per tick
         // instead of once for every tracked cauldron.
         boolean environmentAllowsProgress =
-            level.isBrightOutside()
+            level.isDay()
             && !level.isRaining()
             && !level.isThundering();
 

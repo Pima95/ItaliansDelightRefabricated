@@ -15,6 +15,7 @@ base {
 
 // Additional repositories required for dependencies not available on Maven Central.
 repositories {
+    mavenCentral()
     // Farmer's Delight Refabricated
     maven {
         name = "Cassian's Maven"
@@ -56,6 +57,8 @@ dependencies {
     // Users must install Serene Seasons + GlitchCore separately if desired.
     modCompileOnly "curse.maven:serene-seasons-291874:6182595"
     modCompileOnly "curse.maven:glitchcore-955399:8109791"
+    compileOnly "com.electronwill.night-config:core:3.8.1"
+    compileOnly "com.electronwill.night-config:toml:3.8.1"
     if (project.hasProperty("withSereneSeasons")) {
         modLocalRuntime "curse.maven:serene-seasons-291874:6182595"
         modLocalRuntime "curse.maven:glitchcore-955399:8109791"
