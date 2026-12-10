@@ -182,7 +182,7 @@ public final class PizzaDoughPlacement {
                 // One durability per pizza, not one per hand-stretching step.
                 // This is invoked only after the state has actually changed.
                 if (rollingPin && !player.getAbilities().instabuild) {
-                    held.hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
+                    held.hurtAndBreak(1, player, net.minecraft.world.entity.(hand == net.minecraft.world.InteractionHand.MAIN_HAND ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND));
                 }
 
                 server.playSound(null, clickedPos, SoundEvents.WOOL_PLACE,
@@ -199,7 +199,7 @@ public final class PizzaDoughPlacement {
                 if (hit.getDirection() != Direction.UP) {
                     return InteractionResult.PASS;
                 }
-                PizzaItemData baked = held.get(ModDataComponents.PIZZA_CONTENTS);
+                PizzaItemData baked = ModDataComponents.get(held, ModDataComponents.PIZZA_CONTENTS);
                 if (baked == null) {
                     return InteractionResult.FAIL;
                 }
@@ -249,7 +249,7 @@ public final class PizzaDoughPlacement {
                 if (hit.getDirection() != Direction.UP) {
                     return InteractionResult.PASS;
                 }
-                PizzaItemData pizzaData = held.get(ModDataComponents.PIZZA_CONTENTS);
+                PizzaItemData pizzaData = ModDataComponents.get(held, ModDataComponents.PIZZA_CONTENTS);
                 if (pizzaData == null) {
                     return InteractionResult.FAIL;
                 }

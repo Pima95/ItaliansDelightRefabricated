@@ -53,11 +53,6 @@ public final class HangingChiliBlock extends ChiliCropBlock {
         if (!state.canSurvive(level, pos)) level.destroyBlock(pos, true);
     }
 
-    @Override
-    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
-        playerWillDestroy(level, pos, state, player);
-        return restoreRope(level, pos);
-    }
 
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean movedByPiston) {
         super.onRemove(state, level, pos, next, movedByPiston);

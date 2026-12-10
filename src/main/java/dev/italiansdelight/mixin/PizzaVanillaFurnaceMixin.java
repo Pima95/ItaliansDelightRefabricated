@@ -13,7 +13,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -26,21 +26,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * Ordinary furnace recipes retain exactly their vanilla code path. */
 @Mixin(AbstractFurnaceBlockEntity.class)
 public abstract class PizzaVanillaFurnaceMixin {
-    private static boolean italiansdelight$isPizzaRecipe(RecipeHolder<?> recipe, NonNullList<ItemStack> items) {
+    private static boolean italiansdelight$isPizzaRecipe(Recipe<?> recipe, NonNullList<ItemStack> items) {
         return recipe != null && items.get(0).is(ModItems.RAW_PIZZA)
-            && (recipe.value() instanceof PizzaSmeltingRecipe || recipe.value() instanceof PizzaSmokingRecipe);
+            && (recipe instanceof PizzaSmeltingRecipe || recipe instanceof PizzaSmokingRecipe);
     }
 
     private static boolean italiansdelight$fits(ItemStack result, ItemStack existing, int limit) {
         if (result.isEmpty()) return false;
         int maximum = Math.min(limit, result.getMaxStackSize());
         if (existing.isEmpty()) return result.getCount() <= maximum;
-        return ItemStack.isSameItemSameComponents(existing, result)
+        return ItemStack.isSameItemSameTags(existing, result)
             && existing.getCount() + result.getCount() <= Math.min(maximum, existing.getMaxStackSize());
     }
 
     @Inject(method = "canBurn", at = @At("HEAD"), cancellable = true)
-    private static void italiansdelight$canBurnPizza(RegistryAccess registries, RecipeHolder<?> recipe,
+    private static void italiansdelight$canBurnPizza(RegistryAccess registries, Recipe<?> recipe,
             NonNullList<ItemStack> items, int maxStackSize, CallbackInfoReturnable<Boolean> cir) {
         if (italiansdelight$isPizzaRecipe(recipe, items)) {
             cir.setReturnValue(italiansdelight$fits(PizzaBaking.previewCookedPizza(items.get(0)),
@@ -49,7 +49,7 @@ public abstract class PizzaVanillaFurnaceMixin {
     }
 
     @Inject(method = "burn", at = @At("HEAD"), cancellable = true)
-    private static void italiansdelight$burnPizza(RegistryAccess registries, RecipeHolder<?> recipe,
+    private static void italiansdelight$burnPizza(RegistryAccess registries, Recipe<?> recipe,
             NonNullList<ItemStack> items, int maxStackSize, CallbackInfoReturnable<Boolean> cir) {
         if (!italiansdelight$isPizzaRecipe(recipe, items)) return;
         ItemStack result = PizzaBaking.previewCookedPizza(items.get(0));
@@ -65,9 +65,9 @@ public abstract class PizzaVanillaFurnaceMixin {
     }
 
     @WrapOperation(method = "serverTick", at = @At(value = "INVOKE",
-        target = "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;burn(Lnet/minecraft/core/RegistryAccess;Lnet/minecraft/world/item/crafting/RecipeHolder;Lnet/minecraft/core/NonNullList;I)Z"))
+        target = "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;burn(Lnet/minecraft/core/RegistryAccess;Lnet/minecraft/world/item/crafting/Recipe;Lnet/minecraft/core/NonNullList;I)Z"))
     private static boolean italiansdelight$deliverPizzaRemainders(
-            RegistryAccess registries, RecipeHolder<?> recipe, NonNullList<ItemStack> items,
+            RegistryAccess registries, Recipe<?> recipe, NonNullList<ItemStack> items,
             int maxStackSize, Operation<Boolean> original,
             @Local(argsOnly = true) Level level, @Local(argsOnly = true) BlockPos pos) {
         var baked = italiansdelight$isPizzaRecipe(recipe, items)

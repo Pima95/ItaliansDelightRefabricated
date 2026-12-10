@@ -121,7 +121,7 @@ public final class CompatibleFluidTank extends SingleFluidStorage {
         output.putInt("Amount", amountMb()); // legacy compatibility
         output.putLong("AmountDroplets", amountDroplets());
         if (!variant.isBlank() && amount > 0)
-            PortNbt.write(output, "FluidVariant", FluidVariant.CODEC, variant);
+            output.put("FluidVariant", variant.toNbt());
     }
 
     public void load(CompoundTag input, boolean oliveLegacy) {
@@ -135,8 +135,7 @@ public final class CompatibleFluidTank extends SingleFluidStorage {
         // previous development build. Never rewrite the historical
         // "minecraft:milk" identifier in existing world saves.
         if ("italiansdelight:cow_milk".equals(id)) id = "minecraft:milk";
-        FluidVariant found = PortNbt.read(input, "FluidVariant", FluidVariant.CODEC)
-            .orElse(FluidVariant.blank());
+        FluidVariant found = input.contains("FluidVariant", Tag.TAG_COMPOUND) ? FluidVariant.fromNbt(input.getCompound("FluidVariant")) : FluidVariant.blank();
         if (found.isBlank()) found = known(id);
         if (!found.isBlank() && requested > 0) {
             variant = found;
