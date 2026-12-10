@@ -1,6 +1,5 @@
 package dev.italiansdelight.common.block.entity;
 
-import net.minecraft.core.HolderLookup;
 
 import net.minecraft.nbt.CompoundTag;
 
@@ -18,9 +17,9 @@ import dev.italiansdelight.common.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -43,12 +42,12 @@ public final class CheeseHookBlockEntity extends BlockEntity {
     private boolean hangingSpaceSynchronized;
 
     private final RecipeManager.CachedCheck<
-        SingleRecipeInput,
+        Container,
         CheeseAgingRecipe
     > agingCheck;
 
     private final RecipeManager.CachedCheck<
-        SingleRecipeInput,
+        Container,
         CheeseDryingRecipe
     > dryingCheck;
 
@@ -314,8 +313,8 @@ public final class CheeseHookBlockEntity extends BlockEntity {
         ServerLevel level,
         HangingCheeseType cheeseType
     ) {
-        SingleRecipeInput input =
-            new SingleRecipeInput(
+        Container input =
+            new SimpleContainer(
                 cheeseType.stack()
             );
 
@@ -323,7 +322,7 @@ public final class CheeseHookBlockEntity extends BlockEntity {
             cheeseType.process()
                 == HangingCheeseType.Process.AGING
         ) {
-            Optional<RecipeHolder<CheeseAgingRecipe>>
+            Optional<CheeseAgingRecipe>
                 recipe =
                     agingCheck.getRecipeFor(
                         input,
@@ -333,7 +332,7 @@ public final class CheeseHookBlockEntity extends BlockEntity {
             return recipe.isPresent()
                 ? OptionalInt.of(
                     recipe.get()
-                        .value()
+                        
                         .getAgingTime()
                 )
                 : OptionalInt.empty();
@@ -343,7 +342,7 @@ public final class CheeseHookBlockEntity extends BlockEntity {
             cheeseType.process()
                 == HangingCheeseType.Process.DRYING
         ) {
-            Optional<RecipeHolder<CheeseDryingRecipe>>
+            Optional<CheeseDryingRecipe>
                 recipe =
                     dryingCheck.getRecipeFor(
                         input,
@@ -353,7 +352,7 @@ public final class CheeseHookBlockEntity extends BlockEntity {
             return recipe.isPresent()
                 ? OptionalInt.of(
                     recipe.get()
-                        .value()
+                        
                         .getDryingTime()
                 )
                 : OptionalInt.empty();
@@ -363,10 +362,10 @@ public final class CheeseHookBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(
-        CompoundTag input, HolderLookup.Provider registries
+    public void load(
+        CompoundTag input
     ) {
-        super.loadAdditional(input, registries);
+        super.load(input);
 
         elapsedTicks =
             Math.max(
@@ -381,13 +380,13 @@ public final class CheeseHookBlockEntity extends BlockEntity {
 
     @Override
     protected void saveAdditional(
-        CompoundTag output, HolderLookup.Provider registries
+        CompoundTag output
     ) {
         output.putInt(
             "ElapsedTicks",
             elapsedTicks
         );
 
-        super.saveAdditional(output, registries);
+        super.saveAdditional(output);
     }
 }

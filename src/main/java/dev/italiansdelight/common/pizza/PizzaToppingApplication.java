@@ -81,7 +81,7 @@ public record PizzaToppingApplication(
     @Override
     public int hashCode() {
         return Objects.hash(sequence, canonicalId, originalMask, remainingMask,
-            bowlReturnedOnCrafting, ItemStack.hashItemAndComponents(originalStack));
+            bowlReturnedOnCrafting, dev.italiansdelight.common.registry.ModDataComponents.stackHash(originalStack));
     }
 
     public boolean covers(int quarterIndex) {

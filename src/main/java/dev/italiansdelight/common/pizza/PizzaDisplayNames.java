@@ -14,7 +14,6 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -32,7 +31,7 @@ public final class PizzaDisplayNames {
     private static final String PREFIX = "pizza.italiansdelight.";
     private static final String CANONICAL_PREFIX = "pizza_toppings/";
     private static final ResourceLocation LEGACY_MOZZARELLA =
-            ResourceLocation.parse("italiansdelight:pizza_toppings/legacy_mozzarella");
+            new ResourceLocation("italiansdelight:pizza_toppings/legacy_mozzarella");
     // 23 named pizzas, including Principessa with two distinct spreads.
     private static final Map<Set<ResourceLocation>, String> PRESETS = buildPresets();
 
@@ -40,7 +39,7 @@ public final class PizzaDisplayNames {
     }
 
     private static ResourceLocation topping(String path) {
-        return ResourceLocation.parse("italiansdelight:" + CANONICAL_PREFIX + path);
+        return new ResourceLocation("italiansdelight:" + CANONICAL_PREFIX + path);
     }
 
     private static void add(Map<Set<ResourceLocation>, String> out, String name, String... paths) {
@@ -296,11 +295,11 @@ public final class PizzaDisplayNames {
     // In 1.21.1 the client model predicate derives directly from the
     // synchronized pizza payload; no ITEM_MODEL component is available.
     public static void nameWholeStack(ItemStack stack, PizzaItemData data) {
-        stack.set(DataComponents.ITEM_NAME, wholeName(data));
+        // Name is computed by PizzaNamedItem#getName from the saved NBT.
     }
 
     public static void nameSliceStack(ItemStack stack, PizzaSliceData data) {
-        stack.set(DataComponents.ITEM_NAME, sliceName(data));
+        // Name is computed by PizzaNamedItem#getName from the saved NBT.
     }
 
     public static void appendWholeTooltip(PizzaItemData whole, Consumer<Component> lines) {

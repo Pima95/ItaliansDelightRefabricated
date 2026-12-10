@@ -12,11 +12,12 @@ import dev.italiansdelight.common.registry.ModItems;
 import java.util.Optional;
 import net.minecraft.world.item.Items;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
@@ -37,8 +38,8 @@ public final class PizzaCraftingRecipe extends CustomRecipe {
     public static final RecipeSerializer<PizzaCraftingRecipe> SERIALIZER =
             new SimpleCraftingRecipeSerializer<>(PizzaCraftingRecipe::new);
 
-    public PizzaCraftingRecipe(CraftingBookCategory category) {
-        super(category);
+    public PizzaCraftingRecipe(ResourceLocation id, CraftingBookCategory category) {
+        super(id, category);
     }
 
     @Override
@@ -47,12 +48,12 @@ public final class PizzaCraftingRecipe extends CustomRecipe {
     }
 
     @Override
-    public boolean matches(CraftingInput input, Level level) {
+    public boolean matches(CraftingContainer input, Level level) {
         return compose(input).isPresent();
     }
 
     @Override
-    public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
+    public ItemStack assemble(CraftingContainer input, RegistryAccess registries) {
         Optional<PizzaComposition> composition = compose(input);
         if (composition.isEmpty()) {
             return ItemStack.EMPTY;
@@ -67,7 +68,7 @@ public final class PizzaCraftingRecipe extends CustomRecipe {
         PizzaItemData data = new PizzaItemData(
                 base.withApplications(marked, base.nextApplicationId()), false);
         ItemStack pizza = new ItemStack(ModItems.RAW_PIZZA);
-        pizza.set(ModDataComponents.PIZZA_CONTENTS, data);
+        ModDataComponents.set(pizza, ModDataComponents.PIZZA_CONTENTS, data);
         PizzaDisplayNames.nameWholeStack(pizza, data);
         return pizza;
     }
@@ -78,12 +79,12 @@ public final class PizzaCraftingRecipe extends CustomRecipe {
      * when the input slot had multiple items). Invalid recipes refund nothing.
      */
     @Override
-    public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
-        NonNullList<ItemStack> remains = NonNullList.withSize(input.size(), ItemStack.EMPTY);
+    public NonNullList<ItemStack> getRemainingItems(CraftingContainer input) {
+        NonNullList<ItemStack> remains = NonNullList.withSize(input.getContainerSize(), ItemStack.EMPTY);
         if (compose(input).isEmpty()) {
             return remains;
         }
-        for (int slot = 0; slot < input.size(); slot++) {
+        for (int slot = 0; slot < input.getContainerSize(); slot++) {
             ItemStack ingredient = input.getItem(slot);
             if (PizzaToppingMappings.find(ingredient)
                     .filter(type -> PizzaBaking.isBowlBearing(type.id())).isPresent()) {
@@ -102,8 +103,9 @@ public final class PizzaCraftingRecipe extends CustomRecipe {
      * Pure composition build: vanilla consumes one unit from each occupied
      * slot only when the crafting output is taken. Inputs remain untouched.
      */
-    private static Optional<PizzaComposition> compose(CraftingInput input) {
-        int occupied = input.ingredientCount();
+    private static Optional<PizzaComposition> compose(CraftingContainer input) {
+        int occupied = 0;
+        for (int slot = 0; slot < input.getContainerSize(); slot++) if (!input.getItem(slot).isEmpty()) occupied++;
         if (occupied < 2 || occupied > 7) {
             return Optional.empty(); // 1 dough + 1..6 toppings.
         }
@@ -112,7 +114,7 @@ public final class PizzaCraftingRecipe extends CustomRecipe {
         int toppingCount = 0;
         PizzaComposition composition = PizzaComposition.empty();
 
-        for (int slot = 0; slot < input.size(); slot++) {
+        for (int slot = 0; slot < input.getContainerSize(); slot++) {
             ItemStack ingredient = input.getItem(slot);
             if (ingredient.isEmpty()) {
                 continue;

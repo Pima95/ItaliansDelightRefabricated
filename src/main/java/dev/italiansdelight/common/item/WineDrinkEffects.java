@@ -26,7 +26,7 @@ public final class WineDrinkEffects {
         if (!stack.is(ModItems.WINE_BOTTLE)
                 && !stack.is(ModItems.WHITE_WINE_BOTTLE)
                 && !stack.is(ModItems.CHERRY_WINE_BOTTLE)) return;
-        final float q = Math.clamp(stack.getOrDefault(ModDataComponents.WINE_QUALITY, 0), 0, 100) / 100.0F;
+        final float q = net.minecraft.util.Mth.clamp(ModDataComponents.getOrDefault(stack, ModDataComponents.WINE_QUALITY, 0), 0, 100) / 100.0F;
 
         if (stack.is(ModItems.WINE_BOTTLE)) durations(user, q);
         else if (stack.is(ModItems.WHITE_WINE_BOTTLE)) potency(user, q);
@@ -35,7 +35,7 @@ public final class WineDrinkEffects {
 
     private static void durations(LivingEntity user, float q) {
         for (MobEffectInstance old : List.copyOf(user.getActiveEffects())) {
-            if (!old.getEffect().value().isBeneficial() || old.isInfiniteDuration()) continue;
+            if (!old.getEffect().isBeneficial() || old.isInfiniteDuration()) continue;
             int duration = old.getDuration();
             if (q >= 0.5F) {
                 if (duration >= MAX_DURATION) continue;
@@ -51,7 +51,7 @@ public final class WineDrinkEffects {
 
     private static void potency(LivingEntity user, float q) {
         for (MobEffectInstance old : List.copyOf(user.getActiveEffects())) {
-            if (!old.getEffect().value().isBeneficial()) continue;
+            if (!old.getEffect().isBeneficial()) continue;
             if (q >= 0.5F && old.getAmplifier() < MAX_AMPLIFIER) {
                 replace(user, old, old.getDuration(), old.getAmplifier() + 1);
             } else if (q < 0.5F) {

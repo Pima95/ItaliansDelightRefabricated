@@ -1,73 +1,60 @@
 package dev.italiansdelight.common.crafting;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import dev.italiansdelight.common.registry.ModRecipes;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.Container;
+import com.google.gson.JsonObject;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 
 /**
  * Data-driven transformation used by cheese wheels aging on a surface or rack.
  */
 public final class CheeseAgingRecipe
-    implements Recipe<SingleRecipeInput> {
+    implements Recipe<Container> {
 
-    public static final MapCodec<CheeseAgingRecipe> CODEC =
-        RecordCodecBuilder.mapCodec(instance ->
-            instance.group(
-                Ingredient.CODEC
-                    .fieldOf("ingredient")
-                    .forGetter(CheeseAgingRecipe::getIngredient),
+    public static final RecipeSerializer<CheeseAgingRecipe> SERIALIZER = new RecipeSerializer<>() {
+        @Override public CheeseAgingRecipe fromJson(ResourceLocation id, JsonObject json) {
+            return new CheeseAgingRecipe(id, Ingredient.fromJson(GsonHelper.getNonNull(json, "ingredient")),
+                    ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "result")),
+                    GsonHelper.getAsInt(json, "agingtime"));
+        }
 
-                ItemStack.STRICT_CODEC
-                    .fieldOf("result")
-                    .forGetter(CheeseAgingRecipe::getResultTemplate),
+        @Override public CheeseAgingRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
+            return new CheeseAgingRecipe(id, Ingredient.fromNetwork(buffer), buffer.readItem(), buffer.readVarInt());
+        }
 
-                Codec.INT
-                    .fieldOf("agingtime")
-                    .forGetter(CheeseAgingRecipe::getAgingTime)
-            ).apply(
-                instance,
-                CheeseAgingRecipe::new
-            )
-        );
+        @Override public void toNetwork(FriendlyByteBuf buffer, CheeseAgingRecipe recipe) {
+            recipe.ingredient.toNetwork(buffer);
+            buffer.writeItem(recipe.result);
+            buffer.writeVarInt(recipe.agingTime);
+        }
+    };
 
-    public static final StreamCodec<
-        RegistryFriendlyByteBuf,
-        CheeseAgingRecipe
-    > STREAM_CODEC =
-        StreamCodec.of(
-            CheeseAgingRecipe::toNetwork,
-            CheeseAgingRecipe::fromNetwork
-        );
+    private final ResourceLocation id;
 
-    public static final RecipeSerializer<CheeseAgingRecipe>
-        SERIALIZER =
-            new RecipeSerializer<CheeseAgingRecipe>() {
-                @Override public MapCodec<CheeseAgingRecipe> codec() { return CODEC; }
-                @Override public StreamCodec<RegistryFriendlyByteBuf, CheeseAgingRecipe> streamCodec() { return STREAM_CODEC; }
-            };
+    @Override public ResourceLocation getId() { return id; }
 
     private final Ingredient ingredient;
     private final ItemStack result;
     private final int agingTime;
 
     public CheeseAgingRecipe(
-        Ingredient ingredient,
+        ResourceLocation id, Ingredient ingredient,
         ItemStack result,
         int agingTime
     ) {
+        this.id = id;
         this.ingredient = ingredient;
         this.result = result.copy();
         this.agingTime =
@@ -91,28 +78,31 @@ public final class CheeseAgingRecipe
 
     @Override
     public boolean matches(
-        SingleRecipeInput input,
+        Container input,
         Level level
     ) {
         return ingredient.test(
-            input.item()
+            input.getItem(0)
         );
     }
 
-    public ItemStack assemble(
-        SingleRecipeInput input
-    ) {
+    @Override
+    public ItemStack assemble(Container input, RegistryAccess registries) {
+        return assemble(input);
+    }
+
+    public ItemStack assemble(Container input) {
         return result.copy();
     }
 
     @Override
-    public RecipeSerializer<? extends Recipe<SingleRecipeInput>>
+    public RecipeSerializer<? extends Recipe<Container>>
     getSerializer() {
         return ModRecipes.CHEESE_AGING_SERIALIZER;
     }
 
     @Override
-    public RecipeType<? extends Recipe<SingleRecipeInput>>
+    public RecipeType<? extends Recipe<Container>>
     getType() {
         return ModRecipes.CHEESE_AGING_TYPE;
     }
@@ -123,13 +113,8 @@ public final class CheeseAgingRecipe
     }
 
     @Override
-    public ItemStack getResultItem(HolderLookup.Provider registries) {
+    public ItemStack getResultItem(RegistryAccess registries) {
         return result.copy();
-    }
-
-    @Override
-    public ItemStack assemble(SingleRecipeInput input, HolderLookup.Provider registries) {
-        return assemble(input);
     }
 
 
@@ -148,45 +133,4 @@ public final class CheeseAgingRecipe
         return "cheese_aging";
     }
 
-    private static CheeseAgingRecipe fromNetwork(
-        RegistryFriendlyByteBuf buffer
-    ) {
-        Ingredient ingredient =
-            Ingredient.CONTENTS_STREAM_CODEC
-                .decode(buffer);
-
-        ItemStack result =
-            ItemStack.STREAM_CODEC
-                .decode(buffer);
-
-        int agingTime =
-            buffer.readVarInt();
-
-        return new CheeseAgingRecipe(
-            ingredient,
-            result,
-            agingTime
-        );
-    }
-
-    private static void toNetwork(
-        RegistryFriendlyByteBuf buffer,
-        CheeseAgingRecipe recipe
-    ) {
-        Ingredient.CONTENTS_STREAM_CODEC
-            .encode(
-                buffer,
-                recipe.ingredient
-            );
-
-        ItemStack.STREAM_CODEC
-            .encode(
-                buffer,
-                recipe.result
-            );
-
-        buffer.writeVarInt(
-            recipe.agingTime
-        );
-    }
 }

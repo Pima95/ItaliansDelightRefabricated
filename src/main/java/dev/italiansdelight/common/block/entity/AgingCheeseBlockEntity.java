@@ -1,6 +1,5 @@
 package dev.italiansdelight.common.block.entity;
 
-import net.minecraft.core.HolderLookup;
 
 import net.minecraft.nbt.CompoundTag;
 
@@ -15,9 +14,9 @@ import dev.italiansdelight.common.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,7 +33,7 @@ public final class AgingCheeseBlockEntity
     private int elapsedTicks;
 
     private final RecipeManager.CachedCheck<
-        SingleRecipeInput,
+        Container,
         CheeseAgingRecipe
     > quickCheck;
 
@@ -85,11 +84,11 @@ public final class AgingCheeseBlockEntity
             return;
         }
 
-        Optional<RecipeHolder<CheeseAgingRecipe>>
+        Optional<CheeseAgingRecipe>
             recipeHolder =
                 blockEntity.quickCheck
                     .getRecipeFor(
-                        new SingleRecipeInput(
+                        new SimpleContainer(
                             cheeseType.freshStack()
                         ),
                         level
@@ -101,7 +100,7 @@ public final class AgingCheeseBlockEntity
 
         CheeseAgingRecipe recipe =
             recipeHolder.get()
-                .value();
+                ;
 
         blockEntity.elapsedTicks++;
 
@@ -152,10 +151,10 @@ public final class AgingCheeseBlockEntity
             return cheeseType.matureStack();
         }
 
-        Optional<RecipeHolder<CheeseAgingRecipe>>
+        Optional<CheeseAgingRecipe>
             recipeHolder =
                 quickCheck.getRecipeFor(
-                    new SingleRecipeInput(
+                    new SimpleContainer(
                         cheeseType.freshStack()
                     ),
                     level
@@ -163,7 +162,7 @@ public final class AgingCheeseBlockEntity
 
         return recipeHolder
             .map(holder ->
-                holder.value()
+                holder
                     .getResultTemplate()
                     .copy()
             )
@@ -177,10 +176,10 @@ public final class AgingCheeseBlockEntity
     }
 
     @Override
-    protected void loadAdditional(
-        CompoundTag input, HolderLookup.Provider registries
+    public void load(
+        CompoundTag input
     ) {
-        super.loadAdditional(input, registries);
+        super.load(input);
 
         elapsedTicks =
             Math.max(
@@ -191,13 +190,13 @@ public final class AgingCheeseBlockEntity
 
     @Override
     protected void saveAdditional(
-        CompoundTag output, HolderLookup.Provider registries
+        CompoundTag output
     ) {
         output.putInt(
             "ElapsedTicks",
             elapsedTicks
         );
 
-        super.saveAdditional(output, registries);
+        super.saveAdditional(output);
     }
 }

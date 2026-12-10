@@ -16,6 +16,8 @@ base {
 // Additional repositories required for dependencies not available on Maven Central.
 repositories {
     mavenCentral()
+    maven { url = 'https://mvn.devos.one/releases/' }
+    maven { url = 'https://mvn.devos.one/snapshots/' }
     maven { url = 'https://maven.blamejared.com' }
     // Farmer's Delight Refabricated
     maven {
@@ -47,6 +49,12 @@ dependencies {
     // Farmer's Delight Refabricated
     modImplementation("maven.modrinth:farmers-delight-refabricated:wz7CT6s9") {
         exclude(group: "net.fabricmc")
+    }
+
+    // FDR public signatures reference Porting Lib. Compile against its matching API;
+    // the runtime copies are supplied by FDR's nested jars.
+    ['base', 'config', 'lazy_registration'].each { module ->
+        modCompileOnly "io.github.fabricators_of_create.Porting-Lib:${module}:2.3.15+1.20.1"
     }
 
     // JEI is optional at runtime and compiled against the native 1.20.1 Fabric artifact.

@@ -13,39 +13,36 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
 /** Four already baked slices become one fully cooked pizza, without refunds. */
 public final class PizzaReassemblyRecipe extends CustomRecipe {
-    public static final RecipeSerializer<PizzaReassemblyRecipe> SERIALIZER =
-            new SimpleCraftingRecipeSerializer<>(PizzaReassemblyRecipe::new);
+    public static final RecipeSerializer<PizzaReassemblyRecipe> SERIALIZER = new SimpleCraftingRecipeSerializer<>(PizzaReassemblyRecipe::new);
 
     // Grid reading order (top-left, top-right, bottom-left, bottom-right)
     // mapped to the existing north-facing physical quarter bit order.
     private static final int[] QUARTERS = {1, 3, 0, 2};
 
-    public PizzaReassemblyRecipe(CraftingBookCategory category) { super(category); }
-
+    public PizzaReassemblyRecipe(ResourceLocation id, CraftingBookCategory category) { super(id, category); }
     @Override public boolean canCraftInDimensions(int width, int height) { return width * height >= 4; }
 
     @Override
-    public boolean matches(CraftingInput input, Level level) {
-        return !assemble(input, null).isEmpty();
+    public boolean matches(CraftingContainer input, Level level) {
+        return !assemble(input, level.registryAccess()).isEmpty();
     }
 
     @Override
-    public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
-        if (input.ingredientCount() != 4) return ItemStack.EMPTY;
+    public ItemStack assemble(CraftingContainer input, RegistryAccess registries) {
         List<ItemStack> slices = new ArrayList<>(4);
-        for (int slot = 0; slot < input.size(); slot++) {
+        for (int slot = 0; slot < input.getContainerSize(); slot++) {
             ItemStack stack = input.getItem(slot);
             if (!stack.isEmpty()) slices.add(stack);
         }
@@ -61,7 +58,7 @@ public final class PizzaReassemblyRecipe extends CustomRecipe {
         for (int i = 0; i < slices.size(); i++) {
             ItemStack stack = slices.get(i);
             if (!stack.is(ModItems.PIZZA_SLICE)) return ItemStack.EMPTY;
-            PizzaSliceData slice = stack.get(ModDataComponents.PIZZA_SLICE_CONTENTS);
+            PizzaSliceData slice = ModDataComponents.get(stack, ModDataComponents.PIZZA_SLICE_CONTENTS);
             if (slice == null || slice.toppings().size() > PizzaComposition.MAX_TOPPINGS_PER_QUARTER) {
                 return ItemStack.EMPTY;
             }
@@ -82,14 +79,14 @@ public final class PizzaReassemblyRecipe extends CustomRecipe {
                 PizzaComposition.FORMAT_VERSION, 0, "north", sequence, 0L, applications);
         PizzaItemData data = new PizzaItemData(composition, legacyMask == 15, legacyMask);
         ItemStack result = new ItemStack(ModItems.COOKED_PIZZA);
-        result.set(ModDataComponents.PIZZA_CONTENTS, data);
+        ModDataComponents.set(result, ModDataComponents.PIZZA_CONTENTS, data);
         PizzaDisplayNames.nameWholeStack(result, data);
         return result;
     }
 
     @Override
-    public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
-        return NonNullList.withSize(input.size(), ItemStack.EMPTY);
+    public NonNullList<ItemStack> getRemainingItems(CraftingContainer input) {
+        return NonNullList.withSize(input.getContainerSize(), ItemStack.EMPTY);
     }
 
     @Override
