@@ -277,21 +277,31 @@ for id_ in ("white_wine","cherry_wine","mead","cherry_juice","red_wine_vinegar")
     assert source.is_file(), id_
     assert struct.unpack(">II", source.read_bytes()[16:24])==(16,512), id_
     assert load(source.with_suffix(source.suffix+".mcmeta"))["animation"]["frametime"]>0, id_
-# Fermented products have direct kitchen uses. Regular red wine retains one
-# grid-crafting variant: the redundant grid Amatriciana was intentionally
-# removed in favor of the existing Cooking Pot recipe.
+# The 1.3.0 kitchen intentionally removed the duplicate wine risottos and
+# mead tart/cake recipes (2c7d59c, 6476843). Keep the remaining ten
+# grid recipes and verify that the removed alternatives stay absent.
 fermented=root/"data/italiansdelight/recipe/fermented"
-recipe_files=list(fermented.glob("*.json"))
-assert len(recipe_files)>=15
-assert not (fermented/"red_wine_amatriciana.json").exists()
-products=("white_wine_bottle","cherry_wine_bottle","mead_bottle",
-          "cider_bottle","red_wine_vinegar_bottle","cherry_juice_bottle",
-          "wine_bottle","apple_cider_vinegar")
-for prod in products:
-    uses=[p for p in recipe_files if "italiansdelight:"+prod in load(p)["ingredients"]]
-    expected_uses=1 if prod=="wine_bottle" else 2
-    assert len(uses)>=expected_uses, f"Missing kitchen uses: {prod}"
-print("PASSED: fermented kitchen uses, no crafting-table Amatriciana, native Rustic sprites")
+expected = {
+    "apple_vinegar_bruschetta": "apple_cider_vinegar",
+    "apple_vinegar_mozzarella_salad": "apple_cider_vinegar",
+    "cherry_juice_tart": "cherry_juice_bottle",
+    "cherry_juice_toast": "cherry_juice_bottle",
+    "cherry_wine_tart": "cherry_wine_bottle",
+    "cherry_wine_toast": "cherry_wine_bottle",
+    "cider_almond_cake": "cider_bottle",
+    "cider_cherry_tart": "cider_bottle",
+    "red_wine_vinegar_mozzarella_salad": "red_wine_vinegar_bottle",
+    "red_wine_vinegar_olive_bruschetta": "red_wine_vinegar_bottle",
+}
+for name, ingredient in expected.items():
+    recipe = load(fermented/(name+".json"))
+    assert recipe["type"] == "minecraft:crafting_shapeless", name
+    assert "italiansdelight:"+ingredient in recipe["ingredients"], name
+for name in ("red_wine_amatriciana", "mead_almond_cake", "mead_cherry_tart",
+             "red_wine_mushroom_risotto", "white_wine_mushroom_risotto",
+             "white_wine_parmigiano_risotto"):
+    assert not (fermented/(name+".json")).exists(), name
+print("PASSED: 1.3.0 fermented kitchen uses, obsolete recipes absent, native Rustic sprites")
 
 
 original = (Path(".github/scripts/fixtures/alcocraft_spruce_keg.png").read_bytes())
@@ -342,7 +352,7 @@ assert "Alcocraft: Beer & Stuff" in third_party
 assert "MIT" in third_party
 assert 'from("CREDIT.md")' in Path("build.gradle").read_text(encoding="utf-8")
 print("PASSED: Alcocraft keg geometry and 64x64 wood palettes are packaged")
-print("PASSED: 16 brewer IDs, blockstates, inventory models, recipes, loot, languages and attributions")
+print("PASSED: 15 brewer IDs, blockstates, inventory models, recipes, loot, languages and attributions")
 
 assert "Morogorian" not in credits
 assert "Morogorian" not in third_party
@@ -410,7 +420,8 @@ def luminance(rgb):
 
 metadata = load(Path(".github/scripts/brewing_barrel_wood_palettes.json"))
 assert not metadata["unmodified"], "All 16 textures now use distinct grading"
-assert len(metadata["spriteGitBlobSHA"]) == 16
+assert set(woods) <= set(metadata["spriteGitBlobSHA"]), "Missing supported wood palette metadata"
+assert not (assets/"textures/block/poplar_brewing_barrel.png").exists(), "26.3-exclusive poplar asset"
 base_sprite = decode_rgba(Path(".github/scripts/fixtures/alcocraft_spruce_keg.png"))
 assert len(base_sprite) == 4096
 for wood in woods:
@@ -512,7 +523,7 @@ for wood in ("mangrove", "pale_oak"):
 print("PASSED: top and lower panels retain distinct spruce-like wood grain on mangrove and pale oak")
 
 print("PASSED: depth, knots, RGBA, metal and distinct actual wood palettes")
-print("PASSED: all 16 image SHA references match the new reviewed sprites")
+print("PASSED: all 15 supported image SHA references match the new reviewed sprites")
 
 
 # Regression guard: all newly registered fermentation fluids MUST have a
