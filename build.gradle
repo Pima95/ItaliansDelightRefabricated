@@ -54,6 +54,7 @@ dependencies {
     // Compile API calls without shipping the mod, and never require it at runtime.
     // Users must install Serene Seasons + GlitchCore separately if desired.
     modCompileOnly "curse.maven:serene-seasons-291874:7774492"
+    modCompileOnly "curse.maven:glitchcore-955399:7720795"
 }
 
 // Replaces the version placeholder inside fabric.mod.json during the build.

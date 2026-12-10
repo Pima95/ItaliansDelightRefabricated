@@ -181,7 +181,7 @@ public class CheeseVatScreen
             && mouseY >= topPos + WHEY_TANK_HOVER_Y
             && mouseY < topPos + WHEY_TANK_HOVER_Y + WHEY_TANK_HOVER_HEIGHT
         ) {
-            graphics.setTooltipForNextFrame(
+            graphics.setComponentTooltipForNextFrame(
                 font,
                 List.of(
                     Component.translatable(

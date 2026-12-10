@@ -151,7 +151,7 @@ public record PizzaPeelItemModel(ItemModel peelModel) implements ItemModel {
         // Both baked peel and cargo layer use the SAME approved hand pose.
         // Cargo local placement is computed from the rotated blade geometry.
         ItemStackRenderState.LayerRenderState layer = output.newLayer();
-        layer.setItemTransform(transform);
+        layer.setTransform(transform);
         layer.setupSpecialModel(CARGO_RENDERER, child);
     }
 
@@ -159,7 +159,7 @@ public record PizzaPeelItemModel(ItemModel peelModel) implements ItemModel {
             implements SpecialModelRenderer<ItemStackRenderState> {
         @Override
         public void submit(
-                @Nullable ItemStackRenderState state, PoseStack poseStack,
+                @Nullable ItemStackRenderState state, ItemDisplayContext displayContext, PoseStack poseStack,
                 SubmitNodeCollector queue, int light, int overlay,
                 boolean foil, int outline
         ) {

@@ -261,7 +261,7 @@ public final class BrewingBarrelScreen extends AbstractContainerScreen<BrewingBa
             lines.add(Component.translatable("tooltip.italiansdelight.wine_quality",
                 quality).withStyle(ChatFormatting.GOLD));
         }
-        graphics.setTooltipForNextFrame(font, lines, mouseX, mouseY);
+        graphics.setComponentTooltipForNextFrame(font, lines, mouseX, mouseY);
     }
 
     @Override protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
