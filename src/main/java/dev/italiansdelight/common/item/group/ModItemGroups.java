@@ -35,9 +35,13 @@ public final class ModItemGroups {
             );
 
     public static final CreativeModeTab ITALIANS_DELIGHT_GROUP = FabricItemGroup.builder()
-            // The existing cooked_pizza model already uses the approved
-            // italiansdelight:item/pizza_margherita 16x16 sprite.
-            .icon(() -> new ItemStack(ModItems.COOKED_PIZZA))
+            // Use the real cooked Margherita preset, not an unfilled pizza stack.
+            .icon(() -> PizzaCreativeSamples.create(
+                    PizzaDisplayNames.allPresets().entrySet().stream()
+                            .filter(entry -> "margherita".equals(entry.getValue()))
+                            .map(java.util.Map.Entry::getKey)
+                            .findFirst()
+                            .orElseThrow(), true))
             .title(Component.translatable("itemGroup.italiansdelight.main"))
             .displayItems((params, output) -> {
                 // A single complete tab, ordered by gameplay progression.
