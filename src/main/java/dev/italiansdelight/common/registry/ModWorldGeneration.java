@@ -43,10 +43,9 @@ public final class ModWorldGeneration {
         Registries.PLACED_FEATURE, ModRegistries.id("fruit_cherry_tree_wild"));
     private ModWorldGeneration() {}
     public static void register() {
-        Registry.register(BuiltInRegistries.FEATURE_TYPE,
-            ModRegistries.id("wild_grape_vine"), WildGrapeFeature.RED_CODEC);
-        Registry.register(BuiltInRegistries.FEATURE_TYPE,
-            ModRegistries.id("wild_white_grape_vine"), WildGrapeFeature.WHITE_CODEC);
+        Registry.register(BuiltInRegistries.FEATURE, ModRegistries.id("wild_grape_vine"), new WildGrapeFeature(false));
+        Registry.register(BuiltInRegistries.FEATURE, ModRegistries.id("wild_white_grape_vine"), new WildGrapeFeature(true));
+        Registry.register(BuiltInRegistries.FEATURE, ModRegistries.id("in_order"), new dev.italiansdelight.common.worldgen.InOrderFeature());
         // Orchard spawning occurs only during NEW chunk generation.
         // 2x2 ancient olive uses the same configured feature as 2x2 saplings,
         // but its attempt frequency is much lower than a regular olive.

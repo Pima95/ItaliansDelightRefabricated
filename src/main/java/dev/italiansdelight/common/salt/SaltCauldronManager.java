@@ -34,7 +34,7 @@ public final class SaltCauldronManager {
     // Registers the two system entry points: dimension ticks and loaded-chunk
     // scanning used to recover cauldrons that already exist.
     public static void register() {
-        ServerTickEvents.END_LEVEL_TICK.register(
+        ServerTickEvents.END_WORLD_TICK.register(
             SaltCauldronManager::tickLevel
         );
 
@@ -95,8 +95,7 @@ public final class SaltCauldronManager {
      */
     private static void onChunkLoad(
         ServerLevel level,
-        LevelChunk chunk,
-        boolean generated
+        LevelChunk chunk
     ) {
         SaltCauldronProgressData data =
             SaltCauldronProgressData.get(level);
@@ -201,7 +200,7 @@ public final class SaltCauldronManager {
         // These conditions are level-wide, so evaluate them once per tick
         // instead of once for every tracked cauldron.
         boolean environmentAllowsProgress =
-            level.isBrightOutside()
+            level.isDay()
             && !level.isRaining()
             && !level.isThundering();
 

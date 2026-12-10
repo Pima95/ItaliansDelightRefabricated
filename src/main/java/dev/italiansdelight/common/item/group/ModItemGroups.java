@@ -1,6 +1,6 @@
 package dev.italiansdelight.common.item.group;
 
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -34,10 +34,14 @@ public final class ModItemGroups {
                     ModRegistries.id("italiansdelight_group")
             );
 
-    public static final CreativeModeTab ITALIANS_DELIGHT_GROUP = FabricCreativeModeTab.builder()
-            // The existing cooked_pizza model already uses the approved
-            // italiansdelight:item/pizza_margherita 16x16 sprite.
-            .icon(() -> new ItemStack(ModItems.COOKED_PIZZA))
+    public static final CreativeModeTab ITALIANS_DELIGHT_GROUP = FabricItemGroup.builder()
+            // Use the real cooked Margherita preset, not an unfilled pizza stack.
+            .icon(() -> PizzaCreativeSamples.create(
+                    PizzaDisplayNames.allPresets().entrySet().stream()
+                            .filter(entry -> "margherita".equals(entry.getValue()))
+                            .map(java.util.Map.Entry::getKey)
+                            .findFirst()
+                            .orElseThrow(), true))
             .title(Component.translatable("itemGroup.italiansdelight.main"))
             .displayItems((params, output) -> {
                 // A single complete tab, ordered by gameplay progression.
@@ -57,8 +61,6 @@ public final class ModItemGroups {
                 output.accept(ModBlocks.DARK_OAK_CRUSHING_TUB);
                 output.accept(ModBlocks.MANGROVE_CRUSHING_TUB);
                 output.accept(ModBlocks.CHERRY_CRUSHING_TUB);
-                output.accept(ModBlocks.PALE_OAK_CRUSHING_TUB);
-                output.accept(ModBlocks.POPLAR_CRUSHING_TUB);
                 output.accept(ModBlocks.BAMBOO_CRUSHING_TUB);
                 output.accept(ModBlocks.CRIMSON_CRUSHING_TUB);
                 output.accept(ModBlocks.WARPED_CRUSHING_TUB);
@@ -73,8 +75,6 @@ public final class ModItemGroups {
                 output.accept(ModBlocks.DARK_OAK_BARREL);
                 output.accept(ModBlocks.MANGROVE_BARREL);
                 output.accept(ModBlocks.CHERRY_BARREL);
-                output.accept(ModBlocks.PALE_OAK_BARREL);
-                output.accept(ModBlocks.POPLAR_BARREL);
                 output.accept(ModBlocks.BAMBOO_BARREL);
                 output.accept(ModBlocks.CRIMSON_BARREL);
                 output.accept(ModBlocks.WARPED_BARREL);
@@ -90,8 +90,6 @@ public final class ModItemGroups {
                 output.accept(ModBlocks.DARK_OAK_BREWING_BARREL);
                 output.accept(ModBlocks.MANGROVE_BREWING_BARREL);
                 output.accept(ModBlocks.CHERRY_BREWING_BARREL);
-                output.accept(ModBlocks.PALE_OAK_BREWING_BARREL);
-                output.accept(ModBlocks.POPLAR_BREWING_BARREL);
                 output.accept(ModBlocks.BAMBOO_BREWING_BARREL);
                 output.accept(ModBlocks.CRIMSON_BREWING_BARREL);
                 output.accept(ModBlocks.WARPED_BREWING_BARREL);
@@ -109,8 +107,6 @@ public final class ModItemGroups {
                 output.accept(ModBlocks.DARK_OAK_CHEESE_AGING_RACK);
                 output.accept(ModBlocks.MANGROVE_CHEESE_AGING_RACK);
                 output.accept(ModBlocks.CHERRY_CHEESE_AGING_RACK);
-                output.accept(ModBlocks.PALE_OAK_CHEESE_AGING_RACK);
-                output.accept(ModBlocks.POPLAR_CHEESE_AGING_RACK);
                 output.accept(ModBlocks.BAMBOO_CHEESE_AGING_RACK);
                 output.accept(ModBlocks.CRIMSON_CHEESE_AGING_RACK);
                 output.accept(ModBlocks.WARPED_CHEESE_AGING_RACK);
@@ -127,8 +123,6 @@ public final class ModItemGroups {
                 output.accept(ModBlocks.DARK_OAK_CROP_STAKE);
                 output.accept(ModBlocks.MANGROVE_CROP_STAKE);
                 output.accept(ModBlocks.CHERRY_CROP_STAKE);
-                output.accept(ModBlocks.PALE_OAK_CROP_STAKE);
-                output.accept(ModBlocks.POPLAR_CROP_STAKE);
                 output.accept(ModBlocks.BAMBOO_CROP_STAKE);
                 output.accept(ModBlocks.CRIMSON_CROP_STAKE);
                 output.accept(ModBlocks.WARPED_CROP_STAKE);
@@ -164,7 +158,6 @@ public final class ModItemGroups {
                 output.accept(ModSigns.OLIVE_SIGN);
                 output.accept(ModSigns.OLIVE_HANGING_SIGN);
                 output.accept(ModBlocks.OLIVE_CABINET);
-                output.accept(ModBlocks.OLIVE_SHELF);
                 output.accept(ModBoats.OLIVE_BOAT_ITEM);
                 output.accept(ModBoats.OLIVE_CHEST_BOAT_ITEM);
                 output.accept(ModBlocks.OLIVE_LEAVES);
@@ -187,7 +180,6 @@ public final class ModItemGroups {
                 output.accept(ModSigns.ALMOND_SIGN);
                 output.accept(ModSigns.ALMOND_HANGING_SIGN);
                 output.accept(ModBlocks.ALMOND_CABINET);
-                output.accept(ModBlocks.ALMOND_SHELF);
                 output.accept(ModBoats.ALMOND_BOAT_ITEM);
                 output.accept(ModBoats.ALMOND_CHEST_BOAT_ITEM);
                 output.accept(ModBlocks.ALMOND_LEAVES);
@@ -210,7 +202,6 @@ public final class ModItemGroups {
                 output.accept(ModSigns.FRUIT_CHERRY_SIGN);
                 output.accept(ModSigns.FRUIT_CHERRY_HANGING_SIGN);
                 output.accept(ModBlocks.FRUIT_CHERRY_CABINET);
-                output.accept(ModBlocks.FRUIT_CHERRY_SHELF);
                 output.accept(ModBoats.FRUIT_CHERRY_BOAT_ITEM);
                 output.accept(ModBoats.FRUIT_CHERRY_CHEST_BOAT_ITEM);
                 output.accept(ModBlocks.FRUIT_CHERRY_LEAVES);
@@ -555,7 +546,7 @@ public final class ModItemGroups {
     public static void register() {
         Registry.register(
                 BuiltInRegistries.CREATIVE_MODE_TAB,
-                ITALIANS_DELIGHT_GROUP_KEY,
+                ITALIANS_DELIGHT_GROUP_KEY.location(),
                 ITALIANS_DELIGHT_GROUP
         );
     }

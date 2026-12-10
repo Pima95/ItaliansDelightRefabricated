@@ -2,6 +2,7 @@ package dev.italiansdelight.integration.jei;
 
 import dev.italiansdelight.common.registry.ModBlocks;
 import dev.italiansdelight.common.registry.ModFluids;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -10,11 +11,10 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import mezz.jei.api.recipe.types.IRecipeType;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import mezz.jei.api.recipe.RecipeType;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -28,7 +28,7 @@ public final class BrewingBarrelJeiRecipeCategory
     private static final int WIDTH = 130;
     private static final int HEIGHT = 80;
     private static final long MAX_BATCH = FluidConstants.BUCKET * 8;
-    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
         "italiansdelight", "textures/gui/jei/brewing_barrel.png");
 
     private final IDrawable background;
@@ -50,7 +50,7 @@ public final class BrewingBarrelJeiRecipeCategory
             .buildAnimated(1200, IDrawableAnimated.StartDirection.LEFT, false);
     }
 
-    @Override public IRecipeType<BrewingBarrelJeiGuide> getRecipeType() {
+    @Override public RecipeType<BrewingBarrelJeiGuide> getRecipeType() {
         return BrewingBarrelJeiRecipeTypes.BARREL_GUI_GUIDE;
     }
 
@@ -66,23 +66,23 @@ public final class BrewingBarrelJeiRecipeCategory
                                    BrewingBarrelJeiGuide recipe, IFocusGroup focuses) {
         builder.addInputSlot(40, 24)
             .setFluidRenderer(MAX_BATCH, false, 16, 32)
-            .add(recipe.input(), MAX_BATCH);
+            .addFluidStack(recipe.input(), MAX_BATCH);
         builder.addOutputSlot(94, 24)
             .setFluidRenderer(MAX_BATCH, false, 16, 32)
-            .add(recipe.output(), MAX_BATCH);
+            .addFluidStack(recipe.output(), MAX_BATCH);
         if (recipe.requiresCulture()) {
             // Cider is selected by inoculating apple juice with wine culture;
             // otherwise the old unseeded apple-vinegar recipe remains active.
             builder.addInputSlot(4, 32)
                 .setFluidRenderer(FluidConstants.BOTTLE, false, 16, 16)
-                .add(ModFluids.WINE, FluidConstants.BOTTLE)
-                .add(ModFluids.WHITE_WINE, FluidConstants.BOTTLE)
-                .add(ModFluids.CHERRY_WINE, FluidConstants.BOTTLE);
+                .addFluidStack(ModFluids.WINE, FluidConstants.BOTTLE)
+                .addFluidStack(ModFluids.WHITE_WINE, FluidConstants.BOTTLE)
+                .addFluidStack(ModFluids.CHERRY_WINE, FluidConstants.BOTTLE);
         }
     }
 
     @Override public void draw(BrewingBarrelJeiGuide recipe, IRecipeSlotsView slots,
-                               GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+                               GuiGraphics graphics, double mouseX, double mouseY) {
         background.draw(graphics);
         bubbles.draw(graphics, 117, 26);
         arrow.draw(graphics, 63, 32);

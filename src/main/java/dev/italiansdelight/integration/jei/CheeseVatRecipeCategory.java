@@ -16,11 +16,11 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import mezz.jei.api.recipe.types.IRecipeType;
+import mezz.jei.api.recipe.RecipeType;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 /**
@@ -30,13 +30,13 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 public class CheeseVatRecipeCategory
     implements IRecipeCategory<RecipeHolder<CheeseVatRecipe>> {
 
-    public static final Identifier UID =
-        Identifier.fromNamespaceAndPath(
+    public static final ResourceLocation UID =
+        ResourceLocation.fromNamespaceAndPath(
             "italiansdelight",
             "cheese_vat"
         );
 
-    public static final IRecipeType<RecipeHolder<CheeseVatRecipe>> RECIPE_TYPE =
+    public static final RecipeType<RecipeHolder<CheeseVatRecipe>> RECIPE_TYPE =
         CheeseVatJeiRecipeTypes.CHEESE_VAT;
 
     private static final int WIDTH = 145;
@@ -70,7 +70,7 @@ public class CheeseVatRecipeCategory
     private static final int WHEY_TANK_HOVER_HEIGHT = 34;
 
     private final IGuiHelper guiHelper;
-    private final Identifier interfaceImage;
+    private final ResourceLocation interfaceImage;
 
     private final IDrawable icon;
     private final IDrawable background;
@@ -88,7 +88,7 @@ public class CheeseVatRecipeCategory
         this.guiHelper = guiHelper;
 
         this.interfaceImage =
-            Identifier.fromNamespaceAndPath(
+            ResourceLocation.fromNamespaceAndPath(
                 "italiansdelight",
                 "textures/gui/cheese_vat.png"
             );
@@ -98,7 +98,7 @@ public class CheeseVatRecipeCategory
         );
 
         this.background = guiHelper.createDrawable(
-            Identifier.fromNamespaceAndPath(
+            ResourceLocation.fromNamespaceAndPath(
                 "italiansdelight",
                 "textures/gui/jei/cheese_vat.png"
             ),
@@ -109,7 +109,7 @@ public class CheeseVatRecipeCategory
         );
 
         this.wheyBackground = guiHelper.createDrawable(
-            Identifier.fromNamespaceAndPath(
+            ResourceLocation.fromNamespaceAndPath(
                 "italiansdelight",
                 "textures/gui/jei/cheese_vat_whey.png"
             ),
@@ -147,7 +147,7 @@ public class CheeseVatRecipeCategory
     }
 
     @Override
-    public IRecipeType<RecipeHolder<CheeseVatRecipe>> getRecipeType() {
+    public RecipeType<RecipeHolder<CheeseVatRecipe>> getRecipeType() {
         return RECIPE_TYPE;
     }
 
@@ -190,11 +190,7 @@ public class CheeseVatRecipeCategory
             builder.addInputSlot(
                 1 + i * 18,
                 12
-            ).add(
-                recipe
-                    .getIngredientsList()
-                    .get(i)
-            );
+            ).addIngredients(recipe.getIngredientsList().get(i));
         }
 
         // Optional container
@@ -203,23 +199,21 @@ public class CheeseVatRecipeCategory
                 builder.addInputSlot(
                     63,
                     41
-                ).add(container)
+                ).addItemStack(container)
         );
 
         // Result
         builder.addOutputSlot(
             95,
             41
-        ).add(
-            recipe.getResultTemplate()
-        );
+        ).addItemStack(recipe.getResultTemplate());
     }
 
     @Override
     public void draw(
         RecipeHolder<CheeseVatRecipe> holder,
         IRecipeSlotsView recipeSlotsView,
-        GuiGraphicsExtractor guiGraphics,
+        GuiGraphics guiGraphics,
         double mouseX,
         double mouseY
     ) {
@@ -262,7 +256,7 @@ public class CheeseVatRecipeCategory
     }
 
     private void drawRequiredWhey(
-        GuiGraphicsExtractor guiGraphics,
+        GuiGraphics guiGraphics,
         int wheyAmount
     ) {
         if (wheyAmount <= 0) {

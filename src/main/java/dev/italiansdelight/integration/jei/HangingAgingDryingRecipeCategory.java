@@ -9,11 +9,11 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.IRecipeCategory;
-import mezz.jei.api.recipe.types.IRecipeType;
+import mezz.jei.api.recipe.RecipeType;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * JEI category for products that process while hanging from the Hanging Hook:
@@ -44,7 +44,7 @@ public final class HangingAgingDryingRecipeCategory
     ) {
         this.background =
             guiHelper.createDrawable(
-                Identifier.fromNamespaceAndPath(
+                ResourceLocation.fromNamespaceAndPath(
                     "italiansdelight",
                     "textures/gui/jei/aging.png"
                 ),
@@ -61,7 +61,7 @@ public final class HangingAgingDryingRecipeCategory
     }
 
     @Override
-    public IRecipeType<CheeseAgingJeiRecipe>
+    public RecipeType<CheeseAgingJeiRecipe>
     getRecipeType() {
         return CheeseAgingJeiRecipeTypes.HANGING_AGING_DRYING;
     }
@@ -97,23 +97,19 @@ public final class HangingAgingDryingRecipeCategory
         builder.addInputSlot(
             INPUT_X,
             INPUT_Y
-        ).add(
-            recipe.ingredient()
-        );
+        ).addIngredients(recipe.ingredient());
 
         builder.addOutputSlot(
             OUTPUT_X,
             OUTPUT_Y
-        ).add(
-            recipe.result()
-        );
+        ).addItemStack(recipe.result());
     }
 
     @Override
     public void draw(
         CheeseAgingJeiRecipe recipe,
         IRecipeSlotsView recipeSlotsView,
-        GuiGraphicsExtractor guiGraphics,
+        GuiGraphics guiGraphics,
         double mouseX,
         double mouseY
     ) {

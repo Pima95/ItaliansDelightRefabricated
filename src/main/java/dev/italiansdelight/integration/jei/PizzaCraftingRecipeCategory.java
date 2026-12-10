@@ -12,7 +12,7 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 
@@ -42,17 +42,15 @@ public final class PizzaCraftingRecipeCategory
     }
 
     @Override
-    public Identifier getIdentifier(PizzaCraftingJeiRecipe recipe) {
-        if (recipe.result().is(dev.italiansdelight.common.registry.ModItems.COOKED_PIZZA)) {
-            // The current catalogue has one example per recognized flavor and
-            // one mixed example. Avoid collisions with raw pizza recipes.
-            var data = recipe.result().get(dev.italiansdelight.common.registry.ModDataComponents.PIZZA_CONTENTS);
-            String preset = dev.italiansdelight.common.pizza.PizzaDisplayNames.wholePresetId(data);
-            return Identifier.fromNamespaceAndPath("italiansdelight",
-                    "/pizza_reassembly/" + (preset == null ? "mixed" : preset));
-        }
+    public ResourceLocation getRegistryName(PizzaCraftingJeiRecipe recipe) {
         // Stable JEI-only identifier (no Minecraft crafting recipe is added).
         // The list is validated as one dough followed by distinct toppings.
+        if (recipe.result().is(dev.italiansdelight.common.registry.ModItems.COOKED_PIZZA)) {
+            var data = recipe.result().get(dev.italiansdelight.common.registry.ModDataComponents.PIZZA_CONTENTS);
+            String preset = dev.italiansdelight.common.pizza.PizzaDisplayNames.wholePresetId(data);
+            return ResourceLocation.fromNamespaceAndPath("italiansdelight",
+                    "/pizza_reassembly/" + (preset == null ? "mixed" : preset));
+        }
         StringBuilder id = new StringBuilder("/pizza_crafting/");
         List<ItemStack> ingredients = recipe.ingredients();
         for (int i = 1; i < ingredients.size(); i++) {
@@ -62,7 +60,7 @@ public final class PizzaCraftingRecipeCategory
             id.append(net.minecraft.core.registries.BuiltInRegistries.ITEM
                     .getKey(ingredients.get(i).getItem()).getPath());
         }
-        return Identifier.fromNamespaceAndPath("italiansdelight", id.toString());
+        return ResourceLocation.fromNamespaceAndPath("italiansdelight", id.toString());
     }
 
     @Override
@@ -72,9 +70,10 @@ public final class PizzaCraftingRecipeCategory
         List<List<ItemStack>> inputs = recipe.ingredients().stream()
                 .map(stack -> List.of(stack))
                 .toList();
-        craftingGrid.createAndSetInputs(builder, inputs, 0, 0);
+        boolean reassembly = recipe.result().is(dev.italiansdelight.common.registry.ModItems.COOKED_PIZZA);
+        craftingGrid.createAndSetInputs(builder, inputs, reassembly ? 2 : 0, reassembly ? 2 : 0);
         craftingGrid.createAndSetOutputs(builder, List.of(recipe.result()));
-        builder.setShapeless();
+        if (!reassembly) builder.setShapeless();
     }
 
     @Override
@@ -93,8 +92,7 @@ public final class PizzaCraftingRecipeCategory
         // constraints; the JEI shapeless indicator keeps its native tooltip.
         if (mouseX >= 84 && mouseX < 95 && mouseY >= 1 && mouseY < 17) {
             if (recipe.result().is(dev.italiansdelight.common.registry.ModItems.COOKED_PIZZA)) {
-                tooltip.add(Component.translatable(
-                        "gui.italiansdelight.jei.pizza_reassembly.description"));
+                tooltip.add(Component.translatable("gui.italiansdelight.jei.pizza_reassembly.description"));
                 return;
             }
             tooltip.add(Component.translatable(

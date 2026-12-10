@@ -2,6 +2,7 @@
   "required": true,
   "package": "dev.italiansdelight.mixin",
   "mixins": [
+    "FarmersDelightInitializationMixin",
     "LevelMixin",
     "SheepMixin",
     "PizzaVanillaFurnaceMixin",
@@ -12,5 +13,6 @@
   ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "compatibilityLevel": "JAVA_17"
 }

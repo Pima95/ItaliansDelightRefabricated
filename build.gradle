@@ -2,7 +2,7 @@
 // Loom prepares the Fabric/Minecraft development environment; maven-publish
 // is available for possible future artifact publishing.
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.18.3'
+    id 'net.fabricmc.fabric-loom-remap' version '1.18.3'
     id 'maven-publish'
 }
 
@@ -15,11 +15,15 @@ base {
 
 // Additional repositories required for dependencies not available on Maven Central.
 repositories {
+    mavenCentral()
+    maven { url = 'https://maven.blamejared.com' }
     // Farmer's Delight Refabricated
     maven {
         name = "Cassian's Maven"
         url = 'https://maven.cassian.cc'
     }
+
+    maven { url = "https://api.modrinth.com/maven" }
 
     // JEI - CurseForge Maven
     maven {
@@ -32,46 +36,73 @@ repositories {
 dependencies {
     // Minecraft
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
 
     // Fabric Loader
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
     // Fabric API
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     // Farmer's Delight Refabricated
-    implementation("vectorwing:FarmersDelight:${project.fdrf_version}") {
+    modImplementation("maven.modrinth:farmers-delight-refabricated:wz7CT6s9") {
         exclude(group: "net.fabricmc")
     }
 
-    // JEI
-    implementation "curse.maven:jei-238222:9453340"
+    // JEI is optional at runtime and compiled against the native 1.20.1 Fabric artifact.
+    modCompileOnly 'mezz.jei:jei-1.20.1-fabric:15.20.0.134'
+    if (!project.hasProperty('skipJeiRuntime')) {
+        modLocalRuntime 'mezz.jei:jei-1.20.1-fabric:15.20.0.134'
+    }
 
-    // OPTIONAL: Serene Seasons Fabric 26.3, version 26.1.2.0.7.
+    // OPTIONAL: Serene Seasons Fabric 1.20.1, version 9.1.0.3.
     // Compile API calls without shipping the mod, and never require it at runtime.
     // Users must install Serene Seasons + GlitchCore separately if desired.
-    compileOnly "curse.maven:serene-seasons-291874:8938724"
+    modCompileOnly "curse.maven:serene-seasons-291874:8246703"
+    modCompileOnly "curse.maven:glitchcore-955399:5787838"
+    // GlitchCore embeds Night Config at runtime; its public config API needs it at compile time.
+    compileOnly "com.electronwill.night-config:core:3.6.7"
+    if (project.hasProperty('withSereneSeasons')) {
+        modLocalRuntime 'curse.maven:serene-seasons-291874:8246703'
+        modLocalRuntime 'curse.maven:glitchcore-955399:5787838'
+    }
 }
 
 // Replaces the version placeholder inside fabric.mod.json during the build.
 processResources {
     inputs.property "version", project.version
 
+    inputs.property('legacyResourcePaths', 1)
+    eachFile { details ->
+        details.path = details.path.replaceFirst(/^data\/([^\/]+)\/recipe\//, 'data/$1/recipes/')
+            .replaceFirst(/^data\/([^\/]+)\/advancement\//, 'data/$1/advancements/')
+            .replaceFirst(/^data\/([^\/]+)\/loot_table\//, 'data/$1/loot_tables/')
+            .replaceFirst(/^data\/([^\/]+)\/tags\/item\//, 'data/$1/tags/items/')
+            .replaceFirst(/^data\/([^\/]+)\/tags\/block\//, 'data/$1/tags/blocks/')
+            .replaceFirst(/^data\/([^\/]+)\/tags\/entity_type\//, 'data/$1/tags/entity_types/')
+            .replaceFirst(/^data\/([^\/]+)\/tags\/fluid\//, 'data/$1/tags/fluids/')
+            .replaceFirst(/^data\/([^\/]+)\/structure\//, 'data/$1/structures/')
+    }
+    duplicatesStrategy = DuplicatesStrategy.FAIL
     filesMatching("fabric.mod.json") {
         expand "version": project.version
     }
 }
 
-// Minecraft 26.3 requires Java 25: the release target prevents accidental use
+// Minecraft 1.20.1 requires Java 17: the release target prevents accidental use
 // of bytecode or APIs from a different Java version.
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = 25
+    it.options.release = 17
+    it.options.encoding = 'UTF-8'
+    // During the 1.20.1 API backport, surface all compiler regressions.
+    it.options.compilerArgs.addAll(['-Xmaxerrs', '2000'])
 }
 
 // Source/target toolchain configuration and sources JAR generation.
 java {
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
     withSourcesJar()
 }
 
