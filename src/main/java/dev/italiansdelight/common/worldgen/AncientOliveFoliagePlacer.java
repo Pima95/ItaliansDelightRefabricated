@@ -12,7 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
-import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
@@ -57,7 +57,7 @@ public final class AncientOliveFoliagePlacer extends FoliagePlacer {
 
     @Override
     protected void createFoliage(
-        WorldGenLevel level, FoliageSetter foliageSetter, RandomSource random,
+        LevelSimulatedReader level, FoliageSetter foliageSetter, RandomSource random,
         TreeConfiguration config, int treeHeight, FoliageAttachment attachment,
         int foliageHeight, int leafRadius, int offset
     ) {
@@ -115,9 +115,7 @@ public final class AncientOliveFoliagePlacer extends FoliagePlacer {
                     }
 
                     BlockPos leaf = anchor.offset(dx, dy, dz);
-                    BlockState existing = level.getBlockState(leaf);
-                    if (existing.is(ModBlocks.OLIVE_LOG)
-                        || existing.is(ModBlocks.OLIVE_WOOD)
+                    if (level.isStateAtPosition(leaf, existing -> existing.is(ModBlocks.OLIVE_LOG) || existing.is(ModBlocks.OLIVE_WOOD))
                         || !hasGroundClearance(level, leaf)) {
                         continue;
                     }
@@ -152,9 +150,8 @@ public final class AncientOliveFoliagePlacer extends FoliagePlacer {
                 continue;
             }
             BlockPos tip = leaf.below(); // Maximum one extra downward block.
-            BlockState state = level.getBlockState(tip);
             if (!hasGroundClearance(level, tip)
-                || (!state.isAir() && !state.canBeReplaced())) {
+                || level.isStateAtPosition(tip, state -> !state.isAir() && !state.canBeReplaced())) {
                 continue; // Never replace terrain, trunks or obstacles.
             }
             hanging.add(tip);
@@ -167,8 +164,7 @@ public final class AncientOliveFoliagePlacer extends FoliagePlacer {
         Set<BlockPos> connected = new HashSet<>();
         for (BlockPos leaf : planned) {
             for (Direction direction : Direction.values()) {
-                BlockState neighbor = level.getBlockState(leaf.relative(direction));
-                if (neighbor.is(ModBlocks.OLIVE_LOG) || neighbor.is(ModBlocks.OLIVE_WOOD)) {
+                if (level.isStateAtPosition(leaf.relative(direction), neighbor -> neighbor.is(ModBlocks.OLIVE_LOG) || neighbor.is(ModBlocks.OLIVE_WOOD))) {
                     if (connected.add(leaf)) {
                         frontier.addLast(leaf);
                     }
@@ -192,13 +188,12 @@ public final class AncientOliveFoliagePlacer extends FoliagePlacer {
         }
     }
 
-    private static boolean hasGroundClearance(WorldGenLevel level, BlockPos position) {
+    private static boolean hasGroundClearance(LevelSimulatedReader level, BlockPos position) {
         for (int down = 1; down <= 2; down++) {
-            BlockState below = level.getBlockState(position.below(down));
-            if (!below.isAir() && !below.canBeReplaced()
+            if (level.isStateAtPosition(position.below(down), below -> !below.isAir() && !below.canBeReplaced()
                 && !below.is(ModBlocks.OLIVE_LEAVES)
                 && !below.is(ModBlocks.OLIVE_LOG)
-                && !below.is(ModBlocks.OLIVE_WOOD)) {
+                && !below.is(ModBlocks.OLIVE_WOOD))) {
                 return false;
             }
         }

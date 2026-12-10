@@ -10,7 +10,7 @@ import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
@@ -46,7 +46,7 @@ public final class OliveTrunkPlacer extends TrunkPlacer {
 
     @Override
     public List<FoliagePlacer.FoliageAttachment> placeTrunk(
-        WorldGenLevel level,
+        LevelSimulatedReader level,
         BiConsumer<BlockPos, BlockState> trunkSetter,
         RandomSource random,
         int treeHeight,
@@ -77,7 +77,7 @@ public final class OliveTrunkPlacer extends TrunkPlacer {
                 continue;
             }
 
-            placeBelowTrunkBlock(level, trunkSetter, random, origin.below(), config);
+            setDirtAt(level, trunkSetter, random, origin.below(), config);
             if (!placeLog(level, trunkSetter, random, origin, config)) {
                 return crowns;
             }
@@ -166,7 +166,7 @@ public final class OliveTrunkPlacer extends TrunkPlacer {
     }
 
     private static boolean canPlacePlan(
-        WorldGenLevel level,
+        LevelSimulatedReader level,
         BlockPos origin,
         List<BlockPos> positions
     ) {
@@ -176,8 +176,7 @@ public final class OliveTrunkPlacer extends TrunkPlacer {
             if (!seen.add(position)) {
                 return false; // Never overwrite a log from another limb.
             }
-            BlockState state = level.getBlockState(position);
-            if (!state.isAir() && !state.canBeReplaced()) {
+            if (!level.isStateAtPosition(position, state -> state.isAir() || state.canBeReplaced())) {
                 return false;
             }
         }

@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * dynamic, animated surfaces, so old placed blocks need an in-world upgrade.
  *
  * Scan only loaded chunks whose palette contains the legacy block. Defer the
- * actual change until END_LEVEL_TICK to avoid changing a chunk during load.
+ * actual change until END_WORLD_TICK to avoid changing a chunk during load.
  * No forced loads, no world-wide scans, no overwriting vanilla cauldrons.
  */
 public final class LegacyOilCauldronMigration {
@@ -34,10 +34,10 @@ public final class LegacyOilCauldronMigration {
 
     public static void register() {
         ServerChunkEvents.CHUNK_LOAD.register(LegacyOilCauldronMigration::onChunkLoad);
-        ServerTickEvents.END_LEVEL_TICK.register(LegacyOilCauldronMigration::onLevelTick);
+        ServerTickEvents.END_WORLD_TICK.register(LegacyOilCauldronMigration::onLevelTick);
     }
 
-    private static void onChunkLoad(ServerLevel level, LevelChunk chunk, boolean generated) {
+    private static void onChunkLoad(ServerLevel level, LevelChunk chunk) {
         LevelChunkSection[] sections = chunk.getSections();
         ChunkPos chunkPos = chunk.getPos();
         for (int i = 0; i < sections.length; i++) {

@@ -55,7 +55,7 @@ public final class SaltCauldronProgressData extends SavedData {
     @SuppressWarnings("DataFlowIssue")
     public static final SavedDataType<SaltCauldronProgressData> TYPE =
         new SavedDataType<>(
-            ModRegistries.id("salt_cauldron_progress"),
+            "italiansdelight:salt_cauldron_progress",
             SaltCauldronProgressData::new,
             CODEC,
             null

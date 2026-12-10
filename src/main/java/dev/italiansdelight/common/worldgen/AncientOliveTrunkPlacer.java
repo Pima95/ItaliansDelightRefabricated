@@ -13,7 +13,7 @@ import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
@@ -52,7 +52,7 @@ public final class AncientOliveTrunkPlacer extends TrunkPlacer {
 
     @Override
     public List<FoliagePlacer.FoliageAttachment> placeTrunk(
-        WorldGenLevel level,
+        LevelSimulatedReader level,
         BiConsumer<BlockPos, BlockState> trunkSetter,
         RandomSource random,
         int treeHeight,
@@ -86,7 +86,7 @@ public final class AncientOliveTrunkPlacer extends TrunkPlacer {
 
             for (int dx = 0; dx < 2; dx++) {
                 for (int dz = 0; dz < 2; dz++) {
-                    placeBelowTrunkBlock(level, trunkSetter, random,
+                    setDirtAt(level, trunkSetter, random,
                         origin.offset(dx, -1, dz), config);
                 }
             }
@@ -205,7 +205,7 @@ public final class AncientOliveTrunkPlacer extends TrunkPlacer {
         return section.offset(0, 0, position);
     }
 
-    private static boolean hasClearSpace(WorldGenLevel level, BlockPos origin, AncientPlan plan) {
+    private static boolean hasClearSpace(LevelSimulatedReader level, BlockPos origin, AncientPlan plan) {
         for (BlockPos position : plan.logs().keySet()) {
             if (!canReplace(level, position)) {
                 return false;
@@ -238,9 +238,8 @@ public final class AncientOliveTrunkPlacer extends TrunkPlacer {
         return true;
     }
 
-    private static boolean canReplace(WorldGenLevel level, BlockPos position) {
-        BlockState state = level.getBlockState(position);
-        return state.isAir() || state.canBeReplaced();
+    private static boolean canReplace(LevelSimulatedReader level, BlockPos position) {
+        return level.isStateAtPosition(position, state -> state.isAir() || state.canBeReplaced());
     }
 
     private record AncientPlan(Map<BlockPos, Direction.Axis> logs, Set<BlockPos> tips) {}

@@ -46,7 +46,7 @@ public final class PizzaToppingMappings {
     }
 
     public static void register() {
-        DataResourceLoader.get().registerReloadListener(
+        DataResourceLoader.get().registerReloader(
                 ModRegistries.id("pizza_topping_equivalences"),
                 (ResourceManagerReloadListener) PizzaToppingMappings::reload
         );

@@ -16,7 +16,6 @@ import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityT
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.BlockEntityTypes;
 
 /**
  * Central registry for Italian's Delight BlockEntities.
@@ -120,62 +119,62 @@ public final class ModBlockEntities {
         // Native 26.2 shelf: register our wood variant with the same type as
         // the vanilla shelves, so three-item storage, persistence and the
         // existing shelf item renderer work on modded olive blocks.
-        CRUSHING_TUB.addValidBlock(ModBlocks.SPRUCE_CRUSHING_TUB);
-        CRUSHING_TUB.addValidBlock(ModBlocks.BIRCH_CRUSHING_TUB);
-        CRUSHING_TUB.addValidBlock(ModBlocks.JUNGLE_CRUSHING_TUB);
-        CRUSHING_TUB.addValidBlock(ModBlocks.ACACIA_CRUSHING_TUB);
-        CRUSHING_TUB.addValidBlock(ModBlocks.DARK_OAK_CRUSHING_TUB);
-        CRUSHING_TUB.addValidBlock(ModBlocks.MANGROVE_CRUSHING_TUB);
-        CRUSHING_TUB.addValidBlock(ModBlocks.CHERRY_CRUSHING_TUB);
-        CRUSHING_TUB.addValidBlock(ModBlocks.PALE_OAK_CRUSHING_TUB);
-        CRUSHING_TUB.addValidBlock(ModBlocks.BAMBOO_CRUSHING_TUB);
-        CRUSHING_TUB.addValidBlock(ModBlocks.CRIMSON_CRUSHING_TUB);
-        CRUSHING_TUB.addValidBlock(ModBlocks.WARPED_CRUSHING_TUB);
-        CRUSHING_TUB.addValidBlock(ModBlocks.OLIVE_CRUSHING_TUB);
-        CRUSHING_TUB.addValidBlock(ModBlocks.ALMOND_CRUSHING_TUB);
-        CRUSHING_TUB.addValidBlock(ModBlocks.FRUIT_CHERRY_CRUSHING_TUB);
+        CRUSHING_TUB.addSupportedBlock(ModBlocks.SPRUCE_CRUSHING_TUB);
+        CRUSHING_TUB.addSupportedBlock(ModBlocks.BIRCH_CRUSHING_TUB);
+        CRUSHING_TUB.addSupportedBlock(ModBlocks.JUNGLE_CRUSHING_TUB);
+        CRUSHING_TUB.addSupportedBlock(ModBlocks.ACACIA_CRUSHING_TUB);
+        CRUSHING_TUB.addSupportedBlock(ModBlocks.DARK_OAK_CRUSHING_TUB);
+        CRUSHING_TUB.addSupportedBlock(ModBlocks.MANGROVE_CRUSHING_TUB);
+        CRUSHING_TUB.addSupportedBlock(ModBlocks.CHERRY_CRUSHING_TUB);
+        CRUSHING_TUB.addSupportedBlock(ModBlocks.PALE_OAK_CRUSHING_TUB);
+        CRUSHING_TUB.addSupportedBlock(ModBlocks.BAMBOO_CRUSHING_TUB);
+        CRUSHING_TUB.addSupportedBlock(ModBlocks.CRIMSON_CRUSHING_TUB);
+        CRUSHING_TUB.addSupportedBlock(ModBlocks.WARPED_CRUSHING_TUB);
+        CRUSHING_TUB.addSupportedBlock(ModBlocks.OLIVE_CRUSHING_TUB);
+        CRUSHING_TUB.addSupportedBlock(ModBlocks.ALMOND_CRUSHING_TUB);
+        CRUSHING_TUB.addSupportedBlock(ModBlocks.FRUIT_CHERRY_CRUSHING_TUB);
 
-        BARREL.addValidBlock(ModBlocks.SPRUCE_BARREL);
-        BARREL.addValidBlock(ModBlocks.BIRCH_BARREL);
-        BARREL.addValidBlock(ModBlocks.JUNGLE_BARREL);
-        BARREL.addValidBlock(ModBlocks.ACACIA_BARREL);
-        BARREL.addValidBlock(ModBlocks.DARK_OAK_BARREL);
-        BARREL.addValidBlock(ModBlocks.MANGROVE_BARREL);
-        BARREL.addValidBlock(ModBlocks.CHERRY_BARREL);
-        BARREL.addValidBlock(ModBlocks.PALE_OAK_BARREL);
-        BARREL.addValidBlock(ModBlocks.BAMBOO_BARREL);
-        BARREL.addValidBlock(ModBlocks.CRIMSON_BARREL);
-        BARREL.addValidBlock(ModBlocks.WARPED_BARREL);
-        BARREL.addValidBlock(ModBlocks.OLIVE_BARREL);
-        BARREL.addValidBlock(ModBlocks.ALMOND_BARREL);
-        BARREL.addValidBlock(ModBlocks.FRUIT_CHERRY_BARREL);
+        BARREL.addSupportedBlock(ModBlocks.SPRUCE_BARREL);
+        BARREL.addSupportedBlock(ModBlocks.BIRCH_BARREL);
+        BARREL.addSupportedBlock(ModBlocks.JUNGLE_BARREL);
+        BARREL.addSupportedBlock(ModBlocks.ACACIA_BARREL);
+        BARREL.addSupportedBlock(ModBlocks.DARK_OAK_BARREL);
+        BARREL.addSupportedBlock(ModBlocks.MANGROVE_BARREL);
+        BARREL.addSupportedBlock(ModBlocks.CHERRY_BARREL);
+        BARREL.addSupportedBlock(ModBlocks.PALE_OAK_BARREL);
+        BARREL.addSupportedBlock(ModBlocks.BAMBOO_BARREL);
+        BARREL.addSupportedBlock(ModBlocks.CRIMSON_BARREL);
+        BARREL.addSupportedBlock(ModBlocks.WARPED_BARREL);
+        BARREL.addSupportedBlock(ModBlocks.OLIVE_BARREL);
+        BARREL.addSupportedBlock(ModBlocks.ALMOND_BARREL);
+        BARREL.addSupportedBlock(ModBlocks.FRUIT_CHERRY_BARREL);
 
-        BlockEntityTypes.SHELF.addValidBlock(ModBlocks.OLIVE_SHELF);
-        BlockEntityTypes.SHELF.addValidBlock(ModBlocks.ALMOND_SHELF);
-        BlockEntityTypes.SHELF.addValidBlock(ModBlocks.FRUIT_CHERRY_SHELF);
+        BlockEntityType.SHELF.addSupportedBlock(ModBlocks.OLIVE_SHELF);
+        BlockEntityType.SHELF.addSupportedBlock(ModBlocks.ALMOND_SHELF);
+        BlockEntityType.SHELF.addSupportedBlock(ModBlocks.FRUIT_CHERRY_SHELF);
 
         // Vanilla sign block entities keep writable text, both sides and dye.
         // Keep their four modded block variants in the vanilla BE type.
-        BlockEntityTypes.SIGN.addValidBlock(ModBlocks.OLIVE_SIGN);
-        BlockEntityTypes.SIGN.addValidBlock(ModBlocks.OLIVE_WALL_SIGN);
-        BlockEntityTypes.SIGN.addValidBlock(ModBlocks.ALMOND_SIGN);
-        BlockEntityTypes.SIGN.addValidBlock(ModBlocks.ALMOND_WALL_SIGN);
-        BlockEntityTypes.SIGN.addValidBlock(ModBlocks.FRUIT_CHERRY_SIGN);
-        BlockEntityTypes.SIGN.addValidBlock(ModBlocks.FRUIT_CHERRY_WALL_SIGN);
-        BlockEntityTypes.HANGING_SIGN.addValidBlock(ModBlocks.OLIVE_HANGING_SIGN);
-        BlockEntityTypes.HANGING_SIGN.addValidBlock(ModBlocks.OLIVE_WALL_HANGING_SIGN);
-        BlockEntityTypes.HANGING_SIGN.addValidBlock(ModBlocks.ALMOND_HANGING_SIGN);
-        BlockEntityTypes.HANGING_SIGN.addValidBlock(ModBlocks.ALMOND_WALL_HANGING_SIGN);
-        BlockEntityTypes.HANGING_SIGN.addValidBlock(ModBlocks.FRUIT_CHERRY_HANGING_SIGN);
-        BlockEntityTypes.HANGING_SIGN.addValidBlock(ModBlocks.FRUIT_CHERRY_WALL_HANGING_SIGN);
+        BlockEntityType.SIGN.addSupportedBlock(ModBlocks.OLIVE_SIGN);
+        BlockEntityType.SIGN.addSupportedBlock(ModBlocks.OLIVE_WALL_SIGN);
+        BlockEntityType.SIGN.addSupportedBlock(ModBlocks.ALMOND_SIGN);
+        BlockEntityType.SIGN.addSupportedBlock(ModBlocks.ALMOND_WALL_SIGN);
+        BlockEntityType.SIGN.addSupportedBlock(ModBlocks.FRUIT_CHERRY_SIGN);
+        BlockEntityType.SIGN.addSupportedBlock(ModBlocks.FRUIT_CHERRY_WALL_SIGN);
+        BlockEntityType.HANGING_SIGN.addSupportedBlock(ModBlocks.OLIVE_HANGING_SIGN);
+        BlockEntityType.HANGING_SIGN.addSupportedBlock(ModBlocks.OLIVE_WALL_HANGING_SIGN);
+        BlockEntityType.HANGING_SIGN.addSupportedBlock(ModBlocks.ALMOND_HANGING_SIGN);
+        BlockEntityType.HANGING_SIGN.addSupportedBlock(ModBlocks.ALMOND_WALL_HANGING_SIGN);
+        BlockEntityType.HANGING_SIGN.addSupportedBlock(ModBlocks.FRUIT_CHERRY_HANGING_SIGN);
+        BlockEntityType.HANGING_SIGN.addSupportedBlock(ModBlocks.FRUIT_CHERRY_WALL_HANGING_SIGN);
 
         // Reuse Farmer's Delight 27-slot cabinet BE: it already implements
         // screen, automation, sounds, comparator, save and open/close state.
         vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CABINET.get()
-            .addValidBlock(ModBlocks.OLIVE_CABINET);
+            .addSupportedBlock(ModBlocks.OLIVE_CABINET);
         vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CABINET.get()
-            .addValidBlock(ModBlocks.ALMOND_CABINET);
+            .addSupportedBlock(ModBlocks.ALMOND_CABINET);
         vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CABINET.get()
-            .addValidBlock(ModBlocks.FRUIT_CHERRY_CABINET);
+            .addSupportedBlock(ModBlocks.FRUIT_CHERRY_CABINET);
     }
 }

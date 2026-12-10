@@ -1383,7 +1383,7 @@ public final class ModBlocks {
         ResourceKey<Item> servingKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id(servingId));
         Block feast = new RotatedFeastBlock(
             Block.Properties.ofFullCopy(Blocks.CAKE).setId(blockKey).noOcclusion().strength(0.5F),
-            servingKey, chicken,
+            () -> BuiltInRegistries.ITEM.getValue(servingKey), chicken,
             chicken ? vectorwing.farmersdelight.common.BlockShapes.ROAST_CHICKEN_SHAPES : frittataShapes(),
             chicken ? vectorwing.farmersdelight.common.BlockShapes.TRAY_SHAPE : null);
         if (!chicken) {
@@ -1431,7 +1431,7 @@ public final class ModBlocks {
         }
         Block block = registerBlockOnly(blockKey, new RotatedFeastBlock(
             Block.Properties.ofFullCopy(Blocks.CAKE).setId(blockKey).noOcclusion().strength(0.5F),
-            servingKey, true, stages, null));
+            () -> BuiltInRegistries.ITEM.getValue(servingKey), true, stages, null));
         ResourceKey<Item> itemKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), blockKey.identifier());
         Registry.register(BuiltInRegistries.ITEM, itemKey,
             new PlaceableItem(block, new Item.Properties().useBlockDescriptionPrefix().setId(itemKey)));
@@ -1449,7 +1449,7 @@ public final class ModBlocks {
         }
         Block block = registerBlockOnly(blockKey, new RotatedFeastBlock(
             Block.Properties.ofFullCopy(Blocks.CAKE).setId(blockKey).noOcclusion().strength(0.5F),
-            servingKey, true, stages, null));
+            () -> BuiltInRegistries.ITEM.getValue(servingKey), true, stages, null));
         ResourceKey<Item> itemKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), blockKey.identifier());
         Registry.register(BuiltInRegistries.ITEM, itemKey,
             new PlaceableItem(block, new Item.Properties().useBlockDescriptionPrefix().setId(itemKey)));

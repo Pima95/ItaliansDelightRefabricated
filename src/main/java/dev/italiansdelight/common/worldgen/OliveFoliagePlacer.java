@@ -12,7 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
-import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
@@ -58,7 +58,7 @@ public final class OliveFoliagePlacer extends FoliagePlacer {
 
     @Override
     protected void createFoliage(
-        WorldGenLevel level,
+        LevelSimulatedReader level,
         FoliageSetter foliageSetter,
         RandomSource random,
         TreeConfiguration config,
@@ -76,13 +76,14 @@ public final class OliveFoliagePlacer extends FoliagePlacer {
         // Find the actual terrain under this crown, ignoring existing olive
         // wood/leaves so that the clearance does not count a branch as ground.
         int groundY = anchor.getY() - 1;
-        while (groundY > level.getMinY()) {
+        int minY = level instanceof net.minecraft.world.level.LevelHeightAccessor heightAccessor
+            ? heightAccessor.getMinY() : anchor.getY() - treeHeight - 8;
+        while (groundY > minY) {
             BlockPos checkPos = new BlockPos(anchor.getX(), groundY, anchor.getZ());
-            BlockState state = level.getBlockState(checkPos);
-            if (!state.isAir() && !state.canBeReplaced()
+            if (level.isStateAtPosition(checkPos, state -> !state.isAir() && !state.canBeReplaced()
                 && !state.is(ModBlocks.OLIVE_LEAVES)
                 && !state.is(ModBlocks.OLIVE_LOG)
-                && !state.is(ModBlocks.OLIVE_WOOD)) {
+                && !state.is(ModBlocks.OLIVE_WOOD))) {
                 break;
             }
             groundY--;
@@ -180,8 +181,7 @@ public final class OliveFoliagePlacer extends FoliagePlacer {
         Set<BlockPos> connected = new HashSet<>();
         for (BlockPos pos : planned) {
             for (Direction dir : Direction.values()) {
-                BlockState neighbor = level.getBlockState(pos.relative(dir));
-                if (neighbor.is(ModBlocks.OLIVE_LOG) || neighbor.is(ModBlocks.OLIVE_WOOD)) {
+                if (level.isStateAtPosition(pos.relative(dir), neighbor -> neighbor.is(ModBlocks.OLIVE_LOG) || neighbor.is(ModBlocks.OLIVE_WOOD))) {
                     if (connected.add(pos)) {
                         frontier.addLast(pos);
                     }
@@ -208,13 +208,12 @@ public final class OliveFoliagePlacer extends FoliagePlacer {
     }
 
     /** Keep two blocks of clearance below leaves, without treating tree wood as terrain. */
-    private static boolean hasGroundClearance(WorldGenLevel level, BlockPos pos) {
+    private static boolean hasGroundClearance(LevelSimulatedReader level, BlockPos pos) {
         for (int down = 1; down <= 2; down++) {
-            BlockState state = level.getBlockState(pos.below(down));
-            if (!state.isAir() && !state.canBeReplaced()
+            if (level.isStateAtPosition(pos.below(down), state -> !state.isAir() && !state.canBeReplaced()
                 && !state.is(ModBlocks.OLIVE_LEAVES)
                 && !state.is(ModBlocks.OLIVE_LOG)
-                && !state.is(ModBlocks.OLIVE_WOOD)) {
+                && !state.is(ModBlocks.OLIVE_WOOD))) {
                 return false;
             }
         }

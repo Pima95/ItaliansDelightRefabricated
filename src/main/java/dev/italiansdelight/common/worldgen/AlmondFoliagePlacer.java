@@ -13,7 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
-import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
@@ -54,7 +54,7 @@ public final class AlmondFoliagePlacer extends FoliagePlacer {
 
     @Override
     protected void createFoliage(
-        WorldGenLevel level,
+        LevelSimulatedReader level,
         FoliageSetter setter,
         RandomSource random,
         TreeConfiguration config,
@@ -73,11 +73,12 @@ public final class AlmondFoliagePlacer extends FoliagePlacer {
         // OliveFoliagePlacer: -2 on tall trunks, -1 on shorter trunks.
         // Ignore existing Almond wood and foliage while finding terrain.
         int groundY = anchor.getY() - 1;
-        while (groundY > level.getMinY()) {
+        int minY = level instanceof net.minecraft.world.level.LevelHeightAccessor heightAccessor
+            ? heightAccessor.getMinY() : anchor.getY() - treeHeight - 8;
+        while (groundY > minY) {
             BlockPos check = new BlockPos(anchor.getX(), groundY, anchor.getZ());
-            BlockState state = level.getBlockState(check);
-            if (!state.isAir() && !state.canBeReplaced()
-                && !state.is(ModBlocks.ALMOND_LEAVES) && !isAlmondWood(state)) {
+            if (level.isStateAtPosition(check, state -> !state.isAir() && !state.canBeReplaced()
+                && !state.is(ModBlocks.ALMOND_LEAVES) && !isAlmondWood(state))) {
                 break;
             }
             groundY--;
@@ -161,7 +162,7 @@ public final class AlmondFoliagePlacer extends FoliagePlacer {
             for (int dx = -3; dx <= 3; dx++) {
                 for (int dz = -3; dz <= 3; dz++) {
                     BlockPos wood = anchor.offset(dx, dy, dz);
-                    if (!isAlmondWood(level.getBlockState(wood))) {
+                    if (!level.isStateAtPosition(wood, AlmondFoliagePlacer::isAlmondWood)) {
                         continue;
                     }
                     for (Direction side : Direction.Plane.HORIZONTAL) {
@@ -186,8 +187,7 @@ public final class AlmondFoliagePlacer extends FoliagePlacer {
         Deque<BlockPos> queue = new ArrayDeque<>();
         for (BlockPos pos : planned) {
             for (Direction direction : Direction.values()) {
-                BlockState neighbor = level.getBlockState(pos.relative(direction));
-                if (isAlmondWood(neighbor)) {
+                if (level.isStateAtPosition(pos.relative(direction), neighbor -> isAlmondWood(neighbor))) {
                     distanceFromWood.put(pos, 1);
                     queue.addLast(pos);
                     break;
@@ -220,12 +220,11 @@ public final class AlmondFoliagePlacer extends FoliagePlacer {
         return state.is(ModBlocks.ALMOND_LOG) || state.is(ModBlocks.ALMOND_WOOD);
     }
 
-    private static boolean clearBelow(WorldGenLevel level, BlockPos pos) {
+    private static boolean clearBelow(LevelSimulatedReader level, BlockPos pos) {
         // Keep two free spaces under hanging foliage near sloped terrain.
         for (int n = 1; n <= 2; n++) {
-            BlockState below = level.getBlockState(pos.below(n));
-            if (!below.isAir() && !below.canBeReplaced()
-                && !below.is(ModBlocks.ALMOND_LEAVES) && !isAlmondWood(below)) {
+            if (level.isStateAtPosition(pos.below(n), below -> !below.isAir() && !below.canBeReplaced()
+                && !below.is(ModBlocks.ALMOND_LEAVES) && !isAlmondWood(below))) {
                 return false;
             }
         }
