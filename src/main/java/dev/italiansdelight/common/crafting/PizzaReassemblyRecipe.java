@@ -1,6 +1,5 @@
 package dev.italiansdelight.common.crafting;
 
-import com.mojang.serialization.MapCodec;
 import dev.italiansdelight.common.pizza.PizzaBaking;
 import dev.italiansdelight.common.pizza.PizzaComposition;
 import dev.italiansdelight.common.pizza.PizzaDisplayNames;
@@ -14,9 +13,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.core.NonNullList;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.Identifier;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
@@ -25,26 +25,24 @@ import net.minecraft.world.level.Level;
 
 /** Four already baked slices become one fully cooked pizza, without refunds. */
 public final class PizzaReassemblyRecipe extends CustomRecipe {
-    private static final PizzaReassemblyRecipe INSTANCE = new PizzaReassemblyRecipe();
-    public static final MapCodec<PizzaReassemblyRecipe> CODEC = MapCodec.unit(INSTANCE);
-    public static final StreamCodec<RegistryFriendlyByteBuf, PizzaReassemblyRecipe> STREAM_CODEC =
-            StreamCodec.unit(INSTANCE);
     public static final RecipeSerializer<PizzaReassemblyRecipe> SERIALIZER =
-            new RecipeSerializer<>(CODEC, STREAM_CODEC);
+            new SimpleCraftingRecipeSerializer<>(PizzaReassemblyRecipe::new);
 
     // Grid reading order (top-left, top-right, bottom-left, bottom-right)
     // mapped to the existing north-facing physical quarter bit order.
     private static final int[] QUARTERS = {1, 3, 0, 2};
 
-    private PizzaReassemblyRecipe() {}
+    public PizzaReassemblyRecipe(CraftingBookCategory category) { super(category); }
+
+    @Override public boolean canCraftInDimensions(int width, int height) { return width * height >= 4; }
 
     @Override
     public boolean matches(CraftingInput input, Level level) {
-        return !assemble(input).isEmpty();
+        return !assemble(input, null).isEmpty();
     }
 
     @Override
-    public ItemStack assemble(CraftingInput input) {
+    public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
         if (input.ingredientCount() != 4) return ItemStack.EMPTY;
         List<ItemStack> slices = new ArrayList<>(4);
         for (int slot = 0; slot < input.size(); slot++) {
@@ -69,7 +67,7 @@ public final class PizzaReassemblyRecipe extends CustomRecipe {
             }
             int bit = 1 << QUARTERS[i];
             if (slice.legacyMozzarella()) legacyMask |= bit;
-            Set<Identifier> seen = new HashSet<>();
+            Set<ResourceLocation> seen = new HashSet<>();
             for (PizzaSliceData.Topping topping : slice.toppings()) {
                 if (!seen.add(topping.canonicalId())) return ItemStack.EMPTY;
                 // Preserve the source stack and its order inside this slice.

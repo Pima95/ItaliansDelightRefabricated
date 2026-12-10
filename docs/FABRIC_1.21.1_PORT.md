@@ -1,0 +1,19 @@
+# Fabric 1.21.1 — Christmas Update port (WIP)
+Source: main 7f5d433fe7321f1c868cde564e1bbd58d0900f54. Branch: feature/mc-1.21.1.
+Reference for vanilla 1.21.1 APIs and shared resource compatibility: native NeoForge d98f0d280d91267fa8f436113e59b7aa1e39e34b. No NeoForge runtime dependency or entrypoint is allowed.
+
+## Stage 1
+- Minecraft 1.21.1, Java 21, official Mojang mappings, remapping Loom 1.16.3, Gradle 9.6.1.
+- Fabric Loader 0.20.1, Fabric API 0.116.19+1.21.1, Farmer's Delight Refabricated 1.21.1-3.3.5, optional JEI 19.51.0.418 and Serene Seasons 10.1.0.3 + GlitchCore.
+- Reuse shared resource adjustments from the native 1.21.1 port (exclude NeoForge-only metadata, biome modifiers and test structure). Unsupported vanilla pale oak/poplar derivatives and shelves are removed from resources, and must also be removed from registrations and references. All supported Christmas and original IDR content must remain.
+- Build-time legacy recipe, advancement and loot codecs; preserve counts, results and component payloads. Validate against native Fabric API and FDR at runtime.
+- Initial common Java conversions: ResourceLocation, registry-aware NBT helper, Christmas bread and antipasti/cake blocks, pizza payloads and serializers, worldgen feature types. Remaining 26.3 APIs are not yet ported.
+- Dedicated branch CI records full compiler errors; this is not a release workflow.
+
+## Remaining
+- Finish Fabric registries, block entity/menu persistence, food effects, loader events, native transfer API (81000 droplets per bucket), signs/boats, biome modifications and mixes.
+- Finish client (1.21.1 BER/GUI/model overrides, dynamic pizza/peel), JEI 19 and optional seasons. Review every shared reference against FDR Fabric.
+- Run clean remapped build, dedicated server twice, data-pack audits, client with/without JEI, actual manual playtest. Do not publish, tag, or merge into main.
+- Do not claim compatibility with worlds from newer Minecraft.
+
+Status: initial migration; NOT build/runtime validated.

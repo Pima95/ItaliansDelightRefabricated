@@ -36,7 +36,7 @@ public final class AntipastiBoardBlock extends RiceRollMedleyBlock {
     public ItemStack getServingItem(BlockState state) {
         int remaining = state.getValue(getServingsProperty());
         if (remaining == 0) return ItemStack.EMPTY;
-        return new ItemStack(BuiltInRegistries.ITEM.getValue(ModRegistries.id(ingredients[remaining - 1])));
+        return new ItemStack(BuiltInRegistries.ITEM.get(ModRegistries.id(ingredients[remaining - 1])));
     }
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

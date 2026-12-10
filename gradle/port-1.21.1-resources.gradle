@@ -1,0 +1,171 @@
+// Native 1.21.1 resource normalization: preserve source IDs, counts, art and modern recipe vocabulary.
+// Derived from the tested 1.21.1 port, using Fabric custom ingredients.
+tasks.named('processResources') {
+    // The branch shares the recipe vocabulary of the newer Fabric source.
+    // Normalize only ingredient positions; do not rewrite result stacks,
+    // component data, counts, recipe IDs or recipe-specific numeric values.
+    inputs.property('legacyIngredientSchema', 3)
+    inputs.property('legacyAdvancementSchema', 1)
+    inputs.property('legacyLootSchema', 1)
+    inputs.property('legacyClientTextures', 2)
+    doLast {
+
+        // The legacy static whey PNG cannot be decoded by STB or ImageIO.
+        // Recreate only that legacy alias from frame zero of the approved,
+        // working animated whey texture. The animated asset stays unchanged.
+        def whey = new File(destinationDir, 'assets/italiansdelight/textures/block/liquid_surface/whey.png')
+        def wheyImage = javax.imageio.ImageIO.read(new File(destinationDir,
+            'assets/italiansdelight/textures/block/fluids/whey_still.png'))
+        if (wheyImage == null || wheyImage.height < wheyImage.width)
+            throw new GradleException('Unreadable animated whey source')
+        def rgba = new java.awt.image.BufferedImage(wheyImage.width, wheyImage.width, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+        rgba.setRGB(0, 0, wheyImage.width, wheyImage.width,
+            wheyImage.getRGB(0, 0, wheyImage.width, wheyImage.width, null, 0, wheyImage.width), 0, wheyImage.width)
+        if (!javax.imageio.ImageIO.write(rgba, 'PNG', whey)) throw new GradleException('PNG writer unavailable')
+
+        // No legacy almond entity UV sprite was present. Prefer the approved
+        // block sign art when it already has the vanilla 64x32 UV dimensions;
+        // otherwise tile the original almond plank art across that UV canvas.
+        // Leave the modern source textures and inventory art untouched.
+        def textures = new File(destinationDir, 'assets/italiansdelight/textures')
+        def almondPlanks = javax.imageio.ImageIO.read(new File(textures, 'block/almond_planks.png'))
+        if (almondPlanks == null) throw new GradleException('Missing almond plank texture')
+        ['sign', 'hanging_sign'].each { kind ->
+            def original = javax.imageio.ImageIO.read(new File(textures, "block/almond_${kind}.png"))
+            def target = new File(textures, kind == 'sign' ? 'entity/signs/almond.png' : 'entity/signs/hanging/almond.png')
+            target.parentFile.mkdirs()
+            def img = original != null && original.width == 64 && original.height == 32 ? original :
+                new java.awt.image.BufferedImage(64, 32, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            if (img != original) {
+                for (int y = 0; y < 32; y++) for (int x = 0; x < 64; x++)
+                    img.setRGB(x, y, almondPlanks.getRGB(x % almondPlanks.width, y % almondPlanks.height))
+            }
+            if (!javax.imageio.ImageIO.write(img, 'PNG', target)) throw new GradleException('PNG writer unavailable')
+        }
+
+        def slurper = new groovy.json.JsonSlurper()
+        def convertIngredient
+        convertIngredient = { value ->
+            if (value instanceof String) {
+                if (value == 'minecraft:iron_chain') value = 'minecraft:chain'
+                if (value == '#minecraft:eggs') value = '#c:eggs'
+                if (value.startsWith('#')) return [tag: value.substring(1)]
+                return [item: value]
+            }
+            if (value instanceof List) {
+                def children = value.collect { convertIngredient(it) }
+                if (children.isEmpty()) throw new GradleException('Empty recipe ingredient alternatives')
+                return children.size() == 1 ? children[0] : ["fabric:type": 'fabric:any', ingredients: children]
+            }
+            if (value instanceof Map) {
+                def copy = new LinkedHashMap(value)
+                if (copy['fabric:type'] == 'fabric:any') return convertIngredient(copy.ingredients)
+                if (copy['fabric:type'] == 'fabric:components') {
+                    if (!(copy.base instanceof String) || copy.base.startsWith('#') || !(copy.components instanceof Map))
+                        throw new GradleException("Unsupported component ingredient: " + copy)
+                    return ['fabric:type': 'fabric:components', base: convertIngredient(copy.base), components: copy.components]
+                }
+                if (copy['fabric:type'] == 'farmersdelight:item_ability') return copy
+                if (copy.containsKey('fabric:type')) throw new GradleException("Unported ingredient: " + copy)
+                if (copy.item == 'minecraft:iron_chain') copy.item = 'minecraft:chain'
+                if (copy.tag == 'minecraft:eggs') copy.tag = 'c:eggs'
+                if (copy.children instanceof List) copy.children = copy.children.collect { convertIngredient(it) }
+                return copy
+            }
+            throw new GradleException("Unsupported ingredient: " + value)
+        }
+        def recipes = fileTree(destinationDir) {
+            include 'data/**/recipe/**/*.json'
+        }
+        recipes.each { recipeFile ->
+            def data = slurper.parse(recipeFile)
+            if (data.key instanceof Map) data.key = data.key.collectEntries { k, v -> [(k): convertIngredient(v)] }
+            if (data.containsKey('ingredient')) data.ingredient = convertIngredient(data.ingredient)
+            if (data.ingredients instanceof List) data.ingredients = data.ingredients.collect { convertIngredient(it) }
+            if (data.containsKey('tool')) data.tool = convertIngredient(data.tool)
+            if (data.containsKey('base')) data.base = convertIngredient(data.base)
+            if (data.containsKey('addition')) data.addition = convertIngredient(data.addition)
+            if (data.containsKey('template')) data.template = convertIngredient(data.template)
+            if (data.type == 'farmersdelight:cutting' && data.sound instanceof String)
+                data.sound = [sound_id: data.sound]
+            recipeFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data)) + '\n', 'UTF-8')
+        }
+        logger.lifecycle("Normalized " + recipes.files.size() + " recipe resources for Fabric 1.21.1")
+
+        // 1.21.1 recipe-unlock criteria use singular "recipe".
+        // Inventory predicates reference the old vanilla chain item ID.
+        def advancements = fileTree(destinationDir) {
+            include 'data/italiansdelight/advancement/**/*.json'
+        }
+        advancements.each { advancementFile ->
+            def data = slurper.parse(advancementFile)
+            data.criteria?.values()?.each { criterion ->
+                if (criterion.trigger == 'minecraft:recipe_unlocked' && criterion.conditions?.recipes instanceof String) {
+                    criterion.conditions.recipe = criterion.conditions.remove('recipes')
+                }
+                if (criterion.trigger == 'minecraft:inventory_changed') {
+                    criterion.conditions?.items?.each { predicate ->
+                        if (predicate.items == 'minecraft:iron_chain') predicate.items = 'minecraft:chain'
+                    }
+                }
+            }
+            advancementFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data)) + '\n', 'UTF-8')
+        }
+        logger.lifecycle("Normalized " + advancements.files.size() + " advancements for Fabric 1.21.1")
+
+        // 1.21.1 loot pools use conditions[] and functions[].
+        // Convert only loot nodes; never touch number providers, item
+        // predicates, counts or probabilities.
+        def condition
+        def lootFunction
+        def node
+        condition = { value ->
+            if (!(value instanceof Map)) throw new GradleException("Invalid loot condition: " + value)
+            def out = new LinkedHashMap(value)
+            if (out.type instanceof String) {
+                out.condition = out.remove('type')
+            }
+            if (out.condition == 'minecraft:match_block') {
+                if (!(out.blocks instanceof String) || out.blocks.startsWith('#'))
+                    throw new GradleException("Unsupported match_block form: " + out)
+                out.condition = 'minecraft:block_state_property'
+                out.block = out.remove('blocks')
+                out.properties = out.remove('state') ?: [:]
+            }
+            if (out.term instanceof Map) out.term = condition(out.term)
+            if (out.terms instanceof List) out.terms = out.terms.collect { condition(it) }
+            return out
+        }
+        lootFunction = { value ->
+            def out = new LinkedHashMap(value)
+            if (out.type instanceof String) out.function = out.remove('type')
+            return node(out)
+        }
+        node = { value ->
+            def out = new LinkedHashMap(value)
+            def conditions = []
+            if (out.conditions instanceof List) conditions.addAll(out.remove('conditions'))
+            if (out.condition instanceof Map) conditions.add(out.remove('condition'))
+            if (!conditions.isEmpty()) out.conditions = conditions.collect { condition(it) }
+            def functions = []
+            if (out.functions instanceof List) functions.addAll(out.remove('functions'))
+            if (out.modifier instanceof List) functions.addAll(out.remove('modifier'))
+            if (out.modifier instanceof Map) functions.add(out.remove('modifier'))
+            if (!functions.isEmpty()) out.functions = functions.collect { lootFunction(it) }
+            ['pools', 'entries', 'children'].each { key ->
+                if (out[key] instanceof List) out[key] = out[key].collect { node(it) }
+            }
+            return out
+        }
+        def lootTables = fileTree(destinationDir) {
+            include 'data/**/loot_table/**/*.json'
+        }
+        lootTables.each { lootFile ->
+            def data = node(slurper.parse(lootFile))
+            lootFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data)) + '\n', 'UTF-8')
+        }
+        logger.lifecycle("Normalized " + lootTables.files.size() + " loot table resources for Fabric 1.21.1")
+
+    }
+
+}

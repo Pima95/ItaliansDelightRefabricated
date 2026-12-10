@@ -2,7 +2,7 @@
 // Loom prepares the Fabric/Minecraft development environment; maven-publish
 // is available for possible future artifact publishing.
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.18.3'
+    id 'net.fabricmc.fabric-loom-remap' version '1.16.3'
     id 'maven-publish'
 }
 
@@ -32,25 +32,34 @@ repositories {
 dependencies {
     // Minecraft
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
 
     // Fabric Loader
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
     // Fabric API
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     // Farmer's Delight Refabricated
-    implementation("vectorwing:FarmersDelight:${project.fdrf_version}") {
+    modImplementation("vectorwing:FarmersDelight:${project.fdrf_version}") {
         exclude(group: "net.fabricmc")
     }
 
     // JEI
-    implementation "curse.maven:jei-238222:9453340"
+    modCompileOnly "curse.maven:jei-238222:8792636"
+    if (!project.hasProperty("skipJeiRuntime")) {
+        modLocalRuntime "curse.maven:jei-238222:8792636"
+    }
 
-    // OPTIONAL: Serene Seasons Fabric 26.3, version 26.1.2.0.7.
+    // OPTIONAL: Serene Seasons Fabric 1.21.1, version 10.1.0.3.
     // Compile API calls without shipping the mod, and never require it at runtime.
     // Users must install Serene Seasons + GlitchCore separately if desired.
-    compileOnly "curse.maven:serene-seasons-291874:8938724"
+    modCompileOnly "curse.maven:serene-seasons-291874:6182595"
+    modCompileOnly "curse.maven:glitchcore-955399:8109791"
+    if (project.hasProperty("withSereneSeasons")) {
+        modLocalRuntime "curse.maven:serene-seasons-291874:6182595"
+        modLocalRuntime "curse.maven:glitchcore-955399:8109791"
+    }
 }
 
 // Replaces the version placeholder inside fabric.mod.json during the build.
@@ -62,16 +71,19 @@ processResources {
     }
 }
 
-// Minecraft 26.3 requires Java 25: the release target prevents accidental use
+// Minecraft 1.21.1 requires Java 21: the release target prevents accidental use
 // of bytecode or APIs from a different Java version.
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = 25
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+    it.options.compilerArgs += ['-Xmaxerrs', '2000']
 }
 
 // Source/target toolchain configuration and sources JAR generation.
 java {
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
     withSourcesJar()
 }
 
@@ -90,7 +102,10 @@ jar {
     from("CREDIT.md") {
         into("META-INF")
     }
+    from("docs/FDR_SANDWICH_TEXTURE_LICENSE.md") { into("META-INF") }
     from("docs/FDR_CRATES_LICENSE.md") {
         into("META-INF")
     }
 }
+
+apply from: "gradle/port-1.21.1-resources.gradle"
