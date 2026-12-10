@@ -58,8 +58,14 @@ jobs:
           wait "$runner" || true
           tail -n 120 server-smoke.log
           test "$started" -eq 1
-          ! grep -E '(Failed to start|Exception in server tick loop)' server-smoke.log
-          ! grep -E "Couldn't parse data file 'italiansdelight:|Found loot table element validation problem in \\{italiansdelight:" server-smoke.log
+          if grep -E '(Failed to start|Exception in server tick loop)' server-smoke.log; then
+            echo 'Server validation failed' >&2
+            exit 1
+          fi
+          if grep -E "Couldn't parse data file 'italiansdelight:|Found loot table element validation problem in \\{italiansdelight:" server-smoke.log; then
+            echo 'Server validation failed' >&2
+            exit 1
+          fi
       - name: Verify existing world can be opened on restart
         run: |
           set -euo pipefail
@@ -87,8 +93,14 @@ jobs:
           tail -n 120 server-restart.log
           test "$started" -eq 1
           test -s run/world/level.dat
-          ! grep -E '(Failed to start|Exception in server tick loop|Failed to load level)' server-restart.log
-          ! grep -E "Couldn't parse data file 'italiansdelight:|Found loot table element validation problem in \\{italiansdelight:" server-restart.log
+          if grep -E '(Failed to start|Exception in server tick loop|Failed to load level)' server-restart.log; then
+            echo 'Server validation failed' >&2
+            exit 1
+          fi
+          if grep -E "Couldn't parse data file 'italiansdelight:|Found loot table element validation problem in \\{italiansdelight:" server-restart.log; then
+            echo 'Server validation failed' >&2
+            exit 1
+          fi
           echo "OK: Fabric dedicated server reached Done twice using same world."
           echo "NOTE: this smoke test does not simulate multiplayer or entity/block persistence."
       - name: Save smoke logs for diagnosis
