@@ -6,6 +6,7 @@ L'aggiornamento comprende anche l'espansione della cucina italiana sviluppata in
 
 ## Speciale Natale
 - Panettone, pandoro, ciambellone e tiramisù piazzabili, con quattro porzioni e modelli progressivi.
+- Cupola del panettone smussata e canditi visibili sulla crosta e nell'icona.
 - Torrone alle mandorle, mandorle ricoperte di cioccolato, cartellate, pettole, cioccolata calda, uvetta e vincotto.
 - Portata piazzabile di salsiccia, funghi e patate, con quattro porzioni.
 - Vassoio natalizio quadrato in legno, con otto dolci prelevabili singolarmente: una fetta di panettone, una di pandoro, due torroni, due cartellate e due porzioni di mandorle ricoperte di cioccolato. Nove stati progressivi e hitbox dedicate; niente pettole o ciambellone nel vassoio.

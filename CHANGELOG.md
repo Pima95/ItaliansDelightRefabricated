@@ -8,6 +8,7 @@ All notable changes to Italian's Delight Refabricated are documented here. The l
 
 ### Christmas specialties
 - Added placeable panettone, pandoro, ciambellone (ring cake) and tiramisu, each with four servings and progressive block models.
+- Refined panettone's rounded stepped dome and added visible candied fruit on the baked crust and inventory icon.
 - Added almond nougat, chocolate-covered almonds, cartellate, pettole, hot chocolate, raisins and vincotto.
 - Added a placeable sausage, mushroom and potato feast with four servings.
 - Added a square wooden Christmas dessert platter with eight individually removable sweets: one panettone slice, one pandoro slice, two almond nougats, two cartellate and two portions of chocolate-covered almonds. Nine progressive models and matching hitboxes; no pettole or ciambellone on the platter.
