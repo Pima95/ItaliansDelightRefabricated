@@ -111,6 +111,41 @@ public class ItaliansDelightClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        // Unlike newer Minecraft, 1.21.11 requires explicit alpha-cutout layers.
+        BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT,
+            ModBlocks.ALMOND_LEAVES,
+            ModBlocks.FRUIT_CHERRY_LEAVES,
+            ModBlocks.OLIVE_LEAVES,
+            ModBlocks.ALMOND_SAPLING,
+            ModBlocks.FRUIT_CHERRY_SAPLING,
+            ModBlocks.OLIVE_SAPLING,
+            ModBlocks.POTTED_ALMOND_SAPLING,
+            ModBlocks.POTTED_FRUIT_CHERRY_SAPLING,
+            ModBlocks.POTTED_OLIVE_SAPLING,
+            ModBlocks.ALMOND_DOOR,
+            ModBlocks.ALMOND_TRAPDOOR,
+            ModBlocks.FRUIT_CHERRY_DOOR,
+            ModBlocks.FRUIT_CHERRY_TRAPDOOR,
+            ModBlocks.OLIVE_DOOR,
+            ModBlocks.OLIVE_TRAPDOOR,
+            ModBlocks.CARDOON,
+            ModBlocks.CULTIVATED_CARDOON,
+            ModBlocks.POTTED_CARDOON,
+            ModBlocks.BASIL,
+            ModBlocks.WILD_BASIL,
+            ModBlocks.WILD_CHILI,
+            ModBlocks.WILD_GRAPE_VINE,
+            ModBlocks.WILD_WHITE_GRAPE_VINE,
+            ModBlocks.HORIZONTAL_ROPE,
+            ModBlocks.STAKED_TOMATOES,
+            ModBlocks.GRAPE_STEM,
+            ModBlocks.GRAPE_LEAVES,
+            ModBlocks.WHITE_GRAPE_STEM,
+            ModBlocks.WHITE_GRAPE_LEAVES,
+            ModBlocks.BUDDING_CHILI,
+            ModBlocks.CHILI_CROP,
+            ModBlocks.CHILI_ON_ROPE,
+            ModBlocks.CHEESE_HOOK);
         // The authored Rustic oil frames are already under textures/block/fluids.
         FluidRenderHandlerRegistry.INSTANCE.register(ModFluids.OLIVE_OIL_STILL, ModFluids.OLIVE_OIL_FLOWING,
             new SimpleFluidRenderHandler(ModRegistries.id("block/fluids/olive_oil_still"), ModRegistries.id("block/fluids/olive_oil_flow")));

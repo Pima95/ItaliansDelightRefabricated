@@ -44,6 +44,8 @@ public final class ModWorldGeneration {
         Registries.PLACED_FEATURE, ModRegistries.id("fruit_cherry_tree_wild"));
     private ModWorldGeneration() {}
     public static void register() {
+        Registry.register(BuiltInRegistries.FEATURE, ModRegistries.id("in_order"),
+            new dev.italiansdelight.common.worldgen.OrderedFeatures());
         Registry.register(BuiltInRegistries.FEATURE,
             ModRegistries.id("wild_grape_vine"),
             new WildGrapeFeature(NoneFeatureConfiguration.CODEC, false));
