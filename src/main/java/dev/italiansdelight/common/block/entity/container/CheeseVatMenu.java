@@ -283,6 +283,8 @@ public class CheeseVatMenu extends AbstractContainerMenu {
         if (
             id == TOGGLE_WHEY_FLOW_BUTTON
             && container instanceof CheeseVatBlockEntity vat
+            && !player.level().isClientSide()
+            && stillValid(player)
         ) {
             vat.toggleWheyFlow();
             return true;
@@ -300,6 +302,7 @@ public class CheeseVatMenu extends AbstractContainerMenu {
         Player player,
         int slotIndex
     ) {
+        if (slotIndex < 0 || slotIndex >= this.slots.size()) return ItemStack.EMPTY;
         Slot slot =
             this.slots.get(slotIndex);
 
@@ -400,5 +403,16 @@ public class CheeseVatMenu extends AbstractContainerMenu {
         container.stopOpen(
             player
         );
+    }
+    /** Vanilla 1.21.1 inventory order: 27 main slots followed by 9 hotbar slots. */
+    private void addStandardInventorySlots(Inventory inventory, int x, int y) {
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 9; col++) {
+                addSlot(new Slot(inventory, col + row * 9 + 9, x + col * 18, y + row * 18));
+            }
+        }
+        for (int col = 0; col < 9; col++) {
+            addSlot(new Slot(inventory, col, x + col * 18, y + 58));
+        }
     }
 }

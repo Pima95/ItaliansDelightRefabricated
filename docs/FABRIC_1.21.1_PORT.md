@@ -23,3 +23,6 @@ Native Fabric registry initialization for blocks/items, recipe types, data compo
 
 ## Stage 3
 Adopt the JEI 19 recipe/category API and the 1.21.1 tree placer signatures, keeping Fabric fluid quantities in droplet units (bucket 81000). Pizza slice nutrition uses the vanilla FoodProperties API. JEI integration and client remain unvalidated; review the loader-specific glue during compilation.
+
+## Stage 4
+Previous CI: 753 Java errors (down from 1,415). Apply tested vanilla 1.21.1 block interactions, crop growth, block entity NBT, menu and screen signatures, pizza/food APIs and renderer changes. Fabric tanks keep the 81-droplet-per-mB conversion, component-aware transactions and saved FluidVariant; use registry-aware CompoundTag persistence. These changes are not yet build/runtime verified.

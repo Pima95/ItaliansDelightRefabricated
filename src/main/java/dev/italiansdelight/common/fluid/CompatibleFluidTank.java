@@ -7,11 +7,13 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.base.SingleFluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.core.HolderLookup;
+import dev.italiansdelight.common.persistence.PortNbt;
 
 /**
  * One component-aware Fabric fluid tank. The historic virtual fields remain
@@ -64,16 +66,16 @@ public final class CompatibleFluidTank extends SingleFluidStorage {
     public String id() {
         if (hasVirtualFluid()) return virtualId;
         if (variant.isBlank()) return "";
-        Identifier key = BuiltInRegistries.FLUID.getKey(variant.getFluid());
+        ResourceLocation key = BuiltInRegistries.FLUID.getKey(variant.getFluid());
         return key == null ? "" : key.toString();
     }
 
     private static FluidVariant known(String fluidId) {
         if (fluidId == null || fluidId.isBlank()) return FluidVariant.blank();
-        Identifier id = Identifier.tryParse(fluidId);
+        ResourceLocation id = ResourceLocation.tryParse(fluidId);
         if (id == null || !BuiltInRegistries.FLUID.containsKey(id))
             return FluidVariant.blank();
-        Fluid value = BuiltInRegistries.FLUID.getValue(id);
+        Fluid value = BuiltInRegistries.FLUID.get(id);
         return value == null || value == Fluids.EMPTY ? FluidVariant.blank() : FluidVariant.of(value);
     }
 
@@ -115,27 +117,26 @@ public final class CompatibleFluidTank extends SingleFluidStorage {
         }
     }
 
-    public void save(ValueOutput output) {
+    public void save(CompoundTag output, HolderLookup.Provider registries) {
         output.putString("FluidId", id());
         output.putInt("Amount", amountMb()); // legacy compatibility
         output.putLong("AmountDroplets", amountDroplets());
         if (!variant.isBlank() && amount > 0)
-            output.store("FluidVariant", FluidVariant.CODEC, variant);
+            PortNbt.write(output, registries, "FluidVariant", FluidVariant.CODEC, variant);
     }
 
-    public void load(ValueInput input, boolean oliveLegacy) {
+    public void load(CompoundTag input, HolderLookup.Provider registries, boolean oliveLegacy) {
         // Backwards-compatible reads for all 1.1.0 world and dropped-block NBT.
-        int original = input.getIntOr("Amount",
-            oliveLegacy ? input.getIntOr("OliveOilAmount", 0) : 0);
-        long requested = input.getLongOr("AmountDroplets", Math.max(0, original) * PER_MB);
+        int original = PortNbt.intOr(input, "Amount", oliveLegacy ? PortNbt.intOr(input, "OliveOilAmount", 0) : 0);
+        long requested = input.contains("AmountDroplets", Tag.TAG_ANY_NUMERIC) ? input.getLong("AmountDroplets") : Math.max(0, original) * PER_MB;
         requested = Math.clamp(requested, 0L, limit);
         String fallback = oliveLegacy && original > 0 ? "italiansdelight:olive_oil" : "";
-        String id = input.getStringOr("FluidId", fallback);
+        String id = input.contains("FluidId", Tag.TAG_STRING) ? input.getString("FluidId") : fallback;
         // Only undo the briefly introduced non-vanilla cow_milk ID from the
         // previous development build. Never rewrite the historical
         // "minecraft:milk" identifier in existing world saves.
         if ("italiansdelight:cow_milk".equals(id)) id = "minecraft:milk";
-        FluidVariant found = input.read("FluidVariant", FluidVariant.CODEC)
+        FluidVariant found = PortNbt.read(input, registries, "FluidVariant", FluidVariant.CODEC)
             .orElse(FluidVariant.blank());
         if (found.isBlank()) found = known(id);
         if (!found.isBlank() && requested > 0) {

@@ -6,7 +6,7 @@ import dev.italiansdelight.common.registry.ModFluids;
 import dev.italiansdelight.common.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.Item;
@@ -34,7 +34,7 @@ public abstract class OliveOilFluid extends FlowingFluid {
             .setValue(LiquidBlock.LEVEL, getLegacyLevel(state));
     }
     // Do not consult waterSourceConversion: unlike vanilla water, two sources never generate a third.
-    @Override protected boolean canConvertToSource(ServerLevel world) { return false; }
+    @Override protected boolean canConvertToSource(Level world) { return false; }
     @Override protected void beforeDestroyingBlock(LevelAccessor world, BlockPos pos, BlockState state) {
         Block.dropResources(state, world, pos, world.getBlockEntity(pos));
     }
