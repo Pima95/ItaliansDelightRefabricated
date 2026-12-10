@@ -278,21 +278,31 @@ for id_ in ("white_wine","cherry_wine","mead","cherry_juice","red_wine_vinegar")
     assert source.is_file(), id_
     assert struct.unpack(">II", source.read_bytes()[16:24])==(16,512), id_
     assert load(source.with_suffix(source.suffix+".mcmeta"))["animation"]["frametime"]>0, id_
-# Fermented products have direct kitchen uses. Regular red wine retains one
-# grid-crafting variant: the redundant grid Amatriciana was intentionally
-# removed in favor of the existing Cooking Pot recipe.
+# Christmas Update intentionally removes five redundant 1.2.0 grid
+# recipes. Check the surviving recipes and new wine-based chicken dish
+# against main's 1.3.0 recipe design rather than reintroducing old recipes.
 fermented=root/"data/italiansdelight/recipe/fermented"
-recipe_files=list(fermented.glob("*.json"))
-assert len(recipe_files)>=15
-assert not (fermented/"red_wine_amatriciana.json").exists()
-products=("white_wine_bottle","cherry_wine_bottle","mead_bottle",
-          "cider_bottle","red_wine_vinegar_bottle","cherry_juice_bottle",
-          "wine_bottle","apple_cider_vinegar")
-for prod in products:
-    uses=[p for p in recipe_files if "italiansdelight:"+prod in load(p)["ingredients"]]
-    expected_uses=1 if prod=="wine_bottle" else 2
-    assert len(uses)>=expected_uses, f"Missing kitchen uses: {prod}"
-print("PASSED: fermented kitchen uses, no crafting-table Amatriciana, native Rustic sprites")
+expected={
+    "apple_vinegar_bruschetta": "apple_cider_vinegar",
+    "apple_vinegar_mozzarella_salad": "apple_cider_vinegar",
+    "cherry_juice_tart": "cherry_juice_bottle",
+    "cherry_juice_toast": "cherry_juice_bottle",
+    "cherry_wine_tart": "cherry_wine_bottle",
+    "cherry_wine_toast": "cherry_wine_bottle",
+    "cider_almond_cake": "cider_bottle",
+    "cider_cherry_tart": "cider_bottle",
+    "red_wine_vinegar_mozzarella_salad": "red_wine_vinegar_bottle",
+    "red_wine_vinegar_olive_bruschetta": "red_wine_vinegar_bottle",
+}
+for name, ingredient in expected.items():
+    recipe=load(fermented/(name+".json"))
+    assert "italiansdelight:"+ingredient in recipe["ingredients"], name
+for name in ("red_wine_amatriciana","mead_almond_cake","mead_cherry_tart",
+             "red_wine_mushroom_risotto","white_wine_mushroom_risotto",
+             "white_wine_parmigiano_risotto"):
+    assert not (fermented/(name+".json")).exists(), name
+assert "italiansdelight:wine_bottle" in load(data/"recipe/pollo_alla_cacciatora.json")["ingredients"]
+print("PASSED: Christmas Update fermented kitchen recipes and native Rustic sprites")
 
 
 original = (Path(".github/scripts/fixtures/alcocraft_spruce_keg.png").read_bytes())
@@ -343,7 +353,7 @@ assert "Alcocraft: Beer & Stuff" in third_party
 assert "MIT" in third_party
 assert 'from("CREDIT.md")' in Path("build.gradle").read_text(encoding="utf-8")
 print("PASSED: Alcocraft keg geometry and 64x64 wood palettes are packaged")
-print("PASSED: 16 brewer IDs, blockstates, inventory models, recipes, loot, languages and attributions")
+print("PASSED: 15 brewer IDs, blockstates, inventory models, recipes, loot, languages and attributions")
 
 assert "Morogorian" not in credits
 assert "Morogorian" not in third_party
