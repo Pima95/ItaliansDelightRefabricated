@@ -7,7 +7,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.ItemStack;
 
 import dev.italiansdelight.common.registry.ModItems;
 import dev.italiansdelight.common.registry.ModBlocks;
@@ -39,9 +38,13 @@ public final class ModItemGroups {
 
     private static CreativeModeTab createTab() {
         return CreativeModeTab.builder()
-            // The existing cooked_pizza model already uses the approved
-            // italiansdelight:item/pizza_margherita 16x16 sprite.
-            .icon(() -> new ItemStack(ModItems.COOKED_PIZZA))
+            // On 1.21.1 the item model predicate reads the pizza's saved toppings.
+            // An empty cooked pizza is Bianca, so use the real Margherita preset.
+            .icon(() -> PizzaDisplayNames.allPresets().entrySet().stream()
+                    .filter(entry -> "margherita".equals(entry.getValue()))
+                    .findFirst()
+                    .map(entry -> PizzaCreativeSamples.create(entry.getKey(), true))
+                    .orElseThrow(() -> new IllegalStateException("Missing Margherita creative tab preset")))
             .title(Component.translatable("itemGroup.italiansdelight.main"))
             .displayItems((params, output) -> {
                 // A single complete tab, ordered by gameplay progression.
