@@ -26,6 +26,13 @@ def tree(ref):
     return result
 
 old, new = tree(BASE), tree("HEAD")
+# Incremental 1.3.0 backport: only existing supported texture files are
+# updated in this phase; all other categories still use the 1.2.0 baseline.
+ART_SOURCE = "7f5d433fe7321f1c868cde564e1bbd58d0900f54"
+art = tree(ART_SOURCE)
+for path in list(old):
+    if path.startswith(ASSETS+"textures/") and path in art and path in new:
+        old[path] = art[path]
 
 def compare(prefix, expected_removed, expected_added=(), unchanged=True):
     before = {p for p in old if p.startswith(prefix)}
