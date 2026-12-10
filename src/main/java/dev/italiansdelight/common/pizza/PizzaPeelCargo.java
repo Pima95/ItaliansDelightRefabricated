@@ -34,7 +34,7 @@ public record PizzaPeelCargo(ItemStack pizza) {
 
     @Override
     public int hashCode() {
-        return ItemStack.hashItemAndComponents(pizza);
+        return dev.italiansdelight.common.registry.ModDataComponents.stackHash(pizza);
     }
 
     @Override

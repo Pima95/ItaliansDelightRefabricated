@@ -125,3 +125,5 @@ jar {
         into("META-INF")
     }
 }
+
+apply from: 'gradle/fabric-1.20.1-resource-port.gradle'

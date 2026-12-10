@@ -2,13 +2,12 @@ package dev.italiansdelight.common.persistence;
 
 import com.mojang.serialization.Codec;
 import dev.italiansdelight.ItaliansDelight;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import java.util.Optional;
 
-/** Registry-aware codec persistence using the 1.21.1 NBT API. */
+/** Codec persistence using legacy 1.20.1 NBT. */
 public final class PortNbt {
     private PortNbt() {}
 
@@ -24,15 +23,15 @@ public final class PortNbt {
         return tag.contains(key, Tag.TAG_ANY_NUMERIC) ? tag.getBoolean(key) : fallback;
     }
 
-    public static <T> Optional<T> read(CompoundTag tag, HolderLookup.Provider registries, String key, Codec<T> codec) {
+    public static <T> Optional<T> read(CompoundTag tag, String key, Codec<T> codec) {
         Tag value = tag.get(key);
         if (value == null) return Optional.empty();
-        return codec.parse(registries.createSerializationContext(NbtOps.INSTANCE), value)
+        return codec.parse(NbtOps.INSTANCE, value)
                 .resultOrPartial(message -> ItaliansDelight.LOGGER.warn("Cannot decode {}: {}", key, message));
     }
 
-    public static <T> void write(CompoundTag tag, HolderLookup.Provider registries, String key, Codec<T> codec, T value) {
-        codec.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), value)
+    public static <T> void write(CompoundTag tag, String key, Codec<T> codec, T value) {
+        codec.encodeStart(NbtOps.INSTANCE, value)
                 .resultOrPartial(message -> ItaliansDelight.LOGGER.error("Cannot encode {}: {}", key, message))
                 .ifPresent(encoded -> tag.put(key, encoded));
     }
