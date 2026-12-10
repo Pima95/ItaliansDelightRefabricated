@@ -66,7 +66,7 @@ assert 'registerBowlFoodItem("grape_cherry_fruit_salad", 6, 0.35f' in items
 
 cat=(source/"common/pizza/PizzaToppingCatalog.java").read_text(encoding="utf-8")
 assert 'add(types, nativeItems, "chili_pepper", VEGETABLE, SOLID, "italiansdelight", "chili_pepper");' in cat
-assert "types.size() != 34 || nativeItems.size() != 38" in cat
+assert "types.size() != 34 || nativeItems.size() != 39" in cat
 names=(source/"common/pizza/PizzaDisplayNames.java").read_text(encoding="utf-8")
 assert 'add(presets, "piccante_olive", "tomato_sauce", "mozzarella_slice",' in names
 assert '"olive_pitted", "chili_pepper"' in names

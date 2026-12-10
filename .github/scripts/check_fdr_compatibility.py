@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check opt-in 26.3 cross-mod datapacks without loading any optional mod."""
+"""Check opt-in 26.1.x cross-mod datapacks without loading any optional mod."""
 import json
 from pathlib import Path
 
@@ -19,7 +19,8 @@ juice = ids(("apple_juice_bottle", "golden_apple_juice_bottle",
 milk = ids(("sheep_milk_bottle", "sheep_milk_bucket"))
 wine = ids(("wine_bottle", "white_wine_bottle", "cherry_wine_bottle",
             "mead_bottle", "cider_bottle"))
-all_drinks = juice | milk | wine
+warm_drinks = milk | ids(("hot_chocolate",))
+all_drinks = juice | warm_drinks | wine
 
 # Farmer's Delight's canonical category tags are the actual shared
 # datapack namespaces used by the 26.3 Refabricated distribution.
@@ -34,19 +35,19 @@ assert {"italiansdelight:wild_grape_vine", "italiansdelight:wild_white_grape_vin
         "italiansdelight:wild_chili", "italiansdelight:wild_basil"} <= entries(
             "farmersdelight/tags/block/wild_crops.json")
 
-for value, group, hydration_percent in ((2, wine, 20), (4, milk, 40), (6, juice, 60)):
+for value, group, hydration_percent in ((2, wine, 20), (4, warm_drinks, 40), (6, juice, 60)):
     assert entries(f"toughasnails/tags/item/thirst/{value}_thirst_drinks.json") == group
     assert entries(f"toughasnails/tags/item/hydration/{hydration_percent}_hydration_drinks.json") == group
 
 dehydration = read("italiansdelight/hydration_items/italiansdelight_drinks.json")
-for value, group in (("2", wine), ("4", milk), ("6", juice)):
+for value, group in (("2", wine), ("4", warm_drinks), ("6", juice)):
     assert dehydration[value]["replace"] is False
     assert set(dehydration[value]["items"]) == group
-assert entries("dehydration/tags/item/hydrating_drinks.json") == milk | wine
+assert entries("dehydration/tags/item/hydrating_drinks.json") == warm_drinks | wine
 assert entries("dehydration/tags/item/stronger_hydrating_drinks.json") == juice
 
 twt2 = read("italiansdelight/thirstwastaken2/drinks/italiansdelight_beverages.json")["values"]
-for value, group in ((2, wine), (4, milk), (6, juice)):
+for value, group in ((2, wine), (4, warm_drinks), (6, juice)):
     for item in group:
         assert twt2[item]["thirst"] == value, (item, value)
 
