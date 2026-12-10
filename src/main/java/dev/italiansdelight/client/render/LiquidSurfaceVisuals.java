@@ -9,16 +9,15 @@ import java.util.HashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.Minecraft;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
-import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.data.AtlasIds;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * One animated fluid-surface path shared by barrels and custom cauldrons.
@@ -31,16 +30,16 @@ import net.minecraft.resources.Identifier;
 public final class LiquidSurfaceVisuals {
     private LiquidSurfaceVisuals() {}
 
-    private record Surface(Identifier sprite, int tint) {}
+    private record Surface(ResourceLocation sprite, int tint) {}
 
     private static final Surface WATER = new Surface(
-        Identifier.withDefaultNamespace("block/water_still"), 0xFFFFFFFF);
+        ResourceLocation.withDefaultNamespace("block/water_still"), 0xFFFFFFFF);
     private static final Map<String, Surface> SURFACES = new ConcurrentHashMap<>(Map.of(
         "minecraft:water", WATER,
         // Honey is a virtual liquid in this port (bottle-only, not a world fluid).
         // Render its tank surface from vanilla honey art, never blue water.
         "minecraft:honey", new Surface(
-            Identifier.withDefaultNamespace("block/honey_block_top"), 0xFFFFFFFF),
+            ResourceLocation.withDefaultNamespace("block/honey_block_top"), 0xFFFFFFFF),
         "italiansdelight:golden_apple_juice", new Surface(
             ModRegistries.id("block/fluids/golden_apple_juice_still"), 0xFFFFFFFF),
         "italiansdelight:apple_juice",
@@ -81,12 +80,12 @@ public final class LiquidSurfaceVisuals {
     // Only external/unregistered fluids need the conventional five-path atlas
     // search. Remember resolved IDs for the active atlas, never the sprite
     // object itself; rendering still samples current animated atlas frames.
-    private static final Map<String, Identifier> EXTERNAL_STILL_IDS = new HashMap<>();
+    private static final Map<String, ResourceLocation> EXTERNAL_STILL_IDS = new HashMap<>();
     private static TextureAtlas externalAtlas;
     private static TextureAtlasSprite externalWaterMarker;
 
     /** Other modded liquids only need a registered block-atlas still sprite. */
-    public static void registerSurface(String fluidId, Identifier stillSprite, int tint) {
+    public static void registerSurface(String fluidId, ResourceLocation stillSprite, int tint) {
         if (fluidId == null || fluidId.isBlank() || stillSprite == null)
             throw new IllegalArgumentException("Invalid liquid surface");
         SURFACES.put(fluidId, new Surface(stillSprite, tint));
@@ -102,30 +101,30 @@ public final class LiquidSurfaceVisuals {
     public static void submit(
         String fluidId, int amount, int capacity, float x0, float x1,
         float z0, float z1, float minY, float maxY, int waterTint,
-        int packedLight, PoseStack stack, SubmitNodeCollector queue
+        int packedLight, PoseStack stack, MultiBufferSource buffers
     ) {
         submit(fluidId, FluidVariant.blank(), amount, capacity, x0, x1,
-            z0, z1, minY, maxY, waterTint, packedLight, stack, queue);
+            z0, z1, minY, maxY, waterTint, packedLight, stack, buffers);
     }
 
     public static void submit(
         String fluidId, FluidVariant variant, int amount, int capacity,
         float x0, float x1, float z0, float z1, float minY, float maxY,
-        int waterTint, int packedLight, PoseStack stack, SubmitNodeCollector queue
+        int waterTint, int packedLight, PoseStack stack, MultiBufferSource buffers
     ) {
         if (amount <= 0 || capacity <= 0) return;
-        var atlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS);
+        var atlas = Minecraft.getInstance().getModelManager().getAtlas(TextureAtlas.LOCATION_BLOCKS);
         Surface known = SURFACES.get(fluidId);
         boolean custom = known == null;
         TextureAtlasSprite sprite = custom
-            ? lookUpFluidSprite(fluidId, atlas)
+            ? lookUpFluidSprite(fluidId, variant, atlas)
             : atlas.getSprite(known.sprite());
         float y = minY + (maxY - minY) * Math.min(1F, (float) amount / capacity);
         boolean water = "minecraft:water".equals(fluidId);
         int color = water ? (0xFF000000 | (waterTint & 0xFFFFFF))
             : known != null ? known.tint()
             : (!variant.isBlank()
-                ? FluidVariantRendering.getColor(variant, Minecraft.getInstance().level, null)
+                ? externalTint(variant)
                 : 0xFFFFFFFF);
         // Preserve alpha supplied by other mods, plus vanilla water's alpha.
         if ((color >>> 24) == 0) color |= 0xFF000000;
@@ -137,16 +136,17 @@ public final class LiquidSurfaceVisuals {
             || "italiansdelight:grape_juice".equals(fluidId)
             || "italiansdelight:white_grape_juice".equals(fluidId);
         final int vertexColor = color;
-        queue.submitCustomGeometry(stack,
-            translucent ? RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS)
-                        : RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS),
-            (pose, out) -> {
+        PoseStack.Pose pose = stack.last();
+        VertexConsumer out = buffers.getBuffer(translucent
+            ? RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS)
+            : RenderType.entityCutout(TextureAtlas.LOCATION_BLOCKS));
+        {
                 // Counter-clockwise looking from above (upward winding).
                 vertex(pose, out, x0, y, z1, sprite.getU0(), sprite.getV1(), vertexColor, packedLight);
                 vertex(pose, out, x1, y, z1, sprite.getU1(), sprite.getV1(), vertexColor, packedLight);
                 vertex(pose, out, x1, y, z0, sprite.getU1(), sprite.getV0(), vertexColor, packedLight);
                 vertex(pose, out, x0, y, z0, sprite.getU0(), sprite.getV0(), vertexColor, packedLight);
-            });
+        }
     }
 
     /**
@@ -155,8 +155,15 @@ public final class LiquidSurfaceVisuals {
      * an unconventional sprite path falls back to vanilla water's surface,
      * colored using that fluid's own variant render handler.
      */
-    private static TextureAtlasSprite lookUpFluidSprite(String fluidId,
+    private static TextureAtlasSprite lookUpFluidSprite(String fluidId, FluidVariant variant,
             TextureAtlas atlas) {
+        if (!variant.isBlank()) {
+            var handler = FluidRenderHandlerRegistry.INSTANCE.get(variant.getFluid());
+            if (handler != null) {
+                var sprites = handler.getFluidSprites(null, null, variant.getFluid().defaultFluidState());
+                if (sprites != null && sprites.length > 0 && sprites[0] != null) return sprites[0];
+            }
+        }
         // A texture-pack reload can recreate sprites without changing fluid IDs.
         // Checking the water sprite identity also handles atlases reused in place.
         TextureAtlasSprite waterSprite = atlas.getSprite(WATER.sprite());
@@ -165,25 +172,30 @@ public final class LiquidSurfaceVisuals {
             externalAtlas = atlas;
             externalWaterMarker = waterSprite;
         }
-        Identifier still = EXTERNAL_STILL_IDS.computeIfAbsent(fluidId,
+        ResourceLocation still = EXTERNAL_STILL_IDS.computeIfAbsent(fluidId,
                 id -> resolveExternalStillId(id, atlas));
         return atlas.getSprite(still);
     }
 
-    private static Identifier resolveExternalStillId(String fluidId, TextureAtlas atlas) {
-        Identifier key = Identifier.tryParse(fluidId);
+    private static ResourceLocation resolveExternalStillId(String fluidId, TextureAtlas atlas) {
+        ResourceLocation key = ResourceLocation.tryParse(fluidId);
         if (key != null) {
             String name = key.getPath();
             for (String path : List.of(
                     "block/" + name + "_still", "block/fluids/" + name + "_still",
                     "block/fluid/" + name + "_still", "block/" + name,
                     "block/" + name + "/still")) {
-                Identifier candidate = Identifier.fromNamespaceAndPath(key.getNamespace(), path);
+                ResourceLocation candidate = ResourceLocation.fromNamespaceAndPath(key.getNamespace(), path);
                 TextureAtlasSprite sprite = atlas.getSprite(candidate);
                 if (sprite.contents().name().equals(candidate)) return candidate;
             }
         }
         return WATER.sprite();
+    }
+
+    private static int externalTint(FluidVariant variant) {
+        var handler = FluidRenderHandlerRegistry.INSTANCE.get(variant.getFluid());
+        return handler == null ? 0xFFFFFFFF : handler.getFluidColor(null, null, variant.getFluid().defaultFluidState());
     }
 
     private static void vertex(PoseStack.Pose pose, VertexConsumer out,

@@ -85,7 +85,7 @@ public final class PizzaDoughPlacement {
                     if (!player.mayUseItemAt(clickedPos, hit.getDirection(), held)) {
                         return InteractionResult.FAIL;
                     }
-                    if (level.isClientSide()) {
+                    if (level.isClientSide) {
                         return InteractionResult.SUCCESS;
                     }
                     if (!(level instanceof ServerLevel server)
@@ -126,7 +126,7 @@ public final class PizzaDoughPlacement {
                 if (stage == PizzaDoughBlock.MAX_STAGE
                         && !player.isShiftKeyDown()
                         && !held.isEmpty()
-                        && (level.isClientSide()
+                        && (level.isClientSide
                             ? PizzaToppingCatalog.findNativeItem(
                                     net.minecraft.core.registries.BuiltInRegistries.ITEM
                                             .getKey(held.getItem()))
@@ -163,7 +163,7 @@ public final class PizzaDoughPlacement {
 
                 // On the client, consume the click so a matching interaction
                 // packet reaches the server. Only the server updates state/wear.
-                if (level.isClientSide()) {
+                if (level.isClientSide) {
                     return InteractionResult.SUCCESS;
                 }
 
@@ -182,7 +182,7 @@ public final class PizzaDoughPlacement {
                 // One durability per pizza, not one per hand-stretching step.
                 // This is invoked only after the state has actually changed.
                 if (rollingPin && !player.getAbilities().instabuild) {
-                    held.hurtAndBreak(1, player, hand);
+                    held.hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
                 }
 
                 server.playSound(null, clickedPos, SoundEvents.WOOL_PLACE,
@@ -220,7 +220,7 @@ public final class PizzaDoughPlacement {
                         || !level.isUnobstructed(placed, target, CollisionContext.empty())) {
                     return InteractionResult.FAIL;
                 }
-                if (level.isClientSide()) {
+                if (level.isClientSide) {
                     return InteractionResult.SUCCESS;
                 }
                 if (!(level instanceof ServerLevel server)
@@ -265,7 +265,7 @@ public final class PizzaDoughPlacement {
                         || !level.isUnobstructed(placed, target, CollisionContext.empty())) {
                     return InteractionResult.FAIL;
                 }
-                if (level.isClientSide()) {
+                if (level.isClientSide) {
                     return InteractionResult.SUCCESS;
                 }
                 if (!(level instanceof ServerLevel server)
@@ -302,7 +302,7 @@ public final class PizzaDoughPlacement {
                     || !level.isUnobstructed(state, pos, CollisionContext.empty())) {
                 return InteractionResult.FAIL;
             }
-            if (level.isClientSide()) {
+            if (level.isClientSide) {
                 return InteractionResult.SUCCESS;
             }
             if (!(level instanceof ServerLevel server) || !server.setBlock(pos, state, Block.UPDATE_ALL)) {

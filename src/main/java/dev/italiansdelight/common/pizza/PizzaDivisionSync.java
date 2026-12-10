@@ -32,7 +32,7 @@ public final class PizzaDivisionSync {
             }
         });
 
-        ServerTickEvents.END_LEVEL_TICK.register(level -> {
+        ServerTickEvents.END_WORLD_TICK.register(level -> {
             Set<BlockPos> pending = PENDING.remove(level);
             if (pending == null) {
                 return;
