@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:crops/onion",
+    "farmersdelight:tomato_sauce",
+    "italiansdelight:wine_bottle",
+    "#italiansdelight:carrot_ingredients",
+    "minecraft:cooked_chicken",
+    "#italiansdelight:cooked_potato_ingredients",
+    "italiansdelight:olive_pitted",
+    "minecraft:bowl",
+    "#italiansdelight:cooked_potato_ingredients"
+  ],
+  "result": {
+    "id": "italiansdelight:pollo_alla_cacciatora",
+    "count": 1
+  }
+}

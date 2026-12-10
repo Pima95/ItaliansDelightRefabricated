@@ -6,6 +6,7 @@ import dev.italiansdelight.common.crafting.CheeseDryingRecipe;
 import dev.italiansdelight.common.crafting.PizzaSmeltingRecipe;
 import dev.italiansdelight.common.crafting.PizzaSmokingRecipe;
 import dev.italiansdelight.common.crafting.PizzaCraftingRecipe;
+import dev.italiansdelight.common.crafting.PizzaReassemblyRecipe;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -46,6 +47,7 @@ public final class ModRecipes {
     // Dynamic shapeless crafting preserves the entire pizza composition
     // rather than generating a fixed generic raw_pizza from a JSON result.
     public static RecipeSerializer<PizzaCraftingRecipe> PIZZA_CRAFTING_SERIALIZER;
+    public static RecipeSerializer<PizzaReassemblyRecipe> PIZZA_REASSEMBLY_SERIALIZER;
 
     public static void onRegister(RegisterEvent event) {
         if (event.getRegistryKey().equals(Registries.RECIPE_SERIALIZER)) {
@@ -79,6 +81,8 @@ public final class ModRecipes {
                         ModRegistries.id("pizza_crafting"),
                         PizzaCraftingRecipe.SERIALIZER
                     );
+            PIZZA_REASSEMBLY_SERIALIZER = Registry.register(BuiltInRegistries.RECIPE_SERIALIZER,
+                    ModRegistries.id("pizza_reassembly"), PizzaReassemblyRecipe.SERIALIZER);
         }
         if (event.getRegistryKey().equals(Registries.RECIPE_TYPE)) {
             CHEESE_VAT_TYPE = Registry.register(

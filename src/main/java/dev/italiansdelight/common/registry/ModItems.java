@@ -709,8 +709,248 @@ public final class ModItems {
         public static Item RED_WINE_VINEGAR_BOTTLE;
         public static Item RED_WINE_VINEGAR_BUCKET;
 
+        public static Item COOKED_POTATO_SLICE;
+        public static Item RAISINS;
+        public static Item RAGU;
+        public static Item CUSTARD;
+        public static Item BREADCRUMBS;
+        public static Item SAUSAGE;
+        public static Item PASTA_SHEET;
+        public static Item PASTA_ALL_ARRABBIATA;
+        public static Item PASTA_ALLA_SORRENTINA;
+        public static Item PASTA_AI_QUATTRO_FORMAGGI;
+        public static Item PASTA_ALLA_BOSCAIOLA;
+        public static Item PASTA_ALLA_CRUDAIOLA;
+        public static Item PASTA_ALLA_CENERE;
+        public static Item PASTA_WITH_MORTADELLA_AND_RICOTTA;
+        public static Item PASTA_WITH_MUSHROOM_AND_SCAMORZA;
+        public static Item PASTA_WITH_RAGU;
+        public static Item PASTA_ALLA_PUTTANESCA;
+        public static Item PASTA_WITH_SALMON;
+        public static Item PASTA_ALLA_ZOZZONA;
+        public static Item RISOTTO_WITH_PUMPKIN;
+        public static Item RISOTTO_AI_QUATTRO_FORMAGGI;
+        public static Item RISOTTO_WITH_ALMONDS;
+        public static Item RISOTTO_WITH_PANCETTA;
+        public static Item RISOTTO_WITH_RAGU;
+        public static Item RISOTTO_WITH_SALMON;
+        public static Item RISOTTO_WITH_SAUSAGE;
+        public static Item RISOTTO_WITH_MUSHROOMS_AND_SAUSAGE;
+        public static Item RISOTTO_WITH_CHILI_PEPPER;
+        public static Item POLLO_ALLA_CACCIATORA_SERVING;
+        public static Item POLLO_ALLA_DIAVOLA_SERVING;
+        public static Item FRITTATA_DI_PATATE_SLICE;
+        public static Item FRITTATA_AL_FORMAGGIO_SLICE;
+        public static Item FRITTATA_CON_PANCETTA_SLICE;
+        public static Item SPEZZATINO_CON_PATATE;
+        public static Item SALSICCIA_E_PATATE;
+        public static Item CARNE_ALLA_PIZZAIOLA;
+        public static Item MERLUZZO_GRATINATO;
+        public static Item SCAMORZA_ALLA_PIZZAIOLA;
+        public static Item POLPETTE_AL_SUGO;
+        public static Item INVOLTINI_DI_CARNE;
+        public static Item POLPETTE_DI_RICOTTA;
+        public static Item COTOLETTA_ALLA_MILANESE;
+        public static Item COTOLETTA_DI_POLLO;
+        public static Item POLPETTE_FRITTE;
+        public static Item MOZZARELLA_IN_CARROZZA;
+        public static Item POTATO_SALAD;
+        public static Item RICE_SALAD;
+        public static Item BURRATA_SALAD;
+        public static Item BRESAOLA_AND_PARMIGIANO;
+        public static Item MUSHROOM_BRUSCHETTA;
+        public static Item PROSCIUTTO_BRUSCHETTA;
+        public static Item MORTADELLA_SANDWICH;
+        public static Item PROSCIUTTO_SANDWICH;
+        public static Item SPECK_SANDWICH;
+        public static Item SALAME_SANDWICH;
+        public static Item RAW_PANZEROTTO;
+        public static Item FRIED_PANZEROTTO;
+        public static Item BAKED_PANZEROTTO;
+        public static Item RAW_CALZONE;
+        public static Item CALZONE;
+        public static Item RAW_ARANCINO_WITH_RAGU;
+        public static Item ARANCINO_WITH_RAGU;
+        public static Item RAW_ARANCINO_WITH_PROSCIUTTO;
+        public static Item ARANCINO_WITH_PROSCIUTTO;
+        public static Item RAW_TARALLI;
+        public static Item TARALLI;
+        public static Item RAW_GRISSINI;
+        public static Item GRISSINI;
+        public static Item GRISSINI_WITH_PROSCIUTTO;
+        public static Item RAW_LASAGNA;
+        public static Item RAW_PASTA_AL_FORNO;
+        public static Item RAW_CANNELLONI;
+        public static Item LASAGNA_SERVING;
+        public static Item PASTA_AL_FORNO_SERVING;
+        public static Item CANNELLONI;
+        public static Item RAW_CANNOLI_SHELL;
+        public static Item FRIED_CANNOLI_SHELL;
+        public static Item SICILIAN_CANNOLI;
+        public static Item CHERRY_BISCUITS;
+        public static Item PANETTONE_SLICE;
+        public static Item PANDORO_SLICE;
+        public static Item TIRAMISU_SERVING;
+        public static Item CIAMBELLONE_SLICE;
+        public static Item ALMOND_NOUGAT;
+        public static Item CHOCOLATE_ALMONDS;
+        public static Item CARTELLATE;
+        public static Item PETTOLE;
+        public static Item SALSICCIA_FUNGHI_E_PATATE_SERVING;
+        public static Item HOT_CHOCOLATE;
+        public static Item VINCOTTO;
+
+        private static Item registerSecondoFoodItem(String id, int nutrition, float saturation, int duration) {
+                return register(ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id(id)),
+                    properties -> new ConsumableItem(properties, true),
+                    new Item.Properties().food(meal(nutrition, saturation, duration)).stacksTo(64));
+        }
+
         public static void onRegister(RegisterEvent event) {
                 if (!event.getRegistryKey().equals(Registries.ITEM)) return;
+                COOKED_POTATO_SLICE = registerFoodItem("cooked_potato_slice", 1, 0.6f);
+                RAISINS = registerFoodItem("raisins", 3, 0.3f);
+                RAGU = register(
+                ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("ragu")),
+                new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16));
+                CUSTARD = register(
+                ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("custard")),
+                new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16));
+                BREADCRUMBS = registerSimpleItem("breadcrumbs", 64);
+                SAUSAGE = registerSimpleItem("sausage", 64);
+                PASTA_SHEET = registerSimpleItem("pasta_sheet", 64);
+                PASTA_ALL_ARRABBIATA = registerBowlFoodItem("pasta_all_arrabbiata", 10, 0.7f,
+                        FoodValues.MEDIUM_DURATION);
+                PASTA_ALLA_SORRENTINA = registerBowlFoodItem("pasta_alla_sorrentina", 12, 0.75f,
+                        FoodValues.MEDIUM_DURATION);
+                PASTA_AI_QUATTRO_FORMAGGI = registerBowlFoodItem("pasta_ai_quattro_formaggi", 14, 0.8f,
+                        FoodValues.LONG_DURATION);
+                PASTA_ALLA_BOSCAIOLA = registerBowlFoodItem("pasta_alla_boscaiola", 14, 0.75f,
+                        FoodValues.LONG_DURATION);
+                PASTA_ALLA_CRUDAIOLA = registerBowlFoodItem("pasta_alla_crudaiola", 10, 0.7f,
+                        FoodValues.MEDIUM_DURATION);
+                PASTA_ALLA_CENERE = registerBowlFoodItem("pasta_alla_cenere", 12, 0.75f,
+                        FoodValues.MEDIUM_DURATION);
+                PASTA_WITH_MORTADELLA_AND_RICOTTA = registerBowlFoodItem("pasta_with_mortadella_and_ricotta", 12, 0.75f,
+                        FoodValues.MEDIUM_DURATION);
+                PASTA_WITH_MUSHROOM_AND_SCAMORZA = registerBowlFoodItem("pasta_with_mushroom_and_scamorza", 12, 0.75f,
+                        FoodValues.MEDIUM_DURATION);
+                PASTA_WITH_RAGU = registerBowlFoodItem("pasta_with_ragu", 14, 0.75f,
+                        FoodValues.LONG_DURATION);
+                PASTA_ALLA_PUTTANESCA = registerBowlFoodItem("pasta_alla_puttanesca", 14, 0.75f,
+                        FoodValues.LONG_DURATION);
+                PASTA_WITH_SALMON = registerBowlFoodItem("pasta_with_salmon", 12, 0.75f,
+                        FoodValues.MEDIUM_DURATION);
+                PASTA_ALLA_ZOZZONA = registerBowlFoodItem("pasta_alla_zozzona", 16, 0.8f,
+                        FoodValues.LONG_DURATION);
+                RISOTTO_WITH_PUMPKIN = registerBowlFoodItem("risotto_with_pumpkin", 12, 0.75f,
+                        FoodValues.MEDIUM_DURATION);
+                RISOTTO_AI_QUATTRO_FORMAGGI = registerBowlFoodItem("risotto_ai_quattro_formaggi", 14, 0.8f,
+                        FoodValues.LONG_DURATION);
+                RISOTTO_WITH_ALMONDS = registerBowlFoodItem("risotto_with_almonds", 12, 0.75f,
+                        FoodValues.MEDIUM_DURATION);
+                RISOTTO_WITH_PANCETTA = registerBowlFoodItem("risotto_with_pancetta", 12, 0.8f,
+                        FoodValues.MEDIUM_DURATION);
+                RISOTTO_WITH_RAGU = registerBowlFoodItem("risotto_with_ragu", 14, 0.75f,
+                        FoodValues.LONG_DURATION);
+                RISOTTO_WITH_SALMON = registerBowlFoodItem("risotto_with_salmon", 12, 0.75f,
+                        FoodValues.MEDIUM_DURATION);
+                RISOTTO_WITH_SAUSAGE = registerBowlFoodItem("risotto_with_sausage", 12, 0.8f,
+                        FoodValues.MEDIUM_DURATION);
+                RISOTTO_WITH_MUSHROOMS_AND_SAUSAGE = registerBowlFoodItem("risotto_with_mushrooms_and_sausage", 14, 0.75f,
+                        FoodValues.LONG_DURATION);
+                RISOTTO_WITH_CHILI_PEPPER = registerBowlFoodItem("risotto_with_chili_pepper", 10, 0.7f,
+                        FoodValues.MEDIUM_DURATION);
+                POLLO_ALLA_CACCIATORA_SERVING = registerBowlFoodItem("pollo_alla_cacciatora_serving", 12, 0.75f,
+                        FoodValues.MEDIUM_DURATION);
+                POLLO_ALLA_DIAVOLA_SERVING = registerBowlFoodItem("pollo_alla_diavola_serving", 12, 0.75f,
+                        FoodValues.MEDIUM_DURATION);
+                FRITTATA_DI_PATATE_SLICE = registerSecondoFoodItem("frittata_di_patate_slice", 5, 0.6f,
+                        FoodValues.SHORT_DURATION);
+                FRITTATA_AL_FORMAGGIO_SLICE = registerSecondoFoodItem("frittata_al_formaggio_slice", 5, 0.65f,
+                        FoodValues.SHORT_DURATION);
+                FRITTATA_CON_PANCETTA_SLICE = registerSecondoFoodItem("frittata_con_pancetta_slice", 6, 0.65f,
+                        FoodValues.SHORT_DURATION);
+                SPEZZATINO_CON_PATATE = registerBowlFoodItem("spezzatino_con_patate", 14, 0.8f,
+                        FoodValues.LONG_DURATION);
+                SALSICCIA_E_PATATE = registerBowlFoodItem("salsiccia_e_patate", 12, 0.75f,
+                        FoodValues.MEDIUM_DURATION);
+                CARNE_ALLA_PIZZAIOLA = registerBowlFoodItem("carne_alla_pizzaiola", 12, 0.75f,
+                        FoodValues.MEDIUM_DURATION);
+                MERLUZZO_GRATINATO = registerBowlFoodItem("merluzzo_gratinato", 12, 0.75f,
+                        FoodValues.MEDIUM_DURATION);
+                SCAMORZA_ALLA_PIZZAIOLA = registerBowlFoodItem("scamorza_alla_pizzaiola", 10, 0.7f,
+                        FoodValues.MEDIUM_DURATION);
+                POLPETTE_AL_SUGO = registerSecondoFoodItem("polpette_al_sugo", 8, 0.65f,
+                        FoodValues.SHORT_DURATION);
+                INVOLTINI_DI_CARNE = registerSecondoFoodItem("involtini_di_carne", 8, 0.7f,
+                        FoodValues.SHORT_DURATION);
+                POLPETTE_DI_RICOTTA = registerSecondoFoodItem("polpette_di_ricotta", 6, 0.6f,
+                        FoodValues.SHORT_DURATION);
+                COTOLETTA_ALLA_MILANESE = registerSecondoFoodItem("cotoletta_alla_milanese", 8, 0.7f,
+                        FoodValues.SHORT_DURATION);
+                COTOLETTA_DI_POLLO = registerSecondoFoodItem("cotoletta_di_pollo", 8, 0.7f,
+                        FoodValues.SHORT_DURATION);
+                POLPETTE_FRITTE = registerSecondoFoodItem("polpette_fritte", 8, 0.65f,
+                        FoodValues.SHORT_DURATION);
+                MOZZARELLA_IN_CARROZZA = registerSecondoFoodItem("mozzarella_in_carrozza", 7, 0.65f,
+                        FoodValues.SHORT_DURATION);
+                POTATO_SALAD = registerBowlFoodItem("potato_salad", 8, 0.65f,
+                        FoodValues.SHORT_DURATION);
+                RICE_SALAD = registerBowlFoodItem("rice_salad", 10, 0.7f,
+                        FoodValues.MEDIUM_DURATION);
+                BURRATA_SALAD = registerBowlFoodItem("burrata_salad", 10, 0.7f,
+                        FoodValues.MEDIUM_DURATION);
+                BRESAOLA_AND_PARMIGIANO = registerBowlFoodItem("bresaola_and_parmigiano", 10, 0.7f,
+                        FoodValues.MEDIUM_DURATION);
+                MUSHROOM_BRUSCHETTA = registerSecondoFoodItem("mushroom_bruschetta", 6, 0.6f,
+                        FoodValues.SHORT_DURATION);
+                PROSCIUTTO_BRUSCHETTA = registerSecondoFoodItem("prosciutto_bruschetta", 7, 0.65f,
+                        FoodValues.SHORT_DURATION);
+                MORTADELLA_SANDWICH = registerFoodItem("mortadella_sandwich", 7, 0.7f);
+                PROSCIUTTO_SANDWICH = registerFoodItem("prosciutto_sandwich", 9, 0.8f);
+                SPECK_SANDWICH = registerFoodItem("speck_sandwich", 9, 0.8f);
+                SALAME_SANDWICH = registerFoodItem("salame_sandwich", 9, 0.8f);
+                RAW_PANZEROTTO = registerSimpleItem("raw_panzerotto", 64);
+                FRIED_PANZEROTTO = registerFoodItem("fried_panzerotto", 10, 0.8f);
+                BAKED_PANZEROTTO = registerFoodItem("baked_panzerotto", 9, 0.75f);
+                RAW_CALZONE = registerSimpleItem("raw_calzone", 64);
+                CALZONE = registerFoodItem("calzone", 11, 0.8f);
+                RAW_ARANCINO_WITH_RAGU = registerSimpleItem("raw_arancino_with_ragu", 64);
+                ARANCINO_WITH_RAGU = registerFoodItem("arancino_with_ragu", 10, 0.8f);
+                RAW_ARANCINO_WITH_PROSCIUTTO = registerSimpleItem("raw_arancino_with_prosciutto", 64);
+                ARANCINO_WITH_PROSCIUTTO = registerFoodItem("arancino_with_prosciutto", 9, 0.8f);
+                RAW_TARALLI = registerSimpleItem("raw_taralli", 64);
+                TARALLI = registerFoodItem("taralli", 3, 0.45f);
+                RAW_GRISSINI = registerSimpleItem("raw_grissini", 64);
+                GRISSINI = registerFoodItem("grissini", 3, 0.4f);
+                GRISSINI_WITH_PROSCIUTTO = registerFoodItem("grissini_with_prosciutto", 6, 0.65f);
+                RAW_LASAGNA = registerSimpleItem("raw_lasagna", 16);
+                RAW_PASTA_AL_FORNO = registerSimpleItem("raw_pasta_al_forno", 16);
+                RAW_CANNELLONI = registerSimpleItem("raw_cannelloni", 16);
+                LASAGNA_SERVING = registerBowlFoodItem("lasagna_serving", 14, 0.8f, FoodValues.LONG_DURATION);
+                PASTA_AL_FORNO_SERVING = registerBowlFoodItem("pasta_al_forno_serving", 12, 0.8f, FoodValues.LONG_DURATION);
+                CANNELLONI = registerBowlFoodItem("cannelloni", 14, 0.8f, FoodValues.LONG_DURATION);
+                RAW_CANNOLI_SHELL = registerSimpleItem("raw_cannoli_shell", 64);
+                FRIED_CANNOLI_SHELL = registerSimpleItem("fried_cannoli_shell", 64);
+                SICILIAN_CANNOLI = registerFoodItem("sicilian_cannoli", 7, 0.65f);
+                CHERRY_BISCUITS = registerFoodItem("cherry_biscuits", 3, 0.35f);
+                PANETTONE_SLICE = registerFoodItem("panettone_slice", 4, 0.5f);
+                PANDORO_SLICE = registerFoodItem("pandoro_slice", 4, 0.5f);
+                TIRAMISU_SERVING = registerBowlFoodItem("tiramisu_serving", 4, 0.6f, FoodValues.SHORT_DURATION);
+                CIAMBELLONE_SLICE = registerFoodItem("ciambellone_slice", 4, 0.5f);
+                ALMOND_NOUGAT = registerFoodItem("almond_nougat", 5, 0.5f);
+                CHOCOLATE_ALMONDS = registerFoodItem("chocolate_almonds", 4, 0.5f);
+                CARTELLATE = registerFoodItem("cartellate", 5, 0.5f);
+                PETTOLE = registerFoodItem("pettole", 4, 0.4f);
+                SALSICCIA_FUNGHI_E_PATATE_SERVING = registerBowlFoodItem("salsiccia_funghi_e_patate_serving", 10, 0.7f, FoodValues.MEDIUM_DURATION);
+                HOT_CHOCOLATE = register(
+                ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("hot_chocolate")),
+                DrinkableItem::new,
+                drinkBottleProperties());
+                VINCOTTO = register(
+                ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("vincotto")),
+                new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
                 CHEESE_GRATER = register(
                 CHEESE_GRATER_KEY,
                 properties -> new Item(properties) {

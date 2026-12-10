@@ -45,6 +45,12 @@ public final class PizzaCraftingRecipeCategory
     public ResourceLocation getRegistryName(PizzaCraftingJeiRecipe recipe) {
         // Stable JEI-only identifier (no Minecraft crafting recipe is added).
         // The list is validated as one dough followed by distinct toppings.
+        if (recipe.result().is(dev.italiansdelight.common.registry.ModItems.COOKED_PIZZA)) {
+            var data = recipe.result().get(dev.italiansdelight.common.registry.ModDataComponents.PIZZA_CONTENTS);
+            String preset = dev.italiansdelight.common.pizza.PizzaDisplayNames.wholePresetId(data);
+            return ResourceLocation.fromNamespaceAndPath("italiansdelight",
+                    "/pizza_reassembly/" + (preset == null ? "mixed" : preset));
+        }
         StringBuilder id = new StringBuilder("/pizza_crafting/");
         List<ItemStack> ingredients = recipe.ingredients();
         for (int i = 1; i < ingredients.size(); i++) {
@@ -64,9 +70,10 @@ public final class PizzaCraftingRecipeCategory
         List<List<ItemStack>> inputs = recipe.ingredients().stream()
                 .map(stack -> List.of(stack))
                 .toList();
-        craftingGrid.createAndSetInputs(builder, inputs, 0, 0);
+        boolean reassembly = recipe.result().is(dev.italiansdelight.common.registry.ModItems.COOKED_PIZZA);
+        craftingGrid.createAndSetInputs(builder, inputs, reassembly ? 2 : 0, reassembly ? 2 : 0);
         craftingGrid.createAndSetOutputs(builder, List.of(recipe.result()));
-        builder.setShapeless();
+        if (!reassembly) builder.setShapeless();
     }
 
     @Override
@@ -84,6 +91,10 @@ public final class PizzaCraftingRecipeCategory
         // Only the blank area beside the vanilla arrow shows these freeform
         // constraints; the JEI shapeless indicator keeps its native tooltip.
         if (mouseX >= 84 && mouseX < 95 && mouseY >= 1 && mouseY < 17) {
+            if (recipe.result().is(dev.italiansdelight.common.registry.ModItems.COOKED_PIZZA)) {
+                tooltip.add(Component.translatable("gui.italiansdelight.jei.pizza_reassembly.description"));
+                return;
+            }
             tooltip.add(Component.translatable(
                     "gui.italiansdelight.jei.pizza_crafting_examples.description"));
             tooltip.add(Component.translatable(

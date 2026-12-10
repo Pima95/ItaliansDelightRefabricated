@@ -1,0 +1,411 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmersdelight:block/tray",
+    "tray": "farmersdelight:block/tray",
+    "tray_bottom": "farmersdelight:block/tray_bottom",
+    "rim": "italiansdelight:block/baking_dish_rim",
+    "top": "italiansdelight:block/pasta_al_forno_top",
+    "side": "italiansdelight:block/pasta_al_forno_side",
+    "leftovers": "italiansdelight:block/pasta_al_forno_leftovers",
+    "inner_rim": "italiansdelight:block/pasta_al_forno_inner_rim"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        1,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            15,
+            15,
+            16
+          ],
+          "texture": "#tray"
+        },
+        "east": {
+          "uv": [
+            1,
+            15,
+            15,
+            16
+          ],
+          "texture": "#tray"
+        },
+        "south": {
+          "uv": [
+            1,
+            15,
+            15,
+            16
+          ],
+          "texture": "#tray"
+        },
+        "west": {
+          "uv": [
+            1,
+            15,
+            15,
+            16
+          ],
+          "texture": "#tray"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#leftovers"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#tray_bottom",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "north_edge",
+      "from": [
+        2,
+        1,
+        1
+      ],
+      "to": [
+        14,
+        5,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1,
+            13,
+            5
+          ],
+          "texture": "#rim"
+        },
+        "south": {
+          "uv": [
+            1,
+            5,
+            13,
+            9
+          ],
+          "texture": "#inner_rim"
+        },
+        "up": {
+          "uv": [
+            1,
+            0,
+            13,
+            1
+          ],
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "south_edge",
+      "from": [
+        2,
+        1,
+        14
+      ],
+      "to": [
+        14,
+        5,
+        15
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            1,
+            1,
+            13,
+            5
+          ],
+          "texture": "#rim"
+        },
+        "north": {
+          "uv": [
+            1,
+            5,
+            13,
+            9
+          ],
+          "texture": "#inner_rim"
+        },
+        "up": {
+          "uv": [
+            1,
+            0,
+            13,
+            1
+          ],
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "west_edge",
+      "from": [
+        1,
+        1,
+        1
+      ],
+      "to": [
+        2,
+        5,
+        15
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            1,
+            1,
+            15,
+            5
+          ],
+          "texture": "#rim"
+        },
+        "east": {
+          "uv": [
+            1,
+            5,
+            15,
+            9
+          ],
+          "texture": "#inner_rim"
+        },
+        "up": {
+          "uv": [
+            1,
+            0,
+            15,
+            1
+          ],
+          "texture": "#rim",
+          "rotation": 90
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2,
+            5
+          ],
+          "texture": "#rim"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            2,
+            5
+          ],
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "east_edge",
+      "from": [
+        14,
+        1,
+        1
+      ],
+      "to": [
+        15,
+        5,
+        15
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            1,
+            15,
+            5
+          ],
+          "texture": "#rim"
+        },
+        "west": {
+          "uv": [
+            1,
+            5,
+            15,
+            9
+          ],
+          "texture": "#inner_rim"
+        },
+        "up": {
+          "uv": [
+            1,
+            0,
+            15,
+            1
+          ],
+          "texture": "#rim",
+          "rotation": 90
+        },
+        "north": {
+          "uv": [
+            1,
+            1,
+            2,
+            5
+          ],
+          "texture": "#rim"
+        },
+        "south": {
+          "uv": [
+            1,
+            1,
+            2,
+            5
+          ],
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "name": "food_1",
+      "from": [
+        2,
+        1,
+        2
+      ],
+      "to": [
+        14,
+        5,
+        8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top",
+          "uv": [
+            2,
+            2,
+            14,
+            8
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            2,
+            12,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            2,
+            12,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            2,
+            12,
+            8,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            8,
+            12,
+            14,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "food_2",
+      "from": [
+        8,
+        1,
+        8
+      ],
+      "to": [
+        14,
+        5,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#top",
+          "uv": [
+            8,
+            8,
+            14,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            2,
+            12,
+            8,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            8,
+            12,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            8,
+            12,
+            14,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            2,
+            12,
+            8,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

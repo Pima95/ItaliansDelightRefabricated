@@ -1,0 +1,277 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmersdelight:block/platter",
+    "platter": "farmersdelight:block/platter",
+    "food0": "italiansdelight:block/antipasti/salame_slice",
+    "food1": "italiansdelight:block/antipasti/prosciutto_crudo_slice",
+    "food2": "italiansdelight:block/antipasti/mortadella_slice",
+    "food3": "italiansdelight:block/antipasti/speck_slice"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        15,
+        3,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            14,
+            14
+          ],
+          "texture": "#platter"
+        },
+        "east": {
+          "uv": [
+            14,
+            0,
+            16,
+            12
+          ],
+          "rotation": 90,
+          "texture": "#platter"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            14,
+            14
+          ],
+          "texture": "#platter"
+        },
+        "west": {
+          "uv": [
+            14,
+            12,
+            16,
+            0
+          ],
+          "rotation": 90,
+          "texture": "#platter"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            14,
+            12
+          ],
+          "texture": "#platter"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            14,
+            12
+          ],
+          "texture": "#platter"
+        }
+      }
+    },
+    {
+      "name": "east_support",
+      "from": [
+        11,
+        0,
+        2
+      ],
+      "to": [
+        13,
+        1,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            15,
+            16,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "east": {
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "south": {
+          "uv": [
+            0,
+            15,
+            2,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "west": {
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "down": {
+          "uv": [
+            2,
+            14,
+            14,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#platter",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "west_support",
+      "from": [
+        3,
+        0,
+        2
+      ],
+      "to": [
+        5,
+        1,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            15,
+            16,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "east": {
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "south": {
+          "uv": [
+            0,
+            15,
+            2,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "west": {
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "down": {
+          "uv": [
+            2,
+            14,
+            14,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#platter",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "salame_slice_1_1",
+      "from": [
+        2,
+        3,
+        3
+      ],
+      "to": [
+        6,
+        4,
+        7
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#food0"
+        },
+        "north": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#food0"
+        }
+      }
+    }
+  ]
+}

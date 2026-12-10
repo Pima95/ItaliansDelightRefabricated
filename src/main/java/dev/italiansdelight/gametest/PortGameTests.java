@@ -72,7 +72,7 @@ public final class PortGameTests {
         var resources = helper.getLevel().getServer().getResourceManager()
             .listResources("recipe", id -> id.getNamespace().equals("italiansdelight")
                 && id.getPath().endsWith(".json"));
-        helper.assertTrue(resources.size() >= 270, "Missing packaged recipe resources");
+        helper.assertTrue(resources.size() >= 373, "Missing packaged recipe resources");
         for (var file : resources.keySet()) {
             String path = file.getPath();
             var id = ModRegistries.id(path.substring("recipe/".length(), path.length() - ".json".length()));
@@ -461,6 +461,35 @@ public final class PortGameTests {
         helper.setBlock(pos, ModBlocks.BARREL);
         helper.assertTrue(helper.getLevel().getBlockEntity(helper.absolutePos(pos))
             instanceof BarrelBlockEntity, "Registered barrel must create its block entity");
+        helper.succeed();
+    }
+
+    @GameTest(template = "port_empty")
+    public static void christmasAndPizzaReassembly(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        for (var bread : new net.minecraft.world.level.block.Block[]{ModBlocks.PANETTONE, ModBlocks.PANDORO, ModBlocks.CIAMBELLONE}) {
+            var state = bread.defaultBlockState();
+            for (int bite = 0; bite < 4; bite++) {
+                var stage = state.setValue(dev.italiansdelight.common.block.ChristmasBreadBlock.BITES, bite);
+                helper.assertTrue(!stage.getShape(level, pos).isEmpty(), "Missing Christmas bread geometry");
+            }
+        }
+        for (var preset : PizzaDisplayNames.allPresets().keySet()) {
+            var slice = PizzaCreativeSamples.createSlice(preset);
+            var whole = dev.italiansdelight.common.crafting.PizzaReassemblyRecipe.reassemble(java.util.List.of(slice, slice, slice, slice));
+            helper.assertTrue(whole.is(ModItems.COOKED_PIZZA), "Reassembly did not yield cooked pizza");
+            var payload = whole.get(ModDataComponents.PIZZA_CONTENTS);
+            helper.assertTrue(payload != null, "Reassembled pizza lost its composition");
+            helper.assertTrue(slice.getCount() == 1, "Preview mutated source slice");
+        }
+        helper.assertTrue(dev.italiansdelight.common.crafting.PizzaReassemblyRecipe.reassemble(java.util.List.of()).isEmpty(), "Empty reassembly accepted");
+        var old = new PizzaItemData(PizzaComposition.empty(), false, 5);
+        for (int quarter = 0; quarter < 4; quarter++) {
+            var slice = PizzaSliceFactory.create(old, quarter);
+            helper.assertTrue(slice.get(ModDataComponents.PIZZA_SLICE_CONTENTS).legacyMozzarella() == old.legacyMozzarellaAt(quarter), "Legacy quarter data lost");
+        }
+        dev.italiansdelight.ItaliansDelight.LOGGER.info("IDR_CHRISTMAS_PORT_PASS");
         helper.succeed();
     }
 }

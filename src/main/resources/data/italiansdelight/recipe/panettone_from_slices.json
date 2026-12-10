@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": "italiansdelight:panettone_slice"
+  },
+  "result": {
+    "id": "italiansdelight:panettone",
+    "count": 1
+  }
+}

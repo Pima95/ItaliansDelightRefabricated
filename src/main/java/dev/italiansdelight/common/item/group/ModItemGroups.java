@@ -225,6 +225,7 @@ public final class ModItemGroups {
                 output.accept(ModBlocks.WHITE_GRAPE_SEEDS);
                 output.accept(ModBlocks.WILD_WHITE_GRAPE_VINE);
                 output.accept(ModItems.WHITE_GRAPES);
+                output.accept(ModItems.RAISINS);
 
                 // CHILI FAMILY: seed, wild shrub, common and rare fruit.
                 output.accept(ModBlocks.CHILI_PEPPER_SEEDS);
@@ -244,15 +245,26 @@ public final class ModItemGroups {
 
 
 
-                // SAUCES, SEASONINGS AND PREPARED VEGETABLES.
+                // SAVOURY SAUCES AND SPREADS.
                 output.accept(ModItems.OLIVE_PATE);
                 output.accept(ModItems.BASIL_PESTO);
                 output.accept(ModItems.ALMOND_PESTO);
+                output.accept(ModItems.RAGU);
+
+                // SWEET SPREADS AND CREAMS.
                 output.accept(ModItems.CHERRY_JAM_BOTTLE);
+                output.accept(ModItems.CUSTARD);
+                output.accept(ModItems.VINCOTTO);
+
+                // COOKING INGREDIENTS AND PREPARED VEGETABLES.
+                output.accept(ModItems.BREADCRUMBS);
+                output.accept(ModItems.SAUSAGE);
+                output.accept(ModItems.PASTA_SHEET);
                 output.accept(ModItems.SALT);
                 output.accept(ModItems.TOMATO_SLICE);
                 output.accept(ModItems.CARROT_SLICE);
                 output.accept(ModItems.POTATO_SLICE);
+                output.accept(ModItems.COOKED_POTATO_SLICE);
 
                 // LIQUIDS (Creative + JEI item order): buckets before bottles.
                 // 1. Animal-derived liquids, including whey and rennet.
@@ -399,24 +411,135 @@ public final class ModItemGroups {
                 output.accept(ModItems.PASTA_ALL_AMATRICIANA);
                 output.accept(ModItems.PASTA_WITH_SPECK_AND_GORGONZOLA);
 
+                output.accept(ModItems.PASTA_ALL_ARRABBIATA);
+                output.accept(ModItems.PASTA_ALLA_SORRENTINA);
+                output.accept(ModItems.PASTA_AI_QUATTRO_FORMAGGI);
+                output.accept(ModItems.PASTA_ALLA_BOSCAIOLA);
+                output.accept(ModItems.PASTA_ALLA_CRUDAIOLA);
+                output.accept(ModItems.PASTA_ALLA_CENERE);
+                output.accept(ModItems.PASTA_WITH_MORTADELLA_AND_RICOTTA);
+                output.accept(ModItems.PASTA_WITH_MUSHROOM_AND_SCAMORZA);
+                output.accept(ModItems.PASTA_WITH_RAGU);
+                output.accept(ModItems.PASTA_ALLA_PUTTANESCA);
+                output.accept(ModItems.PASTA_WITH_SALMON);
+                output.accept(ModItems.PASTA_ALLA_ZOZZONA);
+
+                // Oven-baked pasta: raw preparations, platters and servings.
+                output.accept(ModItems.RAW_LASAGNA);
+                output.accept(ModBlocks.LASAGNA);
+                output.accept(ModItems.LASAGNA_SERVING);
+                output.accept(ModItems.RAW_CANNELLONI);
+                output.accept(ModItems.CANNELLONI);
+                output.accept(ModItems.RAW_PASTA_AL_FORNO);
+                output.accept(ModBlocks.PASTA_AL_FORNO);
+                output.accept(ModItems.PASTA_AL_FORNO_SERVING);
+
                 // PREPARED DISHES — risottos and cold dishes.
                 output.accept(ModItems.RISOTTO_WITH_TOMATO_SAUCE);
                 output.accept(ModItems.RISOTTO_WITH_MUSHROOM);
                 output.accept(ModItems.RISOTTO_WITH_SCAMORZA_AND_OLIVES);
                 output.accept(ModItems.RISOTTO_WITH_PARMIGIANO);
                 output.accept(ModItems.RISOTTO_WITH_SPECK_AND_GORGONZOLA);
-                output.accept(ModItems.MOZZARELLA_SALAD);
-                output.accept(ModItems.GRAPE_CHERRY_FRUIT_SALAD);
+                output.accept(ModItems.RISOTTO_WITH_PUMPKIN);
+                output.accept(ModItems.RISOTTO_AI_QUATTRO_FORMAGGI);
+                output.accept(ModItems.RISOTTO_WITH_ALMONDS);
+                output.accept(ModItems.RISOTTO_WITH_PANCETTA);
+                output.accept(ModItems.RISOTTO_WITH_RAGU);
+                output.accept(ModItems.RISOTTO_WITH_SALMON);
+                output.accept(ModItems.RISOTTO_WITH_SAUSAGE);
+                output.accept(ModItems.RISOTTO_WITH_MUSHROOMS_AND_SAUSAGE);
+                output.accept(ModItems.RISOTTO_WITH_CHILI_PEPPER);
 
-                // READY-TO-EAT SNACKS AND DESSERTS.
+                // SECONDI — shared feasts, slices and individual meals.
+                output.accept(ModBlocks.POLLO_ALLA_CACCIATORA);
+                output.accept(ModItems.POLLO_ALLA_CACCIATORA_SERVING);
+                output.accept(ModBlocks.POLLO_ALLA_DIAVOLA);
+                output.accept(ModItems.POLLO_ALLA_DIAVOLA_SERVING);
+                output.accept(ModBlocks.FRITTATA_DI_PATATE);
+                output.accept(ModItems.FRITTATA_DI_PATATE_SLICE);
+                output.accept(ModBlocks.FRITTATA_AL_FORMAGGIO);
+                output.accept(ModItems.FRITTATA_AL_FORMAGGIO_SLICE);
+                output.accept(ModBlocks.FRITTATA_CON_PANCETTA);
+                output.accept(ModItems.FRITTATA_CON_PANCETTA_SLICE);
+                output.accept(ModItems.SPEZZATINO_CON_PATATE);
+                output.accept(ModItems.SALSICCIA_E_PATATE);
+                output.accept(ModBlocks.SALSICCIA_FUNGHI_E_PATATE);
+                output.accept(ModItems.SALSICCIA_FUNGHI_E_PATATE_SERVING);
+                output.accept(ModItems.CARNE_ALLA_PIZZAIOLA);
+                output.accept(ModItems.MERLUZZO_GRATINATO);
+                output.accept(ModItems.SCAMORZA_ALLA_PIZZAIOLA);
+                output.accept(ModItems.POLPETTE_AL_SUGO);
+                output.accept(ModItems.POLPETTE_DI_RICOTTA);
+                output.accept(ModItems.POLPETTE_FRITTE);
+                output.accept(ModItems.INVOLTINI_DI_CARNE);
+                output.accept(ModItems.COTOLETTA_ALLA_MILANESE);
+                output.accept(ModItems.COTOLETTA_DI_POLLO);
+                output.accept(ModItems.MOZZARELLA_IN_CARROZZA);
+
+                // ANTIPASTI — all bruschette and shared boards together.
                 output.accept(ModItems.BRUSCHETTA);
                 output.accept(ModItems.OLIVE_BRUSCHETTA);
+                output.accept(ModItems.MUSHROOM_BRUSCHETTA);
+                output.accept(ModItems.PROSCIUTTO_BRUSCHETTA);
+                output.accept(ModBlocks.COLD_CUTS_BOARD);
+                output.accept(ModBlocks.CHEESE_BOARD);
+                output.accept(ModBlocks.MIXED_BOARD);
+                output.accept(ModItems.BRESAOLA_AND_PARMIGIANO);
+
+                // STREET FOOD — sandwiches together.
+                output.accept(ModItems.MORTADELLA_SANDWICH);
+                output.accept(ModItems.PROSCIUTTO_SANDWICH);
+                output.accept(ModItems.SPECK_SANDWICH);
+                output.accept(ModItems.SALAME_SANDWICH);
+
+                // STREET FOOD — raw preparations followed by their cooked forms.
+                output.accept(ModItems.RAW_PANZEROTTO);
+                output.accept(ModItems.FRIED_PANZEROTTO);
+                output.accept(ModItems.BAKED_PANZEROTTO);
+                output.accept(ModItems.PETTOLE);
+                output.accept(ModItems.RAW_CALZONE);
+                output.accept(ModItems.CALZONE);
+                output.accept(ModItems.RAW_ARANCINO_WITH_RAGU);
+                output.accept(ModItems.ARANCINO_WITH_RAGU);
+                output.accept(ModItems.RAW_ARANCINO_WITH_PROSCIUTTO);
+                output.accept(ModItems.ARANCINO_WITH_PROSCIUTTO);
+                output.accept(ModItems.RAW_TARALLI);
+                output.accept(ModItems.TARALLI);
+                output.accept(ModItems.RAW_GRISSINI);
+                output.accept(ModItems.GRISSINI);
+                output.accept(ModItems.GRISSINI_WITH_PROSCIUTTO);
+
+                // SAVOURY SALADS AND COLD DISHES.
+                output.accept(ModItems.MOZZARELLA_SALAD);
+                output.accept(ModItems.BURRATA_SALAD);
+                output.accept(ModItems.POTATO_SALAD);
+                output.accept(ModItems.RICE_SALAD);
+
+                // SWEET SNACKS, FRUIT SALAD AND DESSERTS.
+                output.accept(ModItems.GRAPE_CHERRY_FRUIT_SALAD);
                 output.accept(ModItems.CHERRY_JAM_TOAST);
                 output.accept(ModBlocks.ALMOND_CAKE);
                 output.accept(ModItems.ALMOND_CAKE_SLICE);
                 output.accept(ModBlocks.CHERRY_TART);
                 output.accept(ModItems.CHERRY_TART_SLICE);
                 output.accept(ModItems.ALMOND_BISCUITS);
+                output.accept(ModItems.CHERRY_BISCUITS);
+                output.accept(ModItems.RAW_CANNOLI_SHELL);
+                output.accept(ModItems.FRIED_CANNOLI_SHELL);
+                output.accept(ModItems.SICILIAN_CANNOLI);
+                output.accept(ModBlocks.TIRAMISU);
+                output.accept(ModItems.TIRAMISU_SERVING);
+                output.accept(ModBlocks.PANETTONE);
+                output.accept(ModItems.PANETTONE_SLICE);
+                output.accept(ModBlocks.PANDORO);
+                output.accept(ModItems.PANDORO_SLICE);
+                output.accept(ModBlocks.CIAMBELLONE);
+                output.accept(ModItems.CIAMBELLONE_SLICE);
+                output.accept(ModItems.ALMOND_NOUGAT);
+                output.accept(ModItems.CHOCOLATE_ALMONDS);
+                output.accept(ModItems.CARTELLATE);
+                output.accept(ModItems.HOT_CHOCOLATE);
+                output.accept(ModBlocks.CHRISTMAS_DESSERT_PLATTER);
             })
             .build();
 

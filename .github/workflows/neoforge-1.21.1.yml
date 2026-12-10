@@ -17,6 +17,7 @@ jobs:
           fetch-depth: 0
       - run: python3 .github/scripts/audit_neoforge_port.py
       - run: python3 .github/scripts/check_neoforge_source_parity.py
+      - run: python3 .github/scripts/check_christmas_bread_models.py
   compile:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -38,7 +39,7 @@ jobs:
           assert len(jars) == 1, jars
           with zipfile.ZipFile(jars[0]) as z:
               for p in ("META-INF/neoforge.mods.toml", "LICENSE_italiansdelight", "META-INF/NOTICE",
-                        "META-INF/THIRD_PARTY_NOTICES.md", "META-INF/CREDIT.md", "META-INF/FDR_CRATES_LICENSE.md"):
+                        "META-INF/THIRD_PARTY_NOTICES.md", "META-INF/CREDIT.md", "META-INF/FDR_CRATES_LICENSE.md", "META-INF/FDR_SANDWICH_TEXTURE_LICENSE.md"):
                   assert p in z.namelist(), p
               assert "fabric.mod.json" not in z.namelist()
               import tomllib
@@ -60,6 +61,7 @@ jobs:
                   "LICENSE": "LICENSE_italiansdelight", "NOTICE": "META-INF/NOTICE",
                   "CREDIT.md": "META-INF/CREDIT.md", "THIRD_PARTY_NOTICES.md": "META-INF/THIRD_PARTY_NOTICES.md",
                   "docs/FDR_CRATES_LICENSE.md": "META-INF/FDR_CRATES_LICENSE.md",
+                  "docs/FDR_SANDWICH_TEXTURE_LICENSE.md": "META-INF/FDR_SANDWICH_TEXTURE_LICENSE.md",
               }.items():
                   assert Path(src).read_bytes() == z.read(dst), f"Legal notice mismatch: {src}"
               major = int.from_bytes(z.read("dev/italiansdelight/ItaliansDelight.class")[6:8], "big")
@@ -200,6 +202,8 @@ jobs:
         run: grep -F 'IDR_SEASON_PROFILE_PASS installed=${{ matrix.serene }}' run-neoforge/gametest/logs/latest.log
       - name: Require actual vanilla network codec checks
         run: grep -F 'IDR_NETWORK_PORT_PASS items=5 block_entities=6 menus=3' run-neoforge/gametest/logs/latest.log
+      - name: Require Christmas and pizza reassembly tests
+        run: grep -F 'IDR_CHRISTMAS_PORT_PASS' run-neoforge/gametest/logs/latest.log
       - name: Reject silently skipped datapack resources
         run: |
           python3 - <<'PY'

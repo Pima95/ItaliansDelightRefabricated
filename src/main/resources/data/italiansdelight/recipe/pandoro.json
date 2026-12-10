@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "farmersdelight:wheat_dough",
+    "farmersdelight:wheat_dough",
+    "minecraft:sugar",
+    "#minecraft:eggs",
+    "italiansdelight:cream_bowl",
+    "minecraft:sugar",
+    "#c:drinks/milk"
+  ],
+  "result": {
+    "id": "italiansdelight:pandoro",
+    "count": 1
+  }
+}

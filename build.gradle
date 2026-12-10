@@ -133,7 +133,7 @@ processResources {
     // The branch shares the recipe vocabulary of the newer Fabric source.
     // Normalize only ingredient positions; do not rewrite result stacks,
     // component data, counts, recipe IDs or recipe-specific numeric values.
-    inputs.property('legacyIngredientSchema', 2)
+    inputs.property('legacyIngredientSchema', 3)
     inputs.property('legacyAdvancementSchema', 1)
     inputs.property('legacyLootSchema', 1)
     inputs.property('legacyClientTextures', 2)
@@ -177,6 +177,7 @@ processResources {
         convertIngredient = { value ->
             if (value instanceof String) {
                 if (value == 'minecraft:iron_chain') value = 'minecraft:chain'
+                if (value == '#minecraft:eggs') value = '#c:eggs'
                 if (value.startsWith('#')) return [tag: value.substring(1)]
                 return [item: value]
             }
@@ -199,6 +200,7 @@ processResources {
                 }
                 if (copy.containsKey('fabric:type')) throw new GradleException("Unported ingredient: " + copy)
                 if (copy.item == 'minecraft:iron_chain') copy.item = 'minecraft:chain'
+                if (copy.tag == 'minecraft:eggs') copy.tag = 'c:eggs'
                 if (copy.children instanceof List) copy.children = copy.children.collect { convertIngredient(it) }
                 return copy
             }
@@ -308,4 +310,5 @@ jar {
     from('THIRD_PARTY_NOTICES.md') { into('META-INF') }
     from('CREDIT.md') { into('META-INF') }
     from('docs/FDR_CRATES_LICENSE.md') { into('META-INF') }
+    from('docs/FDR_SANDWICH_TEXTURE_LICENSE.md') { into('META-INF') }
 }

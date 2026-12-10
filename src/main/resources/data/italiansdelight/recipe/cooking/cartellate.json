@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.35,
+  "ingredients": [
+    "italiansdelight:pasta_sheet",
+    "italiansdelight:pasta_sheet",
+    "italiansdelight:olive_oil_bottle",
+    "italiansdelight:vincotto"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "italiansdelight:cartellate",
+    "count": 2
+  }
+}
