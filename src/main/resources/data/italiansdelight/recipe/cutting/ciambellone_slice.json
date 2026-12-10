@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "italiansdelight:ciambellone"
+  ],
+  "tool": "#c:tools/knife",
+  "result": [
+    {
+      "item": {
+        "id": "italiansdelight:ciambellone_slice",
+        "count": 4
+      }
+    }
+  ]
+}

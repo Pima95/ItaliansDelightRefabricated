@@ -1,4 +1,4 @@
-name: Vineyard Chili 1.2.0 Minecraft 26.1.2 - Dedicated server smoke
+name: Christmas 1.3.0 Minecraft 26.1.2 - Dedicated server smoke
 
 on:
   push:
@@ -10,12 +10,16 @@ permissions:
   contents: read
 
 concurrency:
-  group: vineyard-chili-mc26.1.2-server-smoke-${{ github.ref }}
+  group: christmas-mc26.1.x-server-smoke-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   dedicated-server:
     name: Boot and reload Fabric test world (not a multiplayer test)
+    strategy:
+      fail-fast: false
+      matrix:
+        minecraft: ['26.1', '26.1.1', '26.1.2']
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -35,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           touch server-smoke.log
-          timeout --signal=INT --kill-after=10s 240s bash ./gradlew runServer --no-daemon --console=plain > server-smoke.log 2>&1 &
+          timeout --signal=INT --kill-after=10s 240s bash ./gradlew runServer -Pminecraft_version=${{ matrix.minecraft }} -PskipJeiRuntime --no-daemon --console=plain > server-smoke.log 2>&1 &
           runner=$!
           started=0
           for i in $(seq 1 240); do
@@ -68,7 +72,7 @@ jobs:
           cp run/world/level.dat run/world/level.dat.pre-restart-smoke
           test -s run/world/level.dat.pre-restart-smoke
           touch server-restart.log
-          timeout --signal=INT --kill-after=10s 180s bash ./gradlew runServer --no-daemon --console=plain > server-restart.log 2>&1 &
+          timeout --signal=INT --kill-after=10s 180s bash ./gradlew runServer -Pminecraft_version=${{ matrix.minecraft }} -PskipJeiRuntime --no-daemon --console=plain > server-restart.log 2>&1 &
           runner=$!
           started=0
           for i in $(seq 1 180); do
@@ -93,7 +97,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: vineyard-chili-mc26.1.2-dedicated-server-log-${{ github.sha }}
+          name: christmas-mc${{ matrix.minecraft }}-dedicated-server-log-${{ github.sha }}
           path: |
             server-smoke.log
             server-restart.log

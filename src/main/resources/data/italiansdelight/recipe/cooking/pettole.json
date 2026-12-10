@@ -1,0 +1,14 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.35,
+  "ingredients": [
+    "farmersdelight:wheat_dough",
+    "italiansdelight:olive_oil_bottle",
+    "#italiansdelight:salt"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "italiansdelight:pettole",
+    "count": 3
+  }
+}

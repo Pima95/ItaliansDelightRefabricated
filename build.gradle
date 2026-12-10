@@ -45,7 +45,12 @@ dependencies {
     }
 
     // JEI
-    implementation "curse.maven:jei-238222:9384703"
+    // Optional older-patch server tests need no client JEI runtime.
+    if (project.hasProperty("skipJeiRuntime")) {
+        compileOnly "curse.maven:jei-238222:9384703"
+    } else {
+        implementation "curse.maven:jei-238222:9384703"
+    }
 
     // OPTIONAL: Serene Seasons Fabric 26.1.2, version 26.1.2.0.4.
     // Compile API calls without shipping the mod, and never require it at runtime.

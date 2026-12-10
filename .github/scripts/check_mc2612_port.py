@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the 1.2.0 Minecraft 26.1.2 port without assuming 26.2 data codecs."""
+"""Check the 1.3.0 Minecraft 26.1.2 port without assuming 26.2 data codecs."""
 import json
 from pathlib import Path
 
@@ -11,13 +11,13 @@ props = dict(x.split("=", 1) for x in (ROOT / "gradle.properties").read_text().s
 for key, value in {
     "minecraft_version": "26.1.2",
     "loader_version": "0.20.1",
-    "mod_version": "1.2.0-mc26.1.2",
-    "fabric_version": "0.155.3+26.1.2",
+    "mod_version": "1.3.0-mc26.1.2",
+    "fabric_version": "0.155.4+26.1.2",
     "fdrf_version": "26.1-3.6.30+refabricated",
 }.items():
     assert props.get(key) == value, (key, props.get(key))
 meta = json.loads((RES / "fabric.mod.json").read_text())
-assert meta["depends"]["minecraft"] == "~26.1.2"
+assert meta["depends"]["minecraft"] == ["26.1", "26.1.1", "26.1.2"]
 assert meta["version"] == "${version}"
 gradle = (ROOT / "build.gradle").read_text()
 for tok in ("jei-238222:9384703", "serene-seasons-291874:8351062",
@@ -49,4 +49,4 @@ for path in (RES / "data/italiansdelight/advancement").rglob("*.json"):
             assert "recipe" in criterion.get("conditions", {}), path
             assert "recipes" not in criterion.get("conditions", {}), path
 assert (RES / "data/italiansdelight/worldgen/configured_feature/wild_grape_vine.json").is_file()
-print("OK: 1.2.0 for MC 26.1.2, legacy loot and advancements, no Poplar, 26.1 dependencies")
+print("OK: 1.3.0 for MC 26.1.2, legacy loot and advancements, no Poplar, 26.1 dependencies")

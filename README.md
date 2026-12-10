@@ -19,8 +19,9 @@
 | Versione | Stato | Minecraft | Principali novità |
 | --- | --- | --- | --- |
 | [1.0.0 — Pizza Update](docs/pizza-1.0.0/CHANGELOG.md) | Pubblicata il 23/10/2026 | 26.2 | Pizze interattive, forno, pala, spicchi e JEI |
-| [1.1.0 — Orchard Update](docs/orchards-1.1.0/CHANGELOG.md) | Pubblicata (11/11/2026) | 26.2 | Ulivi, mandorli, ciliegi da frutto, legni, frutta e Crushing Tub |
-| [1.2.0 — Vineyard & Chili](docs/vineyard-chili-1.2.0/README.md) | **Port 26.1.2 in collaudo**, non pubblicato su questo branch | **26.1.2** | Uva, peperoncini, fermentazione, bevande, nuovi piatti e pizze; 15 varianti di legno senza pioppo |
+| [1.1.0 — Orchard Update](docs/orchards-1.1.0/CHANGELOG.md) | **Ultima release pubblica** (11/11/2026) | 26.2 | Ulivi, mandorli, ciliegi da frutto, legni, frutta e Crushing Tub |
+| [1.2.0 — Vineyard & Chili](docs/vineyard-chili-1.2.0/README.md) | **Candidata al rilascio**, in collaudo sul branch esistente | **26.3** | Uva, peperoncini, fermentazione, bevande, nuovi piatti e pizze |
+| [1.3.0 — Christmas Update](docs/1.3.0/CHANGELOG.it.md) | **Candidata al rilascio**, non pubblicata | **26.1–26.1.2** | Espansione cucina italiana, portate piazzabili, dolci natalizi e vassoio |
 
 ### Installare una versione pubblicata
 
@@ -30,7 +31,7 @@
 
 Le versioni delle dipendenze per la **1.0.0** e la **1.1.0** sono specificate nei rispettivi [changelog](docs/README.md) e nella [pagina delle release pubblicate](https://github.com/Pima95/ItaliansDelightRefabricated/releases).
 
-**Questo port 1.2.0 per Minecraft 26.1.2 è in collaudo**, indipendentemente dalle versioni 26.2 e 26.3 già pubblicate dall'autore. Il branch esistente `feature/mc-26.1.2` prepara il JAR `italiansdelight-1.2.0-mc26.1.2.jar` per i test. Dopo la [CI 26.1.2](https://github.com/Pima95/ItaliansDelightRefabricated/actions/workflows/mc-26.1.2.yml) si possono scaricare il JAR candidato e `SHA256SUMS` dall'artifact della stessa esecuzione. Consultare la [documentazione 1.2.0](docs/vineyard-chili-1.2.0/README.md) e i [test manuali](docs/vineyard-chili-1.2.0/TESTING.md); un build riuscito non sostituisce la prova in gioco. Nessun tag o pubblicazione è stato effettuato.
+**Port 1.3.0 per Fabric 26.1.x:** vedere [note del port](docs/PORT_MC_26_1_2.md), [CI](https://github.com/Pima95/ItaliansDelightRefabricated/actions/workflows/mc-26.1.2.yml) e [server smoke](https://github.com/Pima95/ItaliansDelightRefabricated/actions/workflows/mc-26.1.2-server.yml). Il JAR candidato non costituisce una release pubblicata.
 
 ## Funzionalità
 
@@ -43,7 +44,7 @@ Le versioni delle dipendenze per la **1.0.0** e la **1.1.0** sono specificate ne
 
 ## Sviluppo
 
-Per questo branch **1.2.0-mc26.1.2**: **Minecraft 26.1.2**, **Java 25**, **Fabric Loader 0.20.1**, **Fabric API 0.155.3+26.1.2** e **Farmer's Delight Refabricated 26.1-3.6.30+refabricated**. Consultare `gradle.properties` per la configurazione effettiva.
+Per il branch **feature/mc-26.1.2**: **Minecraft 26.1.2**, **Java 25**, **Fabric Loader 0.20.1**, **Fabric API 0.155.4+26.1.2** e **Farmer's Delight Refabricated 26.1-3.6.30+refabricated**. Consultare `gradle.properties` per la configurazione effettiva.
 
 ```bash
 ./gradlew build

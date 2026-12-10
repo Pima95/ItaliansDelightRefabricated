@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "italiansdelight:pasta_sheet",
+    "italiansdelight:pasta_sheet",
+    "italiansdelight:ragu",
+    "italiansdelight:mozzarella_slice",
+    "italiansdelight:grated_parmigiano_reggiano",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "italiansdelight:raw_cannelloni",
+    "count": 1
+  }
+}

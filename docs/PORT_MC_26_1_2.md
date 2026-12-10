@@ -1,26 +1,17 @@
-# Italian's Delight Refabricated 1.2.0 — porting Minecraft 26.1.2
+# Italian's Delight Refabricated 1.3.0 — Fabric 26.1.x
 
-**Branch esistente:** `feature/mc-26.1.2` · **versione:** `1.2.0-mc26.1.2` · **Java:** 25 · **Fabric**.
+Branch `feature/mc-26.1.2`, base main 7f5d433fe7321f1c868cde564e1bbd58d0900f54. JAR candidato: `italiansdelight-1.3.0-mc26.1.2.jar`.
 
-Questo port conserva le funzionalità della versione 1.2.0 per 26.2 (uva bianca e viola, peperoncini, bottiglie/succhi/vini, fermentazione, piatti/pizze, JEI e frutteti). Il legno di pioppo non viene portato perché non esiste in Minecraft 26.1.2. La storia del vecchio porting 1.1.0 resta nell'ancestry Git.
+Il port conserva gli adattamenti del precedente 1.2.0: niente pioppo (non presente in 26.1.x), API worldgen/registri e codec loot/advancement precedenti. Include le novità di main, compresi taglieri, dolci natalizi, portate, frittate ricomponibili e pizza reassembly.
 
-## Dipendenze e ambiente
-- Minecraft 26.1.2, Java 25, Fabric Loader 0.20.1.
-- Fabric API 0.155.3+26.1.2.
-- Farmer's Delight Refabricated 26.1-3.6.30+refabricated.
-- JEI Fabric CurseForge 9384703; Serene Seasons opzionale CurseForge 8351062 (+ GlitchCore, installato a parte).
+Java 25, Loader 0.20.1, Fabric API 0.155.4+26.1.2, FDR 26.1-3.6.30+refabricated. JEI 9384703 e Serene Seasons 8351062 sono le coordinate di sviluppo 26.1.2; per le patch precedenti scegliere versioni compatibili delle integrazioni opzionali.
 
-Le versioni di queste dipendenze provengono dal precedente port 26.1.2 che aveva superato build e server smoke, ma le funzionalità aggiunte nella 1.2.0 necessitano della verifica CI e dei test client.
+Il metadata consente esclusivamente 26.1, 26.1.1 e 26.1.2; questo non certifica la compatibilità binaria. La CI costruisce il candidato 26.1.2 e il workflow server verifica le tre versioni mediante ambienti di sviluppo separati. Testare anche lo stesso JAR finale su tutte e tre le patch, con e senza JEI, Serene Seasons, in mondi di prova nuovi; non retrocedere salvataggi da versioni più recenti. Nessun rilascio o tag automatico.
 
-## Installazione e test
 ```powershell
 git fetch origin
 git switch feature/mc-26.1.2
 git pull --ff-only origin feature/mc-26.1.2
-.\gradlew.bat build --no-daemon
-.\gradlew.bat runClient --no-daemon
+.\gradlew.bat clean build
+.\gradlew.bat runClient
 ```
-
-La build crea `build/libs/italiansdelight-1.2.0-mc26.1.2.jar`. Verificare il risultato da GitHub Actions e provare JEI, texture, crescita, ricette, macchine, liquidi, salvataggio e caricamento. Usare un mondo di prova **nuovo** per Minecraft 26.1.2; non retrocedere salvataggi 26.2/26.3.
-
-**Workflow:** `.github/workflows/mc-26.1.2.yml` (JAR + controlli) e `.github/workflows/mc-26.1.2-server.yml` (avvio server + caricamento del mondo). Nessuna release o tag viene creato automaticamente.

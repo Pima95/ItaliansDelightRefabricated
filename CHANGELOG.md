@@ -1,6 +1,45 @@
 # Changelog
 
-All notable changes to Italian's Delight Refabricated are documented here. The latest published version is **1.1.0**. Version **1.2.0** is in release-candidate preparation on the existing branch. See the [1.2.0 overview](docs/vineyard-chili-1.2.0/README.md).
+All notable changes to Italian's Delight Refabricated are documented here. The latest published GitHub release is **1.1.0**. Version **1.3.0** is being prepared on `feature/1.3.0`; version **1.2.0** retains its separate candidate history. See the [1.2.0 overview](docs/vineyard-chili-1.2.0/README.md) and [1.3.0 Italian changelog](docs/1.3.0/CHANGELOG.it.md).
+
+## 1.3.0 — Christmas Update (release candidate, 10 December 2026)
+
+**Minecraft 26.3 · Fabric · Java 25** — includes the Italian cuisine expansion previously developed for 2.0.0, in addition to the Christmas content.
+
+### Christmas specialties
+- Added placeable panettone, pandoro, ciambellone (ring cake) and tiramisu, each with four servings and progressive block models.
+- Refined panettone's rounded stepped dome and added visible candied fruit on the baked crust and inventory icon.
+- Added almond nougat, chocolate-covered almonds, cartellate, pettole, hot chocolate, raisins and vincotto.
+- Added a placeable sausage, mushroom and potato feast with four servings.
+- Added a square wooden Christmas dessert platter with eight individually removable sweets: one panettone slice, one pandoro slice, two almond nougats, two cartellate and two portions of chocolate-covered almonds. Nine progressive models and matching hitboxes; no pettole or ciambellone on the platter.
+- Hot chocolate uses a vanilla glass bottle as its container, has a white mug sprite and is grouped with desserts in the creative inventory.
+
+### Italian cuisine expansion
+- Added six ingredients: ragù, custard, breadcrumbs, sausage, pasta sheets and cooked potato slices. Breadcrumbs and pasta sheets use the grater and rolling pin respectively on the Cutting Board.
+- Added 12 pasta dishes: arrabbiata, sorrentina, four cheeses, boscaiola, crudaiola, cenere, mortadella and ricotta, mushroom and scamorza, ragù, puttanesca, salmon and zozzona.
+- Added nine risottos: pumpkin, four cheeses, almond, pancetta, ragù, salmon, sausage, mushroom and sausage, and chili.
+- Added placeable lasagna and baked pasta with four servings, plus cannelloni and their uncooked preparations.
+- Added 17 main courses: placeable chicken cacciatora and chicken diavola, potato/cheese/pancetta frittatas, potato stew, sausage and potatoes, pizzaiola beef, gratinated cod, pizzaiola scamorza, meatballs in sauce, meat rolls, ricotta meatballs, Milanese cutlet, chicken cutlet, fried meatballs and mozzarella in carrozza.
+- Added placeable cold cuts, cheese and mixed antipasti boards, each with eight individually removable foods and progressive models.
+- Added potato salad, rice salad, burrata salad, bresaola and Parmigiano, mushroom bruschetta and prosciutto bruschetta.
+- Added mortadella, prosciutto, speck and salame sandwiches; fried and baked panzerotti, calzone, ragù and prosciutto arancini, taralli, breadsticks and prosciutto-wrapped breadsticks.
+- Added Sicilian cannoli (including raw and fried shells) and cherry biscuits.
+
+### Improvements and fixes
+- Reassemble cooked pizzas from four slices, including different flavors, while preserving the original quarter toppings.
+- Reassemble potato, cheese and pancetta frittatas from four matching slices in a 2×2 crafting grid.
+- Revised pizza toppings, cheese, cured meats, drinks, bowls, dishes and food sprites; added dedicated 3D feast, serving and leftover textures.
+- Added two Italian flag paintings (4×2 and 2×1 blocks).
+- Improved common ingredient tags for salt, eggs, whole/sliced vegetables, meat and fish, and compatible milk types.
+- Added seasonal tags for red/white grape and chili seeds; updated JEI recipes and fixed honey display in the Crushing Tub.
+- Added hot chocolate to the existing hydration integrations for Thirst Was Taken 2, Dehydration, Tough As Nails and hydration_items.
+- Reorganized the creative inventory, updated Italian and English translations, removed redundant recipes and corrected resource references, including the corrupt chocolate-covered almond PNG.
+
+### Requirements and validation
+- Minecraft **26.3**, **Java 25**, **Fabric Loader 0.20.1+**, **Fabric API 0.166.0+26.3**, **Farmer's Delight Refabricated 26.3-3.6.30+refabricated**.
+- The maintainer reports that almost all content has been checked in-game. Multiplayer, Serene Seasons and thirst-mod integrations have not been tested in-game for this version; compatibility data is included, but live behavior is not confirmed.
+- The versioned candidate is `italiansdelight-1.3.0-mc26.3.jar`; the exact binary still needs to be built and verified. This changelog does not announce a published release. Back up existing worlds before upgrading.
+- Zabaglione, panna cotta and focaccia are deferred; they are not included. Other Minecraft versions require separate ports and validation.
 
 ## 1.2.0 — Vineyard & Chili Update (release candidate, NOT YET PUBLISHED)
 
