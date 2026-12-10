@@ -50,7 +50,7 @@ public final class PizzaToppingMappings {
     public static void register() {
         ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new SimpleSynchronousResourceReloadListener() {
             @Override public ResourceLocation getFabricId() { return ModRegistries.id("pizza_topping_equivalences"); }
-            @Override public void onResourceManagerReload(ResourceManager manager) { reload(manager); }
+            @Override public void onResourceManagerReload(ResourceManager manager) { PizzaToppingMappings.reload(manager); }
         });
     }
 

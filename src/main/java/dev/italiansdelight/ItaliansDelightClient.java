@@ -126,9 +126,6 @@ public final class ItaliansDelightClient implements ClientModInitializer {
             ModBlocks.BASIL, ModBlocks.WILD_BASIL, ModBlocks.CARDOON, ModBlocks.CULTIVATED_CARDOON,
             ModBlocks.WILD_CHILI, ModBlocks.STAKED_TOMATOES, ModBlocks.OLIVE_DOOR, ModBlocks.ALMOND_DOOR,
             ModBlocks.FRUIT_CHERRY_DOOR, ModBlocks.OLIVE_TRAPDOOR, ModBlocks.ALMOND_TRAPDOOR, ModBlocks.FRUIT_CHERRY_TRAPDOOR);
-        net.minecraft.client.renderer.Sheets.addWoodType(ModBlocks.OLIVE_WOOD_TYPE);
-        net.minecraft.client.renderer.Sheets.addWoodType(ModBlocks.ALMOND_WOOD_TYPE);
-        net.minecraft.client.renderer.Sheets.addWoodType(ModBlocks.FRUIT_CHERRY_WOOD_TYPE);
         PizzaModelProperties.register();
         ModelLoadingPlugin.register(ctx -> ctx.addModels(ModRegistries.id("item/pizza_peel_empty"), ModRegistries.id("item/pizza_peel_loaded")));
         BuiltinItemRendererRegistry.INSTANCE.register(ModItems.PIZZA_PEEL, PizzaPeelItemModel::render);

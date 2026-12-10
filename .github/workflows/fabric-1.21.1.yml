@@ -1,4 +1,4 @@
-name: Fabric 1.21.1 port - build diagnostics
+name: Fabric 1.21.1 port - build and smoke
 on:
   push:
     branches: ['feature/mc-1.21.1']
@@ -51,3 +51,54 @@ jobs:
         with:
           name: fabric-1.21.1-development-jars
           path: build/libs/*.jar
+  dedicated-server:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Prepare disposable world
+        run: |
+          mkdir -p run
+          printf 'eula=true\n' > run/eula.txt
+          printf 'online-mode=false\nenable-rcon=true\nrcon.port=25575\nrcon.password=local-fabric1211-ci-only\nview-distance=4\nsimulation-distance=4\n' > run/server.properties
+      - name: Boot and reopen Fabric 1.21.1 world
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pass in first restart; do
+            log="server-$pass.log"
+            touch "$log"
+            timeout --signal=INT --kill-after=15s 300s bash ./gradlew runServer -PskipJeiRuntime --console=plain > "$log" 2>&1 &
+            runner=$!
+            started=0
+            for i in $(seq 1 270); do
+              if grep -Eq 'Done \(' "$log"; then started=1; break; fi
+              if ! kill -0 "$runner" 2>/dev/null; then break; fi
+              sleep 1
+            done
+            if [ "$started" -eq 1 ]; then
+              python3 .github/scripts/fabric1211_smoke.py "$pass" | tee "rcon-$pass.log"
+            fi
+            kill -INT "$runner" 2>/dev/null || true
+            wait "$runner" || true
+            tail -n 120 "$log"
+            test "$started" -eq 1
+            test -s run/world/level.dat
+            ! grep -Ei 'Failed to start|Exception in server tick loop|Failed to load level|Parsing error loading recipe|Couldn.t parse data file|Couldn.t load tag.*italiansdelight|Failed to parse.*italiansdelight|Error loading registry data' "$log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fabric-1.21.1-server-logs
+          path: |
+            server-*.log
+            rcon-*.log
+            run/logs/latest.log
+            run/crash-reports/
+          if-no-files-found: warn
