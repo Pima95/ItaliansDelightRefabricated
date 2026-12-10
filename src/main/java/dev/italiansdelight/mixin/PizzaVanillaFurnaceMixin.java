@@ -8,6 +8,12 @@ import dev.italiansdelight.common.pizza.PizzaFurnaceRemainders;
 import dev.italiansdelight.common.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import dev.italiansdelight.common.crafting.PizzaSmeltingRecipe;
+import dev.italiansdelight.common.crafting.PizzaSmokingRecipe;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
@@ -30,39 +36,35 @@ public abstract class PizzaVanillaFurnaceMixin {
             method = "serverTick",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;burn(Lnet/minecraft/core/NonNullList;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V"
+                    target = "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;burn(Lnet/minecraft/core/RegistryAccess;Lnet/minecraft/world/item/crafting/RecipeHolder;Lnet/minecraft/world/item/crafting/SingleRecipeInput;Lnet/minecraft/core/NonNullList;I)Z"
             )
     )
-    private static void italiansdelight$preservePizzaOnBurn(
+    private static boolean italiansdelight$preservePizzaOnBurn(
+            RegistryAccess registries,
+            RecipeHolder<? extends AbstractCookingRecipe> recipe,
+            SingleRecipeInput recipeInput,
             NonNullList<ItemStack> items,
-            ItemStack input,
-            ItemStack result,
-            Operation<Void> original,
+            int maxCount,
+            Operation<Boolean> original,
             @Local(argsOnly = true) ServerLevel level,
             @Local(argsOnly = true) BlockPos pos
     ) {
-        if (!input.is(ModItems.RAW_PIZZA) || !result.is(ModItems.COOKED_PIZZA)) {
-            original.call(items, input, result);
-            return;
-        }
+        // In 1.21.11 vanilla burn assembles the actual recipe itself and
+        // returns a success flag. Capture the remainders before it shrinks
+        // the input; the pizza serializer already supplies the cooked stack.
+        var baked = recipe != null
+                && (recipe.value() instanceof PizzaSmeltingRecipe
+                    || recipe.value() instanceof PizzaSmokingRecipe)
+                && recipeInput.item().is(ModItems.RAW_PIZZA)
+                ? PizzaBaking.finish(recipeInput.item(), PizzaBaking.MAX_PROGRESS)
+                : java.util.Optional.<PizzaBaking.BakingResult>empty();
 
-        var baked = PizzaBaking.finish(input, PizzaBaking.MAX_PROGRESS);
-        if (baked.isEmpty()) {
-            // Defensive fallback; should be unreachable because a pizza
-            // recipe with invalid component data returns an empty output.
-            original.call(items, input, result);
-            return;
+        boolean success = original.call(registries, recipe, recipeInput, items, maxCount);
+        if (success && baked.isPresent()) {
+            for (ItemStack containers : baked.get().containers()) {
+                PizzaFurnaceRemainders.deliver(level, pos, containers);
+            }
         }
-
-        PizzaBaking.BakingResult pizza = baked.get();
-        // Vanilla burn consumes the raw input and commits exactly one output.
-        original.call(items, input, pizza.cookedPizza());
-
-        // This runs only AFTER the commit. Never produce a bowl on failed,
-        // paused or canceled smelting. Counts derive from original
-        // applications, not quarter count or unique sauce categories.
-        for (ItemStack containers : pizza.containers()) {
-            PizzaFurnaceRemainders.deliver(level, pos, containers);
-        }
+        return success;
     }
 }
