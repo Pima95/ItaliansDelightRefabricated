@@ -40,9 +40,11 @@ public final class PizzaCraftingRecipe extends CustomRecipe {
     public static final StreamCodec<RegistryFriendlyByteBuf, PizzaCraftingRecipe> STREAM_CODEC =
             StreamCodec.unit(INSTANCE);
     public static final RecipeSerializer<PizzaCraftingRecipe> SERIALIZER =
-            new RecipeSerializer<>(CODEC, STREAM_CODEC);
+            new CodecRecipeSerializer<>(CODEC, STREAM_CODEC);
 
     private PizzaCraftingRecipe() {
+        super(net.minecraft.world.item.crafting.CraftingBookCategory.MISC);
+    
     }
 
     @Override
@@ -51,6 +53,10 @@ public final class PizzaCraftingRecipe extends CustomRecipe {
     }
 
     @Override
+    public ItemStack assemble(CraftingInput input, net.minecraft.core.HolderLookup.Provider registries) {
+        return assemble(input);
+    }
+
     public ItemStack assemble(CraftingInput input) {
         Optional<PizzaComposition> composition = compose(input);
         if (composition.isEmpty()) {

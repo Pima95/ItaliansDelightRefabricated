@@ -30,13 +30,15 @@ public final class PizzaReassemblyRecipe extends CustomRecipe {
     public static final StreamCodec<RegistryFriendlyByteBuf, PizzaReassemblyRecipe> STREAM_CODEC =
             StreamCodec.unit(INSTANCE);
     public static final RecipeSerializer<PizzaReassemblyRecipe> SERIALIZER =
-            new RecipeSerializer<>(CODEC, STREAM_CODEC);
+            new CodecRecipeSerializer<>(CODEC, STREAM_CODEC);
 
     // Grid reading order (top-left, top-right, bottom-left, bottom-right)
     // mapped to the existing north-facing physical quarter bit order.
     private static final int[] QUARTERS = {1, 3, 0, 2};
 
-    private PizzaReassemblyRecipe() {}
+    private PizzaReassemblyRecipe() {
+        super(net.minecraft.world.item.crafting.CraftingBookCategory.MISC);
+    }
 
     @Override
     public boolean matches(CraftingInput input, Level level) {
@@ -44,6 +46,10 @@ public final class PizzaReassemblyRecipe extends CustomRecipe {
     }
 
     @Override
+    public ItemStack assemble(CraftingInput input, net.minecraft.core.HolderLookup.Provider registries) {
+        return assemble(input);
+    }
+
     public ItemStack assemble(CraftingInput input) {
         if (input.ingredientCount() != 4) return ItemStack.EMPTY;
         List<ItemStack> slices = new ArrayList<>(4);

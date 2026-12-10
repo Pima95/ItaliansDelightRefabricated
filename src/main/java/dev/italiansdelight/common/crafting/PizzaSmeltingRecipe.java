@@ -1,14 +1,10 @@
 package dev.italiansdelight.common.crafting;
 
-import com.mojang.serialization.MapCodec;
 import dev.italiansdelight.common.pizza.PizzaBaking;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.Item;
@@ -23,22 +19,17 @@ import net.minecraft.world.item.crafting.RecipeBookCategories;
  * quarter masks and the data-derived name.
  */
 public final class PizzaSmeltingRecipe extends AbstractCookingRecipe {
-    public static final MapCodec<PizzaSmeltingRecipe> CODEC =
-            AbstractCookingRecipe.cookingMapCodec(PizzaSmeltingRecipe::new, 1200);
-    public static final StreamCodec<RegistryFriendlyByteBuf, PizzaSmeltingRecipe> STREAM_CODEC =
-            AbstractCookingRecipe.cookingStreamCodec(PizzaSmeltingRecipe::new);
     public static final RecipeSerializer<PizzaSmeltingRecipe> SERIALIZER =
-            new RecipeSerializer<>(CODEC, STREAM_CODEC);
+            new AbstractCookingRecipe.Serializer<>(PizzaSmeltingRecipe::new, 1200);
 
-    public PizzaSmeltingRecipe(Recipe.CommonInfo info,
-                               AbstractCookingRecipe.CookingBookInfo book,
-                               Ingredient ingredient, ItemStackTemplate result,
-                               float experience, int cookingTime) {
-        super(info, book, ingredient, result, experience, cookingTime);
+    public PizzaSmeltingRecipe(String group, CookingBookCategory category,
+                              Ingredient ingredient, ItemStack result,
+                              float experience, int cookingTime) {
+        super(group, category, ingredient, result, experience, cookingTime);
     }
 
     @Override
-    public ItemStack assemble(SingleRecipeInput input) {
+    public ItemStack assemble(SingleRecipeInput input, net.minecraft.core.HolderLookup.Provider registries) {
         return PizzaBaking.previewCookedPizza(input.item());
     }
 

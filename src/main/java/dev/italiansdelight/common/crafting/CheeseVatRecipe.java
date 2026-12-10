@@ -13,7 +13,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.Recipe;
@@ -36,11 +35,11 @@ public class CheeseVatRecipe implements Recipe<CheeseVatRecipeInput> {
                     .fieldOf("ingredients")
                     .forGetter(recipe -> recipe.ingredients),
 
-                ItemStackTemplate.CODEC
+                ItemStack.CODEC
                     .fieldOf("result")
                     .forGetter(recipe -> recipe.result),
 
-                ItemStackTemplate.CODEC
+                ItemStack.CODEC
                     .optionalFieldOf("container")
                     .forGetter(CheeseVatRecipe::getContainerTemplate),
 
@@ -73,12 +72,12 @@ public class CheeseVatRecipe implements Recipe<CheeseVatRecipeInput> {
         );
 
     public static final RecipeSerializer<CheeseVatRecipe> SERIALIZER =
-        new RecipeSerializer<>(CODEC, STREAM_CODEC);
+        new CodecRecipeSerializer<>(CODEC, STREAM_CODEC);
 
     // -------------------- Immutable recipe data --------------------
     private final List<Ingredient> ingredients;
-    private final ItemStackTemplate result;
-    private final Optional<ItemStackTemplate> container;
+    private final ItemStack result;
+    private final Optional<ItemStack> container;
     private final int cookingTime;
     private final float experience;
     private final int wheyAmount;
@@ -86,16 +85,16 @@ public class CheeseVatRecipe implements Recipe<CheeseVatRecipeInput> {
 
     public CheeseVatRecipe(
         List<Ingredient> ingredients,
-        ItemStackTemplate result,
-        Optional<ItemStackTemplate> container,
+        ItemStack result,
+        Optional<ItemStack> container,
         int cookingTime,
         float experience,
         int wheyAmount,
         int wheyOutput
     ) {
         this.ingredients = List.copyOf(ingredients);
-        this.result = result;
-        this.container = container;
+        this.result = result.copy();
+        this.container = container.map(ItemStack::copy);
         this.cookingTime = Math.max(1, cookingTime);
         this.experience = experience;
         this.wheyAmount = Math.max(0, wheyAmount);
@@ -106,12 +105,12 @@ public class CheeseVatRecipe implements Recipe<CheeseVatRecipeInput> {
         return ingredients;
     }
 
-    public ItemStackTemplate getResultTemplate() {
-        return result;
+    public ItemStack getResultTemplate() {
+        return result.copy();
     }
 
-    public Optional<ItemStackTemplate> getContainerTemplate() {
-        return container;
+    public Optional<ItemStack> getContainerTemplate() {
+        return container.map(ItemStack::copy);
     }
 
     public int getCookingTime() {
@@ -268,10 +267,12 @@ public class CheeseVatRecipe implements Recipe<CheeseVatRecipeInput> {
     }
 
     @Override
-    public ItemStack assemble(
-        CheeseVatRecipeInput input
-    ) {
-        return result.create();
+    public ItemStack assemble(CheeseVatRecipeInput input, net.minecraft.core.HolderLookup.Provider registries) {
+        return assemble(input);
+    }
+
+    public ItemStack assemble(CheeseVatRecipeInput input) {
+        return result.copy();
     }
 
     @Override
@@ -322,12 +323,12 @@ public class CheeseVatRecipe implements Recipe<CheeseVatRecipeInput> {
                 .apply(ByteBufCodecs.list())
                 .decode(buffer);
 
-        ItemStackTemplate result =
-            ItemStackTemplate.STREAM_CODEC.decode(buffer);
+        ItemStack result =
+            ItemStack.STREAM_CODEC.decode(buffer);
 
-        Optional<ItemStackTemplate> container =
+        Optional<ItemStack> container =
             ByteBufCodecs
-                .optional(ItemStackTemplate.STREAM_CODEC)
+                .optional(ItemStack.STREAM_CODEC)
                 .decode(buffer);
 
         int cookingTime = buffer.readVarInt();
@@ -354,13 +355,13 @@ public class CheeseVatRecipe implements Recipe<CheeseVatRecipeInput> {
             .apply(ByteBufCodecs.list())
             .encode(buffer, recipe.ingredients);
 
-        ItemStackTemplate.STREAM_CODEC.encode(
+        ItemStack.STREAM_CODEC.encode(
             buffer,
             recipe.result
         );
 
         ByteBufCodecs
-            .optional(ItemStackTemplate.STREAM_CODEC)
+            .optional(ItemStack.STREAM_CODEC)
             .encode(buffer, recipe.container);
 
         buffer.writeVarInt(recipe.cookingTime);

@@ -9,7 +9,6 @@ import dev.italiansdelight.common.registry.ModRecipes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.Recipe;
@@ -32,7 +31,7 @@ public final class CheeseAgingRecipe
                     .fieldOf("ingredient")
                     .forGetter(CheeseAgingRecipe::getIngredient),
 
-                ItemStackTemplate.CODEC
+                ItemStack.CODEC
                     .fieldOf("result")
                     .forGetter(CheeseAgingRecipe::getResultTemplate),
 
@@ -56,22 +55,22 @@ public final class CheeseAgingRecipe
 
     public static final RecipeSerializer<CheeseAgingRecipe>
         SERIALIZER =
-            new RecipeSerializer<>(
+            new CodecRecipeSerializer<>(
                 CODEC,
                 STREAM_CODEC
             );
 
     private final Ingredient ingredient;
-    private final ItemStackTemplate result;
+    private final ItemStack result;
     private final int agingTime;
 
     public CheeseAgingRecipe(
         Ingredient ingredient,
-        ItemStackTemplate result,
+        ItemStack result,
         int agingTime
     ) {
         this.ingredient = ingredient;
-        this.result = result;
+        this.result = result.copy();
         this.agingTime =
             Math.max(
                 1,
@@ -83,8 +82,8 @@ public final class CheeseAgingRecipe
         return ingredient;
     }
 
-    public ItemStackTemplate getResultTemplate() {
-        return result;
+    public ItemStack getResultTemplate() {
+        return result.copy();
     }
 
     public int getAgingTime() {
@@ -102,10 +101,12 @@ public final class CheeseAgingRecipe
     }
 
     @Override
-    public ItemStack assemble(
-        SingleRecipeInput input
-    ) {
-        return result.create();
+    public ItemStack assemble(SingleRecipeInput input, net.minecraft.core.HolderLookup.Provider registries) {
+        return assemble(input);
+    }
+
+    public ItemStack assemble(SingleRecipeInput input) {
+        return result.copy();
     }
 
     @Override
@@ -152,8 +153,8 @@ public final class CheeseAgingRecipe
             Ingredient.CONTENTS_STREAM_CODEC
                 .decode(buffer);
 
-        ItemStackTemplate result =
-            ItemStackTemplate.STREAM_CODEC
+        ItemStack result =
+            ItemStack.STREAM_CODEC
                 .decode(buffer);
 
         int agingTime =
@@ -176,7 +177,7 @@ public final class CheeseAgingRecipe
                 recipe.ingredient
             );
 
-        ItemStackTemplate.STREAM_CODEC
+        ItemStack.STREAM_CODEC
             .encode(
                 buffer,
                 recipe.result

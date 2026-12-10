@@ -9,7 +9,6 @@ import dev.italiansdelight.common.registry.ModRecipes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.Recipe;
@@ -35,7 +34,7 @@ public final class CheeseDryingRecipe
                     .fieldOf("ingredient")
                     .forGetter(CheeseDryingRecipe::getIngredient),
 
-                ItemStackTemplate.CODEC
+                ItemStack.CODEC
                     .fieldOf("result")
                     .forGetter(CheeseDryingRecipe::getResultTemplate),
 
@@ -59,22 +58,22 @@ public final class CheeseDryingRecipe
 
     public static final RecipeSerializer<CheeseDryingRecipe>
         SERIALIZER =
-            new RecipeSerializer<>(
+            new CodecRecipeSerializer<>(
                 CODEC,
                 STREAM_CODEC
             );
 
     private final Ingredient ingredient;
-    private final ItemStackTemplate result;
+    private final ItemStack result;
     private final int dryingTime;
 
     public CheeseDryingRecipe(
         Ingredient ingredient,
-        ItemStackTemplate result,
+        ItemStack result,
         int dryingTime
     ) {
         this.ingredient = ingredient;
-        this.result = result;
+        this.result = result.copy();
         this.dryingTime =
             Math.max(
                 1,
@@ -86,8 +85,8 @@ public final class CheeseDryingRecipe
         return ingredient;
     }
 
-    public ItemStackTemplate getResultTemplate() {
-        return result;
+    public ItemStack getResultTemplate() {
+        return result.copy();
     }
 
     public int getDryingTime() {
@@ -105,10 +104,12 @@ public final class CheeseDryingRecipe
     }
 
     @Override
-    public ItemStack assemble(
-        SingleRecipeInput input
-    ) {
-        return result.create();
+    public ItemStack assemble(SingleRecipeInput input, net.minecraft.core.HolderLookup.Provider registries) {
+        return assemble(input);
+    }
+
+    public ItemStack assemble(SingleRecipeInput input) {
+        return result.copy();
     }
 
     @Override
@@ -155,8 +156,8 @@ public final class CheeseDryingRecipe
             Ingredient.CONTENTS_STREAM_CODEC
                 .decode(buffer);
 
-        ItemStackTemplate result =
-            ItemStackTemplate.STREAM_CODEC
+        ItemStack result =
+            ItemStack.STREAM_CODEC
                 .decode(buffer);
 
         int dryingTime =
@@ -179,7 +180,7 @@ public final class CheeseDryingRecipe
                 recipe.ingredient
             );
 
-        ItemStackTemplate.STREAM_CODEC
+        ItemStack.STREAM_CODEC
             .encode(
                 buffer,
                 recipe.result
