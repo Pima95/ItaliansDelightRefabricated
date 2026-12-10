@@ -24,7 +24,7 @@ public final class CrushingTubRecipeCategory implements IRecipeCategory<Crushing
     private static final int WIDTH = 151;
     private static final int HEIGHT = 45;
     private static final long DROPLETS_PER_MB = FluidConstants.BUCKET / 1000L;
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation TEXTURE = new ResourceLocation(
         "italiansdelight", "textures/gui/jei/crushing_tub.png");
 
     private final IDrawable background;

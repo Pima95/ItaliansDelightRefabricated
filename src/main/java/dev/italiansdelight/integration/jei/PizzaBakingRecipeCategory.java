@@ -47,12 +47,12 @@ public final class PizzaBakingRecipeCategory
      */
     @Override
     public ResourceLocation getRegistryName(PizzaBakingJeiRecipe recipe) {
-        PizzaItemData data = recipe.rawPizza().get(ModDataComponents.PIZZA_CONTENTS);
+        PizzaItemData data = ModDataComponents.get(recipe.rawPizza(), ModDataComponents.PIZZA_CONTENTS);
         String flavor = data == null ? null : PizzaDisplayNames.wholePresetId(data);
         if (flavor == null) {
             throw new IllegalStateException("Expected a recognized pizza flavor in JEI oven");
         }
-        return ResourceLocation.fromNamespaceAndPath("italiansdelight", "/pizza_oven/" + flavor);
+        return new ResourceLocation("italiansdelight", "/pizza_oven/" + flavor);
     }
 
     @Override
@@ -80,9 +80,9 @@ public final class PizzaBakingRecipeCategory
     public void createRecipeExtras(IRecipeExtrasBuilder builder,
                                    PizzaBakingJeiRecipe recipe, IFocusGroup focuses) {
         // Reuse the very same JEI 26.2 widgets as vanilla Smelting / Smoking.
-        builder.addAnimatedRecipeArrowWidget(recipe.cookingTicks())
+        builder.addAnimatedRecipeArrow(recipe.cookingTicks())
                 .setPosition(26, 17);
-        builder.addAnimatedRecipeFlameWidget(300)
+        builder.addAnimatedRecipeFlame(300)
                 .setPosition(1, 20);
 
         // Reuse the native translated duration label and its alignment.

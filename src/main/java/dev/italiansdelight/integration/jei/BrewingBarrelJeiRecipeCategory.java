@@ -28,7 +28,7 @@ public final class BrewingBarrelJeiRecipeCategory
     private static final int WIDTH = 130;
     private static final int HEIGHT = 80;
     private static final long MAX_BATCH = FluidConstants.BUCKET * 8;
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation TEXTURE = new ResourceLocation(
         "italiansdelight", "textures/gui/jei/brewing_barrel.png");
 
     private final IDrawable background;

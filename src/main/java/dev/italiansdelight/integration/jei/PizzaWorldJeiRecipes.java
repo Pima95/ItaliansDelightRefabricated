@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
  * fake recipes or a second hard-coded Margherita-only example.
  */
 public final class PizzaWorldJeiRecipes {
-    private static final ResourceLocation DOUGH = ResourceLocation.parse("farmersdelight:wheat_dough");
+    private static final ResourceLocation DOUGH = new ResourceLocation("farmersdelight:wheat_dough");
     private PizzaWorldJeiRecipes() {}
 
     public static List<PizzaWorldJeiRecipe> createExamples() {
@@ -29,7 +29,7 @@ public final class PizzaWorldJeiRecipes {
         for (Map.Entry<java.util.Set<ResourceLocation>, String> preset
                 : PizzaDisplayNames.allPresets().entrySet()) {
             ItemStack raw = PizzaCreativeSamples.create(preset.getKey(), false);
-            PizzaItemData data = raw.get(ModDataComponents.PIZZA_CONTENTS);
+            PizzaItemData data = ModDataComponents.get(raw, ModDataComponents.PIZZA_CONTENTS);
             if (data == null) {
                 throw new IllegalStateException("No data for in-world pizza guide " + preset.getValue());
             }

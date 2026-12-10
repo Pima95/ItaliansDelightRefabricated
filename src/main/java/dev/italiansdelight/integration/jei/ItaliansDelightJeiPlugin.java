@@ -28,7 +28,7 @@ import net.minecraft.world.item.ItemStack;
 public class ItaliansDelightJeiPlugin implements IModPlugin {
 
     private static final ResourceLocation UID =
-        ResourceLocation.fromNamespaceAndPath(
+        new ResourceLocation(
             "italiansdelight",
             "jei_plugin"
         );

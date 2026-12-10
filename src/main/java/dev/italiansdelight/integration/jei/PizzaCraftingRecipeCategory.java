@@ -46,9 +46,9 @@ public final class PizzaCraftingRecipeCategory
         // Stable JEI-only identifier (no Minecraft crafting recipe is added).
         // The list is validated as one dough followed by distinct toppings.
         if (recipe.result().is(dev.italiansdelight.common.registry.ModItems.COOKED_PIZZA)) {
-            var data = recipe.result().get(dev.italiansdelight.common.registry.ModDataComponents.PIZZA_CONTENTS);
+            var data = dev.italiansdelight.common.registry.ModDataComponents.get(recipe.result(), dev.italiansdelight.common.registry.ModDataComponents.PIZZA_CONTENTS);
             String preset = dev.italiansdelight.common.pizza.PizzaDisplayNames.wholePresetId(data);
-            return ResourceLocation.fromNamespaceAndPath("italiansdelight",
+            return new ResourceLocation("italiansdelight",
                     "/pizza_reassembly/" + (preset == null ? "mixed" : preset));
         }
         StringBuilder id = new StringBuilder("/pizza_crafting/");
@@ -60,7 +60,7 @@ public final class PizzaCraftingRecipeCategory
             id.append(net.minecraft.core.registries.BuiltInRegistries.ITEM
                     .getKey(ingredients.get(i).getItem()).getPath());
         }
-        return ResourceLocation.fromNamespaceAndPath("italiansdelight", id.toString());
+        return new ResourceLocation("italiansdelight", id.toString());
     }
 
     @Override
@@ -80,7 +80,7 @@ public final class PizzaCraftingRecipeCategory
     public void createRecipeExtras(IRecipeExtrasBuilder builder,
                                    PizzaCraftingJeiRecipe recipe, IFocusGroup focuses) {
         // Identical arrow widget position/alignment to JEI's CraftingRecipeCategory.
-        builder.addRecipeArrowWidget()
+        builder.addRecipeArrow()
                 .setPosition(61, 0, WIDTH - 61, HEIGHT,
                         HorizontalAlignment.LEFT, VerticalAlignment.CENTER);
     }

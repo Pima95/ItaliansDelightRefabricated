@@ -23,7 +23,7 @@ public final class PizzaCuttingJeiRecipes {
     }
 
     private static PizzaCuttingJeiRecipe create(ItemStack pizza) {
-        PizzaItemData data = pizza.get(ModDataComponents.PIZZA_CONTENTS);
+        PizzaItemData data = ModDataComponents.get(pizza, ModDataComponents.PIZZA_CONTENTS);
         if (data == null) throw new IllegalStateException("JEI pizza missing quarter data");
         List<ItemStack> slices = new ArrayList<>(4);
         for (int q = 0; q < 4; q++) {

@@ -203,7 +203,7 @@ public final class LiquidSurfaceVisuals {
         out.vertex(pose.pose(), x, y, z)
             .color((tint >>> 16) & 255, (tint >>> 8) & 255, tint & 255, (tint >>> 24) & 255)
             .uv(u, v)
-            .setOverlay(OverlayTexture.NO_OVERLAY)
+            .overlayCoords(OverlayTexture.NO_OVERLAY)
             .uv2(light)
             .normal(pose.normal(), 0F, 1F, 0F).endVertex();
     }

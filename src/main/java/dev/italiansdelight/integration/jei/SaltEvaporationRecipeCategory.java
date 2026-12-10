@@ -51,7 +51,7 @@ public final class SaltEvaporationRecipeCategory
     ) {
         this.background =
             guiHelper.createDrawable(
-                ResourceLocation.fromNamespaceAndPath(
+                new ResourceLocation(
                     "italiansdelight",
                     "textures/gui/jei/aging.png"
                 ),
