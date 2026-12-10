@@ -1,4 +1,4 @@
-name: Vineyard Chili 1.2.0 Minecraft 26.2 CI
+name: Christmas Update 1.3.0 Minecraft 26.2 CI
 on:
   push:
     branches:
@@ -19,11 +19,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Verify Minecraft 26.2 port on existing branch
         run: |
-          grep -Fx 'mod_version=1.2.0-mc26.2' gradle.properties
+          grep -Fx 'mod_version=1.3.0-mc26.2' gradle.properties
           grep -Fx 'minecraft_version=26.2' gradle.properties
           test -f docs/vineyard-chili-1.2.0/README.md
           test -f docs/vineyard-chili-1.2.0/TECHNICAL.md
           test -f docs/vineyard-chili-1.2.0/TESTING.md
+          test -f docs/1.3.0/CHANGELOG.it.md
           test -f docs/PROMPTS.md
           test -f docs/FDR_CRATES_LICENSE.md
           test -f NOTICE
@@ -53,6 +54,8 @@ jobs:
           python3 .github/scripts/check_texture_fidelity_1_2.py
           python3 .github/scripts/check_pizza_jei_sidebar.py
           python3 .github/scripts/check_pizza_release_balance.py
+      - name: Verify Christmas bread models
+        run: python3 .github/scripts/check_christmas_bread_models.py
       - name: Verify JAR
         run: |
           python3 - <<'PY'
@@ -78,10 +81,10 @@ jobs:
                       seen_end = True
                   offset = end
               assert seen_end and len(zlib.decompress(bytes(zdata))) == height * 65, "Incomplete PNG data"
-          path = 'build/libs/italiansdelight-1.2.0-mc26.2.jar'
+          path = 'build/libs/italiansdelight-1.3.0-mc26.2.jar'
           with zipfile.ZipFile(path) as jar:
               m = json.loads(jar.read('fabric.mod.json'))
-              assert m['version'] == '1.2.0-mc26.2'
+              assert m['version'] == '1.3.0-mc26.2'
               assert m['id'] == 'italiansdelight'
               assert m['license'] == 'Apache-2.0'
               assert m['depends']['farmersdelight']
@@ -199,14 +202,14 @@ jobs:
         run: |
           set -euo pipefail
           cd build/libs
-          sha256sum italiansdelight-1.2.0-mc26.2.jar > SHA256SUMS
+          sha256sum italiansdelight-1.3.0-mc26.2.jar > SHA256SUMS
           cat SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: italiansdelight-1.2.0-mc26.2-release-candidate-${{ github.sha }}
+          name: italiansdelight-1.3.0-mc26.2-release-candidate-${{ github.sha }}
           path: |
-            build/libs/italiansdelight-1.2.0-mc26.2.jar
+            build/libs/italiansdelight-1.3.0-mc26.2.jar
             build/libs/SHA256SUMS
           if-no-files-found: error
           retention-days: 30

@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     "farmersdelight:ham",
-    "italiansdelight:salt"
+    "#italiansdelight:salt"
   ],
   "result": {
     "id": "italiansdelight:salted_ham",

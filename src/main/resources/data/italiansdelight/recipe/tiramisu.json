@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:cookie",
+    "minecraft:cookie",
+    "italiansdelight:mascarpone",
+    "#minecraft:eggs",
+    "minecraft:sugar",
+    "minecraft:cocoa_beans",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "italiansdelight:tiramisu",
+    "count": 1
+  }
+}

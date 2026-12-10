@@ -3,7 +3,7 @@
   "ingredients": [
     "#italiansdelight:cow_milk",
     "#c:rennet",
-    "#c:dusts/salt"
+    "#italiansdelight:salt"
   ],
   "result": {
     "id": "italiansdelight:fresh_parmigiano_reggiano"

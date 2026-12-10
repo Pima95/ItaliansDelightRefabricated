@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "italiansdelight:salt",
+    {
+      "id": "#c:dusts/salt",
+      "required": false
+    },
+    {
+      "id": "#c:salt",
+      "required": false
+    },
+    {
+      "id": "#c:salts",
+      "required": false
+    }
+  ]
+}
