@@ -1,8 +1,8 @@
 {
   "type": "minecraft:block",
-  "modifier": [
+  "functions": [
     {
-      "type": "minecraft:explosion_decay"
+      "function": "minecraft:explosion_decay"
     }
   ],
   "pools": [

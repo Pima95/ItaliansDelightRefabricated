@@ -2,13 +2,15 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "condition": {
-        "type": "minecraft:match_block",
-        "blocks": "italiansdelight:pasta_al_forno",
-        "state": {
-          "servings": "4"
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "italiansdelight:pasta_al_forno",
+          "properties": {
+            "servings": "4"
+          }
         }
-      },
+      ],
       "entries": [
         {
           "type": "minecraft:item",
@@ -18,16 +20,18 @@
       "rolls": 1
     },
     {
-      "condition": {
-        "type": "minecraft:inverted",
-        "term": {
-          "type": "minecraft:match_block",
-          "blocks": "italiansdelight:pasta_al_forno",
-          "state": {
-            "servings": "4"
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "minecraft:block_state_property",
+            "block": "italiansdelight:pasta_al_forno",
+            "properties": {
+              "servings": "4"
+            }
           }
         }
-      },
+      ],
       "entries": [
         {
           "type": "minecraft:item",

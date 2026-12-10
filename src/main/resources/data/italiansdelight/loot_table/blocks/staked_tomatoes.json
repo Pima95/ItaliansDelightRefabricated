@@ -12,13 +12,15 @@
     },
     {
       "rolls": 1,
-      "condition": {
-        "type": "minecraft:match_block",
-        "blocks": "italiansdelight:staked_tomatoes",
-        "state": {
-          "age": "3"
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "italiansdelight:staked_tomatoes",
+          "properties": {
+            "age": "3"
+          }
         }
-      },
+      ],
       "entries": [
         {
           "type": "minecraft:item",

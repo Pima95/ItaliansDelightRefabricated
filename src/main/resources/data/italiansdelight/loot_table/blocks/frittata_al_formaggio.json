@@ -2,13 +2,15 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "condition": {
-        "type": "minecraft:match_block",
-        "blocks": "italiansdelight:frittata_al_formaggio",
-        "state": {
-          "servings": "4"
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "italiansdelight:frittata_al_formaggio",
+          "properties": {
+            "servings": "4"
+          }
         }
-      },
+      ],
       "entries": [
         {
           "type": "minecraft:item",
@@ -18,13 +20,15 @@
       "rolls": 1
     },
     {
-      "condition": {
-        "type": "minecraft:match_block",
-        "blocks": "italiansdelight:frittata_al_formaggio",
-        "state": {
-          "servings": "1"
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "italiansdelight:frittata_al_formaggio",
+          "properties": {
+            "servings": "1"
+          }
         }
-      },
+      ],
       "entries": [
         {
           "type": "minecraft:item",
@@ -34,13 +38,15 @@
       "rolls": 1
     },
     {
-      "condition": {
-        "type": "minecraft:match_block",
-        "blocks": "italiansdelight:frittata_al_formaggio",
-        "state": {
-          "servings": "2"
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "italiansdelight:frittata_al_formaggio",
+          "properties": {
+            "servings": "2"
+          }
         }
-      },
+      ],
       "entries": [
         {
           "type": "minecraft:item",
@@ -50,13 +56,15 @@
       "rolls": 2
     },
     {
-      "condition": {
-        "type": "minecraft:match_block",
-        "blocks": "italiansdelight:frittata_al_formaggio",
-        "state": {
-          "servings": "3"
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "italiansdelight:frittata_al_formaggio",
+          "properties": {
+            "servings": "3"
+          }
         }
-      },
+      ],
       "entries": [
         {
           "type": "minecraft:item",

@@ -48,8 +48,7 @@ import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
-import net.minecraft.util.random.WeightedList;
-import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.core.registries.Registries;
 import java.util.Optional;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
@@ -76,7 +75,7 @@ import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import net.minecraft.world.level.block.SoundType;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
-import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
+import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 
 /**
  * Central registry for mod blocks and their BlockItems when they need to be placeable from the inventory.
@@ -361,11 +360,11 @@ public final class ModBlocks {
         new FruitCherryLeavesBlock(Block.Properties.ofFullCopy(Blocks.OAK_LEAVES).setId(FRUIT_CHERRY_LEAVES_KEY))
     );
 
-    public static final ResourceKey<Feature> FRUIT_CHERRY_TREE_FEATURE =
-        ResourceKey.create(Registries.FEATURE, ModRegistries.id("fruit_cherry_tree"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FRUIT_CHERRY_TREE_FEATURE =
+        ResourceKey.create(Registries.CONFIGURED_FEATURE, ModRegistries.id("fruit_cherry_tree"));
     public static final TreeGrower FRUIT_CHERRY_TREE_GROWER = new TreeGrower(
-        "italiansdelight:fruit_cherry", WeightedList.of(FRUIT_CHERRY_TREE_FEATURE),
-        WeightedList.of(), WeightedList.of(), null
+        "italiansdelight:fruit_cherry", Optional.empty(),
+        Optional.of(FRUIT_CHERRY_TREE_FEATURE), Optional.empty()
     );
     public static final ResourceKey<Block> FRUIT_CHERRY_SAPLING_KEY =
         ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_sapling"));
@@ -393,11 +392,11 @@ public final class ModBlocks {
         new AlmondLeavesBlock(Block.Properties.ofFullCopy(Blocks.OAK_LEAVES).setId(ALMOND_LEAVES_KEY))
     );
 
-    public static final ResourceKey<Feature> ALMOND_TREE_FEATURE =
-        ResourceKey.create(Registries.FEATURE, ModRegistries.id("almond_tree"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ALMOND_TREE_FEATURE =
+        ResourceKey.create(Registries.CONFIGURED_FEATURE, ModRegistries.id("almond_tree"));
     public static final TreeGrower ALMOND_TREE_GROWER = new TreeGrower(
-        "italiansdelight:almond", WeightedList.of(ALMOND_TREE_FEATURE),
-        WeightedList.of(), WeightedList.of(), null
+        "italiansdelight:almond", Optional.empty(),
+        Optional.of(ALMOND_TREE_FEATURE), Optional.empty()
     );
     public static final ResourceKey<Block> ALMOND_SAPLING_KEY =
         ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_sapling"));
@@ -432,13 +431,15 @@ public final class ModBlocks {
     // One seedling: regular olive. Four identical seedlings in a 2x2:
     // ancient (secular) olive, via vanilla TreeGrower mega-tree detection.
     // Features are data-driven, using our non-Rustic log and silver leaves.
-    public static final ResourceKey<Feature> OLIVE_TREE_FEATURE =
-        ResourceKey.create(Registries.FEATURE, ModRegistries.id("olive_tree"));
-    public static final ResourceKey<Feature> ANCIENT_OLIVE_TREE_FEATURE =
-        ResourceKey.create(Registries.FEATURE, ModRegistries.id("ancient_olive_tree"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OLIVE_TREE_FEATURE =
+        ResourceKey.create(Registries.CONFIGURED_FEATURE, ModRegistries.id("olive_tree"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ANCIENT_OLIVE_TREE_FEATURE =
+        ResourceKey.create(Registries.CONFIGURED_FEATURE, ModRegistries.id("ancient_olive_tree"));
     public static final TreeGrower OLIVE_TREE_GROWER = new TreeGrower(
-        "italiansdelight:olive", WeightedList.of(OLIVE_TREE_FEATURE),
-        WeightedList.of(ANCIENT_OLIVE_TREE_FEATURE), WeightedList.of(), null
+        "italiansdelight:olive",
+        Optional.of(ANCIENT_OLIVE_TREE_FEATURE),
+        Optional.of(OLIVE_TREE_FEATURE),
+        Optional.empty()
     );
     public static final ResourceKey<Block> OLIVE_SAPLING_KEY =
         ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_sapling"));
@@ -913,7 +914,7 @@ public final class ModBlocks {
             .setId(CROP_STAKE_KEY).noOcclusion()
             .forceSolidOff().strength(0.7F).sound(SoundType.WOOD)));
 
-    // All 15 other wood types (vanilla, 26.3 poplar, and custom orchard woods).
+    // Other wood types supported in 26.2 (vanilla and custom orchard woods).
     public static final Block SPRUCE_CROP_STAKE = registerCropStakeVariant("spruce");
     public static final Block BIRCH_CROP_STAKE = registerCropStakeVariant("birch");
     public static final Block JUNGLE_CROP_STAKE = registerCropStakeVariant("jungle");
@@ -922,7 +923,6 @@ public final class ModBlocks {
     public static final Block MANGROVE_CROP_STAKE = registerCropStakeVariant("mangrove");
     public static final Block CHERRY_CROP_STAKE = registerCropStakeVariant("cherry");
     public static final Block PALE_OAK_CROP_STAKE = registerCropStakeVariant("pale_oak");
-    public static final Block POPLAR_CROP_STAKE = registerCropStakeVariant("poplar");
     public static final Block BAMBOO_CROP_STAKE = registerCropStakeVariant("bamboo");
     public static final Block CRIMSON_CROP_STAKE = registerCropStakeVariant("crimson");
     public static final Block WARPED_CROP_STAKE = registerCropStakeVariant("warped");
@@ -1079,7 +1079,6 @@ public final class ModBlocks {
     public static final Block MANGROVE_BREWING_BARREL = registerBrewingBarrelVariant("mangrove");
     public static final Block CHERRY_BREWING_BARREL = registerBrewingBarrelVariant("cherry");
     public static final Block PALE_OAK_BREWING_BARREL = registerBrewingBarrelVariant("pale_oak");
-    public static final Block POPLAR_BREWING_BARREL = registerBrewingBarrelVariant("poplar");
     public static final Block BAMBOO_BREWING_BARREL = registerBrewingBarrelVariant("bamboo");
     public static final Block CRIMSON_BREWING_BARREL = registerBrewingBarrelVariant("crimson");
     public static final Block WARPED_BREWING_BARREL = registerBrewingBarrelVariant("warped");
@@ -1114,8 +1113,6 @@ public final class ModBlocks {
     public static final Block PALE_OAK_CRUSHING_TUB = registerCrushingTubVariant("pale_oak");
     public static final Block PALE_OAK_BARREL = registerBarrelVariant("pale_oak");
     // Minecraft 26.3: Dappled Forest wood set.
-    public static final Block POPLAR_CRUSHING_TUB = registerCrushingTubVariant("poplar");
-    public static final Block POPLAR_BARREL = registerBarrelVariant("poplar");
     public static final Block BAMBOO_CRUSHING_TUB = registerCrushingTubVariant("bamboo");
     public static final Block BAMBOO_BARREL = registerBarrelVariant("bamboo");
     public static final Block CRIMSON_CRUSHING_TUB = registerCrushingTubVariant("crimson");
@@ -1254,8 +1251,6 @@ public final class ModBlocks {
     public static final Block PALE_OAK_CHEESE_AGING_RACK =
         registerRack("pale_oak", Blocks.PALE_OAK_PLANKS);
 
-    public static final Block POPLAR_CHEESE_AGING_RACK =
-        registerRack("poplar", Blocks.POPLAR_PLANKS);
 
     public static final Block BAMBOO_CHEESE_AGING_RACK =
         registerRack("bamboo", Blocks.BAMBOO_PLANKS);
@@ -1503,12 +1498,12 @@ public final class ModBlocks {
     public static void register() {
         // Vanilla-style log stripping and fire spread: performed only after
         // the registered block fields are initialized.
-        BlockTransformerHelper.registerStripping(OLIVE_LOG, STRIPPED_OLIVE_LOG);
-        BlockTransformerHelper.registerStripping(OLIVE_WOOD, STRIPPED_OLIVE_WOOD);
-        BlockTransformerHelper.registerStripping(ALMOND_LOG, STRIPPED_ALMOND_LOG);
-        BlockTransformerHelper.registerStripping(ALMOND_WOOD, STRIPPED_ALMOND_WOOD);
-        BlockTransformerHelper.registerStripping(FRUIT_CHERRY_LOG, STRIPPED_FRUIT_CHERRY_LOG);
-        BlockTransformerHelper.registerStripping(FRUIT_CHERRY_WOOD, STRIPPED_FRUIT_CHERRY_WOOD);
+        StrippableBlockRegistry.register(OLIVE_LOG, STRIPPED_OLIVE_LOG);
+        StrippableBlockRegistry.register(OLIVE_WOOD, STRIPPED_OLIVE_WOOD);
+        StrippableBlockRegistry.register(ALMOND_LOG, STRIPPED_ALMOND_LOG);
+        StrippableBlockRegistry.register(ALMOND_WOOD, STRIPPED_ALMOND_WOOD);
+        StrippableBlockRegistry.register(FRUIT_CHERRY_LOG, STRIPPED_FRUIT_CHERRY_LOG);
+        StrippableBlockRegistry.register(FRUIT_CHERRY_WOOD, STRIPPED_FRUIT_CHERRY_WOOD);
         FlammableBlockRegistry fire = FlammableBlockRegistry.getDefaultInstance();
         fire.add(OLIVE_LOG, 5, 5);
         fire.add(OLIVE_WOOD, 5, 5);
@@ -1576,7 +1571,6 @@ public final class ModBlocks {
         fire.add(MANGROVE_CROP_STAKE, 5, 20);
         fire.add(CHERRY_CROP_STAKE, 5, 20);
         fire.add(PALE_OAK_CROP_STAKE, 5, 20);
-        fire.add(POPLAR_CROP_STAKE, 5, 20);
         fire.add(BAMBOO_CROP_STAKE, 5, 20);
         fire.add(CRIMSON_CROP_STAKE, 5, 20);
         fire.add(WARPED_CROP_STAKE, 5, 20);
@@ -1592,7 +1586,6 @@ public final class ModBlocks {
         fire.add(MANGROVE_BREWING_BARREL, 5, 20);
         fire.add(CHERRY_BREWING_BARREL, 5, 20);
         fire.add(PALE_OAK_BREWING_BARREL, 5, 20);
-        fire.add(POPLAR_BREWING_BARREL, 5, 20);
         fire.add(BAMBOO_BREWING_BARREL, 5, 20);
         fire.add(CRIMSON_BREWING_BARREL, 5, 20);
         fire.add(WARPED_BREWING_BARREL, 5, 20);
