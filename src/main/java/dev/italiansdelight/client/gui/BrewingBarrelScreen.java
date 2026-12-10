@@ -3,7 +3,7 @@ package dev.italiansdelight.client.gui;
 import dev.italiansdelight.common.block.entity.BrewingBarrelBlockEntity;
 import dev.italiansdelight.common.block.entity.container.BrewingBarrelMenu;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
@@ -62,7 +62,9 @@ public final class BrewingBarrelScreen extends AbstractContainerScreen<BrewingBa
     private static final int ORIGINAL_INVENTORY_START = 81;
 
     public BrewingBarrelScreen(BrewingBarrelMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, GUI_WIDTH, GUI_HEIGHT);
+        super(menu, inventory, title);
+        this.imageWidth = GUI_WIDTH;
+        this.imageHeight = GUI_HEIGHT;
         this.titleLabelX = 8;
         this.titleLabelY = 6;
         this.inventoryLabelY = 104;
@@ -73,13 +75,13 @@ public final class BrewingBarrelScreen extends AbstractContainerScreen<BrewingBa
      * if needed, while keeping the full translated title visible.
      */
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         List<FormattedCharSequence> lines = font.split(title, GUI_WIDTH - 16);
         for (int line = 0; line < Math.min(lines.size(), 2); line++) {
-            graphics.text(font, lines.get(line), titleLabelX, titleLabelY + line * 9,
+            graphics.drawString(font, lines.get(line), titleLabelX, titleLabelY + line * 9,
                 0xFF404040, false);
         }
-        graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY,
+        graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY,
             0xFF404040, false);
     }
 
@@ -89,7 +91,7 @@ public final class BrewingBarrelScreen extends AbstractContainerScreen<BrewingBa
      * Source 0..4: original upper bevel. Source 4..81: machine artwork.
      * Source 81..166: inventory and lower bevel.
      */
-    private void drawExtendedBackground(GuiGraphicsExtractor graphics) {
+    private void drawExtendedBackground(GuiGraphics graphics) {
         graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
             leftPos, topPos, 0, 0, GUI_WIDTH, ORIGINAL_MACHINE_START, 256, 256);
         for (int y = ORIGINAL_MACHINE_START; y < MACHINE_SHIFT + ORIGINAL_MACHINE_START; y++) {
@@ -117,7 +119,7 @@ public final class BrewingBarrelScreen extends AbstractContainerScreen<BrewingBa
      * repeat native 16x16 tiles instead, then scissor to the liquid level.
      * This keeps the artwork crisp and synchronized in both tank heights.
      */
-    private void tank(GuiGraphicsExtractor graphics, Identifier sprite,
+    private void tank(GuiGraphics graphics, Identifier sprite,
                       int x, int y, int height, int amount, int capacity,
                       int surfaceColor, int backingColor) {
         if (amount <= 0) return;
@@ -156,7 +158,7 @@ public final class BrewingBarrelScreen extends AbstractContainerScreen<BrewingBa
      *
      * No separate sprite file, resizing or dark wash over the bucket.
      */
-    private void emptyVesselIcon(GuiGraphicsExtractor graphics, int slotIndex, boolean bucket) {
+    private void emptyVesselIcon(GuiGraphics graphics, int slotIndex, boolean bucket) {
         var slot = menu.getSlot(slotIndex);
         if (slot.hasItem()) return;
         int iconX = leftPos + slot.x;
@@ -166,9 +168,8 @@ public final class BrewingBarrelScreen extends AbstractContainerScreen<BrewingBa
             16, 16, 256, 256);
     }
 
-    @Override public void extractBackground(
-            GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractBackground(graphics, mouseX, mouseY, delta);
+    @Override protected void renderBg(GuiGraphics graphics, float delta, int mouseX, int mouseY) {
+        
         drawExtendedBackground(graphics);
 
         Identifier inputSprite = switch (menu.getInputKind()) {
@@ -247,7 +248,7 @@ public final class BrewingBarrelScreen extends AbstractContainerScreen<BrewingBa
         }
     }
 
-    private void tankTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
+    private void tankTooltip(GuiGraphics graphics, int mouseX, int mouseY,
                              int x, int y, int w, int h, String key,
                              int amount, int capacity, int quality) {
         if (mouseX < leftPos+x || mouseX >= leftPos+x+w
@@ -260,11 +261,11 @@ public final class BrewingBarrelScreen extends AbstractContainerScreen<BrewingBa
             lines.add(Component.translatable("tooltip.italiansdelight.wine_quality",
                 quality).withStyle(ChatFormatting.GOLD));
         }
-        graphics.setComponentTooltipForNextFrame(font, lines, mouseX, mouseY);
+        graphics.setTooltipForNextFrame(font, lines, mouseX, mouseY);
     }
 
-    @Override protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        super.extractTooltip(graphics, mouseX, mouseY);
+    @Override protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
+        super.renderTooltip(graphics, mouseX, mouseY);
         tankTooltip(graphics, mouseX, mouseY, 62, 27 + MACHINE_SHIFT, 16, 32,
             "gui.italiansdelight.brewing_barrel.input", menu.getInputAmount(),
             BrewingBarrelBlockEntity.CAPACITY, -1);

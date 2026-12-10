@@ -3,7 +3,7 @@ package dev.italiansdelight.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.world.level.block.Blocks;
 import dev.italiansdelight.common.block.entity.FluidCauldronBlockEntity;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -31,9 +31,7 @@ public final class FluidCauldronRenderer
         // The same biome tint vanilla uses on a water cauldron.
         // ClientLevel implements BlockAndTintGetter; generic Level does not.
         state.waterTint = Minecraft.getInstance().level == null ? 0xFF3F76E4 :
-            BlockTintSources.water().colorInWorld(
-                Blocks.WATER_CAULDRON.defaultBlockState(),
-                Minecraft.getInstance().level, entity.getBlockPos());
+            (0xFF000000 | BiomeColors.getAverageWaterColor(Minecraft.getInstance().level, entity.getBlockPos()));
     }
     @Override public void submit(State state, PoseStack stack, SubmitNodeCollector queue,
                                  CameraRenderState camera) {

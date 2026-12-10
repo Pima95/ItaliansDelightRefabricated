@@ -1,6 +1,6 @@
 package dev.italiansdelight.client.gui;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
@@ -17,7 +17,7 @@ public final class WheyTankRenderer {
     private WheyTankRenderer() {}
 
     public static void draw(
-        GuiGraphicsExtractor graphics,
+        GuiGraphics graphics,
         int x,
         int y,
         int width,

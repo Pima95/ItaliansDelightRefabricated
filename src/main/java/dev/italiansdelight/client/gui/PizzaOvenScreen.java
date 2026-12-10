@@ -1,7 +1,7 @@
 package dev.italiansdelight.client.gui;
 
 import dev.italiansdelight.common.block.entity.container.PizzaOvenMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
@@ -31,14 +31,14 @@ public final class PizzaOvenScreen extends AbstractContainerScreen<PizzaOvenMenu
                     "minecraft", "container/furnace/burn_progress");
 
     public PizzaOvenScreen(PizzaOvenMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 176, 166);
+        super(menu, inventory, title);
+        this.imageWidth = 176;
+        this.imageHeight = 166;
     }
 
     @Override
-    public void extractBackground(
-            GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta
-    ) {
-        super.extractBackground(graphics, mouseX, mouseY, delta);
+    protected void renderBg(GuiGraphics graphics, float delta, int mouseX, int mouseY) {
+        
 
         // Exact 176x166 vanilla furnace background; inventory and slots
         // are provided by the common container superclass.

@@ -5,7 +5,7 @@ import java.util.List;
 import dev.italiansdelight.common.block.entity.container.CheeseVatMenu;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -70,28 +70,14 @@ public class CheeseVatScreen
         Inventory inventory,
         Component title
     ) {
-        super(
-            menu,
-            inventory,
-            title,
-            GUI_WIDTH,
-            GUI_HEIGHT
-        );
+        super(menu, inventory, title);
+        this.imageWidth = GUI_WIDTH;
+        this.imageHeight = GUI_HEIGHT;
     }
 
     @Override
-    public void extractBackground(
-        GuiGraphicsExtractor graphics,
-        int mouseX,
-        int mouseY,
-        float delta
-    ) {
-        super.extractBackground(
-            graphics,
-            mouseX,
-            mouseY,
-            delta
-        );
+    protected void renderBg(GuiGraphics graphics, float delta, int mouseX, int mouseY) {
+        
 
         // Main GUI
         graphics.blit(
@@ -178,12 +164,12 @@ public class CheeseVatScreen
     }
 
     @Override
-    protected void extractTooltip(
-        GuiGraphicsExtractor graphics,
+    protected void renderTooltip(
+        GuiGraphics graphics,
         int mouseX,
         int mouseY
     ) {
-        super.extractTooltip(
+        super.renderTooltip(
             graphics,
             mouseX,
             mouseY
@@ -195,7 +181,7 @@ public class CheeseVatScreen
             && mouseY >= topPos + WHEY_TANK_HOVER_Y
             && mouseY < topPos + WHEY_TANK_HOVER_Y + WHEY_TANK_HOVER_HEIGHT
         ) {
-            graphics.setComponentTooltipForNextFrame(
+            graphics.setTooltipForNextFrame(
                 font,
                 List.of(
                     Component.translatable(

@@ -11,7 +11,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeType;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -84,7 +84,7 @@ public final class PizzaCuttingRecipeCategory implements IRecipeCategory<PizzaCu
 
     @Override
     public void draw(PizzaCuttingJeiRecipe recipe, IRecipeSlotsView slots,
-                     GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+                     GuiGraphics graphics, double mouseX, double mouseY) {
         background.draw(graphics);
         for (int i = 0; i < recipe.slices().size(); i++) {
             int x = OUTPUT_GRID_X + (i % 2) * 19;

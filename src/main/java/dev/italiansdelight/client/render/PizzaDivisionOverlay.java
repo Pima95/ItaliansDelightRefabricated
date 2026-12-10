@@ -10,10 +10,9 @@ import dev.italiansdelight.common.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldExtractionContext;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -55,8 +54,8 @@ public final class PizzaDivisionOverlay {
     }
 
     public static void register() {
-        LevelExtractionEvents.END_EXTRACTION.register(PizzaDivisionOverlay::extract);
-        LevelRenderEvents.COLLECT_SUBMITS.register(PizzaDivisionOverlay::submit);
+        WorldRenderEvents.END_EXTRACTION.register(PizzaDivisionOverlay::extract);
+        WorldRenderEvents.BEFORE_ENTITIES.register(PizzaDivisionOverlay::submit);
     }
 
     private static boolean isRelevantHeldItem(ItemStack stack) {
@@ -76,14 +75,14 @@ public final class PizzaDivisionOverlay {
                 .isPresent();
     }
 
-    private static void extract(LevelExtractionContext context) {
+    private static void extract(WorldExtractionContext context) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null || !isRelevantHeldItem(player.getMainHandItem())) {
-            context.levelState().setData(GUIDES, List.of());
+            context.worldState().setData(GUIDES, List.of());
             return;
         }
 
-        Vec3 camera = context.levelState().cameraRenderState.pos;
+        Vec3 camera = context.worldState().cameraRenderState.pos;
         int centerX = (int) Math.floor(camera.x);
         int centerY = (int) Math.floor(camera.y);
         int centerZ = (int) Math.floor(camera.z);
@@ -95,7 +94,7 @@ public final class PizzaDivisionOverlay {
             for (int x = centerX - HORIZONTAL_RADIUS; x <= centerX + HORIZONTAL_RADIUS; x++) {
                 for (int z = centerZ - HORIZONTAL_RADIUS; z <= centerZ + HORIZONTAL_RADIUS; z++) {
                     cursor.set(x, y, z);
-                    BlockState state = context.level().getBlockState(cursor);
+                    BlockState state = context.world().getBlockState(cursor);
                     if (!state.is(ModBlocks.PIZZA_DOUGH)
                             || state.getValue(PizzaDoughBlock.STAGE) != PizzaDoughBlock.MAX_STAGE) {
                         continue;
@@ -111,16 +110,16 @@ public final class PizzaDivisionOverlay {
                 }
             }
         }
-        context.levelState().setData(GUIDES, List.copyOf(result));
+        context.worldState().setData(GUIDES, List.copyOf(result));
     }
 
-    private static void submit(LevelRenderContext context) {
-        List<Guide> guides = context.levelState().getData(GUIDES);
+    private static void submit(WorldRenderContext context) {
+        List<Guide> guides = context.worldState().getData(GUIDES);
         if (guides == null || guides.isEmpty()) {
             return;
         }
-        Vec3 camera = context.levelState().cameraRenderState.pos;
-        PoseStack poseStack = context.poseStack();
+        Vec3 camera = context.worldState().cameraRenderState.pos;
+        PoseStack poseStack = context.matrices();
 
         for (Guide guide : guides) {
             poseStack.pushPose();
@@ -129,7 +128,7 @@ public final class PizzaDivisionOverlay {
                     guide.pos().getY() - camera.y,
                     guide.pos().getZ() - camera.z);
 
-            context.submitNodeCollector().submitCustomGeometry(
+            context.commandQueue().submitCustomGeometry(
                     poseStack, RenderTypes.debugFilledBox(),
                     (pose, consumer) -> submitGuide(pose, consumer, guide));
             poseStack.popPose();
@@ -185,7 +184,7 @@ public final class PizzaDivisionOverlay {
 
     /**
      * Same POSITION_COLOR 6-face box structure used in the Fabric 26.2
-     * LevelRenderEventsTests example. Thin raised quads avoid z-fighting.
+     * WorldRenderEventsTests example. Thin raised quads avoid z-fighting.
      */
     private static void filledBox(
             PoseStack.Pose pose, VertexConsumer out,

@@ -9,13 +9,13 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import dev.italiansdelight.common.block.entity.CrushingTubBlockEntity;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -40,8 +40,7 @@ public final class CrushingTubFluidRenderer
             ? 0 : entity.getAmount();
         state.fluidId = entity.getFluidId();
         state.waterTint = Minecraft.getInstance().level == null ? 0xFF3F76E4 :
-            BlockTintSources.water().colorInWorld(Blocks.WATER_CAULDRON.defaultBlockState(),
-                Minecraft.getInstance().level, entity.getBlockPos());
+            (0xFF000000 | BiomeColors.getAverageWaterColor(Minecraft.getInstance().level, entity.getBlockPos()));
     }
     @Override public void submit(State state, PoseStack stack, SubmitNodeCollector collector,
             CameraRenderState camera) {

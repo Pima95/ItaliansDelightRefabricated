@@ -3,16 +3,17 @@ package dev.italiansdelight;
 import net.fabricmc.api.ClientModInitializer;
 import dev.italiansdelight.common.registry.ModBlocks;
 import dev.italiansdelight.common.registry.ModFluids;
-import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
-import net.minecraft.client.renderer.block.FluidModel;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
+import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.util.ARGB;
 import java.util.List;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
-import net.minecraft.client.color.block.BlockTintSource;
-import net.minecraft.client.color.block.BlockTintSources;
+import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.minecraft.client.color.block.BlockColor;
+import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.core.BlockPos;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
 import dev.italiansdelight.client.gui.CheeseVatScreen;
@@ -34,10 +35,10 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import dev.italiansdelight.common.registry.ModMenuTypes;
 import dev.italiansdelight.common.registry.ModParticles;
 
-import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.renderer.entity.BoatRenderer;
@@ -72,18 +73,8 @@ public class ItaliansDelightClient implements ClientModInitializer {
      * savanna foliage and cooler greens in cold biomes rather than turning
      * the six-color art into a dark, fully multiplied oak-style texture.
      */
-    private static final BlockTintSource ALMOND_BIOME_FOLIAGE = new BlockTintSource() {
-        @Override
-        public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-            int biome = BlockTintSources.foliage().colorInWorld(state, level, pos);
-            return softenAlmondTint(biome);
-        }
-
-        @Override
-        public int color(BlockState state) {
-            return 0xFFFFFFFF; // Inventory keeps the approved leaf color.
-        }
-    };
+    private static final BlockColor ALMOND_BIOME_FOLIAGE = (state, level, pos, tintIndex) ->
+        level == null || pos == null ? 0xFFFFFFFF : softenAlmondTint(BiomeColors.getAverageFoliageColor(level, pos));
 
     private static int softenAlmondTint(int biome) {
         int red = (255 * 7 + ((biome >>> 16) & 255) * 3) / 10;
@@ -98,20 +89,8 @@ public class ItaliansDelightClient implements ClientModInitializer {
      * A 50% biome contribution is clearer than Almond's 30% soft variation.
      * This is a client-only BlockTintSource: no server-side color code.
      */
-    private static final BlockTintSource FRUIT_CHERRY_BIOME_FOLIAGE = new BlockTintSource() {
-        @Override
-        public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-            // Every growth stage uses the SAME canopy biome tint.
-            // Stage models render petals and fruit as separate untinted quads.
-            int biome = BlockTintSources.foliage().colorInWorld(state, level, pos);
-            return softenFruitCherryTint(biome);
-        }
-
-        @Override
-        public int color(BlockState state) {
-            return 0xFFFFFFFF; // Inventory has its consistent untinted base palette.
-        }
-    };
+    private static final BlockColor FRUIT_CHERRY_BIOME_FOLIAGE = (state, level, pos, tintIndex) ->
+        level == null || pos == null ? 0xFFFFFFFF : softenFruitCherryTint(BiomeColors.getAverageFoliageColor(level, pos));
 
     private static int softenFruitCherryTint(int biome) {
         int red = (255 * 5 + ((biome >>> 16) & 255) * 5) / 10;
@@ -127,35 +106,18 @@ public class ItaliansDelightClient implements ClientModInitializer {
     private static void registerContainedFluid(
             net.minecraft.world.level.material.Fluid fluid,
             net.minecraft.resources.Identifier stillSprite) {
-        Material material = new Material(stillSprite);
-        FluidRenderingRegistry.register(fluid, new FluidModel.Unbaked(
-            material, material, material,
-            BlockTintSources.constant(ARGB.opaque(0xFFFFFF))));
+        FluidRenderHandlerRegistry.INSTANCE.register(fluid, new SimpleFluidRenderHandler(stillSprite, stillSprite));
     }
 
     @Override
     public void onInitializeClient() {
         // The authored Rustic oil frames are already under textures/block/fluids.
-        FluidRenderingRegistry.register(
-            ModFluids.OLIVE_OIL_STILL,
-            ModFluids.OLIVE_OIL_FLOWING,
-            new FluidModel.Unbaked(
-                new Material(ModRegistries.id("block/fluids/olive_oil_still")),
-                new Material(ModRegistries.id("block/fluids/olive_oil_flow")),
-                new Material(ModRegistries.id("block/fluids/olive_oil_overlay")),
-                BlockTintSources.constant(ARGB.opaque(0xFFFFFF))
-            )
-        );
-        FluidRenderingRegistry.register(
-            ModFluids.APPLE_JUICE_STILL,
-            ModFluids.APPLE_JUICE_FLOWING,
-            new FluidModel.Unbaked(
-                new Material(ModRegistries.id("block/fluids/apple_juice_still")),
-                new Material(ModRegistries.id("block/fluids/apple_juice_flow")),
-                new Material(ModRegistries.id("block/fluids/apple_juice_overlay")),
-                BlockTintSources.constant(ARGB.opaque(0xFFFFFF))
-            )
-        );
+        FluidRenderHandlerRegistry.INSTANCE.register(ModFluids.OLIVE_OIL_STILL, ModFluids.OLIVE_OIL_FLOWING,
+            new SimpleFluidRenderHandler(ModRegistries.id("block/fluids/olive_oil_still"), ModRegistries.id("block/fluids/olive_oil_flow")));
+        BlockRenderLayerMap.putFluids(ChunkSectionLayer.TRANSLUCENT, ModFluids.OLIVE_OIL_STILL, ModFluids.OLIVE_OIL_FLOWING);
+        FluidRenderHandlerRegistry.INSTANCE.register(ModFluids.APPLE_JUICE_STILL, ModFluids.APPLE_JUICE_FLOWING,
+            new SimpleFluidRenderHandler(ModRegistries.id("block/fluids/apple_juice_still"), ModRegistries.id("block/fluids/apple_juice_flow")));
+        BlockRenderLayerMap.putFluids(ChunkSectionLayer.TRANSLUCENT, ModFluids.APPLE_JUICE_STILL, ModFluids.APPLE_JUICE_FLOWING);
         // These four fluids do not flow in the world, but JEI and every
         // Fabric fluid ingredient renderer still need an explicit fluid model.
         // Reuse the SAME animated still sprites already used by our Barrel and
@@ -201,33 +163,33 @@ public class ItaliansDelightClient implements ClientModInitializer {
             ModRegistries.id("block/fluids/booze/red_wine_vinegar_still"));
         // Almond and Fruit Cherry react to foliage biome colors independently.
         // Olive, both saplings, and the rest of the orchard art remain untinted.
-        BlockColorRegistry.register(List.of(ALMOND_BIOME_FOLIAGE), ModBlocks.ALMOND_LEAVES);
-        BlockColorRegistry.register(List.of(FRUIT_CHERRY_BIOME_FOLIAGE), ModBlocks.FRUIT_CHERRY_LEAVES);
+        ColorProviderRegistry.BLOCK.register(ALMOND_BIOME_FOLIAGE, ModBlocks.ALMOND_LEAVES);
+        ColorProviderRegistry.BLOCK.register(FRUIT_CHERRY_BIOME_FOLIAGE, ModBlocks.FRUIT_CHERRY_LEAVES);
         // Rustic's grape-leaf models already tint every oak-leaf face (index 0)
         // but GRAPE_LEAVES is a separate block ID with no inherited color.
         // The vanilla foliage source uses the biome's foliage resolver; if
         // Serene Seasons is installed it replaces that resolver with its
         // seasonal version. Do not directly link optional Serene classes here.
         // Register the FULL biome tint, not the softened orchard-tree palettes.
-        BlockColorRegistry.register(List.of(BlockTintSources.foliage()),
+        ColorProviderRegistry.BLOCK.register((state, level, pos, tintIndex) -> level == null || pos == null ? 0xFFFFFFFF : BiomeColors.getAverageFoliageColor(level, pos),
             ModBlocks.GRAPE_LEAVES, ModBlocks.WHITE_GRAPE_LEAVES);
 
-        ModelLayerRegistry.registerModelLayer(
+        EntityModelLayerRegistry.registerModelLayer(
             OLIVE_BOAT_LAYER, BoatModel::createBoatModel);
-        ModelLayerRegistry.registerModelLayer(
+        EntityModelLayerRegistry.registerModelLayer(
             OLIVE_CHEST_BOAT_LAYER, BoatModel::createChestBoatModel);
         EntityRenderers.register(ModBoats.OLIVE_BOAT_ENTITY,
             context -> new BoatRenderer(context, OLIVE_BOAT_LAYER));
         EntityRenderers.register(ModBoats.OLIVE_CHEST_BOAT_ENTITY,
             context -> new BoatRenderer(context, OLIVE_CHEST_BOAT_LAYER));
-        ModelLayerRegistry.registerModelLayer(ALMOND_BOAT_LAYER, BoatModel::createBoatModel);
-        ModelLayerRegistry.registerModelLayer(ALMOND_CHEST_BOAT_LAYER, BoatModel::createChestBoatModel);
+        EntityModelLayerRegistry.registerModelLayer(ALMOND_BOAT_LAYER, BoatModel::createBoatModel);
+        EntityModelLayerRegistry.registerModelLayer(ALMOND_CHEST_BOAT_LAYER, BoatModel::createChestBoatModel);
         EntityRenderers.register(ModBoats.ALMOND_BOAT_ENTITY,
             context -> new BoatRenderer(context, ALMOND_BOAT_LAYER));
         EntityRenderers.register(ModBoats.ALMOND_CHEST_BOAT_ENTITY,
             context -> new BoatRenderer(context, ALMOND_CHEST_BOAT_LAYER));
-        ModelLayerRegistry.registerModelLayer(FRUIT_CHERRY_BOAT_LAYER, BoatModel::createBoatModel);
-        ModelLayerRegistry.registerModelLayer(FRUIT_CHERRY_CHEST_BOAT_LAYER, BoatModel::createChestBoatModel);
+        EntityModelLayerRegistry.registerModelLayer(FRUIT_CHERRY_BOAT_LAYER, BoatModel::createBoatModel);
+        EntityModelLayerRegistry.registerModelLayer(FRUIT_CHERRY_CHEST_BOAT_LAYER, BoatModel::createChestBoatModel);
         EntityRenderers.register(ModBoats.FRUIT_CHERRY_BOAT_ENTITY,
             context -> new BoatRenderer(context, FRUIT_CHERRY_BOAT_LAYER));
         EntityRenderers.register(ModBoats.FRUIT_CHERRY_CHEST_BOAT_ENTITY,
@@ -264,7 +226,7 @@ public class ItaliansDelightClient implements ClientModInitializer {
             PizzaOvenScreen::new
         );
 
-        ParticleProviderRegistry.getInstance().register(
+        ParticleFactoryRegistry.getInstance().register(
             ModParticles.WHITE_BUBBLE_POP,
             WhiteBubblePopParticle.Provider::new
         );

@@ -12,7 +12,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeType;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -82,7 +82,7 @@ public final class BrewingBarrelJeiRecipeCategory
     }
 
     @Override public void draw(BrewingBarrelJeiGuide recipe, IRecipeSlotsView slots,
-                               GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+                               GuiGraphics graphics, double mouseX, double mouseY) {
         background.draw(graphics);
         bubbles.draw(graphics, 117, 26);
         arrow.draw(graphics, 63, 32);
