@@ -17,7 +17,7 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -27,14 +27,14 @@ import net.minecraft.world.item.ItemStack;
 @JeiPlugin
 public class ItaliansDelightJeiPlugin implements IModPlugin {
 
-    private static final Identifier UID =
-        Identifier.fromNamespaceAndPath(
+    private static final ResourceLocation UID =
+        ResourceLocation.fromNamespaceAndPath(
             "italiansdelight",
             "jei_plugin"
         );
 
     @Override
-    public Identifier getPluginUid() {
+    public ResourceLocation getPluginUid() {
         return UID;
     }
 
@@ -219,29 +219,17 @@ public class ItaliansDelightJeiPlugin implements IModPlugin {
         IRecipeCatalystRegistration registration
     ) {
         // The Pizza Oven is the first workstation in Creative and JEI.
-        registration.addCraftingStation(
-            PizzaBakingJeiRecipeTypes.PIZZA_BAKING,
-            new ItemStack(ModBlocks.PIZZA_OVEN)
-        );
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.PIZZA_OVEN), PizzaBakingJeiRecipeTypes.PIZZA_BAKING);
 
-        registration.addCraftingStation(
-            CheeseVatJeiRecipeTypes.CHEESE_VAT,
-            new ItemStack(ModBlocks.CHEESE_VAT)
-        );
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.CHEESE_VAT), CheeseVatJeiRecipeTypes.CHEESE_VAT);
 
-        registration.addCraftingStation(
-            CheeseAgingJeiRecipeTypes.CHEESE_AGING,
-            new ItemStack(
+        registration.addRecipeCatalyst(new ItemStack(
                 ModBlocks.OAK_CHEESE_AGING_RACK
-            )
-        );
+            ), CheeseAgingJeiRecipeTypes.CHEESE_AGING);
 
-        registration.addCraftingStation(
-            CheeseAgingJeiRecipeTypes.HANGING_AGING_DRYING,
-            new ItemStack(ModBlocks.CHEESE_HOOK)
-        );
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.CHEESE_HOOK), CheeseAgingJeiRecipeTypes.HANGING_AGING_DRYING);
 
-        // Every Crushing Tub variant (including Minecraft 26.3 Poplar) handles
+        // Every supported Crushing Tub variant handles
         // the same recipes. They must all open the JEI category via Uses (U).
         for (net.minecraft.world.level.block.Block tub : new net.minecraft.world.level.block.Block[] {
             ModBlocks.CRUSHING_TUB,
@@ -252,8 +240,6 @@ public class ItaliansDelightJeiPlugin implements IModPlugin {
             ModBlocks.DARK_OAK_CRUSHING_TUB,
             ModBlocks.MANGROVE_CRUSHING_TUB,
             ModBlocks.CHERRY_CRUSHING_TUB,
-            ModBlocks.PALE_OAK_CRUSHING_TUB,
-            ModBlocks.POPLAR_CRUSHING_TUB,
             ModBlocks.BAMBOO_CRUSHING_TUB,
             ModBlocks.CRIMSON_CRUSHING_TUB,
             ModBlocks.WARPED_CRUSHING_TUB,
@@ -261,10 +247,7 @@ public class ItaliansDelightJeiPlugin implements IModPlugin {
             ModBlocks.ALMOND_CRUSHING_TUB,
             ModBlocks.FRUIT_CHERRY_CRUSHING_TUB
         }) {
-            registration.addCraftingStation(
-                CrushingTubJeiRecipeTypes.CRUSHING_TUB,
-                new ItemStack(tub)
-            );
+            registration.addRecipeCatalyst(new ItemStack(tub), CrushingTubJeiRecipeTypes.CRUSHING_TUB);
         }
 
         // All wood variants expose the same actual brewing recipes in JEI.
@@ -278,8 +261,6 @@ public class ItaliansDelightJeiPlugin implements IModPlugin {
                     ModBlocks.DARK_OAK_BREWING_BARREL,
                     ModBlocks.MANGROVE_BREWING_BARREL,
                     ModBlocks.CHERRY_BREWING_BARREL,
-                    ModBlocks.PALE_OAK_BREWING_BARREL,
-                    ModBlocks.POPLAR_BREWING_BARREL,
                     ModBlocks.BAMBOO_BREWING_BARREL,
                     ModBlocks.CRIMSON_BREWING_BARREL,
                     ModBlocks.WARPED_BREWING_BARREL,
@@ -287,31 +268,16 @@ public class ItaliansDelightJeiPlugin implements IModPlugin {
                     ModBlocks.ALMOND_BREWING_BARREL,
                     ModBlocks.FRUIT_CHERRY_BREWING_BARREL
                 }) {
-            registration.addCraftingStation(
-                BrewingBarrelJeiRecipeTypes.BARREL_GUI_GUIDE,
-                new ItemStack(barrel)
-            );
+            registration.addRecipeCatalyst(new ItemStack(barrel), BrewingBarrelJeiRecipeTypes.BARREL_GUI_GUIDE);
         }
 
-        registration.addCraftingStation(
-            SaltEvaporationJeiRecipeTypes.SALT_EVAPORATION,
-            new ItemStack(net.minecraft.world.level.block.Blocks.CAULDRON)
-        );
+        registration.addRecipeCatalyst(new ItemStack(net.minecraft.world.level.block.Blocks.CAULDRON), SaltEvaporationJeiRecipeTypes.SALT_EVAPORATION);
 
-        registration.addCraftingStation(
-            PizzaCraftingJeiRecipeTypes.PIZZA_CRAFTING_EXAMPLES,
-            new ItemStack(net.minecraft.world.level.block.Blocks.CRAFTING_TABLE)
-        );
+        registration.addRecipeCatalyst(new ItemStack(net.minecraft.world.level.block.Blocks.CRAFTING_TABLE), PizzaCraftingJeiRecipeTypes.PIZZA_CRAFTING_EXAMPLES);
 
-        registration.addCraftingStation(
-            PizzaCuttingJeiRecipeTypes.PIZZA_CUTTING,
-            new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.CUTTING_BOARD.get())
-        );
+        registration.addRecipeCatalyst(new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.CUTTING_BOARD.get()), PizzaCuttingJeiRecipeTypes.PIZZA_CUTTING);
 
-        registration.addCraftingStation(
-            PizzaWorldJeiRecipeTypes.WORLD_PREPARATION,
-            new ItemStack(ModItems.ROLLING_PIN)
-        );
+        registration.addRecipeCatalyst(new ItemStack(ModItems.ROLLING_PIN), PizzaWorldJeiRecipeTypes.WORLD_PREPARATION);
     }
 
     @Override

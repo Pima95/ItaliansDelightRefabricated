@@ -20,3 +20,6 @@ Status: initial migration; NOT build/runtime validated.
 
 ## Stage 2
 Native Fabric registry initialization for blocks/items, recipe types, data components, signs, block entities, menu types, composting, worldgen features and creative inventory. Unsupported pale oak/poplar derivatives and shelves removed from the registry/catalogue; client/JEI references still need review. Compilation and initialization order must be tested.
+
+## Stage 3
+Adopt the JEI 19 recipe/category API and the 1.21.1 tree placer signatures, keeping Fabric fluid quantities in droplet units (bucket 81000). Pizza slice nutrition uses the vanilla FoodProperties API. JEI integration and client remain unvalidated; review the loader-specific glue during compilation.

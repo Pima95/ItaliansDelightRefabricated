@@ -31,6 +31,8 @@ jobs:
           assert m['depends']['java'] == '>=21'
           assert m['id'] == 'italiansdelight'
           assert not (root/'META-INF/neoforge.mods.toml').exists()
+          for path in Path('src/main/java').rglob('*.java'):
+              assert 'import net.neoforged.' not in path.read_text(encoding='utf-8'), path
           print('PASS: JSON, Minecraft target and native Fabric metadata')
           PY
       - name: Normalize legacy resources
