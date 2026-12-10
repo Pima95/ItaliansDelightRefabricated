@@ -2,6 +2,14 @@
 
 This branch records the native NeoForge port. The Fabric sections below are historical development notes, not the current publication status of the Fabric project.
 
+## 1.3.0-mc1.21.1-neoforge — Christmas Update (unpublished candidate)
+
+- Backported current Fabric main to the existing native NeoForge 1.21.1 branch: 90 new standalone items, 16 new blocks, 373 supported recipe resources, and updated graphics, translations, JEI and food mechanics.
+- 12 Christmas bread model stages checked for exact geometry and UVs; pizza reassembly and compatibility tests added.
+- [CI run 48540280874](https://github.com/Pima95/ItaliansDelightRefabricated/actions/runs/48540280874): 11/11 jobs passed, including Linux and Windows builds, both client profiles (1,964 blockstates each), both Serene Seasons profiles (16 required GameTests each), network codec tests, three thirst profiles and Create endpoint tests.
+- Manual visual/gameplay and actual multiplayer session not certified; publication still requires author approval.
+- See [technical port report](docs/NEOFORGE_1.21.1_1.3.0_PORT.md).
+
 ## 1.2.0-mc1.21.1-neoforge — Native NeoForge port (unpublished candidate)
 
 **Minecraft 1.21.1 · NeoForge · Java 21 · Farmer's Delight 1.3.4**

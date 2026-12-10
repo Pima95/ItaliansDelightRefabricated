@@ -13,4 +13,6 @@ Source Fabric: 7f5d433fe7321f1c868cde564e1bbd58d0900f54. Native base: 5bc28b227f
 
 ## Validation
 
-CI is required on the exact candidate commit. This document does not assert a successful build or manual multiplayer/visual playtest. Do not publish until validated.
+[CI run 48540280874](https://github.com/Pima95/ItaliansDelightRefabricated/actions/runs/48540280874) on source commit `a691c27d3fcf1544e57572ccc67bbd276af4c3d3`: **11/11 jobs passed**. Linux/Windows build, source and model audits, client with/without JEI (1,964 blockstates each), 16 required GameTests with/without Serene Seasons, three thirst profiles, Create endpoint and vanilla network codec checks succeeded. All 12 Christmas bread model stages passed geometry/UV checks. No actual multiplayer session or manual visual playtest was conducted. Publication requires author approval.
+
+This documentation-only follow-up does not alter the tested code or resources.

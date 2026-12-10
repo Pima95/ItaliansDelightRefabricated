@@ -6,7 +6,7 @@
 
 Italian's Delight is an independent add-on for [Farmer's Delight](https://github.com/vectorwing/FarmersDelight), bringing Italian cuisine, agriculture and food processing to Minecraft. This branch is the **native NeoForge port for Minecraft 1.21.1** of Italian's Delight Refabricated. No Fabric API, Fabric Loader or compatibility layer is required.
 
-**Status:** release preparation; not yet published. Proposed version: `1.2.0-mc1.21.1-neoforge`. The final version identifier and publication require author approval. See [release readiness](docs/NEOFORGE_1.21.1_RELEASE.md), [changelog](CHANGELOG.md) and [technical porting log](docs/NEOFORGE_1.21.1_PORTING.md).
+**Status:** 1.3.0 release candidate; not yet published. Proposed version: `1.3.0-mc1.21.1-neoforge`. All 11 automated CI jobs passed on the [tested source commit](https://github.com/Pima95/ItaliansDelightRefabricated/actions/runs/48540280874). Manual gameplay/multiplayer and publication require author review. See [1.3.0 port report](docs/NEOFORGE_1.21.1_1.3.0_PORT.md), [changelog](CHANGELOG.md) and [historical porting log](docs/NEOFORGE_1.21.1_PORTING.md).
 
 ## Versioni e installazione
 
@@ -35,6 +35,7 @@ Use the playable JAR, not the sources JAR. Existing Fabric downloads are separat
 - Basil, cardoon, wild and cultivated grapevines, white/red grapes, stakes, ropes and chili peppers.
 - Crushing tubs, barrels, cauldrons, liquid containers, brewing barrels, wines, mead, cider, juices and vinegars.
 - Integration with Farmer's Delight Cooking Pot and Cutting Board; recipe viewing with optional JEI.
+- Christmas Update: new placeable breads, dessert platters, antipasti boards, dishes, frittata and pizza recombination, and new food and drink items.
 
 Minecraft 1.21.1 lacks pale oak, poplar and wooden shelves from the source snapshot. Only the corresponding wood variants and shelves have been omitted. This is not the separate 2.0.0 development update.
 
