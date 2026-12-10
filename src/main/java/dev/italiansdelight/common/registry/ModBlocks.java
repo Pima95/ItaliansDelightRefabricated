@@ -1379,10 +1379,10 @@ public final class ModBlocks {
     /** Register the native FDR feast with matching staged model and collision geometry. */
     private static Block registerItalianFeast(String id, String servingId, boolean chicken) {
         ResourceKey<Block> blockKey = ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id(id));
-        ResourceKey<Item> servingKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id(servingId));
+        // Resolve the serving lazily after item registration (FDR 26.1.x Supplier API).
         Block feast = new RotatedFeastBlock(
             Block.Properties.ofFullCopy(Blocks.CAKE).setId(blockKey).noOcclusion().strength(0.5F),
-            servingKey, chicken,
+            () -> BuiltInRegistries.ITEM.getValue(ModRegistries.id(servingId)), chicken,
             chicken ? vectorwing.farmersdelight.common.BlockShapes.ROAST_CHICKEN_SHAPES : frittataShapes(),
             chicken ? vectorwing.farmersdelight.common.BlockShapes.TRAY_SHAPE : null);
         if (!chicken) {
@@ -1416,7 +1416,7 @@ public final class ModBlocks {
     /** Four bowl servings on the FDR chicken tray footprint with its rim raised by three pixels. */
     private static Block registerBakedPastaFeast(String id, String servingId, int height) {
         ResourceKey<Block> blockKey = ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id(id));
-        ResourceKey<Item> servingKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id(servingId));
+        // Resolve the serving lazily after item registration (FDR 26.1.x Supplier API).
         // One continuous selection/collision outline for the entire dish.
         // FDR's plated shape helper inserts its own empty-plate state. Passing an
         // empty shape as the first food stage shifts every index and can rotate
@@ -1430,7 +1430,7 @@ public final class ModBlocks {
         }
         Block block = registerBlockOnly(blockKey, new RotatedFeastBlock(
             Block.Properties.ofFullCopy(Blocks.CAKE).setId(blockKey).noOcclusion().strength(0.5F),
-            servingKey, true, stages, null));
+            () -> BuiltInRegistries.ITEM.getValue(ModRegistries.id(servingId)), true, stages, null));
         ResourceKey<Item> itemKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), blockKey.identifier());
         Registry.register(BuiltInRegistries.ITEM, itemKey,
             new PlaceableItem(block, new Item.Properties().useBlockDescriptionPrefix().setId(itemKey)));
@@ -1440,7 +1440,7 @@ public final class ModBlocks {
     /** FDR's original low chicken tray, with a collision outline matching this dish. */
     private static Block registerLowTrayFeast(String id, String servingId, int height) {
         ResourceKey<Block> blockKey = ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id(id));
-        ResourceKey<Item> servingKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id(servingId));
+        // Resolve the serving lazily after item registration (FDR 26.1.x Supplier API).
         var stages = new net.minecraft.world.phys.shapes.VoxelShape[5];
         stages[0] = Block.box(1, 0, 1, 15, 2, 15);
         for (int servings = 1; servings <= 4; servings++) {
@@ -1448,7 +1448,7 @@ public final class ModBlocks {
         }
         Block block = registerBlockOnly(blockKey, new RotatedFeastBlock(
             Block.Properties.ofFullCopy(Blocks.CAKE).setId(blockKey).noOcclusion().strength(0.5F),
-            servingKey, true, stages, null));
+            () -> BuiltInRegistries.ITEM.getValue(ModRegistries.id(servingId)), true, stages, null));
         ResourceKey<Item> itemKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), blockKey.identifier());
         Registry.register(BuiltInRegistries.ITEM, itemKey,
             new PlaceableItem(block, new Item.Properties().useBlockDescriptionPrefix().setId(itemKey)));
