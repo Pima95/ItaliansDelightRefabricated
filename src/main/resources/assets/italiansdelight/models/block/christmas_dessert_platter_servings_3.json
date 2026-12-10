@@ -6,13 +6,11 @@
     "panettone_cap": "italiansdelight:block/panettone_cap",
     "pandoro": "italiansdelight:block/pandoro_crumb",
     "pandoro_sugar": "italiansdelight:block/pandoro_sugar",
-    "ciambellone": "italiansdelight:block/ciambellone_inner",
     "nougat": "italiansdelight:block/christmas/tray_nougat",
     "cartellate": "italiansdelight:block/christmas/tray_cartellate",
     "almonds": "italiansdelight:block/christmas/tray_almonds",
     "tray_top": "italiansdelight:block/christmas/tray_base_top",
-    "tray_side": "italiansdelight:block/christmas/tray_base_side",
-    "ciambellone_crust": "italiansdelight:block/ciambellone_side"
+    "tray_side": "italiansdelight:block/christmas/tray_base_side"
   },
   "elements": [
     {
@@ -761,76 +759,7 @@
       }
     },
     {
-      "name": "ciambellone_3_1",
-      "from": [
-        6,
-        3,
-        10
-      ],
-      "to": [
-        9,
-        6,
-        11
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            2,
-            8,
-            5,
-            9
-          ],
-          "texture": "#ciambellone_crust"
-        },
-        "down": {
-          "uv": [
-            2,
-            9,
-            5,
-            10
-          ],
-          "texture": "#ciambellone"
-        },
-        "north": {
-          "uv": [
-            2,
-            9,
-            5,
-            12
-          ],
-          "texture": "#ciambellone"
-        },
-        "south": {
-          "uv": [
-            2,
-            9,
-            5,
-            12
-          ],
-          "texture": "#ciambellone"
-        },
-        "west": {
-          "uv": [
-            2,
-            9,
-            3,
-            12
-          ],
-          "texture": "#ciambellone_crust"
-        },
-        "east": {
-          "uv": [
-            2,
-            9,
-            3,
-            12
-          ],
-          "texture": "#ciambellone"
-        }
-      }
-    },
-    {
-      "name": "ciambellone_3_2",
+      "name": "nougat_3_1",
       "from": [
         6,
         3,
@@ -838,132 +767,63 @@
       ],
       "to": [
         10,
-        6,
+        5,
         13
       ],
       "faces": {
         "up": {
           "uv": [
-            2,
-            8,
-            6,
-            10
+            1,
+            1,
+            5,
+            3
           ],
-          "texture": "#ciambellone_crust"
+          "texture": "#nougat"
         },
         "down": {
           "uv": [
-            2,
-            9,
-            6,
-            11
+            1,
+            8,
+            5,
+            10
           ],
-          "texture": "#ciambellone"
+          "texture": "#nougat"
         },
         "north": {
           "uv": [
-            2,
-            9,
-            6,
-            12
+            1,
+            8,
+            5,
+            10
           ],
-          "texture": "#ciambellone"
+          "texture": "#nougat"
         },
         "south": {
           "uv": [
-            2,
-            9,
-            6,
-            12
+            1,
+            8,
+            5,
+            10
           ],
-          "texture": "#ciambellone"
+          "texture": "#nougat"
         },
         "west": {
           "uv": [
             2,
-            9,
+            8,
             4,
-            12
+            10
           ],
-          "texture": "#ciambellone_crust"
+          "texture": "#nougat"
         },
         "east": {
-          "uv": [
-            2,
-            9,
-            4,
-            12
-          ],
-          "texture": "#ciambellone"
-        }
-      }
-    },
-    {
-      "name": "ciambellone_3_3",
-      "from": [
-        7,
-        3,
-        13
-      ],
-      "to": [
-        10,
-        6,
-        14
-      ],
-      "faces": {
-        "up": {
           "uv": [
             2,
             8,
-            5,
-            9
-          ],
-          "texture": "#ciambellone_crust"
-        },
-        "down": {
-          "uv": [
-            2,
-            9,
-            5,
+            4,
             10
           ],
-          "texture": "#ciambellone"
-        },
-        "north": {
-          "uv": [
-            2,
-            9,
-            5,
-            12
-          ],
-          "texture": "#ciambellone"
-        },
-        "south": {
-          "uv": [
-            2,
-            9,
-            5,
-            12
-          ],
-          "texture": "#ciambellone_crust"
-        },
-        "west": {
-          "uv": [
-            2,
-            9,
-            3,
-            12
-          ],
-          "texture": "#ciambellone_crust"
-        },
-        "east": {
-          "uv": [
-            2,
-            9,
-            3,
-            12
-          ],
-          "texture": "#ciambellone"
+          "texture": "#nougat"
         }
       }
     }
