@@ -4,7 +4,6 @@ import dev.italiansdelight.common.persistence.PortNbt;
 
 import net.minecraft.nbt.CompoundTag;
 
-import net.minecraft.core.HolderLookup;
 
 import dev.italiansdelight.common.block.PizzaOvenBlock;
 import dev.italiansdelight.common.block.entity.container.PizzaOvenMenu;
@@ -28,7 +27,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -85,7 +84,7 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
         public void set(int index, int value) {
             if (index == 0) energyRemaining = Math.max(0, value);
             if (index == 1) fuelTotal = Math.max(0, value);
-            if (index == 2) cookingProgress = Math.clamp(
+            if (index == 2) cookingProgress = net.minecraft.util.Mth.clamp(
                     value, 0, PizzaBaking.MAX_PROGRESS);
         }
 
@@ -116,12 +115,12 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
         ItemStack input = oven.items.get(INPUT);
         boolean canCook = input.is(ModItems.RAW_PIZZA)
                 && input.getCount() == 1
-                && input.get(ModDataComponents.PIZZA_CONTENTS) != null
+                && ModDataComponents.get(input, ModDataComponents.PIZZA_CONTENTS) != null
                 && oven.items.get(RESULT).isEmpty();
 
         if (canCook && oven.energyRemaining == 0) {
             ItemStack fuel = oven.items.get(FUEL);
-            int duration = net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.getFuel().getOrDefault(fuel.getItem(), 0);
+            int duration = fuelBurnTime(fuel);
             if (duration > 0) {
                 oven.energyRemaining = duration;
                 oven.fuelTotal = duration;
@@ -202,13 +201,13 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
     }
 
     @Override
-    protected NonNullList<ItemStack> getItems() {
-        return items;
+    public boolean isEmpty() {
+        return items.stream().allMatch(ItemStack::isEmpty);
     }
 
     @Override
-    protected void setItems(NonNullList<ItemStack> value) {
-        items = value;
+    public ItemStack getItem(int slot) {
+        return items.get(slot);
     }
 
     @Override
@@ -223,7 +222,7 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
     public boolean insertFromPeel(ItemStack rawPizza) {
         if (rawPizza.isEmpty() || rawPizza.getCount() != 1
                 || !rawPizza.is(ModItems.RAW_PIZZA)
-                || rawPizza.get(ModDataComponents.PIZZA_CONTENTS) == null
+                || ModDataComponents.get(rawPizza, ModDataComponents.PIZZA_CONTENTS) == null
                 || !items.get(INPUT).isEmpty()
                 || !items.get(RESULT).isEmpty()) {
             return false;
@@ -248,7 +247,7 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
             return ItemStack.EMPTY;
         }
         if (items.get(slot).getCount() != 1
-                || items.get(slot).get(ModDataComponents.PIZZA_CONTENTS) == null) {
+                || ModDataComponents.get(items.get(slot), ModDataComponents.PIZZA_CONTENTS) == null) {
             return ItemStack.EMPTY;
         }
         ItemStack taken = removeItem(slot, 1);
@@ -258,13 +257,22 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
         return taken;
     }
 
+    /**
+     * Forge 1.20.1 ItemStack#getBurnTime is an override hook, not the
+     * complete furnace fuel lookup. ForgeHooks resolves vanilla defaults
+     * and modded fuel events, just like AbstractFurnaceBlockEntity.
+     */
+    public static int fuelBurnTime(ItemStack stack) {
+        return net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.getFuel().getOrDefault(stack.getItem(), 0);
+    }
+
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
         return switch (slot) {
             case INPUT -> stack.is(ModItems.RAW_PIZZA)
-                    && stack.get(ModDataComponents.PIZZA_CONTENTS) != null
+                    && ModDataComponents.get(stack, ModDataComponents.PIZZA_CONTENTS) != null
                     && items.get(RESULT).isEmpty();
-            case FUEL -> net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.getFuel().getOrDefault(stack.getItem(), 0) > 0;
+            case FUEL -> fuelBurnTime(stack) > 0;
             default -> false;
         };
     }
@@ -276,14 +284,16 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
             // cycle. Source ItemStack never retains the previous progress.
             cookingProgress = 0;
         }
-        super.setItem(slot, stack);
+        items.set(slot, stack);
+        if (stack.getCount() > getMaxStackSize()) stack.setCount(getMaxStackSize());
+        setChanged();
     }
 
     @Override
     public ItemStack removeItem(int slot, int amount) {
-        ItemStack taken = super.removeItem(slot, amount);
-        if (slot == INPUT && !taken.isEmpty()) {
-            cookingProgress = 0;
+        ItemStack taken = ContainerHelper.removeItem(items, slot, amount);
+        if (!taken.isEmpty()) {
+            if (slot == INPUT) cookingProgress = 0;
             setChanged();
         }
         return taken;
@@ -291,9 +301,9 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
 
     @Override
     public ItemStack removeItemNoUpdate(int slot) {
-        ItemStack taken = super.removeItemNoUpdate(slot);
-        if (slot == INPUT && !taken.isEmpty()) {
-            cookingProgress = 0;
+        ItemStack taken = ContainerHelper.takeItem(items, slot);
+        if (!taken.isEmpty()) {
+            if (slot == INPUT) cookingProgress = 0;
             setChanged();
         }
         return taken;
@@ -301,7 +311,7 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
 
     @Override
     public void clearContent() {
-        super.clearContent();
+        items.clear();
         cookingProgress = 0;
         setChanged();
     }
@@ -332,25 +342,25 @@ public final class PizzaOvenBlockEntity extends BaseContainerBlockEntity
     }
 
     @Override
-    protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
+    public void load(CompoundTag input) {
+        super.load(input);
         items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(input, items, registries);
+        ContainerHelper.loadAllItems(input, items);
         energyRemaining = Math.max(0, PortNbt.intOr(input, "EnergyRemaining", 0));
         fuelTotal = Math.max(0, PortNbt.intOr(input, "FuelTotal", 0));
-        cookingProgress = Math.clamp(
+        cookingProgress = net.minecraft.util.Mth.clamp(
                 PortNbt.intOr(input, "CookTime", 0), 0, PizzaBaking.MAX_PROGRESS);
         // Older oven saves placed progress on the raw pizza, not in the oven:
         // their missing CookTime correctly defaults to 0, just as a new input.
     }
 
     @Override
-    protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        ContainerHelper.saveAllItems(output, items, registries);
+    protected void saveAdditional(CompoundTag output) {
+        ContainerHelper.saveAllItems(output, items);
         output.putInt("EnergyRemaining", energyRemaining);
         output.putInt("FuelTotal", fuelTotal);
         output.putInt("CookTime", cookingProgress);
-        super.saveAdditional(output, registries);
+        super.saveAdditional(output);
     }
 
     public void dropOnRemoval(BlockPos pos, BlockState state) {

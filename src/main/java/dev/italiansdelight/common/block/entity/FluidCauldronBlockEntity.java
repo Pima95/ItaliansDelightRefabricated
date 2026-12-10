@@ -4,7 +4,6 @@ import dev.italiansdelight.common.fluid.CompatibleFluidTank;
 import dev.italiansdelight.common.registry.ModBlockEntities;
 import dev.italiansdelight.common.block.FluidCauldronBlock;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -48,16 +47,16 @@ public final class FluidCauldronBlockEntity extends BlockEntity {
             }
         }
     }
-    @Override protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
-        tank.save(output, registries);
+    @Override protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
+        tank.save(output);
     }
-    @Override protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
-        tank.load(input, registries, false);
+    @Override public void load(CompoundTag input) {
+        super.load(input);
+        tank.load(input, false);
     }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
-        return saveWithoutMetadata(lookup);
+    @Override public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);

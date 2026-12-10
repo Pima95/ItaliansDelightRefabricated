@@ -1,7 +1,6 @@
 package dev.italiansdelight.integration.jei;
 
 import mezz.jei.api.recipe.RecipeType;
-import net.minecraft.world.item.crafting.RecipeHolder;
 
 import dev.italiansdelight.common.crafting.CheeseVatRecipe;
 import dev.italiansdelight.common.registry.ModRecipes;
@@ -15,6 +14,6 @@ public final class CheeseVatJeiRecipeTypes {
     private CheeseVatJeiRecipeTypes() {
     }
 
-    public static final RecipeType<RecipeHolder<CheeseVatRecipe>> CHEESE_VAT =
-        RecipeType.createRecipeHolderType(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("italiansdelight", "cheese_vat"));
+    public static final RecipeType<CheeseVatRecipe> CHEESE_VAT =
+        RecipeType.create("italiansdelight", "cheese_vat", CheeseVatRecipe.class);
 }

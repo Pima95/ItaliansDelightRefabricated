@@ -42,23 +42,24 @@ public final class PizzaNamedItem extends Item {
         super.inventoryTick(stack, level, owner, slot, selected);
     }
 
+
     @Override
     public Component getName(ItemStack stack) {
         if (slice) {
-            PizzaSliceData data = stack.get(ModDataComponents.PIZZA_SLICE_CONTENTS);
+            PizzaSliceData data = ModDataComponents.get(stack, ModDataComponents.PIZZA_SLICE_CONTENTS);
             return data == null ? super.getName(stack) : PizzaDisplayNames.sliceName(data);
         }
-        PizzaItemData data = stack.get(ModDataComponents.PIZZA_CONTENTS);
+        PizzaItemData data = ModDataComponents.get(stack, ModDataComponents.PIZZA_CONTENTS);
         return data == null ? super.getName(stack) : PizzaDisplayNames.wholeName(data);
     }
 
     @Override
     public void appendHoverText(
-            ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag type
+            ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag type
     ) {
-        super.appendHoverText(stack, context, tooltip, type);
+        super.appendHoverText(stack, level, tooltip, type);
         if (slice) {
-            PizzaSliceData data = stack.get(ModDataComponents.PIZZA_SLICE_CONTENTS);
+            PizzaSliceData data = ModDataComponents.get(stack, ModDataComponents.PIZZA_SLICE_CONTENTS);
             if (data != null) {
                 PizzaDisplayNames.appendSliceTooltip(data, tooltip::add);
             }
@@ -66,10 +67,10 @@ public final class PizzaNamedItem extends Item {
             // Consumable for localized effect name, color and duration.
             // In particular, no tooltip is added for Bianca/Rossa (no effect).
             if (Configuration.ENABLE_FOOD_EFFECT_TOOLTIP.get()) {
-                TextUtils.addFoodEffectTooltip(stack, tooltip::add, 1.0F, context.tickRate());
+                TextUtils.addFoodEffectTooltip(stack, tooltip, 1.0F);
             }
         } else {
-            PizzaItemData data = stack.get(ModDataComponents.PIZZA_CONTENTS);
+            PizzaItemData data = ModDataComponents.get(stack, ModDataComponents.PIZZA_CONTENTS);
             if (data != null) {
                 PizzaDisplayNames.appendWholeTooltip(data, tooltip::add);
             }

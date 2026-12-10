@@ -16,7 +16,6 @@ import dev.italiansdelight.common.registry.ModRecipes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -38,7 +37,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -171,7 +170,7 @@ public class CheeseVatBlockEntity
         CheeseVatRecipeInput input =
             cheeseVat.createRecipeInput();
 
-        Optional<RecipeHolder<CheeseVatRecipe>> recipe =
+        Optional<CheeseVatRecipe> recipe =
             cheeseVat.findRecipe(
                 input,
                 level
@@ -184,14 +183,14 @@ public class CheeseVatBlockEntity
 
         // Progress belongs to a recipe, including across a world restart.
         // Changing recipes must not reuse time spent on the previous product.
-        if (!recipe.get().id().equals(cheeseVat.cookingRecipe)) {
-            cheeseVat.cookingRecipe = recipe.get().id();
+        if (!recipe.get().getId().equals(cheeseVat.cookingRecipe)) {
+            cheeseVat.cookingRecipe = recipe.get().getId();
             cheeseVat.cookTime = 0;
             cheeseVat.setChanged();
         }
 
         CheeseVatRecipe cheeseVatRecipe =
-            recipe.get().value();
+            recipe.get();
 
         if (!heated || !cheeseVat.canCook(cheeseVatRecipe, input)) {
             cheeseVat.decreaseCookingProgress();
@@ -251,7 +250,7 @@ public class CheeseVatBlockEntity
      * Milk + Bowl select Ricotta while whey is available and fall back to
      * Cream when tank flow is disabled or the resource is unavailable.
      */
-    private Optional<RecipeHolder<CheeseVatRecipe>> findRecipe(
+    private Optional<CheeseVatRecipe> findRecipe(
         CheeseVatRecipeInput input,
         ServerLevel level
     ) {
@@ -269,7 +268,7 @@ public class CheeseVatBlockEntity
             level.getServer()
                 .getRecipeManager();
 
-        Optional<RecipeHolder<CheeseVatRecipe>> wheyRecipe =
+        Optional<CheeseVatRecipe> wheyRecipe =
             findWheyRecipe(
                 input,
                 recipeManager
@@ -295,7 +294,7 @@ public class CheeseVatBlockEntity
      * it and keep its finished serving pending, preserving the existing vat
      * behavior for bowls and bottles.
      */
-    private Optional<RecipeHolder<CheeseVatRecipe>>
+    private Optional<CheeseVatRecipe>
     findNormalRecipe(
         CheeseVatRecipeInput input,
         RecipeManager recipeManager
@@ -303,7 +302,7 @@ public class CheeseVatBlockEntity
         ItemStack provided =
             items.get(CONTAINER_SLOT);
 
-        Optional<RecipeHolder<CheeseVatRecipe>>
+        Optional<CheeseVatRecipe>
             currentRecipe =
                 findCurrentNormalRecipe(
                     input,
@@ -315,19 +314,19 @@ public class CheeseVatBlockEntity
             return currentRecipe;
         }
 
-        Optional<RecipeHolder<CheeseVatRecipe>>
+        Optional<CheeseVatRecipe>
             withoutContainer =
                 Optional.empty();
 
-        Optional<RecipeHolder<CheeseVatRecipe>>
+        Optional<CheeseVatRecipe>
             withContainer =
                 Optional.empty();
 
         // RecipeManager maintains a typed view that is rebuilt automatically
         // on datapack reload. Avoid scanning every vanilla/mod recipe per tick.
-        for (RecipeHolder<CheeseVatRecipe> holder :
+        for (CheeseVatRecipe holder :
                 recipeManager.getAllRecipesFor(ModRecipes.CHEESE_VAT_TYPE)) {
-            CheeseVatRecipe recipe = holder.value();
+            CheeseVatRecipe recipe = holder;
             if (
                 recipe.getWheyAmount() > 0
                 || recipe.findMatchingIngredientSlots(input) == null
@@ -355,7 +354,7 @@ public class CheeseVatBlockEntity
 
             if (
                 !provided.isEmpty()
-                && ItemStack.isSameItemSameComponents(
+                && ItemStack.isSameItemSameTags(
                     provided,
                     required
                 )
@@ -390,7 +389,7 @@ public class CheeseVatBlockEntity
      * is no reason to scan every loaded recipe on every server tick. We only
      * reuse the hint when doing so cannot bypass container-selection priority.
      */
-    private Optional<RecipeHolder<CheeseVatRecipe>>
+    private Optional<CheeseVatRecipe>
     findCurrentNormalRecipe(
         CheeseVatRecipeInput input,
         RecipeManager recipeManager,
@@ -400,14 +399,14 @@ public class CheeseVatBlockEntity
             return Optional.empty();
         }
 
-        Optional<RecipeHolder<?>> hinted =
+        Optional<? extends Recipe<?>> hinted =
             recipeManager.byKey(
                 cookingRecipe
             );
 
         if (
             hinted.isEmpty()
-            || !(hinted.get().value()
+            || !(hinted.get()
                 instanceof CheeseVatRecipe recipe)
             || recipe.getType()
                 != ModRecipes.CHEESE_VAT_TYPE
@@ -446,7 +445,7 @@ public class CheeseVatBlockEntity
                 .copy();
 
         if (
-            ItemStack.isSameItemSameComponents(
+            ItemStack.isSameItemSameTags(
                 provided,
                 required
             )
@@ -463,7 +462,7 @@ public class CheeseVatBlockEntity
         return Optional.empty();
     }
 
-    private Optional<RecipeHolder<CheeseVatRecipe>> findWheyRecipe(
+    private Optional<CheeseVatRecipe> findWheyRecipe(
         CheeseVatRecipeInput input,
         RecipeManager recipeManager
     ) {
@@ -490,14 +489,14 @@ public class CheeseVatBlockEntity
 
         // Preserve the recipe already in progress when it is still valid.
         if (cookingRecipe != null) {
-            Optional<RecipeHolder<?>> hinted =
+            Optional<? extends Recipe<?>> hinted =
                 recipeManager.byKey(
                     cookingRecipe
                 );
 
             if (
                 hinted.isPresent()
-                && hinted.get().value() instanceof CheeseVatRecipe recipe
+                && hinted.get() instanceof CheeseVatRecipe recipe
                 && recipe.getType() == ModRecipes.CHEESE_VAT_TYPE
                 && recipe.getWheyAmount() > 0
                 && canSupplyWhey(
@@ -514,9 +513,9 @@ public class CheeseVatBlockEntity
             }
         }
 
-        for (RecipeHolder<CheeseVatRecipe> holder :
+        for (CheeseVatRecipe holder :
                 recipeManager.getAllRecipesFor(ModRecipes.CHEESE_VAT_TYPE)) {
-            CheeseVatRecipe recipe = holder.value();
+            CheeseVatRecipe recipe = holder;
             if (recipe.getWheyAmount() > 0
                     && canSupplyWhey(recipe, input, wheyItemSlot)) {
                 return Optional.of(holder);
@@ -527,12 +526,11 @@ public class CheeseVatBlockEntity
     }
 
     @SuppressWarnings("unchecked")
-    private static RecipeHolder<CheeseVatRecipe>
+    private static CheeseVatRecipe
     castCheeseVatRecipeHolder(
-        RecipeHolder<?> holder
+        Recipe<?> holder
     ) {
-        return (RecipeHolder<CheeseVatRecipe>)
-            (RecipeHolder<?>) holder;
+        return (CheeseVatRecipe) holder;
     }
 
     /**
@@ -644,8 +642,8 @@ public class CheeseVatBlockEntity
 
         ItemStack pending = items.get(PREVIEW_SLOT);
         ItemStack pendingContainer = items.get(PENDING_CONTAINER_SLOT);
-        return ItemStack.isSameItemSameComponents(pending, result)
-            && ItemStack.isSameItemSameComponents(pendingContainer, required)
+        return ItemStack.isSameItemSameTags(pending, result)
+            && ItemStack.isSameItemSameTags(pendingContainer, required)
             && pendingContainer.getCount() == required.getCount()
             && pendingBatchSize == result.getCount()
             && pending.getCount() + result.getCount() <= pending.getMaxStackSize();
@@ -661,7 +659,7 @@ public class CheeseVatBlockEntity
             return true;
         }
 
-        return ItemStack.isSameItemSameComponents(output, result)
+        return ItemStack.isSameItemSameTags(output, result)
             && output.getCount() + result.getCount()
                 <= output.getMaxStackSize();
     }
@@ -670,7 +668,7 @@ public class CheeseVatBlockEntity
         ItemStack provided = items.get(CONTAINER_SLOT);
 
         return !provided.isEmpty()
-            && ItemStack.isSameItemSameComponents(provided, required)
+            && ItemStack.isSameItemSameTags(provided, required)
             && provided.getCount() >= required.getCount();
     }
 
@@ -688,7 +686,7 @@ public class CheeseVatBlockEntity
      * Replacing the vat restores these hidden slots through BlockItem's NBT
      * handling, so the player still has to supply the missing container.
      */
-    public void preservePendingResult(ItemStack vatStack, HolderLookup.Provider registries) {
+    public void preservePendingResult(ItemStack vatStack) {
         if (!hasPendingResult()) {
             return;
         }
@@ -699,7 +697,7 @@ public class CheeseVatBlockEntity
         pendingItems.set(PENDING_CONTAINER_SLOT, items.get(PENDING_CONTAINER_SLOT).copy());
 
         CompoundTag output = new CompoundTag();
-        ContainerHelper.saveAllItems(output, pendingItems, registries);
+        ContainerHelper.saveAllItems(output, pendingItems);
         output.putInt("PendingBatchSize", pendingBatchSize);
         output.putInt("WheySlotLayout", WHEY_SLOT_LAYOUT_VERSION);
         BlockItem.setBlockEntityData(vatStack, getType(), output);
@@ -827,11 +825,11 @@ public class CheeseVatBlockEntity
             return ItemStack.EMPTY;
         }
         ItemStack required = items.get(PENDING_CONTAINER_SLOT);
-        if (required.isEmpty() || !ItemStack.isSameItemSameComponents(held, required)
+        if (required.isEmpty() || !ItemStack.isSameItemSameTags(held, required)
             || held.getCount() < required.getCount()) {
             return ItemStack.EMPTY;
         }
-        held.consume(required.getCount(), player);
+        if (!player.getAbilities().instabuild) held.shrink(required.getCount());
         ItemStack serving = removePendingServing();
         awardExperience();
         setChanged();
@@ -912,7 +910,7 @@ public class CheeseVatBlockEntity
         }
 
         ItemStack remainder =
-            stack.getItem().hasCraftingRemainingItem() ? new ItemStack(stack.getItem().getCraftingRemainingItem()) : ItemStack.EMPTY;
+            stack.getCraftingRemainingItem();
 
         // Farmer's Delight behavior:
         // the remainder is ejected from the machine instead of
@@ -1389,13 +1387,13 @@ public class CheeseVatBlockEntity
 
     // -------------------- World data persistence --------------------
     @Override
-    protected void loadAdditional(
-        CompoundTag input, HolderLookup.Provider registries
+    public void load(
+        CompoundTag input
     ) {
-        super.loadAdditional(input, registries);
+        super.load(input);
 
         items.clear();
-        ContainerHelper.loadAllItems(input, items, registries);
+        ContainerHelper.loadAllItems(input, items);
 
         // Before the whey-container slot existed, the hidden preview and its
         // pending container occupied slots 5 and 6. Move those legacy values
@@ -1457,9 +1455,9 @@ public class CheeseVatBlockEntity
 
     @Override
     protected void saveAdditional(
-        CompoundTag output, HolderLookup.Provider registries
+        CompoundTag output
     ) {
-        ContainerHelper.saveAllItems(output, items, registries);
+        ContainerHelper.saveAllItems(output, items);
 
         output.putInt(
             "CookTime",
@@ -1478,7 +1476,7 @@ public class CheeseVatBlockEntity
         output.putInt("WheyAmount", wheyAmount);
         output.putInt("WheySlotLayout", WHEY_SLOT_LAYOUT_VERSION);
 
-        super.saveAdditional(output, registries);
+        super.saveAdditional(output);
     }
 
     // -------------------- Menu opening --------------------

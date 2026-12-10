@@ -12,7 +12,6 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.core.HolderLookup;
 import dev.italiansdelight.common.persistence.PortNbt;
 
 /**
@@ -117,26 +116,26 @@ public final class CompatibleFluidTank extends SingleFluidStorage {
         }
     }
 
-    public void save(CompoundTag output, HolderLookup.Provider registries) {
+    public void save(CompoundTag output) {
         output.putString("FluidId", id());
         output.putInt("Amount", amountMb()); // legacy compatibility
         output.putLong("AmountDroplets", amountDroplets());
         if (!variant.isBlank() && amount > 0)
-            PortNbt.write(output, registries, "FluidVariant", FluidVariant.CODEC, variant);
+            PortNbt.write(output, "FluidVariant", FluidVariant.CODEC, variant);
     }
 
-    public void load(CompoundTag input, HolderLookup.Provider registries, boolean oliveLegacy) {
+    public void load(CompoundTag input, boolean oliveLegacy) {
         // Backwards-compatible reads for all 1.1.0 world and dropped-block NBT.
         int original = PortNbt.intOr(input, "Amount", oliveLegacy ? PortNbt.intOr(input, "OliveOilAmount", 0) : 0);
         long requested = input.contains("AmountDroplets", Tag.TAG_ANY_NUMERIC) ? input.getLong("AmountDroplets") : Math.max(0, original) * PER_MB;
-        requested = Math.clamp(requested, 0L, limit);
+        requested = Math.max(0L, Math.min(requested, limit));
         String fallback = oliveLegacy && original > 0 ? "italiansdelight:olive_oil" : "";
         String id = input.contains("FluidId", Tag.TAG_STRING) ? input.getString("FluidId") : fallback;
         // Only undo the briefly introduced non-vanilla cow_milk ID from the
         // previous development build. Never rewrite the historical
         // "minecraft:milk" identifier in existing world saves.
         if ("italiansdelight:cow_milk".equals(id)) id = "minecraft:milk";
-        FluidVariant found = PortNbt.read(input, registries, "FluidVariant", FluidVariant.CODEC)
+        FluidVariant found = PortNbt.read(input, "FluidVariant", FluidVariant.CODEC)
             .orElse(FluidVariant.blank());
         if (found.isBlank()) found = known(id);
         if (!found.isBlank() && requested > 0) {

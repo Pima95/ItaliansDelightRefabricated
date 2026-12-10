@@ -21,22 +21,21 @@ import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.crafting.RecipeHolder;
 
 /**
  * Describes the Cheese Vat JEI recipe category layout, slots, animation,
  * processing information, and whey requirements.
  */
 public class CheeseVatRecipeCategory
-    implements IRecipeCategory<RecipeHolder<CheeseVatRecipe>> {
+    implements IRecipeCategory<CheeseVatRecipe> {
 
     public static final ResourceLocation UID =
-        ResourceLocation.fromNamespaceAndPath(
+        new ResourceLocation(
             "italiansdelight",
             "cheese_vat"
         );
 
-    public static final RecipeType<RecipeHolder<CheeseVatRecipe>> RECIPE_TYPE =
+    public static final RecipeType<CheeseVatRecipe> RECIPE_TYPE =
         CheeseVatJeiRecipeTypes.CHEESE_VAT;
 
     private static final int WIDTH = 145;
@@ -88,7 +87,7 @@ public class CheeseVatRecipeCategory
         this.guiHelper = guiHelper;
 
         this.interfaceImage =
-            ResourceLocation.fromNamespaceAndPath(
+            new ResourceLocation(
                 "italiansdelight",
                 "textures/gui/cheese_vat.png"
             );
@@ -98,7 +97,7 @@ public class CheeseVatRecipeCategory
         );
 
         this.background = guiHelper.createDrawable(
-            ResourceLocation.fromNamespaceAndPath(
+            new ResourceLocation(
                 "italiansdelight",
                 "textures/gui/jei/cheese_vat.png"
             ),
@@ -109,7 +108,7 @@ public class CheeseVatRecipeCategory
         );
 
         this.wheyBackground = guiHelper.createDrawable(
-            ResourceLocation.fromNamespaceAndPath(
+            new ResourceLocation(
                 "italiansdelight",
                 "textures/gui/jei/cheese_vat_whey.png"
             ),
@@ -147,7 +146,7 @@ public class CheeseVatRecipeCategory
     }
 
     @Override
-    public RecipeType<RecipeHolder<CheeseVatRecipe>> getRecipeType() {
+    public RecipeType<CheeseVatRecipe> getRecipeType() {
         return RECIPE_TYPE;
     }
 
@@ -176,10 +175,10 @@ public class CheeseVatRecipeCategory
     @Override
     public void setRecipe(
         IRecipeLayoutBuilder builder,
-        RecipeHolder<CheeseVatRecipe> holder,
+        CheeseVatRecipe holder,
         IFocusGroup focuses
     ) {
-        CheeseVatRecipe recipe = holder.value();
+        CheeseVatRecipe recipe = holder;
 
         // Ingredients
         for (
@@ -211,13 +210,13 @@ public class CheeseVatRecipeCategory
 
     @Override
     public void draw(
-        RecipeHolder<CheeseVatRecipe> holder,
+        CheeseVatRecipe holder,
         IRecipeSlotsView recipeSlotsView,
         GuiGraphics guiGraphics,
         double mouseX,
         double mouseY
     ) {
-        CheeseVatRecipe recipe = holder.value();
+        CheeseVatRecipe recipe = holder;
 
         if (recipe.usesWheyFromTank()) {
             wheyBackground.draw(guiGraphics);
@@ -315,12 +314,12 @@ public class CheeseVatRecipeCategory
     @Override
     public void getTooltip(
         ITooltipBuilder tooltipBuilder,
-        RecipeHolder<CheeseVatRecipe> holder,
+        CheeseVatRecipe holder,
         IRecipeSlotsView recipeSlotsView,
         double mouseX,
         double mouseY
     ) {
-        CheeseVatRecipe recipe = holder.value();
+        CheeseVatRecipe recipe = holder;
 
         // Same compact time/experience hover area used by Farmer's Delight.
         if (

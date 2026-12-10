@@ -5,7 +5,6 @@ import java.util.List;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.world.item.crafting.RecipeHolder;
 
 import dev.italiansdelight.common.crafting.CheeseVatRecipe;
 import dev.italiansdelight.common.registry.ModRecipes;
@@ -21,7 +20,7 @@ public class CheeseVatJeiRecipes {
      * old ClientLevel in the constructor or throw before the new one exists.
      * JEI rebuilds the recipe list when the game joins the next world.
      */
-    public List<RecipeHolder<CheeseVatRecipe>> getRecipes() {
+    public List<CheeseVatRecipe> getRecipes() {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) {
             return List.of();

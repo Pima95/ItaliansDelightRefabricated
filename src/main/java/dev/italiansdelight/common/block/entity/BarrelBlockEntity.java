@@ -4,7 +4,6 @@ import dev.italiansdelight.common.fluid.CompatibleFluidTank;
 import dev.italiansdelight.common.registry.ModBlockEntities;
 import dev.italiansdelight.common.block.BarrelBlock;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -37,10 +36,10 @@ public final class BarrelBlockEntity extends BlockEntity {
     public boolean insert(String id, int volume) { return tank.insertMb(id, volume); }
     public boolean extract(int volume) { return tank.extractMb(volume); }
 
-    public void preserveContents(ItemStack stack, HolderLookup.Provider registries) {
+    public void preserveContents(ItemStack stack) {
         if (tank.isEmptyTank()) return;
         CompoundTag data = new CompoundTag();
-        tank.save(data, registries);
+        tank.save(data);
         BlockItem.setBlockEntityData(stack, getType(), data);
     }
     private void changedAndSync() {
@@ -50,18 +49,18 @@ public final class BarrelBlockEntity extends BlockEntity {
             level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
         }
     }
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
+    @Override public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
     }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
-    @Override protected void saveAdditional(CompoundTag output, HolderLookup.Provider registries) {
-        super.saveAdditional(output, registries);
-        tank.save(output, registries);
+    @Override protected void saveAdditional(CompoundTag output) {
+        super.saveAdditional(output);
+        tank.save(output);
     }
-    @Override protected void loadAdditional(CompoundTag input, HolderLookup.Provider registries) {
-        super.loadAdditional(input, registries);
-        tank.load(input, registries, true);
+    @Override public void load(CompoundTag input) {
+        super.load(input);
+        tank.load(input, true);
     }
 }
