@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 0.35,
+  "ingredients": [
+    "italiansdelight:almonds",
+    "italiansdelight:almonds",
+    "minecraft:cocoa_beans",
+    "minecraft:sugar"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "italiansdelight:chocolate_almonds",
+    "count": 2
+  }
+}

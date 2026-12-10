@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:foods/raw_pork",
+    "italiansdelight:salt"
+  ],
+  "result": {
+    "id": "italiansdelight:sausage",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "minecraft:bread"
+  ],
+  "tool": "italiansdelight:cheese_grater",
+  "result": [
+    {
+      "item": {
+        "id": "italiansdelight:breadcrumbs",
+        "count": 2
+      }
+    }
+  ],
+  "sound": "minecraft:item.axe.scrape"
+}

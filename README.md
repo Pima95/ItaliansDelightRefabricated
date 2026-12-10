@@ -21,6 +21,7 @@
 | [1.0.0 — Pizza Update](docs/pizza-1.0.0/CHANGELOG.md) | Pubblicata il 23/10/2026 | 26.2 | Pizze interattive, forno, pala, spicchi e JEI |
 | [1.1.0 — Orchard Update](docs/orchards-1.1.0/CHANGELOG.md) | **Ultima release pubblica** (11/11/2026) | 26.2 | Ulivi, mandorli, ciliegi da frutto, legni, frutta e Crushing Tub |
 | [1.2.0 — Vineyard & Chili](docs/vineyard-chili-1.2.0/README.md) | **Candidata al rilascio**, in collaudo sul branch esistente | **26.3** | Uva, peperoncini, fermentazione, bevande, nuovi piatti e pizze |
+| [1.3.0 — Christmas Update](docs/1.3.0/CHANGELOG.it.md) | **Candidata al rilascio**, non pubblicata | **26.3** | Espansione cucina italiana, portate piazzabili, dolci natalizi e vassoio |
 
 ### Installare una versione pubblicata
 

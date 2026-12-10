@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "italiansdelight:salame_slice",
+    "italiansdelight:salame_slice",
+    "italiansdelight:prosciutto_crudo_slice",
+    "italiansdelight:provolone_slice",
+    "italiansdelight:prosciutto_crudo_slice",
+    "italiansdelight:provolone_slice",
+    "italiansdelight:olive_pitted",
+    "minecraft:bowl",
+    "italiansdelight:olive_pitted"
+  ],
+  "result": {
+    "id": "italiansdelight:mixed_board",
+    "count": 1
+  }
+}

@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "minecraft:beef",
-    "italiansdelight:salt"
+    "#c:foods/raw_beef",
+    "#italiansdelight:salt"
   ],
   "result": {
     "id": "italiansdelight:prepared_bresaola",

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": "italiansdelight:ciambellone_slice"
+  },
+  "result": {
+    "id": "italiansdelight:ciambellone",
+    "count": 1
+  }
+}

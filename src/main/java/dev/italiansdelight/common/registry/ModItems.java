@@ -303,6 +303,16 @@ public final class ModItems {
                         .stacksTo(16);
         }
 
+        // Complete handheld foods: Nourishment, but no bowl remainder.
+        private static Item registerSecondoFoodItem(String id, int nutrition, float saturation, Consumable consumable) {
+                ResourceKey<Item> key = ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id(id));
+                return register(key, new Item.Properties()
+                        .food(new FoodProperties.Builder().nutrition(nutrition)
+                                .saturationModifier(saturation).build())
+                        .component(DataComponents.CONSUMABLE, consumable)
+                        .stacksTo(64));
+        }
+
         private static Item registerBowlFoodItem(
                 String id,
                 int nutrition,
@@ -383,6 +393,9 @@ public final class ModItems {
                                 .nutrition(1)
                                 .saturationModifier(0.2f)
                                 .build()));
+
+        // Cooked potato portions: cut baked potatoes or cook raw slices.
+        public static final Item COOKED_POTATO_SLICE = registerFoodItem("cooked_potato_slice", 1, 0.6f);
 
         // Rennet
         public static final ResourceKey<Item> RENNET_KEY = ResourceKey.create(
@@ -929,6 +942,7 @@ public final class ModItems {
         // New vineyard/chili crop produce; seed BlockItems live in ModBlocks.
         public static final Item GRAPES = registerFoodItem("grapes", 2, 0.2f);
         public static final Item WHITE_GRAPES = registerFoodItem("white_grapes", 2, 0.2f);
+        public static final Item RAISINS = registerFoodItem("raisins", 3, 0.3f);
         public static final Item CHILI_PEPPER = registerFoodItem("chili_pepper", 3, 0.4f);
         public static final Item GHOST_PEPPER = registerFoodItem("ghost_pepper", 4, 0.7f);
 
@@ -966,6 +980,17 @@ public final class ModItems {
         public static final Item PASTA_WITH_ALMOND_PESTO =
                 registerBowlFoodItem("pasta_with_almond_pesto", 10, 0.7f,
                         FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        // 2.0.0 cooking ingredients. Prepared sauces return their bowls.
+        public static final Item RAGU = register(
+                ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("ragu")),
+                new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16));
+        public static final Item CUSTARD = register(
+                ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("custard")),
+                new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16));
+        public static final Item BREADCRUMBS = registerSimpleItem("breadcrumbs", 64);
+        public static final Item SAUSAGE = registerSimpleItem("sausage", 64);
+        public static final Item PASTA_SHEET = registerSimpleItem("pasta_sheet", 64);
+
         // 1.2.0 finished dishes. All required ingredients already exist.
         public static final Item SPICY_OLIVE_PASTA =
                 registerBowlFoodItem("spicy_olive_pasta", 12, 0.75f,
@@ -982,7 +1007,200 @@ public final class ModItems {
         public static final Item GRAPE_CHERRY_FRUIT_SALAD =
                 registerBowlFoodItem("grape_cherry_fruit_salad", 6, 0.35f,
                         Consumables.DEFAULT_FOOD);
+        // 2.0.0 pasta dishes (Cooking Pot only).
+        public static final Item PASTA_ALL_ARRABBIATA =
+                registerBowlFoodItem("pasta_all_arrabbiata", 10, 0.7f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item PASTA_ALLA_SORRENTINA =
+                registerBowlFoodItem("pasta_alla_sorrentina", 12, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item PASTA_AI_QUATTRO_FORMAGGI =
+                registerBowlFoodItem("pasta_ai_quattro_formaggi", 14, 0.8f,
+                        FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION);
+        public static final Item PASTA_ALLA_BOSCAIOLA =
+                registerBowlFoodItem("pasta_alla_boscaiola", 14, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION);
+        public static final Item PASTA_ALLA_CRUDAIOLA =
+                registerBowlFoodItem("pasta_alla_crudaiola", 10, 0.7f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item PASTA_ALLA_CENERE =
+                registerBowlFoodItem("pasta_alla_cenere", 12, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item PASTA_WITH_MORTADELLA_AND_RICOTTA =
+                registerBowlFoodItem("pasta_with_mortadella_and_ricotta", 12, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item PASTA_WITH_MUSHROOM_AND_SCAMORZA =
+                registerBowlFoodItem("pasta_with_mushroom_and_scamorza", 12, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item PASTA_WITH_RAGU =
+                registerBowlFoodItem("pasta_with_ragu", 14, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION);
+        public static final Item PASTA_ALLA_PUTTANESCA =
+                registerBowlFoodItem("pasta_alla_puttanesca", 14, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION);
+        public static final Item PASTA_WITH_SALMON =
+                registerBowlFoodItem("pasta_with_salmon", 12, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item PASTA_ALLA_ZOZZONA =
+                registerBowlFoodItem("pasta_alla_zozzona", 16, 0.8f,
+                        FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION);
+
+        // 2.0.0 risotto dishes (Cooking Pot only).
+        public static final Item RISOTTO_WITH_PUMPKIN =
+                registerBowlFoodItem("risotto_with_pumpkin", 12, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item RISOTTO_AI_QUATTRO_FORMAGGI =
+                registerBowlFoodItem("risotto_ai_quattro_formaggi", 14, 0.8f,
+                        FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION);
+        public static final Item RISOTTO_WITH_ALMONDS =
+                registerBowlFoodItem("risotto_with_almonds", 12, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item RISOTTO_WITH_PANCETTA =
+                registerBowlFoodItem("risotto_with_pancetta", 12, 0.8f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item RISOTTO_WITH_RAGU =
+                registerBowlFoodItem("risotto_with_ragu", 14, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION);
+        public static final Item RISOTTO_WITH_SALMON =
+                registerBowlFoodItem("risotto_with_salmon", 12, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item RISOTTO_WITH_SAUSAGE =
+                registerBowlFoodItem("risotto_with_sausage", 12, 0.8f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item RISOTTO_WITH_MUSHROOMS_AND_SAUSAGE =
+                registerBowlFoodItem("risotto_with_mushrooms_and_sausage", 14, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION);
+        public static final Item RISOTTO_WITH_CHILI_PEPPER =
+                registerBowlFoodItem("risotto_with_chili_pepper", 10, 0.7f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+
+        // 2.0.0 second courses and feast servings.
+        public static final Item POLLO_ALLA_CACCIATORA_SERVING =
+                registerBowlFoodItem("pollo_alla_cacciatora_serving", 12, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item POLLO_ALLA_DIAVOLA_SERVING =
+                registerBowlFoodItem("pollo_alla_diavola_serving", 12, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item FRITTATA_DI_PATATE_SLICE =
+                registerSecondoFoodItem("frittata_di_patate_slice", 5, 0.6f,
+                        FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION);
+        public static final Item FRITTATA_AL_FORMAGGIO_SLICE =
+                registerSecondoFoodItem("frittata_al_formaggio_slice", 5, 0.65f,
+                        FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION);
+        public static final Item FRITTATA_CON_PANCETTA_SLICE =
+                registerSecondoFoodItem("frittata_con_pancetta_slice", 6, 0.65f,
+                        FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION);
+        public static final Item SPEZZATINO_CON_PATATE =
+                registerBowlFoodItem("spezzatino_con_patate", 14, 0.8f,
+                        FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION);
+        public static final Item SALSICCIA_E_PATATE =
+                registerBowlFoodItem("salsiccia_e_patate", 12, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item CARNE_ALLA_PIZZAIOLA =
+                registerBowlFoodItem("carne_alla_pizzaiola", 12, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item MERLUZZO_GRATINATO =
+                registerBowlFoodItem("merluzzo_gratinato", 12, 0.75f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item SCAMORZA_ALLA_PIZZAIOLA =
+                registerBowlFoodItem("scamorza_alla_pizzaiola", 10, 0.7f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item POLPETTE_AL_SUGO =
+                registerSecondoFoodItem("polpette_al_sugo", 8, 0.65f,
+                        FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION);
+        public static final Item INVOLTINI_DI_CARNE =
+                registerSecondoFoodItem("involtini_di_carne", 8, 0.7f,
+                        FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION);
+        public static final Item POLPETTE_DI_RICOTTA =
+                registerSecondoFoodItem("polpette_di_ricotta", 6, 0.6f,
+                        FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION);
+        public static final Item COTOLETTA_ALLA_MILANESE =
+                registerSecondoFoodItem("cotoletta_alla_milanese", 8, 0.7f,
+                        FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION);
+        public static final Item COTOLETTA_DI_POLLO =
+                registerSecondoFoodItem("cotoletta_di_pollo", 8, 0.7f,
+                        FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION);
+        public static final Item POLPETTE_FRITTE =
+                registerSecondoFoodItem("polpette_fritte", 8, 0.65f,
+                        FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION);
+        public static final Item MOZZARELLA_IN_CARROZZA =
+                registerSecondoFoodItem("mozzarella_in_carrozza", 7, 0.65f,
+                        FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION);
+
+        // 2.0.0 salads, bruschette and antipasti board servings.
+        public static final Item POTATO_SALAD =
+                registerBowlFoodItem("potato_salad", 8, 0.65f,
+                        FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION);
+        public static final Item RICE_SALAD =
+                registerBowlFoodItem("rice_salad", 10, 0.7f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item BURRATA_SALAD =
+                registerBowlFoodItem("burrata_salad", 10, 0.7f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item BRESAOLA_AND_PARMIGIANO =
+                registerBowlFoodItem("bresaola_and_parmigiano", 10, 0.7f,
+                        FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        public static final Item MUSHROOM_BRUSCHETTA =
+                registerSecondoFoodItem("mushroom_bruschetta", 6, 0.6f,
+                        FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION);
+        public static final Item PROSCIUTTO_BRUSCHETTA =
+                registerSecondoFoodItem("prosciutto_bruschetta", 7, 0.65f,
+                        FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION);
+
+        // 2.0.0 street food: ready-to-eat sandwiches without containers.
+        public static final Item MORTADELLA_SANDWICH = registerFoodItem("mortadella_sandwich", 7, 0.7f);
+        public static final Item PROSCIUTTO_SANDWICH = registerFoodItem("prosciutto_sandwich", 9, 0.8f);
+        public static final Item SPECK_SANDWICH = registerFoodItem("speck_sandwich", 9, 0.8f);
+        public static final Item SALAME_SANDWICH = registerFoodItem("salame_sandwich", 9, 0.8f);
+
+        // 2.0.0 street food: raw preparations and finished fried or baked foods.
+        public static final Item RAW_PANZEROTTO = registerSimpleItem("raw_panzerotto", 64);
+        public static final Item FRIED_PANZEROTTO = registerFoodItem("fried_panzerotto", 10, 0.8f);
+        public static final Item BAKED_PANZEROTTO = registerFoodItem("baked_panzerotto", 9, 0.75f);
+        public static final Item RAW_CALZONE = registerSimpleItem("raw_calzone", 64);
+        public static final Item CALZONE = registerFoodItem("calzone", 11, 0.8f);
+        public static final Item RAW_ARANCINO_WITH_RAGU = registerSimpleItem("raw_arancino_with_ragu", 64);
+        public static final Item ARANCINO_WITH_RAGU = registerFoodItem("arancino_with_ragu", 10, 0.8f);
+        public static final Item RAW_ARANCINO_WITH_PROSCIUTTO = registerSimpleItem("raw_arancino_with_prosciutto", 64);
+        public static final Item ARANCINO_WITH_PROSCIUTTO = registerFoodItem("arancino_with_prosciutto", 9, 0.8f);
+        public static final Item RAW_TARALLI = registerSimpleItem("raw_taralli", 64);
+        public static final Item TARALLI = registerFoodItem("taralli", 3, 0.45f);
+        public static final Item RAW_GRISSINI = registerSimpleItem("raw_grissini", 64);
+        public static final Item GRISSINI = registerFoodItem("grissini", 3, 0.4f);
+        public static final Item GRISSINI_WITH_PROSCIUTTO = registerFoodItem("grissini_with_prosciutto", 6, 0.65f);
+
+        // 2.0.0 oven-baked pasta dishes.
+        public static final Item RAW_LASAGNA = registerSimpleItem("raw_lasagna", 16);
+        public static final Item RAW_PASTA_AL_FORNO = registerSimpleItem("raw_pasta_al_forno", 16);
+        public static final Item RAW_CANNELLONI = registerSimpleItem("raw_cannelloni", 16);
+        public static final Item LASAGNA_SERVING = registerBowlFoodItem("lasagna_serving", 14, 0.8f, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION);
+        public static final Item PASTA_AL_FORNO_SERVING = registerBowlFoodItem("pasta_al_forno_serving", 12, 0.8f, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION);
+        public static final Item CANNELLONI = registerBowlFoodItem("cannelloni", 14, 0.8f, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION);
+
         public static final Item ALMOND_BISCUITS = registerFoodItem("almond_biscuits", 3, 0.3f);
+        // 2.0.0 Italian desserts.
+        public static final Item RAW_CANNOLI_SHELL = registerSimpleItem("raw_cannoli_shell", 64);
+        public static final Item FRIED_CANNOLI_SHELL = registerSimpleItem("fried_cannoli_shell", 64);
+        public static final Item SICILIAN_CANNOLI = registerFoodItem("sicilian_cannoli", 7, 0.65f);
+        public static final Item CHERRY_BISCUITS = registerFoodItem("cherry_biscuits", 3, 0.35f);
+        public static final Item PANETTONE_SLICE = registerFoodItem("panettone_slice", 4, 0.5f);
+        public static final Item PANDORO_SLICE = registerFoodItem("pandoro_slice", 4, 0.5f);
+        public static final Item TIRAMISU_SERVING = registerBowlFoodItem("tiramisu_serving", 4, 0.6f, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION);
+        public static final Item CIAMBELLONE_SLICE = registerFoodItem("ciambellone_slice", 4, 0.5f);
+        public static final Item ALMOND_NOUGAT = registerFoodItem("almond_nougat", 5, 0.5f);
+        public static final Item CHOCOLATE_ALMONDS = registerFoodItem("chocolate_almonds", 4, 0.5f);
+        public static final Item CARTELLATE = registerFoodItem("cartellate", 5, 0.5f);
+        public static final Item PETTOLE = registerFoodItem("pettole", 4, 0.4f);
+        public static final Item SALSICCIA_FUNGHI_E_PATATE_SERVING = registerBowlFoodItem("salsiccia_funghi_e_patate_serving", 10, 0.7f, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION);
+        // Hot chocolate is a standalone drink, not a registered fluid.
+        public static final Item HOT_CHOCOLATE = register(
+                ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("hot_chocolate")),
+                ConsumableItem::new,
+                drinkBottleProperties(Consumables.DEFAULT_DRINK));
+
+        public static final Item VINCOTTO = register(
+                ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id("vincotto")),
+                new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
 
         public static final Item CHERRIES = registerFoodItem("cherries", 2, 0.2f);
 

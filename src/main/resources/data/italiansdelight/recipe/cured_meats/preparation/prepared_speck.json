@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     "farmersdelight:ham",
-    "italiansdelight:salt",
+    "#italiansdelight:salt",
     "minecraft:sweet_berries"
   ],
   "result": {

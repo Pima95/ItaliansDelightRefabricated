@@ -1,0 +1,10 @@
+{
+  "parent": "farmersdelight:block/roast_chicken_block_leftovers",
+  "textures": {
+    "chicken": "italiansdelight:block/pollo_alla_diavola_block_body",
+    "details": "italiansdelight:block/pollo_alla_diavola_block_details",
+    "side_dish": "italiansdelight:block/pollo_alla_diavola_block_side_dish",
+    "leftovers": "italiansdelight:block/pollo_alla_diavola_block_leftovers",
+    "particle": "italiansdelight:block/pollo_alla_diavola_block_leftovers"
+  }
+}

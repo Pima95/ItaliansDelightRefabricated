@@ -7,7 +7,7 @@
     "italiansdelight:olive_pitted",
     "italiansdelight:olive_pitted",
     "italiansdelight:olive_oil_bottle",
-    "italiansdelight:salt"
+    "#italiansdelight:salt"
   ],
   "result": {
     "id": "italiansdelight:olive_pate",
