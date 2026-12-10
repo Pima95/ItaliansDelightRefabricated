@@ -3,7 +3,7 @@ import groovy.json.JsonOutput
 
 // Backport generated output only; the approved source recipes, counts and art stay intact.
 tasks.named('processResources') {
-    inputs.property('forgeLegacyJsonSchema', 2)
+    inputs.property('forgeLegacyJsonSchema', 3)
     doLast {
         def slurper = new JsonSlurper()
         def write = { File f, Object value ->
@@ -110,6 +110,8 @@ tasks.named('processResources') {
             if (!data.values.contains(entry)) data.values.add(entry)
             write(file, data)
         }
+        // In-world knife interactions use the common tag; native FD knives use Forge's plural tag.
+        addAlias('c:tools/knife','forge:tools/knives')
         addAlias('c:drinks/milk','forge:milk')
         addAlias('forge:milk','c:buckets/milk')
         addAlias('forge:cheese','c:foods/cheese')

@@ -151,6 +151,8 @@ public final class PortGameTests {
 
     @GameTest(template = "port_empty")
     public static void christmasFoodStates(GameTestHelper helper) {
+        var knives = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new net.minecraft.resources.ResourceLocation("c", "tools/knife"));
+        helper.assertTrue(new ItemStack(vectorwing.farmersdelight.common.registry.ModItems.IRON_KNIFE.get()).is(knives), "Native Farmer's Delight knife must be recognized by Christmas breads");
         for (var block : new net.minecraft.world.level.block.Block[]{ModBlocks.PANETTONE, ModBlocks.PANDORO, ModBlocks.CIAMBELLONE}) {
             helper.assertTrue(block.defaultBlockState().getValue(dev.italiansdelight.common.block.ChristmasBreadBlock.BITES) == 0, "Whole Christmas bread must have four portions");
             helper.assertTrue(block.getStateDefinition().getPossibleStates().size() == 16, "Four bites and four rotations required");
