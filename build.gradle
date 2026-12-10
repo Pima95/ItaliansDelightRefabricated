@@ -17,6 +17,7 @@ base {
 repositories {
     mavenCentral()
     maven { url = 'https://mvn.devos.one/releases/' }
+    maven { url = 'https://maven.jamieswhiteshirt.com/libs-release' }
     maven { url = 'https://mvn.devos.one/snapshots/' }
     maven { url = 'https://maven.blamejared.com' }
     // Farmer's Delight Refabricated

@@ -48,7 +48,6 @@ public class ItaliansDelight {
         // Registries are initialized before the systems that depend on them.
         // This ensures BlockEntities, menus, recipes, and events can already find
         // all registered items and blocks when they are configured.
-        ModDataComponents.register();
         ModFluids.register();
         ModItems.register();
         ModBlocks.register();

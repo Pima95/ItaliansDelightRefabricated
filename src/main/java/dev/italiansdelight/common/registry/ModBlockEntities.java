@@ -13,7 +13,7 @@ import dev.italiansdelight.common.block.entity.CheeseHookBlockEntity;
 import dev.italiansdelight.common.block.entity.AgingCheeseBlockEntity;
 
 import net.minecraft.core.Registry;
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -51,13 +51,13 @@ public final class ModBlockEntities {
 
     private static <T extends net.minecraft.world.level.block.entity.BlockEntity> BlockEntityType<T> register(
         String name,
-        BlockEntityType.BlockEntitySupplier<? extends T> entityFactory,
+        FabricBlockEntityTypeBuilder.Factory<T> entityFactory,
         net.minecraft.world.level.block.Block... blocks
     ) {
         return Registry.register(
             BuiltInRegistries.BLOCK_ENTITY_TYPE,
             ModRegistries.id(name),
-            BlockEntityType.Builder.<T>of(entityFactory, blocks).build(null)
+            FabricBlockEntityTypeBuilder.create(entityFactory, blocks).build()
         );
     }
 
@@ -115,21 +115,27 @@ public final class ModBlockEntities {
             ModBlocks.ALMOND_CHEESE_AGING_RACK,
             ModBlocks.FRUIT_CHERRY_CHEESE_AGING_RACK
         );
-        ((FabricBlockEntityType) BlockEntityType.SIGN).addSupportedBlock(ModBlocks.OLIVE_SIGN);
-        ((FabricBlockEntityType) BlockEntityType.SIGN).addSupportedBlock(ModBlocks.OLIVE_WALL_SIGN);
-        ((FabricBlockEntityType) BlockEntityType.HANGING_SIGN).addSupportedBlock(ModBlocks.OLIVE_HANGING_SIGN);
-        ((FabricBlockEntityType) BlockEntityType.HANGING_SIGN).addSupportedBlock(ModBlocks.OLIVE_WALL_HANGING_SIGN);
-        ((FabricBlockEntityType) vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CABINET.get()).addSupportedBlock(ModBlocks.OLIVE_CABINET);
-        ((FabricBlockEntityType) BlockEntityType.SIGN).addSupportedBlock(ModBlocks.ALMOND_SIGN);
-        ((FabricBlockEntityType) BlockEntityType.SIGN).addSupportedBlock(ModBlocks.ALMOND_WALL_SIGN);
-        ((FabricBlockEntityType) BlockEntityType.HANGING_SIGN).addSupportedBlock(ModBlocks.ALMOND_HANGING_SIGN);
-        ((FabricBlockEntityType) BlockEntityType.HANGING_SIGN).addSupportedBlock(ModBlocks.ALMOND_WALL_HANGING_SIGN);
-        ((FabricBlockEntityType) vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CABINET.get()).addSupportedBlock(ModBlocks.ALMOND_CABINET);
-        ((FabricBlockEntityType) BlockEntityType.SIGN).addSupportedBlock(ModBlocks.FRUIT_CHERRY_SIGN);
-        ((FabricBlockEntityType) BlockEntityType.SIGN).addSupportedBlock(ModBlocks.FRUIT_CHERRY_WALL_SIGN);
-        ((FabricBlockEntityType) BlockEntityType.HANGING_SIGN).addSupportedBlock(ModBlocks.FRUIT_CHERRY_HANGING_SIGN);
-        ((FabricBlockEntityType) BlockEntityType.HANGING_SIGN).addSupportedBlock(ModBlocks.FRUIT_CHERRY_WALL_HANGING_SIGN);
-        ((FabricBlockEntityType) vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CABINET.get()).addSupportedBlock(ModBlocks.FRUIT_CHERRY_CABINET);
+        addBlocks(BlockEntityType.SIGN, ModBlocks.OLIVE_SIGN);
+        addBlocks(BlockEntityType.SIGN, ModBlocks.OLIVE_WALL_SIGN);
+        addBlocks(BlockEntityType.HANGING_SIGN, ModBlocks.OLIVE_HANGING_SIGN);
+        addBlocks(BlockEntityType.HANGING_SIGN, ModBlocks.OLIVE_WALL_HANGING_SIGN);
+        addBlocks(vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CABINET.get(), ModBlocks.OLIVE_CABINET);
+        addBlocks(BlockEntityType.SIGN, ModBlocks.ALMOND_SIGN);
+        addBlocks(BlockEntityType.SIGN, ModBlocks.ALMOND_WALL_SIGN);
+        addBlocks(BlockEntityType.HANGING_SIGN, ModBlocks.ALMOND_HANGING_SIGN);
+        addBlocks(BlockEntityType.HANGING_SIGN, ModBlocks.ALMOND_WALL_HANGING_SIGN);
+        addBlocks(vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CABINET.get(), ModBlocks.ALMOND_CABINET);
+        addBlocks(BlockEntityType.SIGN, ModBlocks.FRUIT_CHERRY_SIGN);
+        addBlocks(BlockEntityType.SIGN, ModBlocks.FRUIT_CHERRY_WALL_SIGN);
+        addBlocks(BlockEntityType.HANGING_SIGN, ModBlocks.FRUIT_CHERRY_HANGING_SIGN);
+        addBlocks(BlockEntityType.HANGING_SIGN, ModBlocks.FRUIT_CHERRY_WALL_HANGING_SIGN);
+        addBlocks(vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CABINET.get(), ModBlocks.FRUIT_CHERRY_CABINET);
     }
 
+    private static void addBlocks(BlockEntityType<?> type, net.minecraft.world.level.block.Block... blocks) {
+        var access = (dev.italiansdelight.mixin.BlockEntityTypeAccessor) type;
+        var valid = new java.util.HashSet<>(access.italiansdelight$getValidBlocks());
+        java.util.Collections.addAll(valid, blocks);
+        access.italiansdelight$setValidBlocks(java.util.Set.copyOf(valid));
+    }
 }

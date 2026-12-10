@@ -34,23 +34,22 @@ import dev.italiansdelight.common.block.PizzaOvenBlock;
 import dev.italiansdelight.common.block.CookedPizzaBlock;
 import dev.italiansdelight.common.block.AlmondCakeBlock;
 import dev.italiansdelight.common.block.CherryTartBlock;
-import dev.italiansdelight.common.block.ChristmasBreadBlock;
-import vectorwing.farmersdelight.common.block.RotatedFeastBlock;
-import vectorwing.farmersdelight.common.item.PlaceableItem;
 
-import net.minecraft.core.Registry;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
+import dev.italiansdelight.common.block.ChristmasBreadBlock;
+import vectorwing.farmersdelight.common.block.RotatedFeastBlock;
+import vectorwing.farmersdelight.common.item.PlaceableItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -58,9 +57,10 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
-import net.minecraft.world.level.block.grower.TreeGrower;
+import net.minecraft.world.level.block.grower.AbstractTreeGrower;
+import net.minecraft.world.level.block.grower.AbstractMegaTreeGrower;
+import net.minecraft.util.RandomSource;
 import net.minecraft.core.registries.Registries;
-import java.util.Optional;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
@@ -93,27 +93,27 @@ public final class ModBlocks {
     // These five baseline building blocks only reference the newer olive_*
     // artwork. Rustic's legacy log_olive/leaves_olive/sapling_olive are excluded.
     public static final ResourceKey<Block> OLIVE_LOG_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_log")
+        Registries.BLOCK, ModRegistries.id("olive_log")
     );
     public static Block OLIVE_LOG;
 
     public static final ResourceKey<Block> OLIVE_WOOD_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_wood")
+        Registries.BLOCK, ModRegistries.id("olive_wood")
     );
     public static Block OLIVE_WOOD;
 
     public static final ResourceKey<Block> STRIPPED_OLIVE_LOG_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("stripped_olive_log")
+        Registries.BLOCK, ModRegistries.id("stripped_olive_log")
     );
     public static Block STRIPPED_OLIVE_LOG;
 
     public static final ResourceKey<Block> STRIPPED_OLIVE_WOOD_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("stripped_olive_wood")
+        Registries.BLOCK, ModRegistries.id("stripped_olive_wood")
     );
     public static Block STRIPPED_OLIVE_WOOD;
 
     public static final ResourceKey<Block> OLIVE_PLANKS_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_planks")
+        Registries.BLOCK, ModRegistries.id("olive_planks")
     );
     public static Block OLIVE_PLANKS;
 
@@ -123,19 +123,19 @@ public final class ModBlocks {
     // Original, non-vanilla fruit cherry wood family (Orchard 1.1.0).
     // Fruit leaves and sapling are registered below; fruiting and natural generation remain deferred.
     public static final ResourceKey<Block> FRUIT_CHERRY_LOG_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_log"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("fruit_cherry_log"));
     public static Block FRUIT_CHERRY_LOG;
     public static final ResourceKey<Block> FRUIT_CHERRY_WOOD_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_wood"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("fruit_cherry_wood"));
     public static Block FRUIT_CHERRY_WOOD;
     public static final ResourceKey<Block> STRIPPED_FRUIT_CHERRY_LOG_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("stripped_fruit_cherry_log"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("stripped_fruit_cherry_log"));
     public static Block STRIPPED_FRUIT_CHERRY_LOG;
     public static final ResourceKey<Block> STRIPPED_FRUIT_CHERRY_WOOD_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("stripped_fruit_cherry_wood"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("stripped_fruit_cherry_wood"));
     public static Block STRIPPED_FRUIT_CHERRY_WOOD;
     public static final ResourceKey<Block> FRUIT_CHERRY_PLANKS_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_planks"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("fruit_cherry_planks"));
     public static Block FRUIT_CHERRY_PLANKS;
 
     // Fruit cherry vanilla-style derivatives: reuse only approved fruit_cherry_planks art.
@@ -145,32 +145,32 @@ public final class ModBlocks {
         new WoodTypeBuilder().register(ModRegistries.id("fruit_cherry"), FRUIT_CHERRY_BLOCK_SET_TYPE);
 
     public static final ResourceKey<Block> FRUIT_CHERRY_STAIRS_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_stairs")
+        Registries.BLOCK, ModRegistries.id("fruit_cherry_stairs")
     );
     public static Block FRUIT_CHERRY_STAIRS;
 
     public static final ResourceKey<Block> FRUIT_CHERRY_SLAB_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_slab")
+        Registries.BLOCK, ModRegistries.id("fruit_cherry_slab")
     );
     public static Block FRUIT_CHERRY_SLAB;
 
     public static final ResourceKey<Block> FRUIT_CHERRY_FENCE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_fence")
+        Registries.BLOCK, ModRegistries.id("fruit_cherry_fence")
     );
     public static Block FRUIT_CHERRY_FENCE;
 
     public static final ResourceKey<Block> FRUIT_CHERRY_FENCE_GATE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_fence_gate")
+        Registries.BLOCK, ModRegistries.id("fruit_cherry_fence_gate")
     );
     public static Block FRUIT_CHERRY_FENCE_GATE;
 
     public static final ResourceKey<Block> FRUIT_CHERRY_BUTTON_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_button")
+        Registries.BLOCK, ModRegistries.id("fruit_cherry_button")
     );
     public static Block FRUIT_CHERRY_BUTTON;
 
     public static final ResourceKey<Block> FRUIT_CHERRY_PRESSURE_PLATE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_pressure_plate")
+        Registries.BLOCK, ModRegistries.id("fruit_cherry_pressure_plate")
     );
     public static Block FRUIT_CHERRY_PRESSURE_PLATE;
 
@@ -180,31 +180,31 @@ public final class ModBlocks {
     // Fruit cherry door and trapdoor: standard wooden behavior and approved WoodType.
     // Thin door models control the visible hinge edge, preventing mirrored hinges.
     public static final ResourceKey<Block> FRUIT_CHERRY_DOOR_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_door"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("fruit_cherry_door"));
     public static Block FRUIT_CHERRY_DOOR;
 
     public static final ResourceKey<Block> FRUIT_CHERRY_TRAPDOOR_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_trapdoor"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("fruit_cherry_trapdoor"));
     public static Block FRUIT_CHERRY_TRAPDOOR;
 
     // Almond originals: log, stripped log and planks (art approved).
     public static final ResourceKey<Block> ALMOND_LOG_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_log"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("almond_log"));
     public static Block ALMOND_LOG;
     public static final ResourceKey<Block> STRIPPED_ALMOND_LOG_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("stripped_almond_log"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("stripped_almond_log"));
     public static Block STRIPPED_ALMOND_LOG;
     public static final ResourceKey<Block> ALMOND_PLANKS_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_planks"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("almond_planks"));
     public static Block ALMOND_PLANKS;
 
 
     // Approved almond_log texture (six faces), ordinary and stripped wood.
     public static final ResourceKey<Block> ALMOND_WOOD_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_wood"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("almond_wood"));
     public static Block ALMOND_WOOD;
     public static final ResourceKey<Block> STRIPPED_ALMOND_WOOD_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("stripped_almond_wood"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("stripped_almond_wood"));
     public static Block STRIPPED_ALMOND_WOOD;
 
     // Standard wooden building derivatives: only approved almond_planks art.
@@ -214,32 +214,32 @@ public final class ModBlocks {
         new WoodTypeBuilder().register(ModRegistries.id("almond"), ALMOND_BLOCK_SET_TYPE);
 
     public static final ResourceKey<Block> ALMOND_STAIRS_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_stairs")
+        Registries.BLOCK, ModRegistries.id("almond_stairs")
     );
     public static Block ALMOND_STAIRS;
 
     public static final ResourceKey<Block> ALMOND_SLAB_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_slab")
+        Registries.BLOCK, ModRegistries.id("almond_slab")
     );
     public static Block ALMOND_SLAB;
 
     public static final ResourceKey<Block> ALMOND_FENCE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_fence")
+        Registries.BLOCK, ModRegistries.id("almond_fence")
     );
     public static Block ALMOND_FENCE;
 
     public static final ResourceKey<Block> ALMOND_FENCE_GATE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_fence_gate")
+        Registries.BLOCK, ModRegistries.id("almond_fence_gate")
     );
     public static Block ALMOND_FENCE_GATE;
 
     public static final ResourceKey<Block> ALMOND_BUTTON_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_button")
+        Registries.BLOCK, ModRegistries.id("almond_button")
     );
     public static Block ALMOND_BUTTON;
 
     public static final ResourceKey<Block> ALMOND_PRESSURE_PLATE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_pressure_plate")
+        Registries.BLOCK, ModRegistries.id("almond_pressure_plate")
     );
     public static Block ALMOND_PRESSURE_PLATE;
 
@@ -247,11 +247,11 @@ public final class ModBlocks {
 
     // Original matching almond-blossom ornament, vanilla redstone and hinges.
     public static final ResourceKey<Block> ALMOND_DOOR_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_door"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("almond_door"));
     public static Block ALMOND_DOOR;
 
     public static final ResourceKey<Block> ALMOND_TRAPDOOR_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_trapdoor"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("almond_trapdoor"));
     public static Block ALMOND_TRAPDOOR;
 
     // Fruit Cherry: green, non-ornamental foliage and cultivated 1x1
@@ -259,19 +259,21 @@ public final class ModBlocks {
     // Fruiting leaves: three WHITE blossom phases, green cherry and red harvest.
     // Natural world generation remains deferred.
     public static final ResourceKey<Block> FRUIT_CHERRY_LEAVES_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_leaves"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("fruit_cherry_leaves"));
     public static Block FRUIT_CHERRY_LEAVES;
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> FRUIT_CHERRY_TREE_FEATURE =
         ResourceKey.create(Registries.CONFIGURED_FEATURE, ModRegistries.id("fruit_cherry_tree"));
-    public static final TreeGrower FRUIT_CHERRY_TREE_GROWER = new TreeGrower(
-        "italiansdelight:fruit_cherry", Optional.empty(), Optional.of(FRUIT_CHERRY_TREE_FEATURE), Optional.empty()
-    );
+    public static final AbstractTreeGrower FRUIT_CHERRY_TREE_GROWER = new AbstractTreeGrower() {
+        @Override protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean flowers) {
+            return FRUIT_CHERRY_TREE_FEATURE;
+        }
+    };
     public static final ResourceKey<Block> FRUIT_CHERRY_SAPLING_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_sapling"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("fruit_cherry_sapling"));
     public static Block FRUIT_CHERRY_SAPLING;
     public static final ResourceKey<Block> POTTED_FRUIT_CHERRY_SAPLING_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("potted_fruit_cherry_sapling"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("potted_fruit_cherry_sapling"));
     public static Block POTTED_FRUIT_CHERRY_SAPLING;
 
     // Almond (Orchard 1.1.0): approved natural foliage with a five-stage
@@ -279,19 +281,21 @@ public final class ModBlocks {
     // Conventional decay, planted saplings, and client-only biome tint persist.
     // Natural biome generation is still deferred.
     public static final ResourceKey<Block> ALMOND_LEAVES_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_leaves"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("almond_leaves"));
     public static Block ALMOND_LEAVES;
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> ALMOND_TREE_FEATURE =
         ResourceKey.create(Registries.CONFIGURED_FEATURE, ModRegistries.id("almond_tree"));
-    public static final TreeGrower ALMOND_TREE_GROWER = new TreeGrower(
-        "italiansdelight:almond", Optional.empty(), Optional.of(ALMOND_TREE_FEATURE), Optional.empty()
-    );
+    public static final AbstractTreeGrower ALMOND_TREE_GROWER = new AbstractTreeGrower() {
+        @Override protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean flowers) {
+            return ALMOND_TREE_FEATURE;
+        }
+    };
     public static final ResourceKey<Block> ALMOND_SAPLING_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_sapling"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("almond_sapling"));
     public static Block ALMOND_SAPLING;
     public static final ResourceKey<Block> POTTED_ALMOND_SAPLING_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("potted_almond_sapling"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("potted_almond_sapling"));
     public static Block POTTED_ALMOND_SAPLING;
 
     // First Orchard foliage block: use the existing non-Rustic 16x16
@@ -302,7 +306,7 @@ public final class ModBlocks {
     // 0 avoids inappropriate vanilla cherry/pale-leaf falling particles.
     // Olive logs are already in #minecraft:logs via logs_that_burn.
     public static final ResourceKey<Block> OLIVE_LEAVES_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_leaves"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("olive_leaves"));
     public static Block OLIVE_LEAVES;
 
 
@@ -313,16 +317,20 @@ public final class ModBlocks {
         ResourceKey.create(Registries.CONFIGURED_FEATURE, ModRegistries.id("olive_tree"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> ANCIENT_OLIVE_TREE_FEATURE =
         ResourceKey.create(Registries.CONFIGURED_FEATURE, ModRegistries.id("ancient_olive_tree"));
-    public static final TreeGrower OLIVE_TREE_GROWER = new TreeGrower(
-        "italiansdelight:olive", Optional.of(ANCIENT_OLIVE_TREE_FEATURE),
-        Optional.of(OLIVE_TREE_FEATURE), Optional.empty()
-    );
+    public static final AbstractMegaTreeGrower OLIVE_TREE_GROWER = new AbstractMegaTreeGrower() {
+        @Override protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean flowers) {
+            return OLIVE_TREE_FEATURE;
+        }
+        @Override protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredMegaFeature(RandomSource random) {
+            return ANCIENT_OLIVE_TREE_FEATURE;
+        }
+    };
     public static final ResourceKey<Block> OLIVE_SAPLING_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_sapling"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("olive_sapling"));
     public static Block OLIVE_SAPLING;
 
     public static final ResourceKey<Block> POTTED_OLIVE_SAPLING_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("potted_olive_sapling")
+        Registries.BLOCK, ModRegistries.id("potted_olive_sapling")
     );
     public static Block POTTED_OLIVE_SAPLING;
 
@@ -335,32 +343,32 @@ public final class ModBlocks {
         new WoodTypeBuilder().register(ModRegistries.id("olive"), OLIVE_BLOCK_SET_TYPE);
 
     public static final ResourceKey<Block> OLIVE_STAIRS_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_stairs")
+        Registries.BLOCK, ModRegistries.id("olive_stairs")
     );
     public static Block OLIVE_STAIRS;
 
     public static final ResourceKey<Block> OLIVE_SLAB_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_slab")
+        Registries.BLOCK, ModRegistries.id("olive_slab")
     );
     public static Block OLIVE_SLAB;
 
     public static final ResourceKey<Block> OLIVE_FENCE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_fence")
+        Registries.BLOCK, ModRegistries.id("olive_fence")
     );
     public static Block OLIVE_FENCE;
 
     public static final ResourceKey<Block> OLIVE_FENCE_GATE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_fence_gate")
+        Registries.BLOCK, ModRegistries.id("olive_fence_gate")
     );
     public static Block OLIVE_FENCE_GATE;
 
     public static final ResourceKey<Block> OLIVE_BUTTON_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_button")
+        Registries.BLOCK, ModRegistries.id("olive_button")
     );
     public static Block OLIVE_BUTTON;
 
     public static final ResourceKey<Block> OLIVE_PRESSURE_PLATE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_pressure_plate")
+        Registries.BLOCK, ModRegistries.id("olive_pressure_plate")
     );
     public static Block OLIVE_PRESSURE_PLATE;
 
@@ -368,11 +376,11 @@ public final class ModBlocks {
     // Phase B: two pre-existing Italian's Delight olive textures and
     // standard vanilla door/trapdoor redstone, collision and interaction.
     public static final ResourceKey<Block> OLIVE_DOOR_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_door"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("olive_door"));
     public static Block OLIVE_DOOR;
 
     public static final ResourceKey<Block> OLIVE_TRAPDOOR_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_trapdoor"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("olive_trapdoor"));
     public static Block OLIVE_TRAPDOOR;
 
     // All cheese aging racks are behaviorally identical; only the wooden
@@ -385,24 +393,24 @@ public final class ModBlocks {
     // cabinet. Sign block-items are registered as two SignItem variants,
     // not four BlockItems, so that wall/ceiling placement uses the same item.
     public static final ResourceKey<Block> OLIVE_SIGN_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_sign"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("olive_sign"));
     public static Block OLIVE_SIGN;
 
     public static final ResourceKey<Block> OLIVE_WALL_SIGN_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_wall_sign"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("olive_wall_sign"));
     public static Block OLIVE_WALL_SIGN;
 
     public static final ResourceKey<Block> OLIVE_HANGING_SIGN_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_hanging_sign"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("olive_hanging_sign"));
     public static Block OLIVE_HANGING_SIGN;
 
     public static final ResourceKey<Block> OLIVE_WALL_HANGING_SIGN_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_wall_hanging_sign"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("olive_wall_hanging_sign"));
     public static Block OLIVE_WALL_HANGING_SIGN;
 
 
     public static final ResourceKey<Block> OLIVE_CABINET_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_cabinet"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("olive_cabinet"));
     public static Block OLIVE_CABINET;
 
     // Almond signs, hanging signs and functional FD cabinet.
@@ -410,52 +418,52 @@ public final class ModBlocks {
     // cabinet. Sign block-items are registered as two SignItem variants,
     // not four BlockItems, so that wall/ceiling placement uses the same item.
     public static final ResourceKey<Block> ALMOND_SIGN_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_sign"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("almond_sign"));
     public static Block ALMOND_SIGN;
 
     public static final ResourceKey<Block> ALMOND_WALL_SIGN_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_wall_sign"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("almond_wall_sign"));
     public static Block ALMOND_WALL_SIGN;
 
     public static final ResourceKey<Block> ALMOND_HANGING_SIGN_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_hanging_sign"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("almond_hanging_sign"));
     public static Block ALMOND_HANGING_SIGN;
 
     public static final ResourceKey<Block> ALMOND_WALL_HANGING_SIGN_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_wall_hanging_sign"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("almond_wall_hanging_sign"));
     public static Block ALMOND_WALL_HANGING_SIGN;
 
     // Original Fruit Cherry signs, normal + wall and hanging + wall.
     // No autogenerated BlockItems: ModSigns registers exactly two SignItem IDs.
     public static final ResourceKey<Block> FRUIT_CHERRY_SIGN_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_sign"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("fruit_cherry_sign"));
     public static Block FRUIT_CHERRY_SIGN;
 
     public static final ResourceKey<Block> FRUIT_CHERRY_WALL_SIGN_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_wall_sign"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("fruit_cherry_wall_sign"));
     public static Block FRUIT_CHERRY_WALL_SIGN;
 
     public static final ResourceKey<Block> FRUIT_CHERRY_HANGING_SIGN_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_hanging_sign"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("fruit_cherry_hanging_sign"));
     public static Block FRUIT_CHERRY_HANGING_SIGN;
 
     public static final ResourceKey<Block> FRUIT_CHERRY_WALL_HANGING_SIGN_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_wall_hanging_sign"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("fruit_cherry_wall_hanging_sign"));
     public static Block FRUIT_CHERRY_WALL_HANGING_SIGN;
 
 
     public static final ResourceKey<Block> ALMOND_CABINET_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_cabinet"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("almond_cabinet"));
     public static Block ALMOND_CABINET;
 
     // Fruit Cherry: Farmer's Delight 27-slot cabinet.
 
     public static final ResourceKey<Block> FRUIT_CHERRY_CABINET_KEY =
-        ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_cabinet"));
+        ResourceKey.create(Registries.BLOCK, ModRegistries.id("fruit_cherry_cabinet"));
     public static Block FRUIT_CHERRY_CABINET;
 
     public static final ResourceKey<Block> CARDOON_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("cardoon")
+        Registries.BLOCK, ModRegistries.id("cardoon")
     );
 
     // Historical ID stays wild to preserve old worlds and flower pots.
@@ -463,12 +471,12 @@ public final class ModBlocks {
 
     // New crop + BlockItem; harvested cardoon replants directly as with basil.
     public static final ResourceKey<Block> CULTIVATED_CARDOON_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("cultivated_cardoon")
+        Registries.BLOCK, ModRegistries.id("cultivated_cardoon")
     );
     public static Block CULTIVATED_CARDOON;
 
     public static final ResourceKey<Block> POTTED_CARDOON_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("potted_cardoon")
+        Registries.BLOCK, ModRegistries.id("potted_cardoon")
     );
 
     public static Block POTTED_CARDOON;
@@ -477,74 +485,57 @@ public final class ModBlocks {
     // corresponding BlockItem has the same "italiansdelight:almond_cake" ID
     // previously used by the unplaceable intermediate, preserving saves.
     public static final ResourceKey<Block> ALMOND_CAKE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_cake"));
+        Registries.BLOCK, ModRegistries.id("almond_cake"));
     public static Block ALMOND_CAKE;
 
     // Placeable cherry tart with four edible or knife-cut servings.
     public static final ResourceKey<Block> CHERRY_TART_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("cherry_tart"));
-    public static Block CHERRY_TART;
-    public static Block PANETTONE;
-    public static Block PANDORO;
-    public static Block CIAMBELLONE;
-    public static Block POLLO_ALLA_CACCIATORA;
-    public static Block POLLO_ALLA_DIAVOLA;
-    public static Block FRITTATA_DI_PATATE;
-    public static Block FRITTATA_AL_FORMAGGIO;
-    public static Block FRITTATA_CON_PANCETTA;
-    public static Block LASAGNA;
-    public static Block PASTA_AL_FORNO;
-    public static Block SALSICCIA_FUNGHI_E_PATATE;
-    public static Block TIRAMISU;
-    public static Block COLD_CUTS_BOARD;
-    public static Block CHEESE_BOARD;
-    public static Block MIXED_BOARD;
-    public static Block CHRISTMAS_DESSERT_PLATTER;
+        Registries.BLOCK, ModRegistries.id("cherry_tart"));
 
     // Reversible nine-crop Farmer's Delight-style storage crates.
     public static final ResourceKey<Block> OLIVE_CRATE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_crate"));
+        Registries.BLOCK, ModRegistries.id("olive_crate"));
     public static Block OLIVE_CRATE;
 
     public static final ResourceKey<Block> ALMOND_CRATE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_crate"));
+        Registries.BLOCK, ModRegistries.id("almond_crate"));
     public static Block ALMOND_CRATE;
 
     public static final ResourceKey<Block> CHERRY_CRATE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("cherry_crate"));
+        Registries.BLOCK, ModRegistries.id("cherry_crate"));
     public static Block CHERRY_CRATE;
 
     public static final ResourceKey<Block> BASIL_CRATE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("basil_crate"));
+        Registries.BLOCK, ModRegistries.id("basil_crate"));
     public static Block BASIL_CRATE;
 
     public static final ResourceKey<Block> CARDOON_CRATE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("cardoon_crate"));
+        Registries.BLOCK, ModRegistries.id("cardoon_crate"));
     public static Block CARDOON_CRATE;
 
     public static final ResourceKey<Block> GRAPE_CRATE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("grape_crate"));
+        Registries.BLOCK, ModRegistries.id("grape_crate"));
     public static Block GRAPE_CRATE;
 
     public static final ResourceKey<Block> WHITE_GRAPE_CRATE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("white_grape_crate"));
+        Registries.BLOCK, ModRegistries.id("white_grape_crate"));
     public static Block WHITE_GRAPE_CRATE;
 
     // Farmer's Delight-style packed pepper crates (nine items each).
 
     public static final ResourceKey<Block> CHILI_PEPPER_CRATE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("chili_pepper_crate"));
+        Registries.BLOCK, ModRegistries.id("chili_pepper_crate"));
     public static Block CHILI_PEPPER_CRATE;
 
     public static final ResourceKey<Block> GHOST_PEPPER_CRATE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("ghost_pepper_crate"));
+        Registries.BLOCK, ModRegistries.id("ghost_pepper_crate"));
     public static Block GHOST_PEPPER_CRATE;
 
     // -------------------- Basil --------------------
     // The cultivated crop uses the same registry id for its BlockItem, so the
     // harvested basil itself can be replanted directly on farmland.
     public static final ResourceKey<Block> BASIL_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("basil")
+        Registries.BLOCK, ModRegistries.id("basil")
     );
 
     public static Block BASIL;
@@ -552,7 +543,7 @@ public final class ModBlocks {
     // Wild basil is a separate decorative/worldgen form. Breaking it yields
     // cultivated basil through its loot table.
     public static final ResourceKey<Block> WILD_BASIL_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("wild_basil")
+        Registries.BLOCK, ModRegistries.id("wild_basil")
     );
 
     public static Block WILD_BASIL;
@@ -560,22 +551,22 @@ public final class ModBlocks {
     // Wild peppers are a separate overworld plant; breaking them yields
     // the existing chili seeds, while cultivated chili remains unchanged.
     public static final ResourceKey<Block> WILD_CHILI_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("wild_chili")
+        Registries.BLOCK, ModRegistries.id("wild_chili")
     );
     public static Block WILD_CHILI;
 
     // FDR wild crop: break for seeds / occasional fruit; shears collect whole plant.
     public static final ResourceKey<Block> WILD_GRAPE_VINE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("wild_grape_vine"));
+        Registries.BLOCK, ModRegistries.id("wild_grape_vine"));
     public static Block WILD_GRAPE_VINE;
 
     public static final ResourceKey<Block> WILD_WHITE_GRAPE_VINE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("wild_white_grape_vine"));
+        Registries.BLOCK, ModRegistries.id("wild_white_grape_vine"));
     public static Block WILD_WHITE_GRAPE_VINE;
 
     // Decorative posts only: the original crop_stake is the oak variant.
     public static final ResourceKey<Block> CROP_STAKE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("crop_stake"));
+        Registries.BLOCK, ModRegistries.id("crop_stake"));
     public static Block CROP_STAKE;
 
     // All 13 other wood types (vanilla 1.21.1 and custom orchard woods).
@@ -596,59 +587,59 @@ public final class ModBlocks {
     // Reuses Farmer's Delight rope *items* and texture; no second rope item.
     // The axis is saved in the block state to allow horizontal placement.
     public static final ResourceKey<Block> HORIZONTAL_ROPE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("horizontal_rope"));
+        Registries.BLOCK, ModRegistries.id("horizontal_rope"));
     public static Block HORIZONTAL_ROPE;
 
     public static final ResourceKey<Block> STAKED_TOMATOES_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("staked_tomatoes"));
+        Registries.BLOCK, ModRegistries.id("staked_tomatoes"));
     public static Block STAKED_TOMATOES;
 
     // Rustic-inspired grapevine and chili plants; seeds are BlockItems with their own IDs.
     // Both crops retain their roots on a successful empty-hand harvest.
     // Cultivated grape stems break as slowly as vanilla leaves (0.2F), not instantly like wheat.
     public static final ResourceKey<Block> GRAPE_STEM_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("grape_stem"));
+        Registries.BLOCK, ModRegistries.id("grape_stem"));
     public static Block GRAPE_STEM;
     public static final ResourceKey<Item> GRAPE_SEEDS_KEY = ResourceKey.create(
-        BuiltInRegistries.ITEM.key(), ModRegistries.id("grape_seeds"));
+        Registries.ITEM, ModRegistries.id("grape_seeds"));
     public static Item GRAPE_SEEDS;
 
     // Grapes are harvested from horizontal canopy branches, not the stem.
     public static final ResourceKey<Block> GRAPE_LEAVES_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("grape_leaves"));
+        Registries.BLOCK, ModRegistries.id("grape_leaves"));
     public static Block GRAPE_LEAVES;
 
     // A second grape cultivar: distinct seeds, root and canopy IDs preserve
     // old-world purple vineyards and avoid accidental cross-variety changes.
     public static final ResourceKey<Block> WHITE_GRAPE_STEM_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("white_grape_stem"));
+        Registries.BLOCK, ModRegistries.id("white_grape_stem"));
     public static Block WHITE_GRAPE_STEM;
     public static final ResourceKey<Item> WHITE_GRAPE_SEEDS_KEY = ResourceKey.create(
-        BuiltInRegistries.ITEM.key(), ModRegistries.id("white_grape_seeds"));
+        Registries.ITEM, ModRegistries.id("white_grape_seeds"));
     public static Item WHITE_GRAPE_SEEDS;
     public static final ResourceKey<Block> WHITE_GRAPE_LEAVES_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("white_grape_leaves"));
+        Registries.BLOCK, ModRegistries.id("white_grape_leaves"));
     public static Block WHITE_GRAPE_LEAVES;
 
     // FDR tomato-style seedling block; existing mature chili ID remains untouched.
     public static final ResourceKey<Block> BUDDING_CHILI_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("budding_chili"));
+        Registries.BLOCK, ModRegistries.id("budding_chili"));
     public static Block BUDDING_CHILI;
 
     public static final ResourceKey<Block> CHILI_CROP_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("chili_crop"));
+        Registries.BLOCK, ModRegistries.id("chili_crop"));
     public static Block CHILI_CROP;
     public static final ResourceKey<Item> CHILI_PEPPER_SEEDS_KEY = ResourceKey.create(
-        BuiltInRegistries.ITEM.key(), ModRegistries.id("chili_pepper_seeds"));
+        Registries.ITEM, ModRegistries.id("chili_pepper_seeds"));
     public static Item CHILI_PEPPER_SEEDS;
 
     public static final ResourceKey<Block> CHILI_ON_ROPE_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("chili_on_rope"));
+        Registries.BLOCK, ModRegistries.id("chili_on_rope"));
     public static Block CHILI_ON_ROPE;
 
     // World representation of Farmer's Delight wheat dough; no additional dough item.
     public static final ResourceKey<Block> PIZZA_DOUGH_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("pizza_dough")
+        Registries.BLOCK, ModRegistries.id("pizza_dough")
     );
     public static Block PIZZA_DOUGH;
 
@@ -656,30 +647,30 @@ public final class ModBlocks {
     // players place the data-carrying cooked_pizza directly via the same
     // interaction handler used for raw pizza.
     public static final ResourceKey<Block> COOKED_PIZZA_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("cooked_pizza"));
+        Registries.BLOCK, ModRegistries.id("cooked_pizza"));
     public static Block COOKED_PIZZA;
 
     // One-block, pizza-only furnace. BlockItem is registered automatically.
     public static final ResourceKey<Block> PIZZA_OVEN_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("pizza_oven"));
+        Registries.BLOCK, ModRegistries.id("pizza_oven"));
     public static Block PIZZA_OVEN;
 
     // Rustic-inspired Crushing Tub — geometry and crafting only.
     // Registry helper automatically creates the matching placeable BlockItem.
     public static final ResourceKey<Block> CRUSHING_TUB_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("crushing_tub")
+        Registries.BLOCK, ModRegistries.id("crushing_tub")
     );
     public static Block CRUSHING_TUB;
 
     // Rustic Barrel: persistent storage and a placeable BlockItem.
     public static final ResourceKey<Block> BARREL_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("barrel"));
+        Registries.BLOCK, ModRegistries.id("barrel"));
     public static Block BARREL;
 
     // Separate, closed Rustic-style fermentation machine: does not modify the
     // original liquid Barrel ID, inventory, tank, or save format.
     public static final ResourceKey<Block> BREWING_BARREL_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("brewing_barrel"));
+        Registries.BLOCK, ModRegistries.id("brewing_barrel"));
     public static Block BREWING_BARREL;
 
     // All wood variants share the old fermentation machine's logic and save format.
@@ -699,7 +690,7 @@ public final class ModBlocks {
 
     // Apple juice created by the Rustic Crushing Tub; real source/flowing liquid.
     public static final ResourceKey<Block> APPLE_JUICE_FLUID_BLOCK_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("apple_juice_fluid"));
+        Registries.BLOCK, ModRegistries.id("apple_juice_fluid"));
     public static Block APPLE_JUICE_FLUID_BLOCK;
 
     // Keep the old IDs as Oak; register thirteen additional Rustic vessel wood types.
@@ -732,23 +723,23 @@ public final class ModBlocks {
 
     // The fluid block itself is technical; only the bucket is visible in Creative.
     public static final ResourceKey<Block> OLIVE_OIL_FLUID_BLOCK_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_oil_fluid"));
+        Registries.BLOCK, ModRegistries.id("olive_oil_fluid"));
     public static Block OLIVE_OIL_FLUID_BLOCK;
 
     // Filled olive-oil cauldron is a technical block, not a separately crafted item.
     public static final ResourceKey<Block> OLIVE_OIL_CAULDRON_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_oil_cauldron"));
+        Registries.BLOCK, ModRegistries.id("olive_oil_cauldron"));
     public static Block OLIVE_OIL_CAULDRON;
 
     // One generic technical filled state, preserving the original vanilla empty cauldron.
     public static final ResourceKey<Block> FLUID_CAULDRON_KEY = ResourceKey.create(
-        BuiltInRegistries.BLOCK.key(), ModRegistries.id("fluid_cauldron"));
+        Registries.BLOCK, ModRegistries.id("fluid_cauldron"));
     public static Block FLUID_CAULDRON;
 
     // Cheese Vat Block
     public static final ResourceKey<Block> CHEESE_VAT_KEY =
         ResourceKey.create(
-            BuiltInRegistries.BLOCK.key(),
+            Registries.BLOCK,
             ModRegistries.id("cheese_vat")
         );
 
@@ -762,7 +753,7 @@ public final class ModBlocks {
     // processing is connected in the next implementation step.
     public static final ResourceKey<Block> CHEESE_HOOK_KEY =
         ResourceKey.create(
-            BuiltInRegistries.BLOCK.key(),
+            Registries.BLOCK,
             ModRegistries.id("cheese_hook")
         );
 
@@ -772,7 +763,7 @@ public final class ModBlocks {
     // It has no item and exists only while a Cheese Hook above is occupied.
     public static final ResourceKey<Block> CHEESE_HOOK_OCCUPIED_SPACE_KEY =
         ResourceKey.create(
-            BuiltInRegistries.BLOCK.key(),
+            Registries.BLOCK,
             ModRegistries.id("cheese_hook_occupied_space")
         );
 
@@ -810,7 +801,7 @@ public final class ModBlocks {
     // AgingCheeseItem and any incomplete progress is world-only.
     public static final ResourceKey<Block> AGING_CHEESE_KEY =
         ResourceKey.create(
-            BuiltInRegistries.BLOCK.key(),
+            Registries.BLOCK,
             ModRegistries.id("aging_cheese")
         );
 
@@ -821,43 +812,55 @@ public final class ModBlocks {
     // the exact salt-filled state. It is not added to the mod creative tab.
     public static final ResourceKey<Block> SALT_CAULDRON_KEY =
         ResourceKey.create(
-            BuiltInRegistries.BLOCK.key(),
+            Registries.BLOCK,
             ModRegistries.id("salt_cauldron")
         );
 
     public static Block SALT_CAULDRON;
 
 
+    public static Block PANETTONE;
+    public static Block PANDORO;
+    public static Block CIAMBELLONE;
+    public static Block CHERRY_TART;
+    public static Block POLLO_ALLA_CACCIATORA;
+    public static Block POLLO_ALLA_DIAVOLA;
+    public static Block FRITTATA_DI_PATATE;
+    public static Block FRITTATA_AL_FORMAGGIO;
+    public static Block FRITTATA_CON_PANCETTA;
+    public static Block LASAGNA;
+    public static Block PASTA_AL_FORNO;
+    public static Block SALSICCIA_FUNGHI_E_PATATE;
+    public static Block TIRAMISU;
+    public static Block COLD_CUTS_BOARD;
+    public static Block CHEESE_BOARD;
+    public static Block MIXED_BOARD;
+    public static Block CHRISTMAS_DESSERT_PLATTER;
+
     private record PendingItem(ResourceKey<Item> key, Block block, boolean placeable) {}
     private static final List<PendingItem> BLOCK_ITEMS = new ArrayList<>();
-
-    /** Register the real block instances in the BLOCK registry event.
-     * Raw fields preserve the existing mod-wide references, but are only
-     * assigned while their registry is writable.
-     */
     private static void registerBlockItems() {
-            for (PendingItem pending : BLOCK_ITEMS) {
-                Registry.register(BuiltInRegistries.ITEM, pending.key().location(),
-                    pending.placeable() ? new PlaceableItem(pending.block(), new Item.Properties()) : new BlockItem(pending.block(), new Item.Properties()));
-            }
-            BLOCK_ITEMS.clear();
-            GRAPE_SEEDS = Registry.register(BuiltInRegistries.ITEM,
-        GRAPE_SEEDS_KEY.location(), new BlockItem(GRAPE_STEM, new Item.Properties()));
-            WHITE_GRAPE_SEEDS = Registry.register(BuiltInRegistries.ITEM,
-        WHITE_GRAPE_SEEDS_KEY.location(), new BlockItem(WHITE_GRAPE_STEM,
-            new Item.Properties()));
-            CHILI_PEPPER_SEEDS = Registry.register(BuiltInRegistries.ITEM,
-        CHILI_PEPPER_SEEDS_KEY.location(), new BlockItem(BUDDING_CHILI,
-            new Item.Properties()));
+        for (PendingItem pending : BLOCK_ITEMS) {
+            Registry.register(BuiltInRegistries.ITEM, pending.key().location(),
+                pending.placeable() ? new PlaceableItem(pending.block(), new Item.Properties())
+                    : new BlockItem(pending.block(), new Item.Properties()));
+        }
+        BLOCK_ITEMS.clear();
+        GRAPE_SEEDS = Registry.register(BuiltInRegistries.ITEM, GRAPE_SEEDS_KEY.location(), new BlockItem(GRAPE_STEM, new Item.Properties()));
+        WHITE_GRAPE_SEEDS = Registry.register(BuiltInRegistries.ITEM, WHITE_GRAPE_SEEDS_KEY.location(), new BlockItem(WHITE_GRAPE_STEM, new Item.Properties()));
+        CHILI_PEPPER_SEEDS = Registry.register(BuiltInRegistries.ITEM, CHILI_PEPPER_SEEDS_KEY.location(), new BlockItem(BUDDING_CHILI, new Item.Properties()));
     }
 
     private static void registerBlocks() {
-        PANETTONE = register(ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("panettone")),
-            new ChristmasBreadBlock(Block.Properties.ofFullCopy(Blocks.CAKE).noOcclusion().strength(0.5F), false));
-        PANDORO = register(ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("pandoro")),
-            new ChristmasBreadBlock(Block.Properties.ofFullCopy(Blocks.CAKE).noOcclusion().strength(0.5F), true));
-        CIAMBELLONE = register(ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id("ciambellone")),
-            new ChristmasBreadBlock(Block.Properties.ofFullCopy(Blocks.CAKE).noOcclusion().strength(0.5F), ChristmasBreadBlock.Variant.CIAMBELLONE));
+        PANETTONE = register(ResourceKey.create(Registries.BLOCK, ModRegistries.id("panettone")),
+        new ChristmasBreadBlock(Block.Properties.copy(Blocks.CAKE)
+            .noOcclusion().strength(0.5F), false));
+        PANDORO = register(ResourceKey.create(Registries.BLOCK, ModRegistries.id("pandoro")),
+        new ChristmasBreadBlock(Block.Properties.copy(Blocks.CAKE)
+            .noOcclusion().strength(0.5F), true));
+        CIAMBELLONE = register(ResourceKey.create(Registries.BLOCK, ModRegistries.id("ciambellone")),
+        new ChristmasBreadBlock(Block.Properties.copy(Blocks.CAKE)
+            .noOcclusion().strength(0.5F), ChristmasBreadBlock.Variant.CIAMBELLONE));
         POLLO_ALLA_CACCIATORA = registerItalianFeast("pollo_alla_cacciatora", "pollo_alla_cacciatora_serving", true);
         POLLO_ALLA_DIAVOLA = registerItalianFeast("pollo_alla_diavola", "pollo_alla_diavola_serving", true);
         FRITTATA_DI_PATATE = registerItalianFeast("frittata_di_patate", "frittata_di_patate_slice", false);
@@ -873,373 +876,355 @@ public final class ModBlocks {
         CHRISTMAS_DESSERT_PLATTER = registerAntipastiBoard("christmas_dessert_platter", "panettone_slice", "pandoro_slice", "almond_nougat", "almond_nougat", "cartellate", "cartellate", "chocolate_almonds", "chocolate_almonds");
         OLIVE_LOG = register(
         OLIVE_LOG_KEY,
-        new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG))
+        new RotatedPillarBlock(Block.Properties.copy(Blocks.OAK_LOG))
     );
         OLIVE_WOOD = register(
         OLIVE_WOOD_KEY,
-        new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD))
+        new RotatedPillarBlock(Block.Properties.copy(Blocks.OAK_WOOD))
     );
         STRIPPED_OLIVE_LOG = register(
         STRIPPED_OLIVE_LOG_KEY,
-        new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.STRIPPED_OAK_LOG))
+        new RotatedPillarBlock(Block.Properties.copy(Blocks.STRIPPED_OAK_LOG))
     );
         STRIPPED_OLIVE_WOOD = register(
         STRIPPED_OLIVE_WOOD_KEY,
-        new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.STRIPPED_OAK_WOOD))
+        new RotatedPillarBlock(Block.Properties.copy(Blocks.STRIPPED_OAK_WOOD))
     );
         OLIVE_PLANKS = register(
         OLIVE_PLANKS_KEY,
-        new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS))
+        new Block(Block.Properties.copy(Blocks.OAK_PLANKS))
     );
         FRUIT_CHERRY_LOG = register(
         FRUIT_CHERRY_LOG_KEY,
-        new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG))
+        new RotatedPillarBlock(Block.Properties.copy(Blocks.OAK_LOG))
     );
         FRUIT_CHERRY_WOOD = register(
         FRUIT_CHERRY_WOOD_KEY,
-        new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD))
+        new RotatedPillarBlock(Block.Properties.copy(Blocks.OAK_WOOD))
     );
         STRIPPED_FRUIT_CHERRY_LOG = register(
         STRIPPED_FRUIT_CHERRY_LOG_KEY,
-        new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.STRIPPED_OAK_LOG))
+        new RotatedPillarBlock(Block.Properties.copy(Blocks.STRIPPED_OAK_LOG))
     );
         STRIPPED_FRUIT_CHERRY_WOOD = register(
         STRIPPED_FRUIT_CHERRY_WOOD_KEY,
-        new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.STRIPPED_OAK_WOOD))
+        new RotatedPillarBlock(Block.Properties.copy(Blocks.STRIPPED_OAK_WOOD))
     );
         FRUIT_CHERRY_PLANKS = register(
         FRUIT_CHERRY_PLANKS_KEY,
-        new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS))
+        new Block(Block.Properties.copy(Blocks.OAK_PLANKS))
     );
         FRUIT_CHERRY_STAIRS = register(
         FRUIT_CHERRY_STAIRS_KEY,
-        new StairBlock(FRUIT_CHERRY_PLANKS.defaultBlockState(), Block.Properties.ofFullCopy(Blocks.OAK_STAIRS))
+        new StairBlock(FRUIT_CHERRY_PLANKS.defaultBlockState(), Block.Properties.copy(Blocks.OAK_STAIRS))
     );
         FRUIT_CHERRY_SLAB = register(
         FRUIT_CHERRY_SLAB_KEY,
-        new SlabBlock(Block.Properties.ofFullCopy(Blocks.OAK_SLAB))
+        new SlabBlock(Block.Properties.copy(Blocks.OAK_SLAB))
     );
         FRUIT_CHERRY_FENCE = register(
         FRUIT_CHERRY_FENCE_KEY,
-        new FenceBlock(Block.Properties.ofFullCopy(Blocks.OAK_FENCE))
+        new FenceBlock(Block.Properties.copy(Blocks.OAK_FENCE))
     );
         FRUIT_CHERRY_FENCE_GATE = register(
         FRUIT_CHERRY_FENCE_GATE_KEY,
-        new FenceGateBlock(FRUIT_CHERRY_WOOD_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE))
+        new FenceGateBlock(Block.Properties.copy(Blocks.OAK_FENCE_GATE), FRUIT_CHERRY_WOOD_TYPE)
     );
         FRUIT_CHERRY_BUTTON = register(
         FRUIT_CHERRY_BUTTON_KEY,
-        new ButtonBlock(FRUIT_CHERRY_BLOCK_SET_TYPE, 30, Block.Properties.ofFullCopy(Blocks.OAK_BUTTON))
+        new ButtonBlock(Block.Properties.copy(Blocks.OAK_BUTTON), FRUIT_CHERRY_BLOCK_SET_TYPE, 30, true)
     );
         FRUIT_CHERRY_PRESSURE_PLATE = register(
         FRUIT_CHERRY_PRESSURE_PLATE_KEY,
-        new PressurePlateBlock(FRUIT_CHERRY_BLOCK_SET_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE))
+        new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, Block.Properties.copy(Blocks.OAK_PRESSURE_PLATE), FRUIT_CHERRY_BLOCK_SET_TYPE)
     );
         FRUIT_CHERRY_DOOR = register(
         FRUIT_CHERRY_DOOR_KEY,
-        new DoorBlock(FRUIT_CHERRY_BLOCK_SET_TYPE,
-            Block.Properties.ofFullCopy(Blocks.OAK_DOOR))
+        new DoorBlock(Block.Properties.copy(Blocks.OAK_DOOR), FRUIT_CHERRY_BLOCK_SET_TYPE)
     );
         FRUIT_CHERRY_TRAPDOOR = register(
         FRUIT_CHERRY_TRAPDOOR_KEY,
-        new TrapDoorBlock(FRUIT_CHERRY_BLOCK_SET_TYPE,
-            Block.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR))
+        new TrapDoorBlock(Block.Properties.copy(Blocks.OAK_TRAPDOOR), FRUIT_CHERRY_BLOCK_SET_TYPE)
     );
         ALMOND_LOG = register(
         ALMOND_LOG_KEY,
-        new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG))
+        new RotatedPillarBlock(Block.Properties.copy(Blocks.OAK_LOG))
     );
         STRIPPED_ALMOND_LOG = register(
         STRIPPED_ALMOND_LOG_KEY,
-        new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.STRIPPED_OAK_LOG))
+        new RotatedPillarBlock(Block.Properties.copy(Blocks.STRIPPED_OAK_LOG))
     );
         ALMOND_PLANKS = register(
         ALMOND_PLANKS_KEY,
-        new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS))
+        new Block(Block.Properties.copy(Blocks.OAK_PLANKS))
     );
         ALMOND_WOOD = register(
         ALMOND_WOOD_KEY,
-        new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD))
+        new RotatedPillarBlock(Block.Properties.copy(Blocks.OAK_WOOD))
     );
         STRIPPED_ALMOND_WOOD = register(
         STRIPPED_ALMOND_WOOD_KEY,
-        new RotatedPillarBlock(Block.Properties.ofFullCopy(Blocks.STRIPPED_OAK_WOOD))
+        new RotatedPillarBlock(Block.Properties.copy(Blocks.STRIPPED_OAK_WOOD))
     );
         ALMOND_STAIRS = register(
         ALMOND_STAIRS_KEY,
-        new StairBlock(ALMOND_PLANKS.defaultBlockState(), Block.Properties.ofFullCopy(Blocks.OAK_STAIRS))
+        new StairBlock(ALMOND_PLANKS.defaultBlockState(), Block.Properties.copy(Blocks.OAK_STAIRS))
     );
         ALMOND_SLAB = register(
         ALMOND_SLAB_KEY,
-        new SlabBlock(Block.Properties.ofFullCopy(Blocks.OAK_SLAB))
+        new SlabBlock(Block.Properties.copy(Blocks.OAK_SLAB))
     );
         ALMOND_FENCE = register(
         ALMOND_FENCE_KEY,
-        new FenceBlock(Block.Properties.ofFullCopy(Blocks.OAK_FENCE))
+        new FenceBlock(Block.Properties.copy(Blocks.OAK_FENCE))
     );
         ALMOND_FENCE_GATE = register(
         ALMOND_FENCE_GATE_KEY,
-        new FenceGateBlock(ALMOND_WOOD_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE))
+        new FenceGateBlock(Block.Properties.copy(Blocks.OAK_FENCE_GATE), ALMOND_WOOD_TYPE)
     );
         ALMOND_BUTTON = register(
         ALMOND_BUTTON_KEY,
-        new ButtonBlock(ALMOND_BLOCK_SET_TYPE, 30, Block.Properties.ofFullCopy(Blocks.OAK_BUTTON))
+        new ButtonBlock(Block.Properties.copy(Blocks.OAK_BUTTON), ALMOND_BLOCK_SET_TYPE, 30, true)
     );
         ALMOND_PRESSURE_PLATE = register(
         ALMOND_PRESSURE_PLATE_KEY,
-        new PressurePlateBlock(ALMOND_BLOCK_SET_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE))
+        new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, Block.Properties.copy(Blocks.OAK_PRESSURE_PLATE), ALMOND_BLOCK_SET_TYPE)
     );
         ALMOND_DOOR = register(
         ALMOND_DOOR_KEY,
-        new DoorBlock(ALMOND_BLOCK_SET_TYPE,
-            Block.Properties.ofFullCopy(Blocks.OAK_DOOR))
+        new DoorBlock(Block.Properties.copy(Blocks.OAK_DOOR), ALMOND_BLOCK_SET_TYPE)
     );
         ALMOND_TRAPDOOR = register(
         ALMOND_TRAPDOOR_KEY,
-        new TrapDoorBlock(ALMOND_BLOCK_SET_TYPE,
-            Block.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR))
+        new TrapDoorBlock(Block.Properties.copy(Blocks.OAK_TRAPDOOR), ALMOND_BLOCK_SET_TYPE)
     );
         FRUIT_CHERRY_LEAVES = register(
         FRUIT_CHERRY_LEAVES_KEY,
-        new FruitCherryLeavesBlock(Block.Properties.ofFullCopy(Blocks.OAK_LEAVES))
+        new FruitCherryLeavesBlock(Block.Properties.copy(Blocks.OAK_LEAVES))
     );
         FRUIT_CHERRY_SAPLING = register(
         FRUIT_CHERRY_SAPLING_KEY,
         new SaplingBlock(FRUIT_CHERRY_TREE_GROWER,
-            Block.Properties.ofFullCopy(Blocks.OAK_SAPLING))
+            Block.Properties.copy(Blocks.OAK_SAPLING))
     );
         POTTED_FRUIT_CHERRY_SAPLING = registerBlockOnly(
         POTTED_FRUIT_CHERRY_SAPLING_KEY,
         new FlowerPotBlock(FRUIT_CHERRY_SAPLING,
-            Block.Properties.ofFullCopy(Blocks.POTTED_OAK_SAPLING))
+            Block.Properties.copy(Blocks.POTTED_OAK_SAPLING))
     );
         ALMOND_LEAVES = register(
         ALMOND_LEAVES_KEY,
-        new AlmondLeavesBlock(Block.Properties.ofFullCopy(Blocks.OAK_LEAVES))
+        new AlmondLeavesBlock(Block.Properties.copy(Blocks.OAK_LEAVES))
     );
         ALMOND_SAPLING = register(
         ALMOND_SAPLING_KEY,
         new SaplingBlock(ALMOND_TREE_GROWER,
-            Block.Properties.ofFullCopy(Blocks.OAK_SAPLING))
+            Block.Properties.copy(Blocks.OAK_SAPLING))
     );
         POTTED_ALMOND_SAPLING = registerBlockOnly(
         POTTED_ALMOND_SAPLING_KEY,
         new FlowerPotBlock(ALMOND_SAPLING,
-            Block.Properties.ofFullCopy(Blocks.POTTED_OAK_SAPLING))
+            Block.Properties.copy(Blocks.POTTED_OAK_SAPLING))
     );
         OLIVE_LEAVES = register(
         OLIVE_LEAVES_KEY,
-        new OliveLeavesBlock(Block.Properties.ofFullCopy(Blocks.OAK_LEAVES))
+        new OliveLeavesBlock(Block.Properties.copy(Blocks.OAK_LEAVES))
     );
         OLIVE_SAPLING = register(
         OLIVE_SAPLING_KEY,
         new SaplingBlock(OLIVE_TREE_GROWER,
-            Block.Properties.ofFullCopy(Blocks.OAK_SAPLING))
+            Block.Properties.copy(Blocks.OAK_SAPLING))
     );
         POTTED_OLIVE_SAPLING = registerBlockOnly(
         POTTED_OLIVE_SAPLING_KEY,
         new FlowerPotBlock(OLIVE_SAPLING,
-            Block.Properties.ofFullCopy(Blocks.POTTED_OAK_SAPLING))
+            Block.Properties.copy(Blocks.POTTED_OAK_SAPLING))
     );
         OLIVE_STAIRS = register(
         OLIVE_STAIRS_KEY,
-        new StairBlock(OLIVE_PLANKS.defaultBlockState(), Block.Properties.ofFullCopy(Blocks.OAK_STAIRS))
+        new StairBlock(OLIVE_PLANKS.defaultBlockState(), Block.Properties.copy(Blocks.OAK_STAIRS))
     );
         OLIVE_SLAB = register(
         OLIVE_SLAB_KEY,
-        new SlabBlock(Block.Properties.ofFullCopy(Blocks.OAK_SLAB))
+        new SlabBlock(Block.Properties.copy(Blocks.OAK_SLAB))
     );
         OLIVE_FENCE = register(
         OLIVE_FENCE_KEY,
-        new FenceBlock(Block.Properties.ofFullCopy(Blocks.OAK_FENCE))
+        new FenceBlock(Block.Properties.copy(Blocks.OAK_FENCE))
     );
         OLIVE_FENCE_GATE = register(
         OLIVE_FENCE_GATE_KEY,
-        new FenceGateBlock(OLIVE_WOOD_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE))
+        new FenceGateBlock(Block.Properties.copy(Blocks.OAK_FENCE_GATE), OLIVE_WOOD_TYPE)
     );
         OLIVE_BUTTON = register(
         OLIVE_BUTTON_KEY,
-        new ButtonBlock(OLIVE_BLOCK_SET_TYPE, 30, Block.Properties.ofFullCopy(Blocks.OAK_BUTTON))
+        new ButtonBlock(Block.Properties.copy(Blocks.OAK_BUTTON), OLIVE_BLOCK_SET_TYPE, 30, true)
     );
         OLIVE_PRESSURE_PLATE = register(
         OLIVE_PRESSURE_PLATE_KEY,
-        new PressurePlateBlock(OLIVE_BLOCK_SET_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE))
+        new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, Block.Properties.copy(Blocks.OAK_PRESSURE_PLATE), OLIVE_BLOCK_SET_TYPE)
     );
         OLIVE_DOOR = register(
         OLIVE_DOOR_KEY,
-        new DoorBlock(OLIVE_BLOCK_SET_TYPE,
-            Block.Properties.ofFullCopy(Blocks.OAK_DOOR))
+        new DoorBlock(Block.Properties.copy(Blocks.OAK_DOOR), OLIVE_BLOCK_SET_TYPE)
     );
         OLIVE_TRAPDOOR = register(
         OLIVE_TRAPDOOR_KEY,
-        new TrapDoorBlock(OLIVE_BLOCK_SET_TYPE,
-            Block.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR))
+        new TrapDoorBlock(Block.Properties.copy(Blocks.OAK_TRAPDOOR), OLIVE_BLOCK_SET_TYPE)
     );
         OLIVE_CHEESE_AGING_RACK = registerRack("olive", OLIVE_PLANKS);
         ALMOND_CHEESE_AGING_RACK = registerRack("almond", ALMOND_PLANKS);
         FRUIT_CHERRY_CHEESE_AGING_RACK = registerRack("fruit_cherry", FRUIT_CHERRY_PLANKS);
         OLIVE_SIGN = registerBlockOnly(
         OLIVE_SIGN_KEY,
-        new StandingSignBlock(OLIVE_WOOD_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_SIGN)
-            )
+        new StandingSignBlock(Block.Properties.copy(Blocks.OAK_SIGN), OLIVE_WOOD_TYPE)
     );
         OLIVE_WALL_SIGN = registerBlockOnly(
         OLIVE_WALL_SIGN_KEY,
-        new WallSignBlock(OLIVE_WOOD_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN)
-            )
+        new WallSignBlock(Block.Properties.copy(Blocks.OAK_WALL_SIGN), OLIVE_WOOD_TYPE)
     );
         OLIVE_HANGING_SIGN = registerBlockOnly(
         OLIVE_HANGING_SIGN_KEY,
-        new CeilingHangingSignBlock(OLIVE_WOOD_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN)
-            )
+        new CeilingHangingSignBlock(Block.Properties.copy(Blocks.OAK_HANGING_SIGN), OLIVE_WOOD_TYPE)
     );
         OLIVE_WALL_HANGING_SIGN = registerBlockOnly(
         OLIVE_WALL_HANGING_SIGN_KEY,
-        new WallHangingSignBlock(OLIVE_WOOD_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN)
-            )
+        new WallHangingSignBlock(Block.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN), OLIVE_WOOD_TYPE)
     );
         OLIVE_CABINET = register(
         OLIVE_CABINET_KEY,
-        new CabinetBlock(Block.Properties.ofFullCopy(Blocks.BARREL))
+        new CabinetBlock(Block.Properties.copy(Blocks.BARREL))
     );
         ALMOND_SIGN = registerBlockOnly(
         ALMOND_SIGN_KEY,
-        new StandingSignBlock(ALMOND_WOOD_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_SIGN)
-            )
+        new StandingSignBlock(Block.Properties.copy(Blocks.OAK_SIGN), ALMOND_WOOD_TYPE)
     );
         ALMOND_WALL_SIGN = registerBlockOnly(
         ALMOND_WALL_SIGN_KEY,
-        new WallSignBlock(ALMOND_WOOD_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN)
-            )
+        new WallSignBlock(Block.Properties.copy(Blocks.OAK_WALL_SIGN), ALMOND_WOOD_TYPE)
     );
         ALMOND_HANGING_SIGN = registerBlockOnly(
         ALMOND_HANGING_SIGN_KEY,
-        new CeilingHangingSignBlock(ALMOND_WOOD_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN)
-            )
+        new CeilingHangingSignBlock(Block.Properties.copy(Blocks.OAK_HANGING_SIGN), ALMOND_WOOD_TYPE)
     );
         ALMOND_WALL_HANGING_SIGN = registerBlockOnly(
         ALMOND_WALL_HANGING_SIGN_KEY,
-        new WallHangingSignBlock(ALMOND_WOOD_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN)
-            )
+        new WallHangingSignBlock(Block.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN), ALMOND_WOOD_TYPE)
     );
         FRUIT_CHERRY_SIGN = registerBlockOnly(
         FRUIT_CHERRY_SIGN_KEY,
-        new StandingSignBlock(FRUIT_CHERRY_WOOD_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_SIGN)
-            )
+        new StandingSignBlock(Block.Properties.copy(Blocks.OAK_SIGN), FRUIT_CHERRY_WOOD_TYPE)
     );
         FRUIT_CHERRY_WALL_SIGN = registerBlockOnly(
         FRUIT_CHERRY_WALL_SIGN_KEY,
-        new WallSignBlock(FRUIT_CHERRY_WOOD_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN)
-            )
+        new WallSignBlock(Block.Properties.copy(Blocks.OAK_WALL_SIGN), FRUIT_CHERRY_WOOD_TYPE)
     );
         FRUIT_CHERRY_HANGING_SIGN = registerBlockOnly(
         FRUIT_CHERRY_HANGING_SIGN_KEY,
-        new CeilingHangingSignBlock(FRUIT_CHERRY_WOOD_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN)
-            )
+        new CeilingHangingSignBlock(Block.Properties.copy(Blocks.OAK_HANGING_SIGN), FRUIT_CHERRY_WOOD_TYPE)
     );
         FRUIT_CHERRY_WALL_HANGING_SIGN = registerBlockOnly(
         FRUIT_CHERRY_WALL_HANGING_SIGN_KEY,
-        new WallHangingSignBlock(FRUIT_CHERRY_WOOD_TYPE, Block.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN)
-            )
+        new WallHangingSignBlock(Block.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN), FRUIT_CHERRY_WOOD_TYPE)
     );
         ALMOND_CABINET = register(
         ALMOND_CABINET_KEY,
-        new CabinetBlock(Block.Properties.ofFullCopy(Blocks.BARREL))
+        new CabinetBlock(Block.Properties.copy(Blocks.BARREL))
     );
         FRUIT_CHERRY_CABINET = register(
         FRUIT_CHERRY_CABINET_KEY,
-        new CabinetBlock(Block.Properties.ofFullCopy(Blocks.BARREL))
+        new CabinetBlock(Block.Properties.copy(Blocks.BARREL))
     );
         CARDOON = register(
         CARDOON_KEY,
-        new CardoonBlock(Block.Properties.ofFullCopy(Blocks.TALL_GRASS))
+        new CardoonBlock(Block.Properties.copy(Blocks.TALL_GRASS))
     );
         CULTIVATED_CARDOON = register(
         CULTIVATED_CARDOON_KEY,
         new CultivatedCardoonCropBlock(
-            Block.Properties.ofFullCopy(Blocks.WHEAT)
+            Block.Properties.copy(Blocks.WHEAT)
         )
     );
         POTTED_CARDOON = registerBlockOnly(
         POTTED_CARDOON_KEY,
         new FlowerPotBlock(CARDOON,
-            Block.Properties.ofFullCopy(Blocks.POTTED_ALLIUM))
+            Block.Properties.copy(Blocks.POTTED_ALLIUM))
     );
         ALMOND_CAKE = register(
         ALMOND_CAKE_KEY,
-        new AlmondCakeBlock(Block.Properties.ofFullCopy(Blocks.CAKE)
+        new AlmondCakeBlock(Block.Properties.copy(Blocks.CAKE)
             .noOcclusion().strength(0.5F))
     );
         CHERRY_TART = register(
         CHERRY_TART_KEY,
-        new CherryTartBlock(Block.Properties.ofFullCopy(Blocks.CAKE)
+        new CherryTartBlock(Block.Properties.copy(Blocks.CAKE)
             .noOcclusion().strength(0.5F))
     );
         OLIVE_CRATE = register(
         OLIVE_CRATE_KEY,
-        new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+        new Block(Block.Properties.copy(Blocks.OAK_PLANKS)
             .strength(2.0F, 3.0F).sound(SoundType.WOOD))
     );
         ALMOND_CRATE = register(
         ALMOND_CRATE_KEY,
-        new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+        new Block(Block.Properties.copy(Blocks.OAK_PLANKS)
             .strength(2.0F, 3.0F).sound(SoundType.WOOD))
     );
         CHERRY_CRATE = register(
         CHERRY_CRATE_KEY,
-        new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+        new Block(Block.Properties.copy(Blocks.OAK_PLANKS)
             .strength(2.0F, 3.0F).sound(SoundType.WOOD))
     );
         BASIL_CRATE = register(
         BASIL_CRATE_KEY,
-        new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+        new Block(Block.Properties.copy(Blocks.OAK_PLANKS)
             .strength(2.0F, 3.0F).sound(SoundType.WOOD))
     );
         CARDOON_CRATE = register(
         CARDOON_CRATE_KEY,
-        new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+        new Block(Block.Properties.copy(Blocks.OAK_PLANKS)
             .strength(2.0F, 3.0F).sound(SoundType.WOOD))
     );
         GRAPE_CRATE = register(
         GRAPE_CRATE_KEY,
-        new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+        new Block(Block.Properties.copy(Blocks.OAK_PLANKS)
             .strength(2.0F, 3.0F).sound(SoundType.WOOD))
     );
         WHITE_GRAPE_CRATE = register(
         WHITE_GRAPE_CRATE_KEY,
-        new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+        new Block(Block.Properties.copy(Blocks.OAK_PLANKS)
             .strength(2.0F, 3.0F).sound(SoundType.WOOD))
     );
         CHILI_PEPPER_CRATE = register(
         CHILI_PEPPER_CRATE_KEY,
-        new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+        new Block(Block.Properties.copy(Blocks.OAK_PLANKS)
             .strength(2.0F, 3.0F).sound(SoundType.WOOD))
     );
         GHOST_PEPPER_CRATE = register(
         GHOST_PEPPER_CRATE_KEY,
-        new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+        new Block(Block.Properties.copy(Blocks.OAK_PLANKS)
             .strength(2.0F, 3.0F).sound(SoundType.WOOD))
     );
         BASIL = register(
         BASIL_KEY,
         new BasilCropBlock(
-            Block.Properties.ofFullCopy(Blocks.WHEAT)
+            Block.Properties.copy(Blocks.WHEAT)
         )
     );
         WILD_BASIL = register(
         WILD_BASIL_KEY,
         new WildBasilBlock(
-            Block.Properties.ofFullCopy(Blocks.TALL_GRASS)
+            Block.Properties.copy(Blocks.TALL_GRASS)
         )
     );
         WILD_CHILI = register(WILD_CHILI_KEY,
-        new WildChiliBlock(Block.Properties.ofFullCopy(Blocks.TALL_GRASS))
+        new WildChiliBlock(Block.Properties.copy(Blocks.TALL_GRASS))
     );
         WILD_GRAPE_VINE = register(WILD_GRAPE_VINE_KEY,
-        new WildGrapeBlock(Block.Properties.ofFullCopy(Blocks.TALL_GRASS)
+        new WildGrapeBlock(Block.Properties.copy(Blocks.TALL_GRASS)
             ));
         WILD_WHITE_GRAPE_VINE = register(WILD_WHITE_GRAPE_VINE_KEY,
-        new WildGrapeBlock(Block.Properties.ofFullCopy(Blocks.TALL_GRASS)
+        new WildGrapeBlock(Block.Properties.copy(Blocks.TALL_GRASS)
             ));
         CROP_STAKE = register(CROP_STAKE_KEY,
         new CropStakeBlock(Block.Properties.of()
@@ -1267,16 +1252,16 @@ public final class ModBlocks {
             .noOcclusion().forceSolidOff()
             .randomTicks().instabreak().sound(SoundType.CROP)));
         GRAPE_STEM = registerBlockOnly(GRAPE_STEM_KEY,
-        new GrapeStemBlock(Block.Properties.ofFullCopy(Blocks.WHEAT)
+        new GrapeStemBlock(Block.Properties.copy(Blocks.WHEAT)
             .randomTicks().strength(0.2F)));
         GRAPE_LEAVES = registerBlockOnly(GRAPE_LEAVES_KEY,
-        new GrapeLeavesBlock(Block.Properties.ofFullCopy(Blocks.OAK_LEAVES)
+        new GrapeLeavesBlock(Block.Properties.copy(Blocks.OAK_LEAVES)
             .noOcclusion().randomTicks()));
         WHITE_GRAPE_STEM = registerBlockOnly(WHITE_GRAPE_STEM_KEY,
-        new GrapeStemBlock(Block.Properties.ofFullCopy(Blocks.WHEAT)
+        new GrapeStemBlock(Block.Properties.copy(Blocks.WHEAT)
             .randomTicks().strength(0.2F), true));
         WHITE_GRAPE_LEAVES = registerBlockOnly(WHITE_GRAPE_LEAVES_KEY,
-        new GrapeLeavesBlock(Block.Properties.ofFullCopy(Blocks.OAK_LEAVES)
+        new GrapeLeavesBlock(Block.Properties.copy(Blocks.OAK_LEAVES)
             .noOcclusion().randomTicks(), true));
         BUDDING_CHILI = registerBlockOnly(BUDDING_CHILI_KEY,
         new BuddingChiliBlock(Block.Properties.of()
@@ -1292,32 +1277,32 @@ public final class ModBlocks {
             .randomTicks().instabreak().sound(SoundType.CROP)));
         PIZZA_DOUGH = registerBlockOnly(
         PIZZA_DOUGH_KEY,
-        new PizzaDoughBlock(Block.Properties.ofFullCopy(Blocks.CAKE)
+        new PizzaDoughBlock(Block.Properties.copy(Blocks.CAKE)
             .noCollission().noOcclusion().strength(0.2F))
     );
         COOKED_PIZZA = registerBlockOnly(
         COOKED_PIZZA_KEY,
-        new CookedPizzaBlock(Block.Properties.ofFullCopy(Blocks.CAKE)
+        new CookedPizzaBlock(Block.Properties.copy(Blocks.CAKE)
             .noCollission().noOcclusion().strength(0.2F)));
         PIZZA_OVEN = register(
         PIZZA_OVEN_KEY,
-        new PizzaOvenBlock(Block.Properties.ofFullCopy(Blocks.FURNACE)
+        new PizzaOvenBlock(Block.Properties.copy(Blocks.FURNACE)
             .strength(3.5F)));
         CRUSHING_TUB = register(
         CRUSHING_TUB_KEY,
-        new CrushingTubBlock(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+        new CrushingTubBlock(Block.Properties.copy(Blocks.OAK_PLANKS)
             
             .noOcclusion()
             .strength(2.0F, 3.0F))
     );
         BARREL = register(
         BARREL_KEY,
-        new BarrelBlock(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+        new BarrelBlock(Block.Properties.copy(Blocks.OAK_PLANKS)
             .noOcclusion().randomTicks().strength(2.0F, 3.0F))
     );
         BREWING_BARREL = register(
         BREWING_BARREL_KEY,
-        new BrewingBarrelBlock(Block.Properties.ofFullCopy(Blocks.BARREL)
+        new BrewingBarrelBlock(Block.Properties.copy(Blocks.BARREL)
             .noOcclusion().strength(2.5F, 3.0F)));
         SPRUCE_BREWING_BARREL = registerBrewingBarrelVariant("spruce");
         BIRCH_BREWING_BARREL = registerBrewingBarrelVariant("birch");
@@ -1335,7 +1320,7 @@ public final class ModBlocks {
         APPLE_JUICE_FLUID_BLOCK = registerBlockOnly(
         APPLE_JUICE_FLUID_BLOCK_KEY,
         new LiquidBlock(ModFluids.APPLE_JUICE_STILL,
-            Block.Properties.ofFullCopy(Blocks.WATER))
+            Block.Properties.copy(Blocks.WATER))
     );
         SPRUCE_CRUSHING_TUB = registerCrushingTubVariant("spruce");
         SPRUCE_BARREL = registerBarrelVariant("spruce");
@@ -1366,26 +1351,26 @@ public final class ModBlocks {
         OLIVE_OIL_FLUID_BLOCK = registerBlockOnly(
         OLIVE_OIL_FLUID_BLOCK_KEY,
         new LiquidBlock(ModFluids.OLIVE_OIL_STILL,
-            Block.Properties.ofFullCopy(Blocks.WATER))
+            Block.Properties.copy(Blocks.WATER))
     );
         OLIVE_OIL_CAULDRON = registerBlockOnly(
         OLIVE_OIL_CAULDRON_KEY,
-        new OliveOilCauldronBlock(Block.Properties.ofFullCopy(Blocks.CAULDRON)
+        new OliveOilCauldronBlock(Block.Properties.copy(Blocks.CAULDRON)
             .noOcclusion())
     );
         FLUID_CAULDRON = registerBlockOnly(
         FLUID_CAULDRON_KEY,
-        new FluidCauldronBlock(Block.Properties.ofFullCopy(Blocks.CAULDRON)
+        new FluidCauldronBlock(Block.Properties.copy(Blocks.CAULDRON)
             .noOcclusion())
     );
         CHEESE_VAT = register(
         CHEESE_VAT_KEY,
         new CheeseVatBlock(
             Block.Properties
-                .ofFullCopy(Blocks.IRON_BLOCK)
+                .copy(Blocks.IRON_BLOCK)
                 
                 .noOcclusion()
-                .noTerrainParticles()
+
                 .strength(5.0F, 6.0F)
         )
     );
@@ -1393,7 +1378,7 @@ public final class ModBlocks {
             CHEESE_HOOK_KEY,
             new CheeseHookBlock(
                 Block.Properties
-                    .ofFullCopy(Blocks.IRON_BLOCK)
+                    .copy(Blocks.IRON_BLOCK)
                     
                     .noOcclusion()
                     .noCollission()
@@ -1405,11 +1390,11 @@ public final class ModBlocks {
             CHEESE_HOOK_OCCUPIED_SPACE_KEY,
             new CheeseHookOccupiedSpaceBlock(
                 Block.Properties
-                    .ofFullCopy(Blocks.IRON_BLOCK)
+                    .copy(Blocks.IRON_BLOCK)
                     
                     .noCollission()
                     .noOcclusion()
-                    .noTerrainParticles()
+
                     .noLootTable()
                     .strength(-1.0F, 3600000.0F)
             )
@@ -1429,10 +1414,10 @@ public final class ModBlocks {
             AGING_CHEESE_KEY,
             new AgingCheeseBlock(
                 Block.Properties
-                    .ofFullCopy(Blocks.CAKE)
+                    .copy(Blocks.CAKE)
                     
                     .noOcclusion()
-                    .noTerrainParticles()
+
                     .strength(0.2F)
             )
         );
@@ -1440,7 +1425,7 @@ public final class ModBlocks {
             SALT_CAULDRON_KEY,
             new SaltCauldronBlock(
                 Block.Properties
-                    .ofFullCopy(Blocks.CAULDRON)
+                    .copy(Blocks.CAULDRON)
                     
                     .noOcclusion()
             )
@@ -1453,7 +1438,7 @@ public final class ModBlocks {
     ) {
         ResourceKey<Block> blockKey =
             ResourceKey.create(
-                BuiltInRegistries.BLOCK.key(),
+                Registries.BLOCK,
                 ModRegistries.id(
                     woodName + "_cheese_aging_rack"
                 )
@@ -1463,7 +1448,7 @@ public final class ModBlocks {
             blockKey,
             new CheeseAgingRackBlock(
                 Block.Properties
-                    .ofFullCopy(plankTemplate)
+                    .copy(plankTemplate)
                     
                     .noOcclusion()
                     .strength(2.0F, 3.0F)
@@ -1487,7 +1472,7 @@ public final class ModBlocks {
 
         ResourceKey<Item> itemKey =
             ResourceKey.create(
-                BuiltInRegistries.ITEM.key(),
+                Registries.ITEM,
                 blockKey.location()
             );
 
@@ -1500,20 +1485,17 @@ public final class ModBlocks {
         ResourceKey<Block> blockKey,
         Block block
     ) {
-        return Registry.register(
-            BuiltInRegistries.BLOCK,
-            blockKey.location(),
-            block
-        );
+        Registry.register(BuiltInRegistries.BLOCK, blockKey.location(), block);
+        return block;
     }
 
     /** Register the native FDR feast with matching staged model and collision geometry. */
     private static Block registerItalianFeast(String id, String servingId, boolean chicken) {
-        ResourceKey<Block> blockKey = ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id(id));
-        ResourceKey<Item> servingKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id(servingId));
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, ModRegistries.id(id));
+        ResourceKey<Item> servingKey = ResourceKey.create(Registries.ITEM, ModRegistries.id(servingId));
         Block feast = new RotatedFeastBlock(
-            Block.Properties.ofFullCopy(Blocks.CAKE).noOcclusion().strength(0.5F),
-            () -> BuiltInRegistries.ITEM.get(servingKey.location()), chicken,
+            Block.Properties.copy(Blocks.CAKE).noOcclusion().strength(0.5F),
+            () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(servingKey.location()), chicken,
             chicken ? vectorwing.farmersdelight.common.BlockShapes.ROAST_CHICKEN_SHAPES : frittataShapes(),
             chicken ? vectorwing.farmersdelight.common.BlockShapes.TRAY_SHAPE : null);
         if (!chicken) {
@@ -1521,7 +1503,7 @@ public final class ModBlocks {
         }
         // Use the original FDR tooltip (localized, italic dark gray Placeable).
         Block registeredBlock = registerBlockOnly(blockKey, feast);
-        ResourceKey<Item> itemKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), blockKey.location());
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, blockKey.location());
         BLOCK_ITEMS.add(new PendingItem(itemKey, registeredBlock, true));
         return registeredBlock;
     }
@@ -1544,8 +1526,8 @@ public final class ModBlocks {
 
     /** Four bowl servings on the FDR chicken tray footprint with its rim raised by three pixels. */
     private static Block registerBakedPastaFeast(String id, String servingId, int height) {
-        ResourceKey<Block> blockKey = ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id(id));
-        ResourceKey<Item> servingKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id(servingId));
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, ModRegistries.id(id));
+        ResourceKey<Item> servingKey = ResourceKey.create(Registries.ITEM, ModRegistries.id(servingId));
         // One continuous selection/collision outline for the entire dish.
         // FDR's plated shape helper inserts its own empty-plate state. Passing an
         // empty shape as the first food stage shifts every index and can rotate
@@ -1558,41 +1540,41 @@ public final class ModBlocks {
             stages[servings] = filled;
         }
         Block block = registerBlockOnly(blockKey, new RotatedFeastBlock(
-            Block.Properties.ofFullCopy(Blocks.CAKE).noOcclusion().strength(0.5F),
-            () -> BuiltInRegistries.ITEM.get(servingKey.location()), true, stages, null));
-        ResourceKey<Item> itemKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), blockKey.location());
+            Block.Properties.copy(Blocks.CAKE).noOcclusion().strength(0.5F),
+            () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(servingKey.location()), true, stages, null));
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, blockKey.location());
         BLOCK_ITEMS.add(new PendingItem(itemKey, block, true));
         return block;
     }
 
     /** FDR's original low chicken tray, with a collision outline matching this dish. */
     private static Block registerLowTrayFeast(String id, String servingId, int height) {
-        ResourceKey<Block> blockKey = ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id(id));
-        ResourceKey<Item> servingKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), ModRegistries.id(servingId));
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, ModRegistries.id(id));
+        ResourceKey<Item> servingKey = ResourceKey.create(Registries.ITEM, ModRegistries.id(servingId));
         var stages = new net.minecraft.world.phys.shapes.VoxelShape[5];
         stages[0] = Block.box(1, 0, 1, 15, 2, 15);
         for (int servings = 1; servings <= 4; servings++) {
             stages[servings] = Block.box(1, 0, 1, 15, height, 15);
         }
         Block block = registerBlockOnly(blockKey, new RotatedFeastBlock(
-            Block.Properties.ofFullCopy(Blocks.CAKE).noOcclusion().strength(0.5F),
-            () -> BuiltInRegistries.ITEM.get(servingKey.location()), true, stages, null));
-        ResourceKey<Item> itemKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), blockKey.location());
+            Block.Properties.copy(Blocks.CAKE).noOcclusion().strength(0.5F),
+            () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(servingKey.location()), true, stages, null));
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, blockKey.location());
         BLOCK_ITEMS.add(new PendingItem(itemKey, block, true));
         return block;
     }
 
     private static Block registerAntipastiBoard(String id, String... ingredients) {
-        ResourceKey<Block> blockKey = ResourceKey.create(BuiltInRegistries.BLOCK.key(), ModRegistries.id(id));
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, ModRegistries.id(id));
         Block board = registerBlockOnly(blockKey, new dev.italiansdelight.common.block.AntipastiBoardBlock(
-            Block.Properties.ofFullCopy(Blocks.CAKE).noOcclusion().strength(0.5F), id, ingredients));
-        ResourceKey<Item> itemKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), blockKey.location());
+            Block.Properties.copy(Blocks.CAKE).noOcclusion().strength(0.5F), id, ingredients));
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, blockKey.location());
         BLOCK_ITEMS.add(new PendingItem(itemKey, board, true));
         return board;
     }
 
     private static Block registerCropStakeVariant(String wood) {
-        ResourceKey<Block> key = ResourceKey.create(BuiltInRegistries.BLOCK.key(),
+        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK,
             ModRegistries.id(wood + "_crop_stake"));
         return register(key, new CropStakeBlock(Block.Properties.of()
             .noOcclusion().forceSolidOff()
@@ -1600,31 +1582,31 @@ public final class ModBlocks {
     }
 
     private static Block registerBrewingBarrelVariant(String wood) {
-        ResourceKey<Block> key = ResourceKey.create(BuiltInRegistries.BLOCK.key(),
+        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK,
             ModRegistries.id(wood + "_brewing_barrel"));
-        return register(key, new BrewingBarrelBlock(Block.Properties.ofFullCopy(Blocks.BARREL)
+        return register(key, new BrewingBarrelBlock(Block.Properties.copy(Blocks.BARREL)
             .noOcclusion().strength(2.5F, 3.0F)));
     }
 
     private static Block registerCrushingTubVariant(String wood) {
-        ResourceKey<Block> key = ResourceKey.create(BuiltInRegistries.BLOCK.key(),
+        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK,
             ModRegistries.id(wood + "_crushing_tub"));
-        return register(key, new CrushingTubBlock(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+        return register(key, new CrushingTubBlock(Block.Properties.copy(Blocks.OAK_PLANKS)
             .noOcclusion().strength(2.0F, 3.0F)));
     }
 
     private static Block registerBarrelVariant(String wood) {
-        ResourceKey<Block> key = ResourceKey.create(BuiltInRegistries.BLOCK.key(),
+        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK,
             ModRegistries.id(wood + "_barrel"));
-        return register(key, new BarrelBlock(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+        return register(key, new BarrelBlock(Block.Properties.copy(Blocks.OAK_PLANKS)
             .noOcclusion().randomTicks().strength(2.0F, 3.0F)));
     }
 
     public static void register() {
-        // Vanilla-style log stripping and fire spread: performed only after
-        // the registered block fields are initialized.
         registerBlocks();
         registerBlockItems();
+        Registry.register(BuiltInRegistries.PAINTING_VARIANT, ModRegistries.id("italianflag"), new net.minecraft.world.entity.decoration.PaintingVariant(64, 32));
+        Registry.register(BuiltInRegistries.PAINTING_VARIANT, ModRegistries.id("italianflag_small"), new net.minecraft.world.entity.decoration.PaintingVariant(32, 16));
         StrippableBlockRegistry.register(OLIVE_LOG, STRIPPED_OLIVE_LOG);
         StrippableBlockRegistry.register(OLIVE_WOOD, STRIPPED_OLIVE_WOOD);
         StrippableBlockRegistry.register(ALMOND_LOG, STRIPPED_ALMOND_LOG);
