@@ -17,3 +17,6 @@ Reference for vanilla 1.21.1 APIs and shared resource compatibility: native NeoF
 - Do not claim compatibility with worlds from newer Minecraft.
 
 Status: initial migration; NOT build/runtime validated.
+
+## Stage 2
+Native Fabric registry initialization for blocks/items, recipe types, data components, signs, block entities, menu types, composting, worldgen features and creative inventory. Unsupported pale oak/poplar derivatives and shelves removed from the registry/catalogue; client/JEI references still need review. Compilation and initialization order must be tested.
