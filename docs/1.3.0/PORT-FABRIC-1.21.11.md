@@ -24,3 +24,7 @@ Reused the 26.2 source and datapack adaptations where applicable: pre-26.3 loot/
 - [ ] Verify remapped JAR before release.
 
 Do not remove Christmas content or change crafting balance just to make the build pass.
+
+## Current backport progress
+
+The compiler reached one remaining diagnostic after the GUI, fluid, overlay, rendering and Serene Seasons changes. GlitchCore and Night Config 3.6.7 (compile-only, as used by upstream GlitchCore) are now declared. Dedicated server smoke checks boot, data loading and reopening a fresh test world; gameplay and client rendering still need independent validation.
