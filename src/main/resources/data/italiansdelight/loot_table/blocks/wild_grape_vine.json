@@ -3,49 +3,51 @@
   "pools": [
     {
       "rolls": 1,
-      "condition": {
-        "type": "minecraft:all_of",
-        "terms": [
-          {
-            "type": "minecraft:all_of",
-            "terms": [
-              {
-                "type": "minecraft:match_block",
-                "blocks": "italiansdelight:wild_grape_vine",
-                "state": {
-                  "half": "lower"
-                }
-              },
-              {
-                "type": "minecraft:location_check",
-                "offsetY": 1,
-                "predicate": {
-                  "block": {
-                    "blocks": "italiansdelight:wild_grape_vine",
-                    "state": {
-                      "half": "upper"
+      "conditions": [
+        {
+          "condition": "minecraft:all_of",
+          "terms": [
+            {
+              "condition": "minecraft:all_of",
+              "terms": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "italiansdelight:wild_grape_vine",
+                  "properties": {
+                    "half": "lower"
+                  }
+                },
+                {
+                  "condition": "minecraft:location_check",
+                  "offsetY": 1,
+                  "predicate": {
+                    "block": {
+                      "blocks": "italiansdelight:wild_grape_vine",
+                      "state": {
+                        "half": "upper"
+                      }
                     }
                   }
                 }
+              ]
+            },
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "farmersdelight:can_item_perform_ability",
+                "ability": "shears_harvest"
               }
-            ]
-          },
-          {
-            "type": "minecraft:inverted",
-            "term": {
-              "type": "farmersdelight:can_item_perform_ability",
-              "ability": "shears_harvest"
             }
-          }
-        ]
-      },
+          ]
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:item",
           "name": "italiansdelight:grapes",
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 0,
@@ -53,7 +55,7 @@
               }
             },
             {
-              "type": "minecraft:explosion_decay"
+              "function": "minecraft:explosion_decay"
             }
           ]
         }
@@ -61,48 +63,52 @@
     },
     {
       "rolls": 1,
-      "condition": {
-        "type": "minecraft:all_of",
-        "terms": [
-          {
-            "type": "minecraft:match_block",
-            "blocks": "italiansdelight:wild_grape_vine",
-            "state": {
-              "half": "lower"
-            }
-          },
-          {
-            "type": "minecraft:location_check",
-            "offsetY": 1,
-            "predicate": {
-              "block": {
-                "blocks": "italiansdelight:wild_grape_vine",
-                "state": {
-                  "half": "upper"
+      "conditions": [
+        {
+          "condition": "minecraft:all_of",
+          "terms": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "italiansdelight:wild_grape_vine",
+              "properties": {
+                "half": "lower"
+              }
+            },
+            {
+              "condition": "minecraft:location_check",
+              "offsetY": 1,
+              "predicate": {
+                "block": {
+                  "blocks": "italiansdelight:wild_grape_vine",
+                  "state": {
+                    "half": "upper"
+                  }
                 }
               }
             }
-          }
-        ]
-      },
+          ]
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:alternatives",
           "children": [
             {
               "type": "minecraft:item",
-              "condition": {
-                "type": "farmersdelight:can_item_perform_ability",
-                "ability": "shears_harvest"
-              },
+              "conditions": [
+                {
+                  "condition": "farmersdelight:can_item_perform_ability",
+                  "ability": "shears_harvest"
+                }
+              ],
               "name": "italiansdelight:wild_grape_vine"
             },
             {
               "type": "minecraft:item",
               "name": "italiansdelight:grape_seeds",
-              "modifier": [
+              "functions": [
                 {
-                  "type": "minecraft:set_count",
+                  "function": "minecraft:set_count",
                   "count": {
                     "type": "minecraft:uniform",
                     "min": 1,
@@ -110,7 +116,7 @@
                   }
                 },
                 {
-                  "type": "minecraft:explosion_decay"
+                  "function": "minecraft:explosion_decay"
                 }
               ]
             }
@@ -120,49 +126,51 @@
     },
     {
       "rolls": 1,
-      "condition": {
-        "type": "minecraft:all_of",
-        "terms": [
-          {
-            "type": "minecraft:all_of",
-            "terms": [
-              {
-                "type": "minecraft:match_block",
-                "blocks": "italiansdelight:wild_grape_vine",
-                "state": {
-                  "half": "upper"
-                }
-              },
-              {
-                "type": "minecraft:location_check",
-                "offsetY": -1,
-                "predicate": {
-                  "block": {
-                    "blocks": "italiansdelight:wild_grape_vine",
-                    "state": {
-                      "half": "lower"
+      "conditions": [
+        {
+          "condition": "minecraft:all_of",
+          "terms": [
+            {
+              "condition": "minecraft:all_of",
+              "terms": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "italiansdelight:wild_grape_vine",
+                  "properties": {
+                    "half": "upper"
+                  }
+                },
+                {
+                  "condition": "minecraft:location_check",
+                  "offsetY": -1,
+                  "predicate": {
+                    "block": {
+                      "blocks": "italiansdelight:wild_grape_vine",
+                      "state": {
+                        "half": "lower"
+                      }
                     }
                   }
                 }
+              ]
+            },
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "farmersdelight:can_item_perform_ability",
+                "ability": "shears_harvest"
               }
-            ]
-          },
-          {
-            "type": "minecraft:inverted",
-            "term": {
-              "type": "farmersdelight:can_item_perform_ability",
-              "ability": "shears_harvest"
             }
-          }
-        ]
-      },
+          ]
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:item",
           "name": "italiansdelight:grapes",
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 0,
@@ -170,7 +178,7 @@
               }
             },
             {
-              "type": "minecraft:explosion_decay"
+              "function": "minecraft:explosion_decay"
             }
           ]
         }
@@ -178,48 +186,52 @@
     },
     {
       "rolls": 1,
-      "condition": {
-        "type": "minecraft:all_of",
-        "terms": [
-          {
-            "type": "minecraft:match_block",
-            "blocks": "italiansdelight:wild_grape_vine",
-            "state": {
-              "half": "upper"
-            }
-          },
-          {
-            "type": "minecraft:location_check",
-            "offsetY": -1,
-            "predicate": {
-              "block": {
-                "blocks": "italiansdelight:wild_grape_vine",
-                "state": {
-                  "half": "lower"
+      "conditions": [
+        {
+          "condition": "minecraft:all_of",
+          "terms": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "italiansdelight:wild_grape_vine",
+              "properties": {
+                "half": "upper"
+              }
+            },
+            {
+              "condition": "minecraft:location_check",
+              "offsetY": -1,
+              "predicate": {
+                "block": {
+                  "blocks": "italiansdelight:wild_grape_vine",
+                  "state": {
+                    "half": "lower"
+                  }
                 }
               }
             }
-          }
-        ]
-      },
+          ]
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:alternatives",
           "children": [
             {
               "type": "minecraft:item",
-              "condition": {
-                "type": "farmersdelight:can_item_perform_ability",
-                "ability": "shears_harvest"
-              },
+              "conditions": [
+                {
+                  "condition": "farmersdelight:can_item_perform_ability",
+                  "ability": "shears_harvest"
+                }
+              ],
               "name": "italiansdelight:wild_grape_vine"
             },
             {
               "type": "minecraft:item",
               "name": "italiansdelight:grape_seeds",
-              "modifier": [
+              "functions": [
                 {
-                  "type": "minecraft:set_count",
+                  "function": "minecraft:set_count",
                   "count": {
                     "type": "minecraft:uniform",
                     "min": 1,
@@ -227,7 +239,7 @@
                   }
                 },
                 {
-                  "type": "minecraft:explosion_decay"
+                  "function": "minecraft:explosion_decay"
                 }
               ]
             }

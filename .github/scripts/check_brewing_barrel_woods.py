@@ -556,10 +556,12 @@ for name in changed_art:
     assert model["textures"]["layer0"]=="italiansdelight:item/"+name, name
     item=load(assets/"items"/(name+".json"))
     assert item["model"]["model"]=="italiansdelight:item/"+name, name
-# Cherry juice intentionally uses the standard Minecraft potion bottle
-# instead of its obsolete custom cherry-juice sprite.
+# Christmas Update intentionally restores a distinct custom cherry-juice bottle.
+# Verify the approved item model and sprite, not the old potion parent.
 juice_bottle_model=load(assets/"models/item/cherry_juice_bottle.json")
-assert juice_bottle_model["parent"]=="minecraft:item/potion"
+assert juice_bottle_model["parent"]=="minecraft:item/generated"
+assert juice_bottle_model["textures"]["layer0"]=="italiansdelight:item/cherry_juice_bottle"
+assert struct.unpack(">II", (assets/"textures/item/cherry_juice_bottle.png").read_bytes()[16:24])==(16,16)
 assert load(assets/"items/cherry_juice_bottle.json")["model"]["model"]=="italiansdelight:item/cherry_juice_bottle"
 assert (assets/"textures/item/white_wine_bucket.png").read_bytes() != (
     assets/"textures/item/white_grape_juice_bucket.png").read_bytes()

@@ -2,22 +2,24 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "condition": {
-        "type": "minecraft:all_of",
-        "terms": [
-          {
-            "type": "minecraft:random_chance",
-            "chance": 0.2
-          },
-          {
-            "type": "minecraft:inverted",
-            "term": {
-              "type": "farmersdelight:can_item_perform_ability",
-              "ability": "shears_harvest"
+      "conditions": [
+        {
+          "condition": "minecraft:all_of",
+          "terms": [
+            {
+              "condition": "minecraft:random_chance",
+              "chance": 0.2
+            },
+            {
+              "condition": "minecraft:inverted",
+              "term": {
+                "condition": "farmersdelight:can_item_perform_ability",
+                "ability": "shears_harvest"
+              }
             }
-          }
-        ]
-      },
+          ]
+        }
+      ],
       "rolls": 1,
       "entries": [
         {
@@ -34,21 +36,23 @@
           "children": [
             {
               "type": "minecraft:item",
-              "condition": {
-                "type": "farmersdelight:can_item_perform_ability",
-                "ability": "shears_harvest"
-              },
+              "conditions": [
+                {
+                  "condition": "farmersdelight:can_item_perform_ability",
+                  "ability": "shears_harvest"
+                }
+              ],
               "name": "italiansdelight:wild_chili"
             },
             {
               "type": "minecraft:item",
               "name": "italiansdelight:chili_pepper_seeds",
-              "modifier": [
+              "functions": [
                 {
-                  "type": "minecraft:explosion_decay"
+                  "function": "minecraft:explosion_decay"
                 },
                 {
-                  "type": "minecraft:apply_bonus",
+                  "function": "minecraft:apply_bonus",
                   "enchantment": "minecraft:fortune",
                   "formula": "minecraft:uniform_bonus_count",
                   "parameters": {

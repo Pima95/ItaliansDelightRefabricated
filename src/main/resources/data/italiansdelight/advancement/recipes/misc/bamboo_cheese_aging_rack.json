@@ -24,7 +24,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipes": "italiansdelight:crafting/bamboo_cheese_aging_rack"
+        "recipe": "italiansdelight:crafting/bamboo_cheese_aging_rack"
       }
     }
   },

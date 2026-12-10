@@ -2,13 +2,15 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "condition": {
-        "type": "minecraft:match_block",
-        "blocks": "italiansdelight:pollo_alla_cacciatora",
-        "state": {
-          "servings": "4"
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "italiansdelight:pollo_alla_cacciatora",
+          "properties": {
+            "servings": "4"
+          }
         }
-      },
+      ],
       "entries": [
         {
           "type": "minecraft:item",
@@ -18,16 +20,18 @@
       "rolls": 1
     },
     {
-      "condition": {
-        "type": "minecraft:inverted",
-        "term": {
-          "type": "minecraft:match_block",
-          "blocks": "italiansdelight:pollo_alla_cacciatora",
-          "state": {
-            "servings": "4"
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "minecraft:block_state_property",
+            "block": "italiansdelight:pollo_alla_cacciatora",
+            "properties": {
+              "servings": "4"
+            }
           }
         }
-      },
+      ],
       "entries": [
         {
           "type": "minecraft:item",

@@ -130,7 +130,7 @@ assert free_foliage["textures"]["cross"]=="italiansdelight:block/chili_crop_foli
 assert rope_foliage["textures"]["crop"]=="italiansdelight:block/chili_crop_foliage"
 for name in ("chili_crop","chili_on_rope"):
     loot=load(data/f"italiansdelight/loot_table/blocks/{name}.json")
-    assert loot["pools"][-1]["condition"]["state"]["age"]=="7"
+    assert loot["pools"][-1]["conditions"][0]["properties"]["age"]=="7"
 print("PASSED: chili seeds use FDR budding stage then adult tomato-derived vine; fruit matures without resets")
 
 # All vanilla + 26.3 + addon wood types, same model geometry, own recipe/drop.
@@ -353,7 +353,7 @@ assert wild[:8]==bytes.fromhex("89504e470d0a1a0a")
 assert struct.unpack(">II",wild[16:24])==(16,16)
 wildloot=load(data/"italiansdelight/loot_table/blocks/wild_chili.json")
 assert wildloot["pools"][0]["entries"][0]["name"]=="italiansdelight:chili_pepper"
-assert wildloot["pools"][0]["condition"]["terms"][0]["chance"]==0.2
+assert wildloot["pools"][0]["conditions"][0]["terms"][0]["chance"]==0.2
 assert wildloot["pools"][1]["entries"][0]["children"][0]["name"]=="italiansdelight:wild_chili"
 assert wildloot["pools"][1]["entries"][0]["children"][1]["name"]=="italiansdelight:chili_pepper_seeds"
 wildfeature=load(data/"italiansdelight/worldgen/configured_feature/wild_chili.json")
@@ -775,24 +775,24 @@ for name,seed,fruit,reg in (
     assert len(pools)==4
     for half,i in (("lower",0),("upper",2)):
         fruitpool,harvestpool=pools[i:i+2]
-        assert fruitpool["condition"]["terms"][0]["terms"][0]["state"]["half"]==half
-        assert len(fruitpool["condition"]["terms"])==2
-        assert fruitpool["condition"]["terms"][1]=={
-            "type":"minecraft:inverted",
-            "term":{"type":"farmersdelight:can_item_perform_ability","ability":"shears_harvest"}}
+        assert fruitpool["conditions"][0]["terms"][0]["terms"][0]["properties"]["half"]==half
+        assert len(fruitpool["conditions"][0]["terms"])==2
+        assert fruitpool["conditions"][0]["terms"][1]=={
+            "condition":"minecraft:inverted",
+            "term":{"condition":"farmersdelight:can_item_perform_ability","ability":"shears_harvest"}}
         fruits=fruitpool["entries"][0]
         assert fruits["name"]==f"italiansdelight:{fruit}"
-        assert fruits["modifier"]==[
-            {"type":"minecraft:set_count","count":{"type":"minecraft:uniform","min":0,"max":2}},
-            {"type":"minecraft:explosion_decay"}]
-        assert harvestpool["condition"]["terms"][0]["state"]["half"]==half
+        assert fruits["functions"]==[
+            {"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":0,"max":2}},
+            {"function":"minecraft:explosion_decay"}]
+        assert harvestpool["conditions"][0]["terms"][0]["properties"]["half"]==half
         children=harvestpool["entries"][0]["children"]
         assert children[0]["name"]==f"italiansdelight:{name}"
-        assert children[0]["condition"]["type"]=="farmersdelight:can_item_perform_ability"
+        assert children[0]["conditions"][0]["condition"]=="farmersdelight:can_item_perform_ability"
         assert children[1]["name"]==f"italiansdelight:{seed}"
-        assert children[1]["modifier"]==[
-            {"type":"minecraft:set_count","count":{"type":"minecraft:uniform","min":1,"max":4}},
-            {"type":"minecraft:explosion_decay"}]
+        assert children[1]["functions"]==[
+            {"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":1,"max":4}},
+            {"function":"minecraft:explosion_decay"}]
     # MC 26.2 keeps configured_feature/config and the old StateProvider codec.
     feature=load(data/f"italiansdelight/worldgen/configured_feature/{name}.json")
     assert feature["type"]==f"italiansdelight:{name}" and feature["config"]=={}
@@ -838,7 +838,7 @@ for stem,canopy,seed,fruit in (
     assert st["pools"]==[{"rolls":1,"entries":[{"type":"minecraft:item","name":f"italiansdelight:{seed}"}]}]
     assert f"italiansdelight:{fruit}" not in str(st)
     assert lf["pools"]==[{"rolls":1,
-        "condition":{"type":"minecraft:match_block","blocks":f"italiansdelight:{canopy}","state":{"grapes":"true"}},
+        "conditions":[{"condition":"minecraft:block_state_property","block":f"italiansdelight:{canopy}","properties":{"grapes":"true"}}],
         "entries":[{"type":"minecraft:item","name":f"italiansdelight:{fruit}"}]}]
 assert "removeUnsupportedCanopy(level, pos);" in leaves_code
 assert "private void removeUnsupportedCanopy(ServerLevel level, BlockPos pos)" in leaves_code

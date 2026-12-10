@@ -3,13 +3,15 @@
   "pools": [
     {
       "rolls": 1,
-      "condition": {
-        "type": "minecraft:match_block",
-        "blocks": "italiansdelight:grape_leaves",
-        "state": {
-          "grapes": "true"
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "italiansdelight:grape_leaves",
+          "properties": {
+            "grapes": "true"
+          }
         }
-      },
+      ],
       "entries": [
         {
           "type": "minecraft:item",
