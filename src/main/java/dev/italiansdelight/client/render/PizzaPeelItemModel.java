@@ -21,7 +21,7 @@ public final class PizzaPeelItemModel {
     public static void render(ItemStack peel, ItemDisplayContext context, PoseStack stack,
             MultiBufferSource buffers, int light, int overlay) {
         var mc = Minecraft.getInstance();
-        var cargo = peel.get(ModDataComponents.PEEL_CARGO);
+        var cargo = ModDataComponents.get(peel, ModDataComponents.PEEL_CARGO);
         boolean hand = switch (context) {
             case FIRST_PERSON_LEFT_HAND, FIRST_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND, THIRD_PERSON_RIGHT_HAND -> true;
             default -> false;

@@ -33,13 +33,13 @@ public final class LiquidSurfaceVisuals {
     private record Surface(ResourceLocation sprite, int tint) {}
 
     private static final Surface WATER = new Surface(
-        ResourceLocation.withDefaultNamespace("block/water_still"), 0xFFFFFFFF);
+        new ResourceLocation("block/water_still"), 0xFFFFFFFF);
     private static final Map<String, Surface> SURFACES = new ConcurrentHashMap<>(Map.of(
         "minecraft:water", WATER,
         // Honey is a virtual liquid in this port (bottle-only, not a world fluid).
         // Render its tank surface from vanilla honey art, never blue water.
         "minecraft:honey", new Surface(
-            ResourceLocation.withDefaultNamespace("block/honey_block_top"), 0xFFFFFFFF),
+            new ResourceLocation("block/honey_block_top"), 0xFFFFFFFF),
         "italiansdelight:golden_apple_juice", new Surface(
             ModRegistries.id("block/fluids/golden_apple_juice_still"), 0xFFFFFFFF),
         "italiansdelight:apple_juice",
@@ -185,7 +185,7 @@ public final class LiquidSurfaceVisuals {
                     "block/" + name + "_still", "block/fluids/" + name + "_still",
                     "block/fluid/" + name + "_still", "block/" + name,
                     "block/" + name + "/still")) {
-                ResourceLocation candidate = ResourceLocation.fromNamespaceAndPath(key.getNamespace(), path);
+                ResourceLocation candidate = new ResourceLocation(key.getNamespace(), path);
                 TextureAtlasSprite sprite = atlas.getSprite(candidate);
                 if (sprite.contents().name().equals(candidate)) return candidate;
             }
@@ -200,11 +200,11 @@ public final class LiquidSurfaceVisuals {
 
     private static void vertex(PoseStack.Pose pose, VertexConsumer out,
         float x, float y, float z, float u, float v, int tint, int light) {
-        out.addVertex(pose, x, y, z)
-            .setColor(tint)
-            .setUv(u, v)
+        out.vertex(pose.pose(), x, y, z)
+            .color((tint >>> 16) & 255, (tint >>> 8) & 255, tint & 255, (tint >>> 24) & 255)
+            .uv(u, v)
             .setOverlay(OverlayTexture.NO_OVERLAY)
-            .setLight(light)
-            .setNormal(pose, 0F, 1F, 0F);
+            .uv2(light)
+            .normal(pose.normal(), 0F, 1F, 0F).endVertex();
     }
 }

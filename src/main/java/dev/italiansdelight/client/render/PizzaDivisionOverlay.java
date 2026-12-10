@@ -217,7 +217,7 @@ public final class PizzaDivisionOverlay {
 
     private static void point(
             PoseStack.Pose pose, VertexConsumer out, float x, float y, float z) {
-        out.addVertex(pose, x, y, z).setColor(COLOR);
+        out.vertex(pose.pose(), x, y, z).color((COLOR >>> 16) & 255, (COLOR >>> 8) & 255, COLOR & 255, (COLOR >>> 24) & 255).endVertex();
     }
 
     private record Guide(BlockPos pos, int division, Direction facing) {

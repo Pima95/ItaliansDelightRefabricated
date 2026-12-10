@@ -35,11 +35,11 @@ public abstract class PizzaCuttingBoardMixin {
         CuttingBoardBlockEntity board = (CuttingBoardBlockEntity) (Object) this;
         ItemStack stored = board.getStoredItem();
         if (board.isItemCarvingBoard() || !stored.is(ModItems.COOKED_PIZZA)
-                || !tool.is(CommonTags.Items.TOOLS_KNIFE)) {
+                || !tool.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new net.minecraft.resources.ResourceLocation("forge", "tools/knives")))) {
             return;
         }
 
-        PizzaItemData pizza = stored.get(ModDataComponents.PIZZA_CONTENTS);
+        PizzaItemData pizza = ModDataComponents.get(stored, ModDataComponents.PIZZA_CONTENTS);
         if (pizza == null) {
             // Never silently turn corrupt old data into four blank slices.
             return;
@@ -78,11 +78,10 @@ public abstract class PizzaCuttingBoardMixin {
                     direction.getStepZ() * 0.2F);
         }
 
-        tool.hurtAndBreak(1, serverLevel, serverPlayer, item -> {});
+        tool.hurtAndBreak(1, serverPlayer, item -> {});
         serverPlayer.awardStat(Stats.ITEM_USED.get(tool.getItem()));
         board.spawnCuttingParticles(serverLevel, board.getBlockPos(), taken);
         board.playProcessingSound(null, tool, taken);
-        ModAdvancements.USE_CUTTING_BOARD.get().trigger(serverPlayer);
         cir.setReturnValue(true);
     }
 }

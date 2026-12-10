@@ -57,7 +57,7 @@ public final class StakeSoilTilling {
                 server.playSound(null, soil, SoundEvents.HOE_TILL,
                     SoundSource.BLOCKS, 1.0F, 1.0F);
                 if (!player.getAbilities().instabuild)
-                    tool.hurtAndBreak(1, player, net.minecraft.world.entity.(hand == net.minecraft.world.InteractionHand.MAIN_HAND ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND));
+                    tool.hurtAndBreak(1, player, entity -> entity.broadcastBreakEvent(hand));
             }
             return InteractionResult.SUCCESS;
         });

@@ -182,7 +182,7 @@ public final class PizzaDoughPlacement {
                 // One durability per pizza, not one per hand-stretching step.
                 // This is invoked only after the state has actually changed.
                 if (rollingPin && !player.getAbilities().instabuild) {
-                    held.hurtAndBreak(1, player, net.minecraft.world.entity.(hand == net.minecraft.world.InteractionHand.MAIN_HAND ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND));
+                    held.hurtAndBreak(1, player, entity -> entity.broadcastBreakEvent(hand));
                 }
 
                 server.playSound(null, clickedPos, SoundEvents.WOOL_PLACE,
