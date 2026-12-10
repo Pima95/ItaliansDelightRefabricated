@@ -1,6 +1,5 @@
 package dev.italiansdelight;
 
-import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -37,13 +36,13 @@ import dev.italiansdelight.common.pizza.PizzaToppingMappings;
  * it reuses its systems (Cutting Board, Cooking Pot, Stove, food quality) instead of
  * reinventing them, and extends them with Italian ingredients and dishes.
  */
-public class ItaliansDelight implements ModInitializer {
+public class ItaliansDelight {
 
     public static final String MOD_ID = "italiansdelight";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    @Override
-    public void onInitialize() {
+    /** Invoked exactly once after the required FDR initializer finishes. */
+    public static void initializeAfterFarmersDelight() {
         LOGGER.info("[Italian's Delight] Inizializzazione in corso...");
 
         // Registries are initialized before the systems that depend on them.

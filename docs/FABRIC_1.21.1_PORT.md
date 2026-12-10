@@ -33,3 +33,6 @@ Native Fabric callbacks for server ticks, chunk load, resource reload and intera
 CI after stage 4: 190 Java diagnostics, down from 753. Adapt remaining loader-specific fuel and recipe-remainder calls, use Fabric creative-tab API and Fabric block-entity load callback, replace NeoForge destruction hook with the existing rope restoration path, and add compile-time optional Serene Seasons config API. No runtime test yet.
 
 CI after stage 5: only six compiler diagnostics, all in three areas (wood type registration, extra model lookup, reload callback). Corrected with 1.21.1 FabricBakedModelManager, early WoodTypeBuilder registration and explicit reload method qualification. Added a build-gated dedicated-server smoke job: boot, place Christmas/workstation blocks, save, reopen same world, verify persistence and check resource loading. Actual execution is pending.
+
+## Stage 6: runtime initialization
+152ccca build/remap successful; dedicated server failed before data loading because Fabric invoked IDR before FDR had initialized its eager block/item suppliers. Register IDR from a required tail injection in FDR's common initializer, before registry freeze. No duplicate main entrypoint. This keeps FDR cabinets and all addon content enabled. Boat data-fixer diagnostics are nonfatal; no existing-world migration guarantee. Runtime test pending.

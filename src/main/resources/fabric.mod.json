@@ -15,9 +15,6 @@
   "icon": "assets/italiansdelight/textures/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": [
-      "dev.italiansdelight.ItaliansDelight"
-    ],
     "client": [
       "dev.italiansdelight.ItaliansDelightClient"
     ],
