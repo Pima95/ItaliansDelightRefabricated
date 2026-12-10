@@ -36,7 +36,7 @@ public final class PizzaSlicePlacement {
         if (!held.is(ModItems.PIZZA_SLICE)) {
             return InteractionResult.PASS;
         }
-        PizzaSliceData slice = held.get(ModDataComponents.PIZZA_SLICE_CONTENTS);
+        PizzaSliceData slice = ModDataComponents.get(held, ModDataComponents.PIZZA_SLICE_CONTENTS);
         if (slice == null) {
             return InteractionResult.FAIL;
         }

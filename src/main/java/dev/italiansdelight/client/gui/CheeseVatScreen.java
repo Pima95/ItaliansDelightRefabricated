@@ -19,7 +19,7 @@ public class CheeseVatScreen
     extends AbstractContainerScreen<CheeseVatMenu> {
 
     private static final ResourceLocation TEXTURE =
-        ResourceLocation.fromNamespaceAndPath(
+        new ResourceLocation(
             "italiansdelight",
             "textures/gui/cheese_vat.png"
         );
@@ -76,6 +76,8 @@ public class CheeseVatScreen
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+        // 1.20.1 requires the container to draw the vanilla dimming overlay explicitly.
+        this.renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, delta);
         renderTooltip(graphics, mouseX, mouseY);
     }

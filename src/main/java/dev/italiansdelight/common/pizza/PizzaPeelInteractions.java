@@ -51,7 +51,7 @@ public final class PizzaPeelInteractions {
         }
         BlockPos clicked = hit.getBlockPos();
         BlockState state = level.getBlockState(clicked);
-        PizzaPeelCargo cargo = peel.get(ModDataComponents.PEEL_CARGO);
+        PizzaPeelCargo cargo = ModDataComponents.get(peel, ModDataComponents.PEEL_CARGO);
 
         if (state.is(ModBlocks.PIZZA_OVEN)) {
             return useOnOven(player, level, clicked, hit, peel, cargo);
@@ -90,7 +90,7 @@ public final class PizzaPeelInteractions {
             }
 
             ItemStack pizza = new ItemStack(raw ? ModItems.RAW_PIZZA : ModItems.COOKED_PIZZA);
-            pizza.set(ModDataComponents.PIZZA_CONTENTS, data);
+            ModDataComponents.set(pizza, ModDataComponents.PIZZA_CONTENTS, data);
             PizzaDisplayNames.nameWholeStack(pizza, data);
 
             // Prepare the sole cargo before deleting the source; revert if
@@ -121,7 +121,7 @@ public final class PizzaPeelInteractions {
         if (!raw && !pizza.is(ModItems.COOKED_PIZZA)) {
             return InteractionResult.FAIL;
         }
-        PizzaItemData data = pizza.get(ModDataComponents.PIZZA_CONTENTS);
+        PizzaItemData data = ModDataComponents.get(pizza, ModDataComponents.PIZZA_CONTENTS);
         if (data == null) {
             return InteractionResult.FAIL;
         }

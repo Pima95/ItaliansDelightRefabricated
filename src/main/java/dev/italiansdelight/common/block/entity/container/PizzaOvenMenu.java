@@ -61,7 +61,8 @@ public final class PizzaOvenMenu extends AbstractContainerMenu {
         addSlot(new Slot(container, PizzaOvenBlockEntity.FUEL, 56, 53) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return container.canPlaceItem(PizzaOvenBlockEntity.FUEL, stack);
+                return PizzaOvenBlockEntity.fuelBurnTime(stack) > 0
+                        && container.canPlaceItem(PizzaOvenBlockEntity.FUEL, stack);
             }
         });
         addSlot(new Slot(container, PizzaOvenBlockEntity.RESULT, 116, 35) {
@@ -114,13 +115,14 @@ public final class PizzaOvenMenu extends AbstractContainerMenu {
             }
         } else {
             if (stack.is(ModItems.RAW_PIZZA)
-                    && stack.get(ModDataComponents.PIZZA_CONTENTS) != null
+                    && ModDataComponents.get(stack, ModDataComponents.PIZZA_CONTENTS) != null
                     && container.canPlaceItem(PizzaOvenBlockEntity.INPUT, stack)) {
                 if (!moveItemStackTo(stack, PizzaOvenBlockEntity.INPUT,
                         PizzaOvenBlockEntity.INPUT + 1, false)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (container.canPlaceItem(PizzaOvenBlockEntity.FUEL, stack)) {
+            } else if (PizzaOvenBlockEntity.fuelBurnTime(stack) > 0
+                        && container.canPlaceItem(PizzaOvenBlockEntity.FUEL, stack)) {
                 if (!moveItemStackTo(stack, PizzaOvenBlockEntity.FUEL,
                         PizzaOvenBlockEntity.FUEL + 1, false)) {
                     return ItemStack.EMPTY;

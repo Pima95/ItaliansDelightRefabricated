@@ -25,9 +25,15 @@ public final class PizzaCreativeSamples {
      * One edible, fully data-bearing slice from an actual uniform pizza.
      * The same recipe source is used for Creative whole and slice variants.
      */
+    public static ItemStack createMargherita() {
+        return create(PizzaDisplayNames.allPresets().entrySet().stream()
+                .filter(entry -> entry.getValue().equals("margherita"))
+                .map(java.util.Map.Entry::getKey).findFirst().orElseThrow(), true);
+    }
+
     public static ItemStack createSlice(Set<ResourceLocation> types) {
         ItemStack whole = create(types, true);
-        PizzaItemData pizza = whole.get(ModDataComponents.PIZZA_CONTENTS);
+        PizzaItemData pizza = ModDataComponents.get(whole, ModDataComponents.PIZZA_CONTENTS);
         if (pizza == null) {
             throw new IllegalStateException("Missing pizza_contents on Creative example");
         }
@@ -94,7 +100,7 @@ public final class PizzaCreativeSamples {
                 0x14A11A5L, applications);
         PizzaItemData data = new PizzaItemData(composition, false);
         ItemStack stack = new ItemStack(cooked ? ModItems.COOKED_PIZZA : ModItems.RAW_PIZZA);
-        stack.set(ModDataComponents.PIZZA_CONTENTS, data);
+        ModDataComponents.set(stack, ModDataComponents.PIZZA_CONTENTS, data);
         PizzaDisplayNames.nameWholeStack(stack, data);
         return stack;
     }

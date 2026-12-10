@@ -115,7 +115,7 @@ public final class PizzaSliceFactory {
         FoodProperties.Builder builder = new FoodProperties.Builder()
                 .nutrition(hunger).saturationMod(saturation / (2.0f * hunger));
         if (hunger >= NOURISHMENT_MIN_HUNGER)
-            builder.effect(() -> FoodValues.nourishment(FoodValues.SHORT_DURATION), 1.0F);
+            builder.effect(FoodValues.nourishment(FoodValues.SHORT_DURATION), 1.0F);
         return builder.build();
     }
 }
