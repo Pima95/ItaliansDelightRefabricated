@@ -7,7 +7,7 @@ Registro delle decisioni e checklist di sviluppo.
 - **Branch di origine:** `feature/2.0.0`
 - **Commit di partenza:** `d62a49b8e20dedf08712ca6bc73f5488b80ab1e4`
 - **Versione di Minecraft di partenza:** 26.3 (Fabric)
-- **Stato:** sviluppo; uvetta e vincotto implementati, test in gioco pendenti; panettone, pandoro e tiramisù implementati; collaudo in gioco pendente.
+- **Stato:** candidata al rilascio 1.3.0-mc26.3; quasi tutti i contenuti verificati in gioco dal maintainer; multiplayer, Serene Seasons e mod della sete non collaudati in gioco. Build finale e pubblicazione ancora da effettuare.
 
 ## 1. Perimetro della release
 
@@ -53,7 +53,7 @@ Panettone e pandoro erano già presenti nella mod Italian's Delight originale. I
 
 - [x] **Vassoio natalizio di dolci** — portata piazzabile, otto dolci prelevabili singolarmente; prima versione da collaudare.
 
-Prima composizione: una fetta di panettone, una di pandoro, due torroni, due cartellate, due mandorle ricoperte di cioccolato, una ciotola vanilla. Otto prelievi, nove stati del modello; pettole escluse. Composizione e resa grafica da confermare.
+Composizione finale: una fetta di panettone, una di pandoro, due torroni, due cartellate, due mandorle ricoperte di cioccolato, una ciotola vanilla. Otto prelievi, nove stati del modello e base quadrata in legno; pettole e ciambellone esclusi.
 
 ## 4. Decisioni tecniche ancora da prendere
 
@@ -92,7 +92,7 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 - [ ] Test delle portate piazzabili: orientamento, hitbox, prelievo delle porzioni, ultimo stato e comportamento alla rottura.
 - [ ] Verificare in Minecraft anche lasagna e pasta al forno ereditate dalla 2.0.0.
 - [ ] Test di regressione delle funzionalità già sviluppate, inclusi crafting e compatibilità del sale.
-- [ ] Aggiornare la versione della mod a 1.3.0 e la documentazione di rilascio quando si procede alla release.
+- [x] Aggiornare la versione della mod a 1.3.0 e la documentazione di rilascio quando si procede alla release.
 - [ ] Build e test su Minecraft 26.3; eventuale porting alle altre versioni supportate dopo la validazione della build principale.
 
 ## 7. Registro delle decisioni
@@ -138,3 +138,5 @@ Non sono approvate ulteriori colture, nuovi ingredienti oltre a uvetta e vincott
 - 2026-12-09 — prima implementazione del vassoio natalizio (`christmas_dessert_platter`): riuso base FDR dei taglieri, otto ingredienti individuali, otto prelievi senza ciotole aggiuntive, ricetta shapeless a nove slot, nove modelli progressivi con hitbox ruotate. Riutilizzate texture dei tre dolci da forno; nuovi atlanti per torrone, cartellate e mandorle. La base vuota segue il comportamento degli altri taglieri; loot intero solo a otto dolci, altrimenti ciotola. Collaudo e revisione grafica pendenti.
 
 - 2026-12-10 — sostituita la fetta di ciambellone nel vassoio natalizio con un secondo torrone alle mandorle. Composizione corrente: una fetta di panettone, una di pandoro, due torroni, due cartellate, due mandorle ricoperte di cioccolato e una ciotola; aggiornati ricetta, prelievi, icona e modelli. Il ciambellone separato rimane invariato.
+
+- 2026-12-10 — il maintainer dichiara di aver verificato quasi tutto in gioco; multiplayer, Serene Seasons e mod della sete non testati. Impostata la versione `1.3.0-mc26.3` e compilati i changelog inglese e italiano, includendo i contenuti ereditati dalla 2.0.0. Le note di sviluppo precedenti restano storiche; non si presume il completamento di singoli test non esplicitamente confermati. Build finale, verifica del JAR, attribuzioni residue degli asset e pubblicazione ancora pendenti.
