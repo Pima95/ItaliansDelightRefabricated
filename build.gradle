@@ -49,6 +49,8 @@ dependencies {
 
     // JEI
     modImplementation "curse.maven:jei-238222:9362742"
+    // JEI 27.54 needs MezzConfig at runtime; Curse Maven has no transitive dependency metadata.
+    modRuntimeOnly "curse.maven:mezzconfig-1689768:8932689"
 
     // OPTIONAL: Serene Seasons Fabric 1.21.11, version 21.11.0.4.
     // Compile API calls without shipping the mod, and never require it at runtime.
