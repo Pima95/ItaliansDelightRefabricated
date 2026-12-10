@@ -82,7 +82,7 @@ public static final IntegerProperty REMAINING = IntegerProperty.create("remainin
 
     /** Match each visually present quarter, not the whole pizza bounding box. */
     @Override
-    protected VoxelShape getShape(
+    public VoxelShape getShape(
             BlockState state, BlockGetter level, BlockPos pos, CollisionContext context
     ) {
         Direction facing = state.getValue(FACING);
@@ -121,13 +121,13 @@ public static final IntegerProperty REMAINING = IntegerProperty.create("remainin
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockPos under = pos.below();
         return PizzaDoughSupport.canSupport(level, under);
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (direction == Direction.DOWN && !canSurvive(state, level, pos)) {
             // Avoid immediate AIR replacement, which loses saved quarters
             // without going through this block's composition-aware getDrops.
@@ -137,7 +137,7 @@ public static final IntegerProperty REMAINING = IntegerProperty.create("remainin
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!canSurvive(state, level, pos)) {
             // A full pizza drops as one item; a served pizza drops only its
             // remaining slices. The block entity is still present here.
@@ -146,10 +146,11 @@ public static final IntegerProperty REMAINING = IntegerProperty.create("remainin
     }
 
     @Override
-    protected InteractionResult useWithoutItem(
+    public InteractionResult use(
             BlockState state, Level level, BlockPos pos,
-            Player player, BlockHitResult hit
+            Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit
     ) {
+        if (hand != net.minecraft.world.InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (!player.getMainHandItem().isEmpty()
                 || !player.mayUseItemAt(pos, hit.getDirection(), ItemStack.EMPTY)) {
             return InteractionResult.PASS;
@@ -215,7 +216,7 @@ public static final IntegerProperty REMAINING = IntegerProperty.create("remainin
         for (int slot = 0; slot < 36; slot++) {
             ItemStack current = player.getInventory().getItem(slot);
             if (!current.isEmpty()
-                    && ItemStack.isSameItemSameComponents(current, slice)
+                    && ItemStack.isSameItemSameTags(current, slice)
                     && current.getCount() < current.getMaxStackSize()) {
                 return true;
             }
@@ -233,7 +234,7 @@ public static final IntegerProperty REMAINING = IntegerProperty.create("remainin
         int mask = state.getValue(REMAINING);
         if (mask == PizzaQuarterSelection.ALL_QUARTERS && !entity.servedEver()) {
             ItemStack whole = new ItemStack(ModItems.COOKED_PIZZA);
-            whole.set(ModDataComponents.PIZZA_CONTENTS, pizza);
+            ModDataComponents.set(whole, ModDataComponents.PIZZA_CONTENTS, pizza);
             PizzaDisplayNames.nameWholeStack(whole, pizza);
             return List.of(whole);
         }
@@ -248,14 +249,14 @@ public static final IntegerProperty REMAINING = IntegerProperty.create("remainin
     }
 
     @Override
-    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+    public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         return remainingDrops(state,
                 params.getOptionalParameter(LootContextParams.BLOCK_ENTITY)
                         instanceof CookedPizzaBlockEntity entity ? entity : null);
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state) {
         CookedPizzaBlockEntity entity =
                 level.getBlockEntity(pos) instanceof CookedPizzaBlockEntity cooked ? cooked : null;
         List<ItemStack> remaining = remainingDrops(state, entity);

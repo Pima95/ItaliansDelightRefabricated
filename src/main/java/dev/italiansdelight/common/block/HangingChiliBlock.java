@@ -53,6 +53,12 @@ public final class HangingChiliBlock extends ChiliCropBlock {
         if (!state.canSurvive(level, pos)) level.destroyBlock(pos, true);
     }
 
+    @Override
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
+        playerWillDestroy(level, pos, state, player);
+        return restoreRope(level, pos);
+    }
+
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean movedByPiston) {
         super.onRemove(state, level, pos, next, movedByPiston);
         if (Configuration.ENABLE_TOMATO_ROPE_PERMANENCE.get() && !movedByPiston
@@ -60,7 +66,7 @@ public final class HangingChiliBlock extends ChiliCropBlock {
     }
 
     private boolean restoreRope(Level level, BlockPos pos) {
-        Block rope = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(Configuration.DEFAULT_TOMATO_VINE_ROPE.get()))
+        Block rope = BuiltInRegistries.BLOCK.getOptional(new ResourceLocation(Configuration.DEFAULT_TOMATO_VINE_ROPE.get()))
             .orElse(vectorwing.farmersdelight.common.registry.ModBlocks.ROPE.get());
         BlockState state = rope == vectorwing.farmersdelight.common.registry.ModBlocks.ROPE.get()
             ? RopeBlock.getStateWithConnections(rope.defaultBlockState(), level, pos, Direction.UP)

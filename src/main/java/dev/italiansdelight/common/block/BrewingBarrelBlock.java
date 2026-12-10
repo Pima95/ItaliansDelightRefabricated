@@ -41,13 +41,11 @@ import net.minecraft.world.phys.BlockHitResult;
  * menu. Quality is retained on the output tank and on each wine vessel.
  */
 public final class BrewingBarrelBlock extends BaseEntityBlock {
-    public static final com.mojang.serialization.MapCodec<BrewingBarrelBlock> CODEC = simpleCodec(BrewingBarrelBlock::new);
-    @Override protected com.mojang.serialization.MapCodec<BrewingBarrelBlock> codec() { return CODEC; }
 
     // In 1.21.1 BaseEntityBlock defaults to INVISIBLE. Keep the JSON model
     // visible alongside any dynamic block-entity renderer.
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -67,11 +65,11 @@ public final class BrewingBarrelBlock extends BaseEntityBlock {
         return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
-    @Override protected BlockState rotate(BlockState state, Rotation rotation) {
+    @Override public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
-    @Override protected BlockState mirror(BlockState state, Mirror mirror) {
+    @Override public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
@@ -99,12 +97,15 @@ public final class BrewingBarrelBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
 
-    @Override protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state,
-            Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        InteractionResult result = interactWithItem(stack, state, level, pos, player, hand, hit);
-        if (result == InteractionResult.PASS) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (result == InteractionResult.FAIL) return net.minecraft.world.ItemInteractionResult.FAIL;
-        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+                                 InteractionHand hand, BlockHitResult hit) {
+        ItemStack held = player.getItemInHand(hand);
+        InteractionResult result = held.isEmpty() ? InteractionResult.PASS
+                : interactWithItem(held, state, level, pos, player, hand, hit);
+        if (result == InteractionResult.PASS && hand == InteractionHand.MAIN_HAND)
+            return useWithoutItem(state, level, pos, player, hit);
+        return result;
     }
 
     private InteractionResult interactWithItem(ItemStack stack, BlockState state,
@@ -112,18 +113,18 @@ public final class BrewingBarrelBlock extends BaseEntityBlock {
         return openMenu(level, pos, player);
     }
 
-    @Override protected InteractionResult useWithoutItem(BlockState state, Level level,
+    private InteractionResult useWithoutItem(BlockState state, Level level,
             BlockPos pos, Player player, BlockHitResult hit) {
         return openMenu(level, pos, player);
     }
 
-    @Override protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+    @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         List<ItemStack> drops = super.getDrops(state, params);
         if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY)
                 instanceof BrewingBarrelBlockEntity barrel)
             for (ItemStack stack : drops)
                 if (stack.is(asItem()))
-                    barrel.preserveContents(stack, params.getLevel().registryAccess());
+                    barrel.preserveContents(stack);
         return drops;
     }
 }

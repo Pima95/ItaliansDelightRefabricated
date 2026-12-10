@@ -43,16 +43,17 @@ public final class OliveOilCauldronBlock extends Block {
                                                   CollisionContext ctx) { return SHAPE; }
 
     // Backward compatibility with filled cauldrons saved by earlier mod builds.
-    @Override public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state) {
+    @Override public ItemStack getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state) {
         return new ItemStack(Items.CAULDRON);
     }
 
-    @Override protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level,
-            BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        InteractionResult result = interactWithItem(held, state, level, pos, player, hand, hit);
-        if (result == InteractionResult.PASS) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (result == InteractionResult.FAIL) return net.minecraft.world.ItemInteractionResult.FAIL;
-        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+                                 InteractionHand hand, BlockHitResult hit) {
+        ItemStack held = player.getItemInHand(hand);
+        InteractionResult result = held.isEmpty() ? InteractionResult.PASS
+                : interactWithItem(held, state, level, pos, player, hand, hit);
+        return result;
     }
 
     private InteractionResult interactWithItem(ItemStack held, BlockState state, Level level,

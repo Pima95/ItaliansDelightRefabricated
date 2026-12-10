@@ -96,18 +96,18 @@ public final class PizzaDoughBlock extends Block implements EntityBlock {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES[state.getValue(STAGE)];
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockPos supportPos = pos.below();
         return PizzaDoughSupport.canSupport(level, supportPos);
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (direction == Direction.DOWN && !canSurvive(state, level, pos)) {
             // Replacing the block with AIR here would bypass getDrops and
             // discard the BlockEntity containing the complete pizza recipe.
@@ -117,7 +117,7 @@ public final class PizzaDoughBlock extends Block implements EntityBlock {
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!canSurvive(state, level, pos)) {
             // Vanilla destruction invokes getDrops while the composition is
             // still saved. It also respects the usual loot/game rules.
@@ -132,7 +132,7 @@ public final class PizzaDoughBlock extends Block implements EntityBlock {
      * supplied by vanilla's loot context.
      */
     @Override
-    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+    public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         List<ItemStack> normalDrops = super.getDrops(state, params);
         PizzaDoughBlockEntity pizzaEntity =
                 params.getOptionalParameter(LootContextParams.BLOCK_ENTITY)
@@ -187,13 +187,13 @@ public final class PizzaDoughBlock extends Block implements EntityBlock {
                 entity == null ? PizzaComposition.empty() : entity.composition();
         ItemStack stack = new ItemStack(ModItems.RAW_PIZZA);
         PizzaItemData data = new PizzaItemData(composition, state.getValue(MOZZARELLA));
-        stack.set(ModDataComponents.PIZZA_CONTENTS, data);
+        ModDataComponents.set(stack, ModDataComponents.PIZZA_CONTENTS, data);
         PizzaDisplayNames.nameWholeStack(stack, data);
         return stack;
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state) {
         PizzaDoughBlockEntity entity = level.getBlockEntity(pos)
                 instanceof PizzaDoughBlockEntity pizza ? pizza : null;
         if (hasPersistentPizzaContents(state, entity)) {

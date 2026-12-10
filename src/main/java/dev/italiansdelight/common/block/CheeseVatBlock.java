@@ -55,13 +55,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * heat visuals, Farmer's Delight tray support, and the linked BlockEntity.
  */
 public class CheeseVatBlock extends BaseEntityBlock {
-    public static final com.mojang.serialization.MapCodec<CheeseVatBlock> CODEC = simpleCodec(CheeseVatBlock::new);
-    @Override protected com.mojang.serialization.MapCodec<CheeseVatBlock> codec() { return CODEC; }
 
     // In 1.21.1 BaseEntityBlock defaults to INVISIBLE. Keep the JSON model
     // visible alongside any dynamic block-entity renderer.
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
@@ -86,7 +84,7 @@ public class CheeseVatBlock extends BaseEntityBlock {
     private static final TagKey<Block> TRAY_HEAT_SOURCES =
         TagKey.create(
             Registries.BLOCK,
-            ResourceLocation.fromNamespaceAndPath(
+            new ResourceLocation(
                 "farmersdelight",
                 "tray_heat_sources"
             )
@@ -200,8 +198,7 @@ public class CheeseVatBlock extends BaseEntityBlock {
         );
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
+    private InteractionResult useWithoutItem(
         BlockState state,
         Level level,
         BlockPos pos,
@@ -222,19 +219,14 @@ public class CheeseVatBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected net.minecraft.world.ItemInteractionResult useItemOn(
-        ItemStack itemStack,
-        BlockState state,
-        Level level,
-        BlockPos pos,
-        Player player,
-        InteractionHand hand,
-        BlockHitResult hit
-    ) {
-        InteractionResult result = interactWithItem(itemStack, state, level, pos, player, hand, hit);
-        if (result == InteractionResult.PASS) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (result == InteractionResult.FAIL) return net.minecraft.world.ItemInteractionResult.FAIL;
-        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+                                 InteractionHand hand, BlockHitResult hit) {
+        ItemStack held = player.getItemInHand(hand);
+        InteractionResult result = held.isEmpty() ? InteractionResult.PASS
+                : interactWithItem(held, state, level, pos, player, hand, hit);
+        if (result == InteractionResult.PASS && hand == InteractionHand.MAIN_HAND)
+            return useWithoutItem(state, level, pos, player, hit);
+        return result;
     }
 
     private InteractionResult interactWithItem(
@@ -344,7 +336,7 @@ public class CheeseVatBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected List<ItemStack> getDrops(
+    public List<ItemStack> getDrops(
         BlockState state,
         LootParams.Builder params
     ) {
@@ -362,8 +354,7 @@ public class CheeseVatBlock extends BaseEntityBlock {
             for (ItemStack stack : drops) {
                 if (stack.is(asItem())) {
                     vat.preservePendingResult(
-                        stack,
-                        params.getLevel().registryAccess()
+                        stack
                     );
                 }
             }

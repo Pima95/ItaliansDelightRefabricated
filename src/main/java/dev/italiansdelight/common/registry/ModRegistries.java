@@ -15,6 +15,6 @@ public final class ModRegistries {
     }
 
     public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(ItaliansDelight.MOD_ID, path);
+        return new ResourceLocation(ItaliansDelight.MOD_ID, path);
     }
 }

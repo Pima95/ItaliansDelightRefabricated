@@ -64,7 +64,7 @@ public final class CropStakeBlock extends RotatedPillarBlock {
             isRopeTied(ctx.getLevel(), ctx.getClickedPos()));
     }
 
-    @Override protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    @Override public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         return super.updateShape(state, side, neighbor, level, pos, neighborPos)
             .setValue(ROPE_TIED, isRopeTied(level, pos));
     }

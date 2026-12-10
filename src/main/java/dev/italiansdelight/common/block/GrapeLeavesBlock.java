@@ -152,7 +152,7 @@ public final class GrapeLeavesBlock extends Block implements BonemealableBlock {
             : state.setValue(GRAPES, true);
     }
 
-    @Override protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    @Override public BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (!state.canSurvive(level, pos)) level.scheduleTick(pos, this, 1);
         if (state.getValue(DISTANCE) == 1 && side == Direction.DOWN
                 && !neighbor.isAir()
@@ -186,12 +186,13 @@ public final class GrapeLeavesBlock extends Block implements BonemealableBlock {
         level.removeBlock(pos, false);
     }
 
-    @Override protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    @Override public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!state.canSurvive(level, pos)) removeUnsupportedCanopy(level, pos);
     }
 
-    @Override protected InteractionResult useWithoutItem(BlockState state, Level level,
-            BlockPos pos, Player player, BlockHitResult hit) {
+    @Override public InteractionResult use(BlockState state, Level level,
+            BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        if (hand != net.minecraft.world.InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (player.isSpectator() || !state.getValue(GRAPES)
                 || state.getValue(DISTANCE) == 0) return InteractionResult.PASS;
         if (level instanceof ServerLevel server) {
@@ -211,7 +212,7 @@ public final class GrapeLeavesBlock extends Block implements BonemealableBlock {
     }
 
     @Override public boolean isValidBonemealTarget(LevelReader level, BlockPos pos,
-            BlockState state) {
+            BlockState state, boolean isClient) {
         return state.getValue(DISTANCE) == 0
             || (!state.getValue(GRAPES) && level.getBlockState(pos.below()).isAir());
     }

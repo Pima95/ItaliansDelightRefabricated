@@ -49,8 +49,9 @@ public final class RepeatHarvestCropBlock extends CropBlock {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level,
-            BlockPos pos, Player player, BlockHitResult hit) {
+    public InteractionResult use(BlockState state, Level level,
+            BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        if (hand != net.minecraft.world.InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (state.getValue(AGE) != MAX_AGE || player.isSpectator())
             return InteractionResult.PASS;
         if (level instanceof ServerLevel server) {

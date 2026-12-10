@@ -51,7 +51,7 @@ public final class AlmondCakeBlock extends Block {
 public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 3);
     private static final TagKey<Item> KNIVES =
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:tools/knife"));
+            TagKey.create(Registries.ITEM, new ResourceLocation("c:tools/knife"));
     private static final VoxelShape[][] SHAPES = buildShapes();
 
     public AlmondCakeBlock(Properties properties) {
@@ -70,7 +70,7 @@ public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZO
     }
 
     /** Each model uses the same 12x12x4 pie geometry as Farmer's Delight. */
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos,
+    @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos,
                                             CollisionContext context) {
         return SHAPES[state.getValue(BITES)][state.getValue(FACING).get2DDataValue()];
     }
@@ -107,13 +107,15 @@ public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZO
         return shapes;
     }
 
-    @Override protected net.minecraft.world.ItemInteractionResult useItemOn(
-            ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
-            InteractionHand hand, BlockHitResult hit) {
-        InteractionResult result = interactWithItem(held, state, level, pos, player, hand, hit);
-        if (result == InteractionResult.PASS) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (result == InteractionResult.FAIL) return net.minecraft.world.ItemInteractionResult.FAIL;
-        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+                                 InteractionHand hand, BlockHitResult hit) {
+        ItemStack held = player.getItemInHand(hand);
+        InteractionResult result = held.isEmpty() ? InteractionResult.PASS
+                : interactWithItem(held, state, level, pos, player, hand, hit);
+        if (result == InteractionResult.PASS && hand == InteractionHand.MAIN_HAND)
+            return useWithoutItem(state, level, pos, player, hit);
+        return result;
     }
 
     private InteractionResult interactWithItem(
@@ -133,7 +135,7 @@ public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZO
         return InteractionResult.SUCCESS;
     }
 
-    @Override protected InteractionResult useWithoutItem(
+    private InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.getMainHandItem().isEmpty() || !player.getFoodData().needsFood())
             return InteractionResult.PASS;
@@ -150,11 +152,11 @@ public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZO
         return InteractionResult.SUCCESS;
     }
 
-    @Override protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    @Override public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         return level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
     }
 
-    @Override protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    @Override public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         if (direction == Direction.DOWN && !canSurvive(state, level, pos)) {
             // Scheduled breaking invokes getDrops: no lost or doubled servings.
             level.scheduleTick(pos, this, 1);
@@ -162,11 +164,11 @@ public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZO
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
-    @Override protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    @Override public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!canSurvive(state, level, pos)) level.destroyBlock(pos, true);
     }
 
-    @Override protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+    @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         int remaining = 4 - state.getValue(BITES);
         // Never return a WHOLE cake after any part has been eaten/cut.
         if (remaining == 4) return List.of(new ItemStack(ModBlocks.ALMOND_CAKE));

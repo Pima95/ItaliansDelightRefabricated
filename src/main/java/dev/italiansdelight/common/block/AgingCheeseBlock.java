@@ -44,13 +44,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public final class AgingCheeseBlock
     extends BaseEntityBlock {
-    public static final com.mojang.serialization.MapCodec<AgingCheeseBlock> CODEC = simpleCodec(AgingCheeseBlock::new);
-    @Override protected com.mojang.serialization.MapCodec<AgingCheeseBlock> codec() { return CODEC; }
 
     // In 1.21.1 BaseEntityBlock defaults to INVISIBLE. Keep the JSON model
     // visible alongside any dynamic block-entity renderer.
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
 
@@ -113,7 +111,7 @@ public final class AgingCheeseBlock
     }
 
     @Override
-    protected VoxelShape getShape(
+    public VoxelShape getShape(
         BlockState state,
         BlockGetter level,
         BlockPos pos,
@@ -123,7 +121,7 @@ public final class AgingCheeseBlock
     }
 
     @Override
-    protected VoxelShape getCollisionShape(
+    public VoxelShape getCollisionShape(
         BlockState state,
         BlockGetter level,
         BlockPos pos,
@@ -133,7 +131,7 @@ public final class AgingCheeseBlock
     }
 
     @Override
-    protected boolean canSurvive(
+    public boolean canSurvive(
         BlockState state,
         LevelReader level,
         BlockPos pos
@@ -152,7 +150,7 @@ public final class AgingCheeseBlock
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction directionToNeighbour, BlockState neighbourState, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
+    public BlockState updateShape(BlockState state, Direction directionToNeighbour, BlockState neighbourState, LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         if (
             directionToNeighbour
                 == Direction.DOWN
@@ -171,7 +169,7 @@ public final class AgingCheeseBlock
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!canSurvive(state, level, pos)) {
             // Use the existing getDrops -> getPickupStack route; partial aging
             // progress stays world-only, exactly as for manual block breaking.
@@ -180,13 +178,14 @@ public final class AgingCheeseBlock
     }
 
     @Override
-    protected InteractionResult useWithoutItem(
+    public InteractionResult use(
         BlockState state,
         Level level,
         BlockPos pos,
-        Player player,
+        Player player, net.minecraft.world.InteractionHand hand,
         BlockHitResult hit
     ) {
+        if (hand != net.minecraft.world.InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
@@ -216,7 +215,7 @@ public final class AgingCheeseBlock
     }
 
     @Override
-    protected List<ItemStack> getDrops(
+    public List<ItemStack> getDrops(
         BlockState state,
         LootParams.Builder params
     ) {
@@ -249,7 +248,7 @@ public final class AgingCheeseBlock
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state) {
         AgingCheeseType type =
             state.getValue(
                 CHEESE

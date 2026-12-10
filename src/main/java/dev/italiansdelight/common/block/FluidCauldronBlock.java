@@ -33,8 +33,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * All fluids share this ONE technical block and its vanilla iron model.
  */
 public final class FluidCauldronBlock extends BaseEntityBlock {
-    public static final com.mojang.serialization.MapCodec<FluidCauldronBlock> CODEC = simpleCodec(FluidCauldronBlock::new);
-    @Override protected com.mojang.serialization.MapCodec<FluidCauldronBlock> codec() { return CODEC; }
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 1, 4);
     private static final VoxelShape SHAPE =
         Blocks.CAULDRON.defaultBlockState().getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
@@ -60,16 +58,17 @@ public final class FluidCauldronBlock extends BaseEntityBlock {
 
     // Middle-click on the filled state must return the NORMAL vanilla cauldron
     // item; this technical block has no BlockItem and must never return air.
-    @Override public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state) {
+    @Override public ItemStack getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state) {
         return new ItemStack(Items.CAULDRON);
     }
 
-    @Override protected net.minecraft.world.ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level world,
-            BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        InteractionResult result = interactWithItem(held, state, world, pos, player, hand, hit);
-        if (result == InteractionResult.PASS) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (result == InteractionResult.FAIL) return net.minecraft.world.ItemInteractionResult.FAIL;
-        return net.minecraft.world.ItemInteractionResult.sidedSuccess(world.isClientSide);
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+                                 InteractionHand hand, BlockHitResult hit) {
+        ItemStack held = player.getItemInHand(hand);
+        InteractionResult result = held.isEmpty() ? InteractionResult.PASS
+                : interactWithItem(held, state, level, pos, player, hand, hit);
+        return result;
     }
 
     private InteractionResult interactWithItem(ItemStack held, BlockState state, Level world,
@@ -81,8 +80,8 @@ public final class FluidCauldronBlock extends BaseEntityBlock {
                 return InteractionResult.FAIL;
             if (FluidTransferBridge.transfer(player, hand, storage.getFluidStorage()))
                 return InteractionResult.SUCCESS;
-            if (!FluidTransferBridge.heldSource(player, hand).isBlank()
-                || storage.getFluidVariant().hasComponents())
+            if (!FluidTransferBridge.heldSource(player, hand).isEmpty()
+                || storage.getFluidVariant().hasTag())
                 return InteractionResult.SUCCESS;
             // Empty vanilla container + virtual fluid uses the legacy adapter.
         }

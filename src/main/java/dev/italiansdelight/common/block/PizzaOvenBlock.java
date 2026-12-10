@@ -34,8 +34,6 @@ import net.minecraft.world.phys.BlockHitResult;
  * without changing its inventory, direction, blockstate or save format.
  */
 public final class PizzaOvenBlock extends BaseEntityBlock {
-    public static final com.mojang.serialization.MapCodec<PizzaOvenBlock> CODEC = simpleCodec(PizzaOvenBlock::new);
-    @Override protected com.mojang.serialization.MapCodec<PizzaOvenBlock> codec() { return CODEC; }
 public static final EnumProperty<Direction> FACING =
             BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
@@ -48,7 +46,7 @@ public static final EnumProperty<Direction> FACING =
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
+    public RenderShape getRenderShape(BlockState state) {
         // BaseEntityBlock defaults may be invisible: force the normal
         // furnace model to render until dedicated oven art is approved.
         return RenderShape.MODEL;
@@ -82,8 +80,7 @@ public static final EnumProperty<Direction> FACING =
         return InteractionResult.SUCCESS;
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(
+    private InteractionResult useWithoutItem(
             BlockState state, Level level, BlockPos pos,
             Player player, BlockHitResult hit
     ) {
@@ -91,14 +88,14 @@ public static final EnumProperty<Direction> FACING =
     }
 
     @Override
-    protected net.minecraft.world.ItemInteractionResult useItemOn(
-            ItemStack stack, BlockState state, Level level, BlockPos pos,
-            Player player, InteractionHand hand, BlockHitResult hit
-    ) {
-        InteractionResult result = interactWithItem(stack, state, level, pos, player, hand, hit);
-        if (result == InteractionResult.PASS) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (result == InteractionResult.FAIL) return net.minecraft.world.ItemInteractionResult.FAIL;
-        return net.minecraft.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+                                 InteractionHand hand, BlockHitResult hit) {
+        ItemStack held = player.getItemInHand(hand);
+        InteractionResult result = held.isEmpty() ? InteractionResult.PASS
+                : interactWithItem(held, state, level, pos, player, hand, hit);
+        if (result == InteractionResult.PASS && hand == InteractionHand.MAIN_HAND)
+            return useWithoutItem(state, level, pos, player, hit);
+        return result;
     }
 
     private InteractionResult interactWithItem(
