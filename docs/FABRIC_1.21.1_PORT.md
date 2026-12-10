@@ -26,3 +26,6 @@ Adopt the JEI 19 recipe/category API and the 1.21.1 tree placer signatures, keep
 
 ## Stage 4
 Previous CI: 753 Java errors (down from 1,415). Apply tested vanilla 1.21.1 block interactions, crop growth, block entity NBT, menu and screen signatures, pizza/food APIs and renderer changes. Fabric tanks keep the 81-droplet-per-mB conversion, component-aware transactions and saved FluidVariant; use registry-aware CompoundTag persistence. These changes are not yet build/runtime verified.
+
+## Stage 5
+Native Fabric callbacks for server ticks, chunk load, resource reload and interactions. Backport client registrations, tint, fluid render handlers, pizza preset properties and actual cargo rendering using the Fabric built-in item renderer. Boat entities keep individual stable IDs and custom render textures; vanilla boat movement model is reused rather than extending a vanilla enum. Verify orchard boat drops and visuals in playtest. Build and runtime remain pending.

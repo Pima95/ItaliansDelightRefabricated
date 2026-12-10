@@ -1,5 +1,5 @@
 {
-  "parent": "italiansdelight:item/pizza_peel",
+  "parent": "italiansdelight:item/pizza_peel_empty",
   "elements": [
     {
       "from": [
