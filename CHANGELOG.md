@@ -27,6 +27,7 @@ All notable changes to Italian's Delight Refabricated are documented here. The l
 
 ### Improvements and fixes
 - Reassemble cooked pizzas from four slices, including different flavors, while preserving the original quarter toppings.
+- Reassemble potato, cheese and pancetta frittatas from four matching slices in a 2×2 crafting grid.
 - Revised pizza toppings, cheese, cured meats, drinks, bowls, dishes and food sprites; added dedicated 3D feast, serving and leftover textures.
 - Added two Italian flag paintings (4×2 and 2×1 blocks).
 - Improved common ingredient tags for salt, eggs, whole/sliced vegetables, meat and fish, and compatible milk types.

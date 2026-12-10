@@ -25,6 +25,7 @@ L'aggiornamento comprende anche l'espansione della cucina italiana sviluppata in
 
 ## Miglioramenti e correzioni
 - Ricomposizione delle pizze cotte da quattro fette, anche di gusti differenti, preservando i condimenti originali.
+- Ricomposizione delle frittate di patate, al formaggio e con pancetta da quattro spicchi dello stesso tipo, nella griglia 2×2.
 - Revisione delle texture di pizze, formaggi, salumi, bevande, piatti e ciotole; nuovi modelli 3D, porzioni e texture degli avanzi.
 - Due quadri della bandiera italiana (4×2 e 2×1 blocchi).
 - Migliorata la compatibilità delle ricette con sale, uova, ortaggi, carne e pesce interi o affettati dove applicabile, e tipi di latte compatibili.
