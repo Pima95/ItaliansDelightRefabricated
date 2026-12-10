@@ -1,0 +1,2499 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmersdelight:block/tray",
+    "tray": "farmersdelight:block/tray",
+    "tray_bottom": "farmersdelight:block/tray_bottom",
+    "leftovers": "italiansdelight:block/salsiccia_funghi_e_patate_leftovers",
+    "sausage_top": "italiansdelight:block/feast_sausage_top",
+    "sausage_side": "italiansdelight:block/feast_sausage_side",
+    "potato_top": "italiansdelight:block/feast_potato_top",
+    "potato_side": "italiansdelight:block/feast_potato_side",
+    "mushroom_cap": "italiansdelight:block/feast_mushroom_cap",
+    "mushroom_stem": "italiansdelight:block/feast_mushroom_stem"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        1,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            15,
+            15,
+            16
+          ],
+          "texture": "#tray"
+        },
+        "east": {
+          "uv": [
+            1,
+            15,
+            15,
+            16
+          ],
+          "texture": "#tray"
+        },
+        "south": {
+          "uv": [
+            1,
+            15,
+            15,
+            16
+          ],
+          "texture": "#tray"
+        },
+        "west": {
+          "uv": [
+            1,
+            15,
+            15,
+            16
+          ],
+          "texture": "#tray"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#leftovers"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#tray_bottom",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "north_edge",
+      "from": [
+        2,
+        1,
+        1
+      ],
+      "to": [
+        14,
+        2,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            14,
+            14,
+            15
+          ],
+          "texture": "#tray"
+        },
+        "south": {
+          "uv": [
+            2,
+            14,
+            14,
+            15
+          ],
+          "texture": "#tray"
+        },
+        "up": {
+          "uv": [
+            2,
+            0,
+            14,
+            1
+          ],
+          "texture": "#tray"
+        }
+      }
+    },
+    {
+      "name": "south_edge",
+      "from": [
+        2,
+        1,
+        14
+      ],
+      "to": [
+        14,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            14,
+            14,
+            15
+          ],
+          "texture": "#tray"
+        },
+        "south": {
+          "uv": [
+            2,
+            14,
+            14,
+            15
+          ],
+          "texture": "#tray"
+        },
+        "up": {
+          "uv": [
+            2,
+            13,
+            14,
+            14
+          ],
+          "texture": "#tray"
+        }
+      }
+    },
+    {
+      "name": "west_edge",
+      "from": [
+        1,
+        1,
+        1
+      ],
+      "to": [
+        2,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            14,
+            15,
+            15
+          ],
+          "texture": "#tray"
+        },
+        "east": {
+          "uv": [
+            1,
+            14,
+            15,
+            15
+          ],
+          "texture": "#tray"
+        },
+        "south": {
+          "uv": [
+            1,
+            14,
+            2,
+            15
+          ],
+          "texture": "#tray"
+        },
+        "west": {
+          "uv": [
+            1,
+            14,
+            15,
+            15
+          ],
+          "texture": "#tray"
+        },
+        "up": {
+          "uv": [
+            1,
+            0,
+            2,
+            14
+          ],
+          "texture": "#tray"
+        }
+      }
+    },
+    {
+      "name": "east_edge",
+      "from": [
+        14,
+        1,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14,
+            2,
+            15
+          ],
+          "texture": "#tray"
+        },
+        "east": {
+          "uv": [
+            1,
+            14,
+            15,
+            15
+          ],
+          "texture": "#tray"
+        },
+        "south": {
+          "uv": [
+            14,
+            14,
+            15,
+            15
+          ],
+          "texture": "#tray"
+        },
+        "west": {
+          "uv": [
+            1,
+            14,
+            15,
+            15
+          ],
+          "texture": "#tray"
+        },
+        "up": {
+          "uv": [
+            14,
+            0,
+            15,
+            14
+          ],
+          "texture": "#tray"
+        }
+      }
+    },
+    {
+      "name": "food_0",
+      "from": [
+        3,
+        1,
+        2
+      ],
+      "to": [
+        5,
+        4,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            12,
+            13,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_1",
+      "from": [
+        9,
+        1,
+        2
+      ],
+      "to": [
+        11,
+        3,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            13,
+            7,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_2",
+      "from": [
+        5,
+        1,
+        2
+      ],
+      "to": [
+        6,
+        3,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            13,
+            11,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_3",
+      "from": [
+        2,
+        1,
+        2
+      ],
+      "to": [
+        3,
+        3,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            13,
+            14,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_4",
+      "from": [
+        2,
+        1,
+        10
+      ],
+      "to": [
+        3,
+        4,
+        12
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            10,
+            12,
+            12,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_5",
+      "from": [
+        2,
+        1,
+        2
+      ],
+      "to": [
+        3,
+        3,
+        4
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            2,
+            13,
+            4,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_6",
+      "from": [
+        2,
+        1,
+        9
+      ],
+      "to": [
+        3,
+        3,
+        10
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            9,
+            13,
+            10,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_7",
+      "from": [
+        2,
+        1,
+        12
+      ],
+      "to": [
+        3,
+        3,
+        13
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            12,
+            13,
+            13,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_8",
+      "from": [
+        3,
+        1,
+        3
+      ],
+      "to": [
+        5,
+        4,
+        4
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            3,
+            12,
+            5,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_9",
+      "from": [
+        2,
+        1,
+        3
+      ],
+      "to": [
+        3,
+        3,
+        4
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2,
+            13,
+            3,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_10",
+      "from": [
+        5,
+        1,
+        3
+      ],
+      "to": [
+        6,
+        2,
+        4
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            5,
+            14,
+            6,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_11",
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        3,
+        3,
+        4
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            2,
+            3,
+            4
+          ],
+          "texture": "#sausage_top"
+        }
+      }
+    },
+    {
+      "name": "food_12",
+      "from": [
+        5,
+        2,
+        2
+      ],
+      "to": [
+        6,
+        3,
+        4
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5,
+            2,
+            6,
+            4
+          ],
+          "texture": "#sausage_top"
+        }
+      }
+    },
+    {
+      "name": "food_13",
+      "from": [
+        9,
+        2,
+        2
+      ],
+      "to": [
+        11,
+        3,
+        3
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            9,
+            2,
+            11,
+            3
+          ],
+          "texture": "#sausage_top"
+        }
+      }
+    },
+    {
+      "name": "food_14",
+      "from": [
+        9,
+        2,
+        5
+      ],
+      "to": [
+        11,
+        3,
+        6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            9,
+            5,
+            11,
+            6
+          ],
+          "texture": "#sausage_top"
+        }
+      }
+    },
+    {
+      "name": "food_15",
+      "from": [
+        2,
+        2,
+        9
+      ],
+      "to": [
+        4,
+        3,
+        10
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            9,
+            4,
+            10
+          ],
+          "texture": "#sausage_top"
+        }
+      }
+    },
+    {
+      "name": "food_16",
+      "from": [
+        2,
+        2,
+        12
+      ],
+      "to": [
+        4,
+        3,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            12,
+            4,
+            13
+          ],
+          "texture": "#sausage_top"
+        }
+      }
+    },
+    {
+      "name": "food_17",
+      "from": [
+        5,
+        1,
+        2
+      ],
+      "to": [
+        6,
+        3,
+        4
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_18",
+      "from": [
+        3,
+        3,
+        2
+      ],
+      "to": [
+        4,
+        4,
+        4
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            2,
+            12,
+            4,
+            13
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_19",
+      "from": [
+        3,
+        3,
+        2
+      ],
+      "to": [
+        5,
+        4,
+        4
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            2,
+            5,
+            4
+          ],
+          "texture": "#sausage_top"
+        }
+      }
+    },
+    {
+      "name": "food_20",
+      "from": [
+        9,
+        3,
+        3
+      ],
+      "to": [
+        11,
+        4,
+        5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            9,
+            3,
+            11,
+            5
+          ],
+          "texture": "#sausage_top"
+        }
+      }
+    },
+    {
+      "name": "food_21",
+      "from": [
+        2,
+        3,
+        10
+      ],
+      "to": [
+        4,
+        4,
+        12
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            10,
+            4,
+            12
+          ],
+          "texture": "#sausage_top"
+        }
+      }
+    },
+    {
+      "name": "food_22",
+      "from": [
+        4,
+        3,
+        2
+      ],
+      "to": [
+        5,
+        4,
+        4
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12,
+            12,
+            14,
+            13
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_23",
+      "from": [
+        2,
+        1,
+        5
+      ],
+      "to": [
+        5,
+        3,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            13,
+            14,
+            15
+          ],
+          "texture": "#potato_side"
+        }
+      }
+    },
+    {
+      "name": "food_24",
+      "from": [
+        2,
+        1,
+        5
+      ],
+      "to": [
+        3,
+        3,
+        7
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            5,
+            13,
+            7,
+            15
+          ],
+          "texture": "#potato_side"
+        }
+      }
+    },
+    {
+      "name": "food_25",
+      "from": [
+        2,
+        1,
+        6
+      ],
+      "to": [
+        5,
+        3,
+        7
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2,
+            13,
+            5,
+            15
+          ],
+          "texture": "#potato_side"
+        }
+      }
+    },
+    {
+      "name": "food_26",
+      "from": [
+        12,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            12,
+            2,
+            14,
+            5
+          ],
+          "texture": "#potato_top"
+        }
+      }
+    },
+    {
+      "name": "food_27",
+      "from": [
+        2,
+        2,
+        5
+      ],
+      "to": [
+        5,
+        3,
+        7
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            5,
+            5,
+            7
+          ],
+          "texture": "#potato_top"
+        }
+      }
+    },
+    {
+      "name": "food_28",
+      "from": [
+        5,
+        2,
+        11
+      ],
+      "to": [
+        8,
+        3,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5,
+            11,
+            8,
+            14
+          ],
+          "texture": "#potato_top"
+        }
+      }
+    },
+    {
+      "name": "food_29",
+      "from": [
+        4,
+        1,
+        5
+      ],
+      "to": [
+        5,
+        2,
+        7
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            9,
+            14,
+            11,
+            15
+          ],
+          "texture": "#potato_side"
+        }
+      }
+    },
+    {
+      "name": "food_30",
+      "from": [
+        6,
+        1,
+        5
+      ],
+      "to": [
+        7,
+        2,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            14,
+            10,
+            15
+          ],
+          "texture": "#mushroom_stem"
+        }
+      }
+    },
+    {
+      "name": "food_31",
+      "from": [
+        6,
+        1,
+        5
+      ],
+      "to": [
+        7,
+        2,
+        6
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            6,
+            14,
+            7,
+            15
+          ],
+          "texture": "#mushroom_stem"
+        }
+      }
+    },
+    {
+      "name": "food_32",
+      "from": [
+        6,
+        1,
+        5
+      ],
+      "to": [
+        7,
+        2,
+        6
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            5,
+            14,
+            6,
+            15
+          ],
+          "texture": "#mushroom_stem"
+        }
+      }
+    },
+    {
+      "name": "food_33",
+      "from": [
+        6,
+        1,
+        9
+      ],
+      "to": [
+        7,
+        2,
+        10
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            9,
+            14,
+            10,
+            15
+          ],
+          "texture": "#mushroom_stem"
+        }
+      }
+    },
+    {
+      "name": "food_34",
+      "from": [
+        6,
+        1,
+        9
+      ],
+      "to": [
+        7,
+        2,
+        10
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            6,
+            14,
+            7,
+            15
+          ],
+          "texture": "#mushroom_stem"
+        }
+      }
+    },
+    {
+      "name": "food_35",
+      "from": [
+        6,
+        1,
+        5
+      ],
+      "to": [
+        7,
+        2,
+        6
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10,
+            14,
+            11,
+            15
+          ],
+          "texture": "#mushroom_stem"
+        }
+      }
+    },
+    {
+      "name": "food_36",
+      "from": [
+        5,
+        2,
+        4
+      ],
+      "to": [
+        6,
+        3,
+        5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            4,
+            13,
+            5,
+            14
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_37",
+      "from": [
+        5,
+        2,
+        8
+      ],
+      "to": [
+        6,
+        3,
+        11
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            8,
+            13,
+            11,
+            14
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_38",
+      "from": [
+        5,
+        2,
+        4
+      ],
+      "to": [
+        8,
+        3,
+        7
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5,
+            4,
+            8,
+            7
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_39",
+      "from": [
+        11,
+        2,
+        5
+      ],
+      "to": [
+        14,
+        3,
+        8
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            11,
+            5,
+            14,
+            8
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_40",
+      "from": [
+        5,
+        2,
+        8
+      ],
+      "to": [
+        8,
+        3,
+        11
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5,
+            8,
+            8,
+            11
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_41",
+      "from": [
+        5,
+        2,
+        10
+      ],
+      "to": [
+        8,
+        3,
+        11
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5,
+            5,
+            8,
+            6
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_42",
+      "from": [
+        5,
+        2,
+        8
+      ],
+      "to": [
+        6,
+        3,
+        10
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5,
+            6,
+            6,
+            8
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_43",
+      "from": [
+        7,
+        2,
+        8
+      ],
+      "to": [
+        8,
+        3,
+        10
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            7,
+            6,
+            8,
+            8
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_44",
+      "from": [
+        6,
+        2,
+        8
+      ],
+      "to": [
+        7,
+        3,
+        9
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            6,
+            7,
+            7,
+            8
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_45",
+      "from": [
+        11,
+        2,
+        7
+      ],
+      "to": [
+        14,
+        3,
+        8
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            11,
+            8,
+            14,
+            9
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_46",
+      "from": [
+        5,
+        2,
+        6
+      ],
+      "to": [
+        8,
+        3,
+        7
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5,
+            9,
+            8,
+            10
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_47",
+      "from": [
+        11,
+        2,
+        5
+      ],
+      "to": [
+        12,
+        3,
+        7
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            11,
+            9,
+            12,
+            11
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_48",
+      "from": [
+        13,
+        2,
+        5
+      ],
+      "to": [
+        14,
+        3,
+        7
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            13,
+            9,
+            14,
+            11
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_49",
+      "from": [
+        5,
+        2,
+        4
+      ],
+      "to": [
+        6,
+        3,
+        6
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            5,
+            10,
+            6,
+            12
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_50",
+      "from": [
+        7,
+        2,
+        4
+      ],
+      "to": [
+        8,
+        3,
+        6
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            7,
+            10,
+            8,
+            12
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_51",
+      "from": [
+        12,
+        2,
+        5
+      ],
+      "to": [
+        13,
+        3,
+        6
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            12,
+            10,
+            13,
+            11
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_52",
+      "from": [
+        6,
+        2,
+        4
+      ],
+      "to": [
+        7,
+        3,
+        5
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            6,
+            11,
+            7,
+            12
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_53",
+      "from": [
+        5,
+        2,
+        6
+      ],
+      "to": [
+        8,
+        3,
+        7
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            5,
+            13,
+            8,
+            14
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_54",
+      "from": [
+        6,
+        2,
+        4
+      ],
+      "to": [
+        8,
+        3,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            13,
+            10,
+            14
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_55",
+      "from": [
+        7,
+        2,
+        8
+      ],
+      "to": [
+        8,
+        3,
+        11
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            5,
+            13,
+            8,
+            14
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_56",
+      "from": [
+        7,
+        2,
+        4
+      ],
+      "to": [
+        8,
+        3,
+        7
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            9,
+            13,
+            12,
+            14
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_57",
+      "from": [
+        9,
+        1,
+        3
+      ],
+      "to": [
+        10,
+        4,
+        5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            3,
+            12,
+            5,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_58",
+      "from": [
+        9,
+        1,
+        2
+      ],
+      "to": [
+        10,
+        3,
+        3
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            2,
+            13,
+            3,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_59",
+      "from": [
+        9,
+        1,
+        5
+      ],
+      "to": [
+        10,
+        3,
+        6
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            5,
+            13,
+            6,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_60",
+      "from": [
+        9,
+        1,
+        5
+      ],
+      "to": [
+        11,
+        3,
+        6
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            9,
+            13,
+            11,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_61",
+      "from": [
+        10,
+        1,
+        3
+      ],
+      "to": [
+        11,
+        4,
+        5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            11,
+            12,
+            13,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_62",
+      "from": [
+        10,
+        1,
+        2
+      ],
+      "to": [
+        11,
+        3,
+        3
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            13,
+            13,
+            14,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_63",
+      "from": [
+        10,
+        1,
+        5
+      ],
+      "to": [
+        11,
+        2,
+        6
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            10,
+            14,
+            11,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_64",
+      "from": [
+        9,
+        3,
+        3
+      ],
+      "to": [
+        11,
+        4,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            12,
+            7,
+            13
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_65",
+      "from": [
+        9,
+        3,
+        4
+      ],
+      "to": [
+        11,
+        4,
+        5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            9,
+            12,
+            11,
+            13
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_66",
+      "from": [
+        12,
+        1,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            13,
+            4,
+            15
+          ],
+          "texture": "#potato_side"
+        }
+      }
+    },
+    {
+      "name": "food_67",
+      "from": [
+        12,
+        1,
+        2
+      ],
+      "to": [
+        13,
+        3,
+        5
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            2,
+            13,
+            5,
+            15
+          ],
+          "texture": "#potato_side"
+        }
+      }
+    },
+    {
+      "name": "food_68",
+      "from": [
+        12,
+        1,
+        4
+      ],
+      "to": [
+        14,
+        2,
+        5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            12,
+            14,
+            14,
+            15
+          ],
+          "texture": "#potato_side"
+        }
+      }
+    },
+    {
+      "name": "food_69",
+      "from": [
+        13,
+        1,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            11,
+            13,
+            14,
+            15
+          ],
+          "texture": "#potato_side"
+        }
+      }
+    },
+    {
+      "name": "food_70",
+      "from": [
+        12,
+        1,
+        6
+      ],
+      "to": [
+        13,
+        2,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            14,
+            4,
+            15
+          ],
+          "texture": "#mushroom_stem"
+        }
+      }
+    },
+    {
+      "name": "food_71",
+      "from": [
+        12,
+        1,
+        6
+      ],
+      "to": [
+        13,
+        2,
+        7
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            12,
+            14,
+            13,
+            15
+          ],
+          "texture": "#mushroom_stem"
+        }
+      }
+    },
+    {
+      "name": "food_72",
+      "from": [
+        12,
+        1,
+        6
+      ],
+      "to": [
+        13,
+        2,
+        7
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            6,
+            14,
+            7,
+            15
+          ],
+          "texture": "#mushroom_stem"
+        }
+      }
+    },
+    {
+      "name": "food_73",
+      "from": [
+        12,
+        1,
+        6
+      ],
+      "to": [
+        13,
+        2,
+        7
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            9,
+            14,
+            10,
+            15
+          ],
+          "texture": "#mushroom_stem"
+        }
+      }
+    },
+    {
+      "name": "food_74",
+      "from": [
+        11,
+        2,
+        5
+      ],
+      "to": [
+        12,
+        3,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            13,
+            5,
+            14
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_75",
+      "from": [
+        11,
+        2,
+        6
+      ],
+      "to": [
+        12,
+        3,
+        8
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            6,
+            13,
+            8,
+            14
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_76",
+      "from": [
+        11,
+        2,
+        7
+      ],
+      "to": [
+        14,
+        3,
+        8
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            11,
+            13,
+            14,
+            14
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_77",
+      "from": [
+        13,
+        2,
+        5
+      ],
+      "to": [
+        14,
+        3,
+        8
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            8,
+            13,
+            11,
+            14
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    },
+    {
+      "name": "food_78",
+      "from": [
+        2,
+        1,
+        9
+      ],
+      "to": [
+        4,
+        3,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_79",
+      "from": [
+        2,
+        1,
+        12
+      ],
+      "to": [
+        4,
+        3,
+        13
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2,
+            13,
+            4,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_80",
+      "from": [
+        3,
+        1,
+        10
+      ],
+      "to": [
+        4,
+        4,
+        12
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            4,
+            12,
+            6,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_81",
+      "from": [
+        3,
+        1,
+        12
+      ],
+      "to": [
+        4,
+        3,
+        13
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            3,
+            13,
+            4,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_82",
+      "from": [
+        3,
+        1,
+        9
+      ],
+      "to": [
+        4,
+        3,
+        10
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            6,
+            13,
+            7,
+            15
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_83",
+      "from": [
+        2,
+        3,
+        10
+      ],
+      "to": [
+        4,
+        4,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            12,
+            14,
+            13
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_84",
+      "from": [
+        2,
+        3,
+        11
+      ],
+      "to": [
+        4,
+        4,
+        12
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            2,
+            12,
+            4,
+            13
+          ],
+          "texture": "#sausage_side"
+        }
+      }
+    },
+    {
+      "name": "food_85",
+      "from": [
+        5,
+        1,
+        11
+      ],
+      "to": [
+        8,
+        2,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            14,
+            11,
+            15
+          ],
+          "texture": "#potato_side"
+        }
+      }
+    },
+    {
+      "name": "food_86",
+      "from": [
+        5,
+        1,
+        11
+      ],
+      "to": [
+        6,
+        3,
+        14
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            11,
+            13,
+            14,
+            15
+          ],
+          "texture": "#potato_side"
+        }
+      }
+    },
+    {
+      "name": "food_87",
+      "from": [
+        5,
+        1,
+        13
+      ],
+      "to": [
+        8,
+        3,
+        14
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            5,
+            13,
+            8,
+            15
+          ],
+          "texture": "#potato_side"
+        }
+      }
+    },
+    {
+      "name": "food_88",
+      "from": [
+        7,
+        1,
+        11
+      ],
+      "to": [
+        8,
+        3,
+        14
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2,
+            13,
+            5,
+            15
+          ],
+          "texture": "#potato_side"
+        }
+      }
+    },
+    {
+      "name": "food_89",
+      "from": [
+        6,
+        1,
+        9
+      ],
+      "to": [
+        7,
+        2,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            14,
+            10,
+            15
+          ],
+          "texture": "#mushroom_stem"
+        }
+      }
+    },
+    {
+      "name": "food_90",
+      "from": [
+        6,
+        1,
+        9
+      ],
+      "to": [
+        7,
+        2,
+        10
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            6,
+            14,
+            7,
+            15
+          ],
+          "texture": "#mushroom_stem"
+        }
+      }
+    },
+    {
+      "name": "food_91",
+      "from": [
+        5,
+        2,
+        8
+      ],
+      "to": [
+        8,
+        3,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            13,
+            11,
+            14
+          ],
+          "texture": "#mushroom_cap"
+        }
+      }
+    }
+  ]
+}

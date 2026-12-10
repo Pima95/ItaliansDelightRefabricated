@@ -109,6 +109,7 @@ public class ItaliansDelightJeiPlugin implements IModPlugin {
     ) {
         // Native JEI Information tabs: seven plant families, covering their linked
         // fruits/saplings/leaves or wild/cultivated forms (as in the video).
+        SecondiJeiInfo.register(registration);
         OrchardPlantJeiInfo.register(registration);
         DecorativePoleJeiInfo.register(registration);
         ModFluidJeiInfo.register(registration);

@@ -47,6 +47,9 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
+import dev.italiansdelight.common.block.ChristmasBreadBlock;
+import vectorwing.farmersdelight.common.block.RotatedFeastBlock;
+import vectorwing.farmersdelight.common.item.PlaceableItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -488,7 +491,6 @@ public final class ModBlocks {
     // Placeable cherry tart with four edible or knife-cut servings.
     public static final ResourceKey<Block> CHERRY_TART_KEY = ResourceKey.create(
         Registries.BLOCK, ModRegistries.id("cherry_tart"));
-    public static Block CHERRY_TART;
 
     // Reversible nine-crop Farmer's Delight-style storage crates.
     public static final ResourceKey<Block> OLIVE_CRATE_KEY = ResourceKey.create(
@@ -817,7 +819,25 @@ public final class ModBlocks {
     public static Block SALT_CAULDRON;
 
 
-    private record PendingItem(ResourceKey<Item> key, Block block) {}
+    public static Block PANETTONE;
+    public static Block PANDORO;
+    public static Block CIAMBELLONE;
+    public static Block CHERRY_TART;
+    public static Block POLLO_ALLA_CACCIATORA;
+    public static Block POLLO_ALLA_DIAVOLA;
+    public static Block FRITTATA_DI_PATATE;
+    public static Block FRITTATA_AL_FORMAGGIO;
+    public static Block FRITTATA_CON_PANCETTA;
+    public static Block LASAGNA;
+    public static Block PASTA_AL_FORNO;
+    public static Block SALSICCIA_FUNGHI_E_PATATE;
+    public static Block TIRAMISU;
+    public static Block COLD_CUTS_BOARD;
+    public static Block CHEESE_BOARD;
+    public static Block MIXED_BOARD;
+    public static Block CHRISTMAS_DESSERT_PLATTER;
+
+    private record PendingItem(ResourceKey<Item> key, Block block, boolean placeable) {}
     private static final List<PendingItem> BLOCK_ITEMS = new ArrayList<>();
     private static RegisterEvent.RegisterHelper<Block> blockRegistration;
 
@@ -826,6 +846,10 @@ public final class ModBlocks {
      * assigned while their registry is writable.
      */
     public static void onRegister(RegisterEvent event) {
+        event.register(Registries.PAINTING_VARIANT, helper -> {
+            helper.register(ModRegistries.id("italianflag"), new net.minecraft.world.entity.decoration.PaintingVariant(64, 32));
+            helper.register(ModRegistries.id("italianflag_small"), new net.minecraft.world.entity.decoration.PaintingVariant(32, 16));
+        });
         if (event.getRegistryKey().equals(Registries.BLOCK)) {
             event.register(Registries.BLOCK, helper -> {
                 blockRegistration = helper;
@@ -835,7 +859,7 @@ public final class ModBlocks {
         event.register(Registries.ITEM, helper -> {
             for (PendingItem pending : BLOCK_ITEMS) {
                 registerItem(helper, pending.key().location(),
-                    new BlockItem(pending.block(), new Item.Properties()));
+                    pending.placeable() ? new PlaceableItem(pending.block(), new Item.Properties()) : new BlockItem(pending.block(), new Item.Properties()));
             }
             BLOCK_ITEMS.clear();
             GRAPE_SEEDS = registerItem(helper, GRAPE_SEEDS_KEY.location(), new BlockItem(GRAPE_STEM, new Item.Properties()));
@@ -852,6 +876,28 @@ public final class ModBlocks {
     }
 
     private static void registerBlocks() {
+        PANETTONE = register(ResourceKey.create(Registries.BLOCK, ModRegistries.id("panettone")),
+        new ChristmasBreadBlock(Block.Properties.copy(Blocks.CAKE)
+            .noOcclusion().strength(0.5F), false));
+        PANDORO = register(ResourceKey.create(Registries.BLOCK, ModRegistries.id("pandoro")),
+        new ChristmasBreadBlock(Block.Properties.copy(Blocks.CAKE)
+            .noOcclusion().strength(0.5F), true));
+        CIAMBELLONE = register(ResourceKey.create(Registries.BLOCK, ModRegistries.id("ciambellone")),
+        new ChristmasBreadBlock(Block.Properties.copy(Blocks.CAKE)
+            .noOcclusion().strength(0.5F), ChristmasBreadBlock.Variant.CIAMBELLONE));
+        POLLO_ALLA_CACCIATORA = registerItalianFeast("pollo_alla_cacciatora", "pollo_alla_cacciatora_serving", true);
+        POLLO_ALLA_DIAVOLA = registerItalianFeast("pollo_alla_diavola", "pollo_alla_diavola_serving", true);
+        FRITTATA_DI_PATATE = registerItalianFeast("frittata_di_patate", "frittata_di_patate_slice", false);
+        FRITTATA_AL_FORMAGGIO = registerItalianFeast("frittata_al_formaggio", "frittata_al_formaggio_slice", false);
+        FRITTATA_CON_PANCETTA = registerItalianFeast("frittata_con_pancetta", "frittata_con_pancetta_slice", false);
+        LASAGNA = registerBakedPastaFeast("lasagna", "lasagna_serving", 5);
+        PASTA_AL_FORNO = registerBakedPastaFeast("pasta_al_forno", "pasta_al_forno_serving", 4);
+        SALSICCIA_FUNGHI_E_PATATE = registerLowTrayFeast("salsiccia_funghi_e_patate", "salsiccia_funghi_e_patate_serving", 4);
+        TIRAMISU = registerBakedPastaFeast("tiramisu", "tiramisu_serving", 5);
+        COLD_CUTS_BOARD = registerAntipastiBoard("cold_cuts_board", "salame_slice", "prosciutto_crudo_slice", "mortadella_slice", "speck_slice");
+        CHEESE_BOARD = registerAntipastiBoard("cheese_board", "parmigiano_reggiano_wedge", "pecorino_romano_wedge", "gorgonzola_wedge", "provolone_slice");
+        MIXED_BOARD = registerAntipastiBoard("mixed_board", "salame_slice", "prosciutto_crudo_slice", "provolone_slice", "olive_pitted");
+        CHRISTMAS_DESSERT_PLATTER = registerAntipastiBoard("christmas_dessert_platter", "panettone_slice", "pandoro_slice", "almond_nougat", "almond_nougat", "cartellate", "cartellate", "chocolate_almonds", "chocolate_almonds");
         OLIVE_LOG = register(
         OLIVE_LOG_KEY,
         new RotatedPillarBlock(Block.Properties.copy(Blocks.OAK_LOG))
@@ -1454,7 +1500,7 @@ public final class ModBlocks {
                 blockKey.location()
             );
 
-        BLOCK_ITEMS.add(new PendingItem(itemKey, registeredBlock));
+        BLOCK_ITEMS.add(new PendingItem(itemKey, registeredBlock, false));
         return registeredBlock;
     }
 
@@ -1466,6 +1512,90 @@ public final class ModBlocks {
         if (blockRegistration == null) throw new IllegalStateException("Outside block registry event");
         blockRegistration.register(blockKey.location(), block);
         return block;
+    }
+
+    /** Register the native FDR feast with matching staged model and collision geometry. */
+    private static Block registerItalianFeast(String id, String servingId, boolean chicken) {
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, ModRegistries.id(id));
+        ResourceKey<Item> servingKey = ResourceKey.create(Registries.ITEM, ModRegistries.id(servingId));
+        Block feast = new RotatedFeastBlock(
+            Block.Properties.copy(Blocks.CAKE).noOcclusion().strength(0.5F),
+            () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(servingKey.location()), chicken,
+            chicken ? vectorwing.farmersdelight.common.BlockShapes.ROAST_CHICKEN_SHAPES : frittataShapes(),
+            chicken ? vectorwing.farmersdelight.common.BlockShapes.TRAY_SHAPE : null);
+        if (!chicken) {
+            return register(blockKey, feast);
+        }
+        // Use the original FDR tooltip (localized, italic dark gray Placeable).
+        Block registeredBlock = registerBlockOnly(blockKey, feast);
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, blockKey.location());
+        BLOCK_ITEMS.add(new PendingItem(itemKey, registeredBlock, true));
+        return registeredBlock;
+    }
+
+    private static net.minecraft.world.phys.shapes.VoxelShape[] frittataShapes() {
+        // Identical bounds and serving order to the square JSON models.
+        int[][] quarters = {{2, 2, 8, 8}, {8, 2, 14, 8}, {8, 8, 14, 14}, {2, 8, 8, 14}};
+        var shapes = new net.minecraft.world.phys.shapes.VoxelShape[5];
+        shapes[0] = Block.box(7, 0, 7, 9, 1, 9);
+        var shape = net.minecraft.world.phys.shapes.Shapes.empty();
+        for (int q = 0; q < 4; q++) {
+            int[] b = quarters[q];
+            shape = net.minecraft.world.phys.shapes.Shapes.join(shape,
+                Block.box(b[0], 0, b[1], b[2], 3, b[3]),
+                net.minecraft.world.phys.shapes.BooleanOp.OR);
+            shapes[q + 1] = shape;
+        }
+        return shapes;
+    }
+
+    /** Four bowl servings on the FDR chicken tray footprint with its rim raised by three pixels. */
+    private static Block registerBakedPastaFeast(String id, String servingId, int height) {
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, ModRegistries.id(id));
+        ResourceKey<Item> servingKey = ResourceKey.create(Registries.ITEM, ModRegistries.id(servingId));
+        // One continuous selection/collision outline for the entire dish.
+        // FDR's plated shape helper inserts its own empty-plate state. Passing an
+        // empty shape as the first food stage shifts every index and can rotate
+        // that empty shape into a full block. Use five complete, non-empty
+        // shapes with no separate plate instead (index == SERVINGS).
+        var stages = new net.minecraft.world.phys.shapes.VoxelShape[5];
+        stages[0] = Block.box(1, 0, 1, 15, 5, 15);
+        var filled = Block.box(1, 0, 1, 15, Math.max(5, 1 + height), 15);
+        for (int servings = 1; servings <= 4; servings++) {
+            stages[servings] = filled;
+        }
+        Block block = registerBlockOnly(blockKey, new RotatedFeastBlock(
+            Block.Properties.copy(Blocks.CAKE).noOcclusion().strength(0.5F),
+            () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(servingKey.location()), true, stages, null));
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, blockKey.location());
+        BLOCK_ITEMS.add(new PendingItem(itemKey, block, true));
+        return block;
+    }
+
+    /** FDR's original low chicken tray, with a collision outline matching this dish. */
+    private static Block registerLowTrayFeast(String id, String servingId, int height) {
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, ModRegistries.id(id));
+        ResourceKey<Item> servingKey = ResourceKey.create(Registries.ITEM, ModRegistries.id(servingId));
+        var stages = new net.minecraft.world.phys.shapes.VoxelShape[5];
+        stages[0] = Block.box(1, 0, 1, 15, 2, 15);
+        for (int servings = 1; servings <= 4; servings++) {
+            stages[servings] = Block.box(1, 0, 1, 15, height, 15);
+        }
+        Block block = registerBlockOnly(blockKey, new RotatedFeastBlock(
+            Block.Properties.copy(Blocks.CAKE).noOcclusion().strength(0.5F),
+            () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(servingKey.location()), true, stages, null));
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, blockKey.location());
+        BLOCK_ITEMS.add(new PendingItem(itemKey, block, true));
+        return block;
+    }
+
+    private static Block registerAntipastiBoard(String id, String... ingredients) {
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, ModRegistries.id(id));
+        Block board = registerBlockOnly(blockKey, new dev.italiansdelight.common.block.AntipastiBoardBlock(
+            Block.Properties.copy(Blocks.CAKE).noOcclusion().strength(0.5F), id, ingredients));
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, blockKey.location());
+        BLOCK_ITEMS.add(new PendingItem(itemKey, board, true));
+        return board;
     }
 
     private static Block registerCropStakeVariant(String wood) {

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "farmersdelight:wheat_dough",
+    "farmersdelight:wheat_dough",
+    "minecraft:sugar",
+    "#minecraft:eggs",
+    "#italiansdelight:custard_milk"
+  ],
+  "result": {
+    "id": "italiansdelight:ciambellone",
+    "count": 1
+  }
+}

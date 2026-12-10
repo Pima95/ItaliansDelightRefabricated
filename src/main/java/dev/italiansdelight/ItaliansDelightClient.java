@@ -86,6 +86,22 @@ public final class ItaliansDelightClient {
             net.minecraft.client.renderer.Sheets.addWoodType(ModBlocks.OLIVE_WOOD_TYPE);
             net.minecraft.client.renderer.Sheets.addWoodType(ModBlocks.ALMOND_WOOD_TYPE);
             net.minecraft.client.renderer.Sheets.addWoodType(ModBlocks.FRUIT_CHERRY_WOOD_TYPE);
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.PANETTONE, RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.PANDORO, RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.CIAMBELLONE, RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.POLLO_ALLA_CACCIATORA, RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.POLLO_ALLA_DIAVOLA, RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FRITTATA_DI_PATATE, RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FRITTATA_AL_FORMAGGIO, RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.FRITTATA_CON_PANCETTA, RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.LASAGNA, RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.PASTA_AL_FORNO, RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.SALSICCIA_FUNGHI_E_PATATE, RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.TIRAMISU, RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.COLD_CUTS_BOARD, RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.CHEESE_BOARD, RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.MIXED_BOARD, RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.CHRISTMAS_DESSERT_PLATTER, RenderType.cutout());
             PizzaDivisionOverlay.register();
             if (Boolean.getBoolean("italiansdelight.portClientSmoke")) {
                 net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(ClientPortSmoke::tick);

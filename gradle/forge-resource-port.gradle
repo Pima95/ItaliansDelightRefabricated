@@ -24,7 +24,8 @@ tasks.named('processResources') {
             'c:foods/raw_mutton':'forge:raw_mutton',
             'c:foods/cooked_bacon':'forge:cooked_bacon',
             'c:foods/bread':'forge:bread',
-            'c:foods/egg':'forge:eggs'
+            'c:foods/egg':'forge:eggs',
+            'minecraft:eggs':'forge:eggs'
         ]
         def ingredient
         ingredient = { value ->
@@ -113,6 +114,8 @@ tasks.named('processResources') {
         addAlias('forge:milk','c:buckets/milk')
         addAlias('forge:cheese','c:foods/cheese')
         addAlias('forge:dusts/salt','c:dusts/salt')
+        addAlias('italiansdelight:salt','forge:dusts/salt')
+        addAlias('italiansdelight:salt','forge:salt')
         addAlias('forge:storage_blocks','c:storage_blocks')
         addAlias('forge:crops','c:crops')
         addAlias('forge:seeds','c:seeds')

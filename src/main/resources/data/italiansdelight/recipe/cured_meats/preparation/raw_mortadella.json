@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "minecraft:porkchop",
-    "italiansdelight:salt",
-    "minecraft:egg"
+    "#c:foods/raw_pork",
+    "#italiansdelight:salt",
+    "#minecraft:eggs"
   ],
   "result": {
     "id": "italiansdelight:raw_mortadella",

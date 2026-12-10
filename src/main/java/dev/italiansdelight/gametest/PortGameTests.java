@@ -125,9 +125,40 @@ public final class PortGameTests {
         for (String id : new String[] {
                 "almond_cake", "olive_boat", "pizza_smelting", "pizza_smoking",
                 "pizza_crafting", "cheese_vat/curd", "cooking/pasta_alla_carbonara",
-                "cutting/almond_cake_slice" }) {
+                "cutting/almond_cake_slice", "pizza_reassembly", "panettone", "pandoro", "ciambellone", "frittata_di_patate_from_slices", "cooking/hot_chocolate", "smelting/lasagna" }) {
             helper.assertTrue(recipes.byKey(ModRegistries.id(id)).isPresent(),
                 "Missing or invalid recipe: " + id);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "port_empty")
+    public static void christmasPizzaReassembly(GameTestHelper helper) {
+        var slices = new java.util.ArrayList<ItemStack>();
+        var mixed = ModDataComponents.get(PizzaCreativeSamples.createMixed(true), ModDataComponents.PIZZA_CONTENTS);
+        for (int q : new int[]{1,3,0,2}) slices.add(PizzaSliceFactory.create(mixed, q));
+        var result = dev.italiansdelight.common.crafting.PizzaReassemblyRecipe.reassemble(slices);
+        helper.assertTrue(result.is(ModItems.COOKED_PIZZA), "Four cooked slices must reassemble");
+        var data = ModDataComponents.get(result, ModDataComponents.PIZZA_CONTENTS);
+        for (int q = 0; q < 4; q++)
+            helper.assertTrue(PizzaSliceData.fromPizza(data, q).equals(PizzaSliceData.fromPizza(mixed, q)), "Quarter flavor must survive");
+        helper.assertTrue(dev.italiansdelight.common.crafting.PizzaReassemblyRecipe.reassemble(slices.subList(0,3)).isEmpty(), "Three slices cannot reassemble");
+        helper.assertTrue(dev.italiansdelight.common.crafting.PizzaReassemblyRecipe.reassemble(List.of(slices.get(0), slices.get(1), slices.get(2), new ItemStack(Items.BREAD))).isEmpty(), "Non-pizza ingredient accepted");
+        var saved = ItemStack.of(result.save(new CompoundTag()));
+        helper.assertTrue(ItemStack.isSameItemSameTags(result, saved), "Reassembled pizza NBT roundtrip");
+        helper.succeed();
+    }
+
+    @GameTest(template = "port_empty")
+    public static void christmasFoodStates(GameTestHelper helper) {
+        for (var block : new net.minecraft.world.level.block.Block[]{ModBlocks.PANETTONE, ModBlocks.PANDORO, ModBlocks.CIAMBELLONE}) {
+            helper.assertTrue(block.defaultBlockState().getValue(dev.italiansdelight.common.block.ChristmasBreadBlock.BITES) == 0, "Whole Christmas bread must have four portions");
+            helper.assertTrue(block.getStateDefinition().getPossibleStates().size() == 16, "Four bites and four rotations required");
+        }
+        for (var block : new net.minecraft.world.level.block.Block[]{ModBlocks.COLD_CUTS_BOARD, ModBlocks.CHEESE_BOARD, ModBlocks.MIXED_BOARD, ModBlocks.CHRISTMAS_DESSERT_PLATTER}) {
+            var feast = (vectorwing.farmersdelight.common.block.FeastBlock) block;
+            helper.assertTrue(feast.getMaxServings() == 8, "Antipasti board must have eight portions");
+            for (int n = 1; n <= 8; n++) helper.assertTrue(!feast.getServingItem(block.defaultBlockState().setValue(feast.getServingsProperty(), n)).isEmpty(), "Missing board portion");
         }
         helper.succeed();
     }

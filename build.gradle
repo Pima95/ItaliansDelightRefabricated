@@ -161,6 +161,7 @@ jar {
     from('THIRD_PARTY_NOTICES.md') { into('META-INF') }
     from('CREDIT.md') { into('META-INF') }
     from('docs/FDR_CRATES_LICENSE.md') { into('META-INF') }
+    from('docs/FDR_SANDWICH_TEXTURE_LICENSE.md') { into('META-INF') }
     finalizedBy 'reobfJar'
 }
 

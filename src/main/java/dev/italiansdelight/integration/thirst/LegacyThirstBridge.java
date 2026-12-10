@@ -17,7 +17,7 @@ public final class LegacyThirstBridge {
         for (Item juice : new Item[]{ModItems.APPLE_JUICE_BOTTLE, ModItems.GOLDEN_APPLE_JUICE_BOTTLE,
                 ModItems.GRAPE_JUICE_BOTTLE, ModItems.WHITE_GRAPE_JUICE_BOTTLE, ModItems.CHERRY_JUICE_BOTTLE})
             event.addDrink(juice, 6, 4);
-        for (Item milk : new Item[]{ModItems.SHEEP_MILK_BOTTLE, ModItems.SHEEP_MILK_BUCKET})
+        for (Item milk : new Item[]{ModItems.SHEEP_MILK_BOTTLE, ModItems.SHEEP_MILK_BUCKET, ModItems.HOT_CHOCOLATE})
             event.addDrink(milk, 4, 0);
         for (Item wine : new Item[]{ModItems.WINE_BOTTLE, ModItems.WHITE_WINE_BOTTLE,
                 ModItems.CHERRY_WINE_BOTTLE, ModItems.MEAD_BOTTLE, ModItems.CIDER_BOTTLE})

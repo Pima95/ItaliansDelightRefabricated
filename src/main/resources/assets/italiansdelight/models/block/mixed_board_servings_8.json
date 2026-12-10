@@ -1,0 +1,1036 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "farmersdelight:block/platter",
+    "platter": "farmersdelight:block/platter",
+    "food0": "italiansdelight:block/antipasti/salame_slice",
+    "food1": "italiansdelight:block/antipasti/prosciutto_crudo_slice",
+    "food2": "italiansdelight:block/antipasti/provolone_slice",
+    "food3": "italiansdelight:block/antipasti/olive_pitted"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        15,
+        3,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            14,
+            14
+          ],
+          "texture": "#platter"
+        },
+        "east": {
+          "uv": [
+            14,
+            0,
+            16,
+            12
+          ],
+          "rotation": 90,
+          "texture": "#platter"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            14,
+            14
+          ],
+          "texture": "#platter"
+        },
+        "west": {
+          "uv": [
+            14,
+            12,
+            16,
+            0
+          ],
+          "rotation": 90,
+          "texture": "#platter"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            14,
+            12
+          ],
+          "texture": "#platter"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            14,
+            12
+          ],
+          "texture": "#platter"
+        }
+      }
+    },
+    {
+      "name": "east_support",
+      "from": [
+        11,
+        0,
+        2
+      ],
+      "to": [
+        13,
+        1,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            15,
+            16,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "east": {
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "south": {
+          "uv": [
+            0,
+            15,
+            2,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "west": {
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "down": {
+          "uv": [
+            2,
+            14,
+            14,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#platter",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "west_support",
+      "from": [
+        3,
+        0,
+        2
+      ],
+      "to": [
+        5,
+        1,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            15,
+            16,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "east": {
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "south": {
+          "uv": [
+            0,
+            15,
+            2,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "west": {
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ],
+          "texture": "#platter"
+        },
+        "down": {
+          "uv": [
+            2,
+            14,
+            14,
+            16
+          ],
+          "rotation": 90,
+          "texture": "#platter",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "salame_slice_1_1",
+      "from": [
+        2,
+        3,
+        3
+      ],
+      "to": [
+        6,
+        4,
+        7
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#food0"
+        },
+        "north": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#food0"
+        }
+      }
+    },
+    {
+      "name": "salame_slice_2_1",
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        8,
+        5,
+        8
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#food0"
+        },
+        "north": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food0"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food0"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food0"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food0"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#food0"
+        }
+      }
+    },
+    {
+      "name": "prosciutto_crudo_slice_1_1",
+      "from": [
+        9,
+        3,
+        3
+      ],
+      "to": [
+        14,
+        4,
+        6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            3
+          ],
+          "texture": "#food1"
+        },
+        "north": {
+          "uv": [
+            5,
+            0,
+            10,
+            1
+          ],
+          "texture": "#food1"
+        },
+        "south": {
+          "uv": [
+            5,
+            0,
+            10,
+            1
+          ],
+          "texture": "#food1"
+        },
+        "east": {
+          "uv": [
+            10,
+            0,
+            13,
+            1
+          ],
+          "texture": "#food1"
+        },
+        "west": {
+          "uv": [
+            10,
+            0,
+            13,
+            1
+          ],
+          "texture": "#food1"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            5,
+            3
+          ],
+          "texture": "#food1"
+        }
+      }
+    },
+    {
+      "name": "prosciutto_crudo_slice_1_2",
+      "from": [
+        9,
+        4,
+        3
+      ],
+      "to": [
+        11,
+        5,
+        6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            13,
+            0,
+            15,
+            3
+          ],
+          "texture": "#food1"
+        },
+        "north": {
+          "uv": [
+            5,
+            1,
+            7,
+            2
+          ],
+          "texture": "#food1"
+        },
+        "south": {
+          "uv": [
+            5,
+            1,
+            7,
+            2
+          ],
+          "texture": "#food1"
+        },
+        "east": {
+          "uv": [
+            10,
+            0,
+            13,
+            1
+          ],
+          "texture": "#food1"
+        },
+        "west": {
+          "uv": [
+            10,
+            0,
+            13,
+            1
+          ],
+          "texture": "#food1"
+        },
+        "down": {
+          "uv": [
+            13,
+            0,
+            15,
+            3
+          ],
+          "texture": "#food1"
+        }
+      }
+    },
+    {
+      "name": "prosciutto_crudo_slice_2_1",
+      "from": [
+        11,
+        4,
+        4
+      ],
+      "to": [
+        15,
+        5,
+        7
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7,
+            1,
+            11,
+            4
+          ],
+          "texture": "#food1"
+        },
+        "north": {
+          "uv": [
+            0,
+            3,
+            4,
+            4
+          ],
+          "texture": "#food1"
+        },
+        "south": {
+          "uv": [
+            0,
+            3,
+            4,
+            4
+          ],
+          "texture": "#food1"
+        },
+        "east": {
+          "uv": [
+            10,
+            0,
+            13,
+            1
+          ],
+          "texture": "#food1"
+        },
+        "west": {
+          "uv": [
+            10,
+            0,
+            13,
+            1
+          ],
+          "texture": "#food1"
+        },
+        "down": {
+          "uv": [
+            7,
+            1,
+            11,
+            4
+          ],
+          "texture": "#food1"
+        }
+      }
+    },
+    {
+      "name": "prosciutto_crudo_slice_2_2",
+      "from": [
+        12,
+        5,
+        4
+      ],
+      "to": [
+        15,
+        6,
+        6
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            3,
+            7,
+            5
+          ],
+          "texture": "#food1"
+        },
+        "north": {
+          "uv": [
+            10,
+            0,
+            13,
+            1
+          ],
+          "texture": "#food1"
+        },
+        "south": {
+          "uv": [
+            10,
+            0,
+            13,
+            1
+          ],
+          "texture": "#food1"
+        },
+        "east": {
+          "uv": [
+            5,
+            1,
+            7,
+            2
+          ],
+          "texture": "#food1"
+        },
+        "west": {
+          "uv": [
+            5,
+            1,
+            7,
+            2
+          ],
+          "texture": "#food1"
+        },
+        "down": {
+          "uv": [
+            4,
+            3,
+            7,
+            5
+          ],
+          "texture": "#food1"
+        }
+      }
+    },
+    {
+      "name": "provolone_slice_1_1",
+      "from": [
+        2,
+        3,
+        9
+      ],
+      "to": [
+        6,
+        4,
+        12
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            3
+          ],
+          "texture": "#food2"
+        },
+        "north": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food2"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food2"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            11,
+            1
+          ],
+          "texture": "#food2"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            11,
+            1
+          ],
+          "texture": "#food2"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            3
+          ],
+          "texture": "#food2"
+        }
+      }
+    },
+    {
+      "name": "provolone_slice_2_1",
+      "from": [
+        4,
+        4,
+        10
+      ],
+      "to": [
+        8,
+        5,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            3
+          ],
+          "texture": "#food2"
+        },
+        "north": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food2"
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            8,
+            1
+          ],
+          "texture": "#food2"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            11,
+            1
+          ],
+          "texture": "#food2"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            11,
+            1
+          ],
+          "texture": "#food2"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            3
+          ],
+          "texture": "#food2"
+        }
+      }
+    },
+    {
+      "name": "olive_pitted_1_1",
+      "from": [
+        9,
+        3,
+        7
+      ],
+      "to": [
+        11,
+        5,
+        9
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "north": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "south": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#food3"
+        }
+      }
+    },
+    {
+      "name": "olive_pitted_1_2",
+      "from": [
+        11,
+        3,
+        11
+      ],
+      "to": [
+        13,
+        5,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "north": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "south": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#food3"
+        }
+      }
+    },
+    {
+      "name": "olive_pitted_2_1",
+      "from": [
+        12,
+        3,
+        8
+      ],
+      "to": [
+        14,
+        5,
+        10
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "north": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "south": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#food3"
+        }
+      }
+    },
+    {
+      "name": "olive_pitted_2_2",
+      "from": [
+        8,
+        3,
+        10
+      ],
+      "to": [
+        10,
+        5,
+        12
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "north": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "south": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ],
+          "texture": "#food3"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#food3"
+        }
+      }
+    }
+  ]
+}

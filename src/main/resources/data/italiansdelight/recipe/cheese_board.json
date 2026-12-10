@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "italiansdelight:parmigiano_reggiano_wedge",
+    "italiansdelight:parmigiano_reggiano_wedge",
+    "italiansdelight:pecorino_romano_wedge",
+    "italiansdelight:gorgonzola_wedge",
+    "italiansdelight:pecorino_romano_wedge",
+    "italiansdelight:gorgonzola_wedge",
+    "italiansdelight:provolone_slice",
+    "minecraft:bowl",
+    "italiansdelight:provolone_slice"
+  ],
+  "result": {
+    "id": "italiansdelight:cheese_board",
+    "count": 1
+  }
+}

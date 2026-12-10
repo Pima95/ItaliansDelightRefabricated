@@ -1,3 +1,7 @@
+# 1.3.0 Christmas update — Minecraft 1.20.1 Forge / legacy NeoForge (port candidate)
+
+Content baseline: main `7f5d433fe7321f1c868cde564e1bbd58d0900f54`. See `docs/1.3.0/CHANGELOG.it.md` for the upstream changes. This is a development candidate; release verification is pending.
+
 # Changelog
 
 This branch records the native Forge 1.20.1 port. The NeoForge 1.21.1 and Fabric sections below are historical development notes, not current publication status.
