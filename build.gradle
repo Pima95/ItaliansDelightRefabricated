@@ -20,6 +20,15 @@ repositories {
     maven { url = 'https://maven.jamieswhiteshirt.com/libs-release' }
     maven { url = 'https://mvn.devos.one/snapshots/' }
     maven { url = 'https://maven.blamejared.com' }
+    // Upstream FDR 1.20.1 uses Chocohead's Fabric ASM from JitPack.
+    exclusiveContent {
+        forRepository {
+            maven { url = 'https://jitpack.io' }
+        }
+        filter {
+            includeGroup 'com.github.Chocohead'
+        }
+    }
     // Farmer's Delight Refabricated
     maven {
         name = "Cassian's Maven"
@@ -52,16 +61,26 @@ dependencies {
         exclude(group: "net.fabricmc")
     }
 
-    // FDR public signatures reference Porting Lib. Compile against its matching API;
-    // the runtime copies are supplied by FDR's nested jars.
-    ['base', 'config', 'lazy_registration'].each { module ->
-        modCompileOnly "io.github.fabricators_of_create.Porting-Lib:${module}:2.3.15+1.20.1"
+    // Loom removes nested jars when remapping mod dependencies. FDR 2.5.8
+    // uses Fabric ASM's early riser to extend RecipeBookType and client categories.
+    // Match the exact upstream 1.20.1 dependencies in the development runtime.
+    modLocalRuntime('com.github.Chocohead:Fabric-ASM:v2.3') {
+        exclude(group: 'net.fabricmc.fabric-api')
+    }
+    ['base', 'config', 'networking', 'loot', 'lazy_registration', 'recipe_book_categories'].each { module ->
+        modImplementation "io.github.fabricators_of_create.Porting-Lib:${module}:2.3.15+1.20.1"
     }
 
-    // JEI is optional at runtime and compiled against the native 1.20.1 Fabric artifact.
-    modCompileOnly 'mezz.jei:jei-1.20.1-fabric:15.20.0.134'
+    // The full Fabric JEI jar already contains the API classes. Do not resolve
+    // its additional common-api (named/intermediary) and fabric-api artifacts:
+    // they duplicate classes during Loom remapping.
+    modCompileOnly('mezz.jei:jei-1.20.1-fabric:15.20.0.134') {
+        transitive = false
+    }
     if (!project.hasProperty('skipJeiRuntime')) {
-        modLocalRuntime 'mezz.jei:jei-1.20.1-fabric:15.20.0.134'
+        modLocalRuntime('mezz.jei:jei-1.20.1-fabric:15.20.0.134') {
+            transitive = false
+        }
     }
 
     // OPTIONAL: Serene Seasons Fabric 1.20.1, version 9.1.0.3.
