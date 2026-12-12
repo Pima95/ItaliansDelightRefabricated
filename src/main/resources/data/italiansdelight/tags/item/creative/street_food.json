@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "italiansdelight:mortadella_sandwich",
+    "italiansdelight:prosciutto_sandwich",
+    "italiansdelight:speck_sandwich",
+    "italiansdelight:salame_sandwich",
+    "italiansdelight:raw_panzerotto",
+    "italiansdelight:fried_panzerotto",
+    "italiansdelight:baked_panzerotto",
+    "italiansdelight:pettole",
+    "italiansdelight:raw_calzone",
+    "italiansdelight:calzone",
+    "italiansdelight:raw_arancino_with_ragu",
+    "italiansdelight:arancino_with_ragu",
+    "italiansdelight:raw_arancino_with_prosciutto",
+    "italiansdelight:arancino_with_prosciutto",
+    "italiansdelight:raw_taralli",
+    "italiansdelight:taralli",
+    "italiansdelight:raw_grissini",
+    "italiansdelight:grissini",
+    "italiansdelight:grissini_with_prosciutto"
+  ]
+}

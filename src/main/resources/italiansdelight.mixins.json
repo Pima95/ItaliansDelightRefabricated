@@ -8,7 +8,8 @@
     "PizzaCuttingBoardMixin"
   ],
   "client": [
-    "client.CheeseHookParticlesMixin"
+    "client.CheeseHookParticlesMixin",
+    "client.CreativeInventoryFiltersMixin"
   ],
   "injectors": {
     "defaultRequire": 1

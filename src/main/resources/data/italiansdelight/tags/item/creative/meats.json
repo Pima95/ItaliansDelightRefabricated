@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "italiansdelight:sausage",
+    "italiansdelight:salted_ham",
+    "italiansdelight:prosciutto_crudo",
+    "italiansdelight:prosciutto_crudo_slice",
+    "italiansdelight:raw_salame",
+    "italiansdelight:salame",
+    "italiansdelight:salame_slice",
+    "italiansdelight:raw_mortadella",
+    "italiansdelight:mortadella",
+    "italiansdelight:mortadella_slice",
+    "italiansdelight:prepared_pancetta",
+    "italiansdelight:pancetta",
+    "italiansdelight:pancetta_slice",
+    "italiansdelight:prepared_guanciale",
+    "italiansdelight:guanciale",
+    "italiansdelight:guanciale_slice",
+    "italiansdelight:prepared_bresaola",
+    "italiansdelight:bresaola",
+    "italiansdelight:bresaola_slice",
+    "italiansdelight:prepared_coppa",
+    "italiansdelight:coppa",
+    "italiansdelight:coppa_slice",
+    "italiansdelight:prepared_speck",
+    "italiansdelight:smoked_prepared_speck",
+    "italiansdelight:speck",
+    "italiansdelight:speck_slice"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "italiansdelight:raw_pizza",
+    "italiansdelight:cooked_pizza",
+    "italiansdelight:pizza_slice"
+  ]
+}

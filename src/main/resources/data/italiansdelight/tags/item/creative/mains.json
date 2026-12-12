@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "italiansdelight:pollo_alla_cacciatora",
+    "italiansdelight:pollo_alla_cacciatora_serving",
+    "italiansdelight:pollo_alla_diavola",
+    "italiansdelight:pollo_alla_diavola_serving",
+    "italiansdelight:frittata_di_patate",
+    "italiansdelight:frittata_di_patate_slice",
+    "italiansdelight:frittata_al_formaggio",
+    "italiansdelight:frittata_al_formaggio_slice",
+    "italiansdelight:frittata_con_pancetta",
+    "italiansdelight:frittata_con_pancetta_slice",
+    "italiansdelight:spezzatino_con_patate",
+    "italiansdelight:salsiccia_e_patate",
+    "italiansdelight:salsiccia_funghi_e_patate",
+    "italiansdelight:salsiccia_funghi_e_patate_serving",
+    "italiansdelight:carne_alla_pizzaiola",
+    "italiansdelight:merluzzo_gratinato",
+    "italiansdelight:scamorza_alla_pizzaiola",
+    "italiansdelight:polpette_al_sugo",
+    "italiansdelight:polpette_di_ricotta",
+    "italiansdelight:polpette_fritte",
+    "italiansdelight:involtini_di_carne",
+    "italiansdelight:cotoletta_alla_milanese",
+    "italiansdelight:cotoletta_di_pollo",
+    "italiansdelight:mozzarella_in_carrozza"
+  ]
+}

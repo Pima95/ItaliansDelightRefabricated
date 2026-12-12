@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "italiansdelight:raw_pizza",
+    "italiansdelight:cooked_pizza",
+    "italiansdelight:fresh_parmigiano_reggiano",
+    "italiansdelight:parmigiano_reggiano",
+    "italiansdelight:fresh_pecorino_romano",
+    "italiansdelight:pecorino_romano",
+    "italiansdelight:fresh_gorgonzola",
+    "italiansdelight:gorgonzola",
+    "italiansdelight:lasagna",
+    "italiansdelight:pasta_al_forno",
+    "italiansdelight:pollo_alla_cacciatora",
+    "italiansdelight:pollo_alla_diavola",
+    "italiansdelight:frittata_di_patate",
+    "italiansdelight:frittata_al_formaggio",
+    "italiansdelight:frittata_con_pancetta",
+    "italiansdelight:salsiccia_funghi_e_patate",
+    "italiansdelight:cold_cuts_board",
+    "italiansdelight:cheese_board",
+    "italiansdelight:mixed_board",
+    "italiansdelight:almond_cake",
+    "italiansdelight:cherry_tart",
+    "italiansdelight:tiramisu",
+    "italiansdelight:panettone",
+    "italiansdelight:pandoro",
+    "italiansdelight:ciambellone",
+    "italiansdelight:christmas_dessert_platter"
+  ]
+}

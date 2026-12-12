@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "#italiansdelight:creative/ingredients",
+    "#italiansdelight:creative/cheeses",
+    "#italiansdelight:creative/meats",
+    "#italiansdelight:creative/pizzas",
+    "#italiansdelight:creative/pasta",
+    "#italiansdelight:creative/risottos",
+    "#italiansdelight:creative/mains",
+    "#italiansdelight:creative/appetizers",
+    "#italiansdelight:creative/street_food",
+    "#italiansdelight:creative/desserts",
+    "#italiansdelight:creative/drinks",
+    "#italiansdelight:creative/placeable"
+  ]
+}

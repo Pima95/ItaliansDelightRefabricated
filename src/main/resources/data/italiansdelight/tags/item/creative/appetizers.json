@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "italiansdelight:bruschetta",
+    "italiansdelight:olive_bruschetta",
+    "italiansdelight:mushroom_bruschetta",
+    "italiansdelight:prosciutto_bruschetta",
+    "italiansdelight:cold_cuts_board",
+    "italiansdelight:cheese_board",
+    "italiansdelight:mixed_board",
+    "italiansdelight:bresaola_and_parmigiano",
+    "italiansdelight:mozzarella_salad",
+    "italiansdelight:burrata_salad",
+    "italiansdelight:potato_salad",
+    "italiansdelight:rice_salad"
+  ]
+}

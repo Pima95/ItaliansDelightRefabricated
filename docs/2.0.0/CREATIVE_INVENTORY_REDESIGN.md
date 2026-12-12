@@ -1,6 +1,6 @@
 # 2.0.0 — Riorganizzazione dell'inventario creativo
 **Data:** 11 dicembre 2026 — revisione 12 dicembre 2026  
-**Stato:** approvati dal maintainer: pannello a una colonna, filtri diretti senza sottocategorie, tutte le varianti visibili e icone ricavate esclusivamente dagli oggetti già presenti nella mod. La scelta puntuale delle icone e la tassonomia restano proposte operative; nessuna implementazione in questa fase.  
+**Stato:** approvati dal maintainer: pannello a una colonna, filtri diretti senza sottocategorie, tutte le varianti visibili e icone ricavate esclusivamente dagli oggetti già presenti nella mod. La scelta puntuale delle icone e la tassonomia restano proposte operative; prima implementazione del pannello e dei tag in corso di collaudo.  
 **Base:** Minecraft 26.3 / Fabric, branch `feature/2.0.0`, commit `7f5d433fe7321f1c868cde564e1bbd58d0900f54` (1.3.0).  
 **Priorità:** primo intervento della 2.0.0, in risposta al feedback della community.
 
@@ -27,7 +27,7 @@ Riferimento ispezionato: repository [MrCrayfishFurnitureMod-Refurbished](https:/
 ## 4. UX approvata: una scheda, filtri diretti in una colonna
 La navigazione a livelli è respinta dal maintainer. Tutte le categorie sono filtri indipendenti allo stesso livello: il clic su qualsiasi pulsante cambia esclusivamente gli stack mostrati nella griglia. Non apre altri menu, non sostituisce i pulsanti con sottocategorie e non richiede Indietro.
 
-Layout approvato (rettifica del 12 dicembre): una sola colonna verticale di pulsanti-icona a sinistra della scheda creativa esistente, nello spirito di Refurbished Furniture. La precedente scelta a due colonne è superata. Si propone Tutti fisso in alto e cinque filtri scorrevoli visibili alla volta, se lo spazio lo consente. Frecce e rotellina sul pannello consentono di raggiungere tutti gli altri pulsanti. Dimensioni e numero di pulsanti visibili da verificare in Minecraft 26.3.
+Layout approvato (rettifica del 12 dicembre): una sola colonna verticale di pulsanti-icona a sinistra della scheda creativa esistente, nello spirito di Refurbished Furniture. La precedente scelta a due colonne è superata. Tutti fisso in alto e cinque filtri scorrevoli visibili alla volta, approvati dal maintainer; ridurre il numero solo se lo spazio non basta. Frecce e rotellina sul pannello consentono di raggiungere tutti gli altri pulsanti. Dimensioni e numero di pulsanti visibili da verificare in Minecraft 26.3.
 
 ```text
  [Tutti]           (fisso)
@@ -134,4 +134,11 @@ Porting dopo approvazione su Fabric 26.2, 26.1.2, 1.21.11, 1.21.1, 1.20.1 e nati
 - [ ] Performance: nessuna scansione registry o rebuild per frame; filtro lineare rispetto alla lista, ricalcolo solo su cambi di selezione o lista; verificare apertura e cambio filtro in gioco.
  
 ## 9. Decisione da prendere
-Vincoli confermati il 12 dicembre: nessun menu di sottocategorie e tutte le varianti dei contenuti visibili nei filtri specifici. Approvato in via definitiva un pannello piatto a una sola colonna e il riuso esclusivo di oggetti della mod per le icone. Proposta operativa: 16 pulsanti complessivi, con Tutti fisso e quindici filtri scorrevoli. La disposizione precedente a due colonne è scartata. Restano da confermare gli abbinamenti specifici delle icone, la tassonomia e le misure effettive. Il criterio di completezza vale per tutti i filtri, non solo per le pizze. Nessuna implementazione, prototipo in gioco o compilazione è stata effettuata per questa revisione.
+Vincoli confermati il 12 dicembre: nessun menu di sottocategorie e tutte le varianti dei contenuti visibili nei filtri specifici. Approvato in via definitiva un pannello piatto a una sola colonna e il riuso esclusivo di oggetti della mod per le icone. Proposta operativa: 16 pulsanti complessivi, con Tutti fisso e quindici filtri scorrevoli. La disposizione precedente a due colonne è scartata. Restano da confermare gli abbinamenti specifici delle icone, la tassonomia e le misure effettive. Il criterio di completezza vale per tutti i filtri, non solo per le pizze. Prima implementazione salvata nel branch; compilazione e collaudo in gioco ancora da effettuare.
+
+## 10. Prima implementazione — 12 dicembre 2026
+- `CreativeCategory`: 16 filtri piatti e icone esistenti, traduzioni IT/EN. `CreativeFilterPanel`: una colonna, Tutti fisso, fino a cinque filtri scorrevoli, frecce e rotellina, tooltip, selezione singola.
+- `CreativeInventoryFiltersMixin`: integrazione esclusivamente client, refresh del menu vanilla, reset scroll degli oggetti, ripristino lista completa e reapplicazione su rebuild/cambio scheda. Nessuna modifica al catalogo canonico, ai registri o alle ricette.
+- 404 riferimenti diretti nel catalogo 1.3.0 e tre ID dinamici delle pizze classificati (407 ID distinti); verificati contro dichiarazioni registri e file item-model. Il numero di stack reali delle pizze è superiore agli ID. Tag dedicati sotto data/italiansdelight/tags/item/creative; Cibi e ingredienti aggrega gli altri tag gastronomici. Natura e ingredienti, Dolci e Bevande, portate intere e Piazzabili possono sovrapporsi intenzionalmente. Solo i formaggi a ruota posabili su superficie sono inclusi in Piazzabili; Provolone e Scamorza da gancio no.
+- Fallback provvisorio: se manca spazio laterale, lista completa; opzione JVM `-Ditaliansdelight.disableCreativeFilters=true`. Nessun nuovo asset o dipendenza obbligatoria. La configurazione client con GUI può essere aggiunta in seguito.
+- Verifica statica di copertura tag e risorse; firme GUI confrontate con documentazione API 26.3 e codice upstream 26.1.2. Non compilato né testato in Minecraft o multiplayer. Verificare anche focus, click, refresh, resize, JEI e dedicated server prima di considerare conclusa la funzionalità.

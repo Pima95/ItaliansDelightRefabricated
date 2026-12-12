@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "italiansdelight:mozzarella",
+    "italiansdelight:mozzarella_slice",
+    "italiansdelight:bocconcino",
+    "italiansdelight:burrata",
+    "italiansdelight:ricotta",
+    "italiansdelight:mascarpone",
+    "italiansdelight:fresh_parmigiano_reggiano",
+    "italiansdelight:parmigiano_reggiano",
+    "italiansdelight:parmigiano_reggiano_wedge",
+    "italiansdelight:grated_parmigiano_reggiano",
+    "italiansdelight:fresh_pecorino_romano",
+    "italiansdelight:pecorino_romano",
+    "italiansdelight:pecorino_romano_wedge",
+    "italiansdelight:grated_pecorino_romano",
+    "italiansdelight:fresh_gorgonzola",
+    "italiansdelight:gorgonzola",
+    "italiansdelight:gorgonzola_wedge",
+    "italiansdelight:fresh_provolone",
+    "italiansdelight:provolone",
+    "italiansdelight:provolone_slice",
+    "italiansdelight:fresh_scamorza",
+    "italiansdelight:scamorza",
+    "italiansdelight:smoked_scamorza",
+    "italiansdelight:scamorza_slice",
+    "italiansdelight:smoked_scamorza_slice"
+  ]
+}
