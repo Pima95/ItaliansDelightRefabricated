@@ -1,6 +1,6 @@
 # 2.0.0 — Riorganizzazione dell'inventario creativo
 **Data:** 11 dicembre 2026 — revisione 12 dicembre 2026  
-**Stato:** approvati dal maintainer: pannello a due colonne, filtri diretti senza sottocategorie, tutte le varianti visibili e icone ricavate esclusivamente dagli oggetti già presenti nella mod. La scelta puntuale delle icone e la tassonomia restano proposte operative; nessuna implementazione in questa fase.  
+**Stato:** approvati dal maintainer: pannello a una colonna, filtri diretti senza sottocategorie, tutte le varianti visibili e icone ricavate esclusivamente dagli oggetti già presenti nella mod. La scelta puntuale delle icone e la tassonomia restano proposte operative; nessuna implementazione in questa fase.  
 **Base:** Minecraft 26.3 / Fabric, branch `feature/2.0.0`, commit `7f5d433fe7321f1c868cde564e1bbd58d0900f54` (1.3.0).  
 **Priorità:** primo intervento della 2.0.0, in risposta al feedback della community.
 
@@ -24,28 +24,36 @@ Riferimento ispezionato: repository [MrCrayfishFurnitureMod-Refurbished](https:/
 - [PizzaCreativeSamples.java](https://github.com/Pima95/ItaliansDelightRefabricated/blob/7f5d433fe7321f1c868cde564e1bbd58d0900f54/src/main/java/dev/italiansdelight/common/pizza/PizzaCreativeSamples.java) costruisce esempi con componenti reali dalle ricette/preset, incluse due pizze miste (cruda e cotta). Non aggiungere copie generiche vuote che duplicano la Bianca; non ricreare gli stack partendo dai soli ID.
 - [ItaliansDelightClient.java](https://github.com/Pima95/ItaliansDelightRefabricated/blob/7f5d433fe7321f1c868cde564e1bbd58d0900f54/src/main/java/dev/italiansdelight/ItaliansDelightClient.java) è l'entrypoint per inizializzazioni client; `italiansdelight.mixins.json` ha già una sezione client separata. Nessun riferimento a GUI deve entrare nell'inizializzazione comune/server.
 
-## 4. UX approvata: una scheda, filtri diretti su due colonne
-La navigazione a livelli della proposta iniziale è respinta dal maintainer. Tutte le categorie sono filtri indipendenti allo stesso livello: il clic su qualsiasi pulsante cambia esclusivamente gli stack mostrati nella griglia. Non apre altri menu, non sostituisce i pulsanti con sottocategorie e non richiede Indietro.
+## 4. UX approvata: una scheda, filtri diretti in una colonna
+La navigazione a livelli è respinta dal maintainer. Tutte le categorie sono filtri indipendenti allo stesso livello: il clic su qualsiasi pulsante cambia esclusivamente gli stack mostrati nella griglia. Non apre altri menu, non sostituisce i pulsanti con sottocategorie e non richiede Indietro.
 
-Layout approvato: pannello compatto a sinistra della scheda creativa esistente, con due colonne di icone da circa 20×20 pixel GUI, sei righe visibili se lo spazio lo consente. La prima riga, Tutti e Cibi e ingredienti, resta fissa; le altre cinque righe mostrano dieci dei quattordici filtri specifici. Le frecce e la rotellina sul pannello fanno scorrere due righe ulteriori. Ordine fisso; cambiare filtro non modifica posizione o pagina del pannello. Il pannello non occupa il lato destro normalmente utilizzato da JEI. Dimensioni da verificare sulla GUI effettiva 26.3 e a scale diverse.
+Layout approvato (rettifica del 12 dicembre): una sola colonna verticale di pulsanti-icona a sinistra della scheda creativa esistente, nello spirito di Refurbished Furniture. La precedente scelta a due colonne è superata. Si propone Tutti fisso in alto e cinque filtri scorrevoli visibili alla volta, se lo spazio lo consente. Frecce e rotellina sul pannello consentono di raggiungere tutti gli altri pulsanti. Dimensioni e numero di pulsanti visibili da verificare in Minecraft 26.3.
 
 ```text
-        Tutti     Cibi e ingredienti     (fissi)
-        Blocchi   Natura                 (riga 1)
-        Ingredienti  Formaggi           (riga 2)
-        Salumi    Pizze                  (riga 3)
-        Pasta     Risotti                (riga 4)
-        Secondi   Antipasti              (riga 5)
-          ↓ scroll del pannello
-        Street food   Dolci              (riga 6)
-        Bevande       Piazzabili         (riga 7)
+ [Tutti]           (fisso)
+    ↑
+ [Blocchi e utilità]
+ [Natura]
+ [Cibi e ingredienti]
+ [Ingredienti]
+ [Formaggi]
+    ↓
+ --- continuazione tramite scroll ---
+ [Carne e salumi]
+ [Pizze]
+ [Pasta]
+ [Risotti]
+ [Secondi]
+ [Antipasti e contorni]
+ [Street food e snack]
+ [Dolci]
+ [Bevande e liquidi]
+ [Piazzabili]
 ```
 
-Con cinque righe scorrevoli, offset 0..2. Le frecce di navigazione (piccole, sotto o sopra il pannello secondo spazio disponibile) non sono categorie. Clic Cibi e ingredienti = tutti i cibi, ingredienti e liquidi; clic Pizze = tutte le pizze senza aprire altri filtri. Blocchi e utilità riunisce macchinari, conservazione, costruzione, trasporto e strumenti; Natura riunisce vegetazione, colture, semi e raccolto. Queste famiglie sono ordinate internamente, non pulsanti figli.
+Con cinque filtri scorrevoli su quindici, offset 0..10. Le frecce non sono categorie. L'ordine resta fisso: cambiare filtro non modifica la posizione del pannello, ma riporta la griglia degli item all'inizio. Clic Cibi e ingredienti = tutti i cibi, ingredienti e liquidi; clic Pizze = tutte le pizze senza aprire altri filtri. Blocchi e utilità riunisce macchinari, conservazione, costruzione, trasporto e strumenti; Natura riunisce vegetazione, colture, semi e raccolto. Queste famiglie sono ordinate internamente, non pulsanti figli.
 
-Non adottare il layout alternativo a una colonna. Non dividere i pulsanti fra sinistra e destra, per lasciare libero il lato JEI. Nessuna proliferazione di schede vanilla.
-
-Per la prima iterazione selezione singola; Tutti ripristina il catalogo completo. Nessun Ctrl/Shift multiselezione per ora. Tooltip IT/EN con nome della categoria, indicatore della selezione, icone di item esistenti, grafica originale in stile vanilla. Il filtro non tocca la ricerca globale, la hotbar salvata, l'inventario giocatore o altre schede. A scale GUI con spazio insufficiente ridurre il numero di righe visibili mantenendo le due colonne; se nemmeno questo consente un layout senza sovrapposizioni, ripiegare sulla lista completa. Nessun oggetto fittizio, slot separatore o registro nuovo.
+Per la prima iterazione selezione singola; Tutti ripristina il catalogo completo. Nessun Ctrl/Shift multiselezione per ora. Tooltip IT/EN con nome della categoria, indicatore della selezione, icone di item esistenti, grafica originale in stile vanilla. Lasciare libero il lato destro per JEI. Il filtro non tocca la ricerca globale, la hotbar salvata, l'inventario giocatore o altre schede. A scale GUI con spazio insufficiente ridurre il numero di pulsanti visibili mantenendo una colonna; se non entra senza sovrapposizioni, ripiegare sulla lista completa. Nessun oggetto fittizio, slot separatore o registro nuovo.
 
 ## 5. Tassonomia piatta proposta (da approvare)
 I 16 pulsanti (Tutti compreso) sono allo stesso livello; i gruppi descrittivi nella tabella non costituiscono gerarchie UI. Le categorie aggregate sono unioni di insiemi di stack, non menu che contengono pulsanti.
@@ -95,18 +103,18 @@ for (ItemStack stack : ownTab.getDisplayItems()) {
 Se l'API di output richiede deduplica, usare l'equivalenza vanilla di item e componenti, non il solo Item. Convalidare le firme della 26.3 con le sorgenti Gradle prima di scrivere codice. Nessuna scansione del registro ad ogni frame o ad ogni click.
 
 ### 6.2 Client
-Proporre `client/creative/CreativeFilterController.java` (stato per singola schermata, selezione piatta, offset delle righe, calcolo lista), `CreativeFilterButton.java` (widget con icona, tooltip, narratore, focus), `CreativeCategory.java` o catalogo comune, e un accessor/mixin client minimo in `mixin/client/` solo se richiesto dalle API. Registrare in ItaliansDelightClient e/o nella sezione client del file mixins. Riferimento API generale: [Fabric Custom Creative Tabs](https://docs.fabricmc.net/develop/items/custom-creative-tabs). Usare ScreenEvents di Fabric per init/rimozione e gli hook input ove esposti nella versione effettiva; dove necessari, accessor per selectedTab e coordinate GUI o inject dopo la selezione vanilla della scheda e dopo la ricostruzione delle liste. Le firme di CreativeModeInventoryScreen, menu.items, scrollTo e rendering 26.3 devono essere accertate localmente. Non copiare le firme 26.1.2 di Framework/MixinExtras acriticamente. Non sostituire l'intero screen, nessun overwrite globale.
+Proporre `client/creative/CreativeFilterController.java` (stato per singola schermata, selezione piatta, offset dei filtri, calcolo lista), `CreativeFilterButton.java` (widget con icona, tooltip, narratore, focus), `CreativeCategory.java` o catalogo comune, e un accessor/mixin client minimo in `mixin/client/` solo se richiesto dalle API. Registrare in ItaliansDelightClient e/o nella sezione client del file mixins. Riferimento API generale: [Fabric Custom Creative Tabs](https://docs.fabricmc.net/develop/items/custom-creative-tabs). Usare ScreenEvents di Fabric per init/rimozione e gli hook input ove esposti nella versione effettiva; dove necessari, accessor per selectedTab e coordinate GUI o inject dopo la selezione vanilla della scheda e dopo la ricostruzione delle liste. Le firme di CreativeModeInventoryScreen, menu.items, scrollTo e rendering 26.3 devono essere accertate localmente. Non copiare le firme 26.1.2 di Framework/MixinExtras acriticamente. Non sostituire l'intero screen, nessun overwrite globale.
 
 Filtrare esclusivamente il menu visualizzato, non getDisplayItems(), search index, registry o inventario del server. Aggiornare lista e scroll del menu e dello screen in modo coerente, usando i metodi vanilla compatibili. Consumare la rotellina solo sul pannello e se attivo, mai sulla griglia o sulle schede altrui. Reapplicare il filtro dopo rebuild creativo, reload di tag/feature flags/permessi e resize; in caso di tag mancanti o lista inaspettatamente vuota, Tutti sempre disponibile. Ripulire widget, focus e stato al close/logout; riaprendo default Tutti, passando temporaneamente ad altra scheda mantenere la selezione solo nella medesima schermata. Non aggiungere networking né salvare dati nei mondi. La traduzione IT/EN va in lang, con fallback comprensibile.
 
 ### 6.3 Compatibilità e alternativa
-Testare JEI (overlay, ricerca e ricette), mod che aggiungono creative tab e Filters/altre modifiche GUI. Se due pannelli occupano lo stesso spazio, offrire configurazione client per disabilitare il nostro pannello (in tal caso scheda completa ordinata). Non inviare modifiche al server e non caricare client classes su dedicated server. Se la GUI custom risulta fragile, alternativa a basso rischio: lista completa ordinata senza pannello. Il layout approvato resta a due colonne; ridurre il numero di righe se necessario. Evitare dipendenze obbligatorie nuove. 
+Testare JEI (overlay, ricerca e ricette), mod che aggiungono creative tab e Filters/altre modifiche GUI. Se due pannelli occupano lo stesso spazio, offrire configurazione client per disabilitare il nostro pannello (in tal caso scheda completa ordinata). Non inviare modifiche al server e non caricare client classes su dedicated server. Se la GUI custom risulta fragile, alternativa a basso rischio: lista completa ordinata senza pannello. Il layout approvato resta a una colonna; ridurre il numero di pulsanti visibili se necessario. Evitare dipendenze obbligatorie nuove. 
 Porting dopo approvazione su Fabric 26.2, 26.1.2, 1.21.11, 1.21.1, 1.20.1 e nativi Forge 1.20.1 / NeoForge 1.21.1: riusare i tag e le regole, adattare eventi, mapping, rendering, path tags per versioni che usano tags/items e comparazione NBT anziché componenti nella 1.20.1. Nessuna promessa di equivalenza binaria.
 
 ## 7. Piano di implementazione
-1. UX a due colonne e riuso delle icone approvati. Confermare gli abbinamenti delle icone e le appartenenze ambigue.
+1. UX a una colonna e riuso delle icone approvati. Confermare gli abbinamenti delle icone e le appartenenze ambigue.
 2. Estrarre inventario di baseline dal builder esistente, inclusi campioni dinamici. Classificare tutte le voci e generare/validare tag dedicati.
-3. Prototipo client su 26.3: pannello a due colonne, scelta singola, scroll delle righe, riduzione delle righe visibili mantenendo due colonne, reset e filtro Tutti; collegare ogni filtro direttamente al catalogo.
+3. Prototipo client su 26.3: pannello a una colonna, scelta singola, scroll dei filtri, riduzione dei pulsanti visibili mantenendo una colonna, reset e filtro Tutti; collegare ogni filtro direttamente al catalogo.
 4. Verificare gli hook con la build reale; introdurre soltanto mixin/accessor indispensabili. Gestire rebuild, resize, cambio scheda e logout. Aggiungere opzione client di disattivazione.
 5. Rifinire icone, tooltip, testi IT/EN, accessibilità tastiera, contrasto e compatibilità con JEI. Test automatici e in gioco; aggiornare changelog solo dopo implementazione.
 6. Porting separati, dopo stabilizzazione della versione principale.
@@ -117,7 +125,7 @@ Porting dopo approvazione su Fabric 26.2, 26.1.2, 1.21.11, 1.21.1, 1.20.1 e nati
 - [ ] Tutti i preset pizza cruda/cotta/spicchi e misti conservano nome, topping, proprietà e ordine; piazzare, cuocere e tagliare almeno due gusti diversi e una mista selezionati dal filtro. Confrontare set/multiset di item+componenti con il baseline, non contare solo gli ID.
 - [ ] Verificare per ogni filtro l'uguaglianza con la sottosequenza del catalogo canonico che soddisfa il predicato: tutte le varianti di legno, materiali, stadi, gusti, forme e porzioni pertinenti devono essere presenti, non soltanto un rappresentante. Nessuna deduplicazione per famiglia o registry ID.
 - [ ] Lasagna, frittate, taglieri e dolci interi nelle categorie gastronomiche e Piazzabili; porzioni nella famiglia appropriata; secchi e bottiglie nell'ordine esistente.
-- [ ] Filtrare e ritornare a Tutti ripristina l'intera lista, non l'ultima lista già filtrata. Cambio filtro non genera duplicati né slot fantasma. Scorrere fino all'ultima categoria e all'ultimo item. Selezionare qualunque categoria non cambia i pulsanti visibili né l'offset del pannello. Tutti e Cibi restano fissi nel layout a due colonne.
+- [ ] Filtrare e ritornare a Tutti ripristina l'intera lista, non l'ultima lista già filtrata. Cambio filtro non genera duplicati né slot fantasma. Scorrere fino all'ultima categoria e all'ultimo item. Selezionare qualunque categoria non cambia i pulsanti visibili né l'offset del pannello. Tutti resta fisso in alto; Cibi e ingredienti è un filtro scorrevole.
 - [ ] Passaggio a ricerca globale, altre tab, inventario survival, hotbar e ritorno non modifica il comportamento vanilla. Nessun click o scroll catturato fuori dai pulsanti.
 - [ ] Resize, scale GUI piccole/grandi, chiusura/riapertura, reload e join/logout non duplicano widget né lasciano riferimenti alla schermata precedente. Tooltip e tastiera funzionano.
 - [ ] JEI con e senza overlay e mod di creative tabs: nessuna sovrapposizione bloccante; toggle di disattivazione ripristina il catalogo.
@@ -126,4 +134,4 @@ Porting dopo approvazione su Fabric 26.2, 26.1.2, 1.21.11, 1.21.1, 1.20.1 e nati
 - [ ] Performance: nessuna scansione registry o rebuild per frame; filtro lineare rispetto alla lista, ricalcolo solo su cambi di selezione o lista; verificare apertura e cambio filtro in gioco.
  
 ## 9. Decisione da prendere
-Vincoli confermati il 12 dicembre: nessun menu di sottocategorie e tutte le varianti dei contenuti visibili nei filtri specifici. Approvato un pannello piatto a due colonne e il riuso esclusivo di oggetti della mod per le icone. Proposta operativa: 16 pulsanti complessivi, con Tutti e Cibi e ingredienti fissi e scroll delle altre righe. La colonna singola è scartata. Restano da confermare gli abbinamenti specifici delle icone, la tassonomia e le misure effettive. Il criterio di completezza vale per tutti i filtri, non solo per le pizze. Nessuna implementazione, prototipo in gioco o compilazione è stata effettuata per questa revisione.
+Vincoli confermati il 12 dicembre: nessun menu di sottocategorie e tutte le varianti dei contenuti visibili nei filtri specifici. Approvato in via definitiva un pannello piatto a una sola colonna e il riuso esclusivo di oggetti della mod per le icone. Proposta operativa: 16 pulsanti complessivi, con Tutti fisso e quindici filtri scorrevoli. La disposizione precedente a due colonne è scartata. Restano da confermare gli abbinamenti specifici delle icone, la tassonomia e le misure effettive. Il criterio di completezza vale per tutti i filtri, non solo per le pizze. Nessuna implementazione, prototipo in gioco o compilazione è stata effettuata per questa revisione.
