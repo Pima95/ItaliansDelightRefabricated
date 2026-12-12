@@ -1,6 +1,6 @@
 # 2.0.0 — Riorganizzazione dell'inventario creativo
 **Data:** 11 dicembre 2026 — revisione 12 dicembre 2026  
-**Stato:** vincoli approvati dal maintainer: nessuna navigazione gerarchica e tutte le varianti visibili nei rispettivi filtri. Disposizione dei pulsanti e tassonomia ancora da approvare; nessuna implementazione in questa fase.  
+**Stato:** approvati dal maintainer: pannello a due colonne, filtri diretti senza sottocategorie, tutte le varianti visibili e icone ricavate esclusivamente dagli oggetti già presenti nella mod. La scelta puntuale delle icone e la tassonomia restano proposte operative; nessuna implementazione in questa fase.  
 **Base:** Minecraft 26.3 / Fabric, branch `feature/2.0.0`, commit `7f5d433fe7321f1c868cde564e1bbd58d0900f54` (1.3.0).  
 **Priorità:** primo intervento della 2.0.0, in risposta al feedback della community.
 
@@ -24,10 +24,10 @@ Riferimento ispezionato: repository [MrCrayfishFurnitureMod-Refurbished](https:/
 - [PizzaCreativeSamples.java](https://github.com/Pima95/ItaliansDelightRefabricated/blob/7f5d433fe7321f1c868cde564e1bbd58d0900f54/src/main/java/dev/italiansdelight/common/pizza/PizzaCreativeSamples.java) costruisce esempi con componenti reali dalle ricette/preset, incluse due pizze miste (cruda e cotta). Non aggiungere copie generiche vuote che duplicano la Bianca; non ricreare gli stack partendo dai soli ID.
 - [ItaliansDelightClient.java](https://github.com/Pima95/ItaliansDelightRefabricated/blob/7f5d433fe7321f1c868cde564e1bbd58d0900f54/src/main/java/dev/italiansdelight/ItaliansDelightClient.java) è l'entrypoint per inizializzazioni client; `italiansdelight.mixins.json` ha già una sezione client separata. Nessun riferimento a GUI deve entrare nell'inizializzazione comune/server.
 
-## 4. UX proposta: una scheda, filtri diretti su due colonne
+## 4. UX approvata: una scheda, filtri diretti su due colonne
 La navigazione a livelli della proposta iniziale è respinta dal maintainer. Tutte le categorie sono filtri indipendenti allo stesso livello: il clic su qualsiasi pulsante cambia esclusivamente gli stack mostrati nella griglia. Non apre altri menu, non sostituisce i pulsanti con sottocategorie e non richiede Indietro.
 
-Proposta A (consigliata): pannello compatto a sinistra della scheda creativa esistente, con due colonne di icone da circa 20×20 pixel GUI, sei righe visibili se lo spazio lo consente. La prima riga, Tutti e Cibi e ingredienti, resta fissa; le altre cinque righe mostrano dieci dei quattordici filtri specifici. Le frecce e la rotellina sul pannello fanno scorrere due righe ulteriori. Ordine fisso; cambiare filtro non modifica posizione o pagina del pannello. Il pannello non occupa il lato destro normalmente utilizzato da JEI. Dimensioni da verificare sulla GUI effettiva 26.3 e a scale diverse.
+Layout approvato: pannello compatto a sinistra della scheda creativa esistente, con due colonne di icone da circa 20×20 pixel GUI, sei righe visibili se lo spazio lo consente. La prima riga, Tutti e Cibi e ingredienti, resta fissa; le altre cinque righe mostrano dieci dei quattordici filtri specifici. Le frecce e la rotellina sul pannello fanno scorrere due righe ulteriori. Ordine fisso; cambiare filtro non modifica posizione o pagina del pannello. Il pannello non occupa il lato destro normalmente utilizzato da JEI. Dimensioni da verificare sulla GUI effettiva 26.3 e a scale diverse.
 
 ```text
         Tutti     Cibi e ingredienti     (fissi)
@@ -43,31 +43,34 @@ Proposta A (consigliata): pannello compatto a sinistra della scheda creativa esi
 
 Con cinque righe scorrevoli, offset 0..2. Le frecce di navigazione (piccole, sotto o sopra il pannello secondo spazio disponibile) non sono categorie. Clic Cibi e ingredienti = tutti i cibi, ingredienti e liquidi; clic Pizze = tutte le pizze senza aprire altri filtri. Blocchi e utilità riunisce macchinari, conservazione, costruzione, trasporto e strumenti; Natura riunisce vegetazione, colture, semi e raccolto. Queste famiglie sono ordinate internamente, non pulsanti figli.
 
-Proposta B (alternativa): un'unica colonna laterale scorrevole, con Tutti fisso e cinque/sei filtri alla volta secondo spazio; minore larghezza ma più scroll. Anche in questo caso ordine piatto, identico e nessuna sottocategoria. Non dividere i pulsanti fra sinistra e destra per evitare conflitti con JEI; nessuna proliferazione di schede vanilla.
+Non adottare il layout alternativo a una colonna. Non dividere i pulsanti fra sinistra e destra, per lasciare libero il lato JEI. Nessuna proliferazione di schede vanilla.
 
-Per la prima iterazione selezione singola; Tutti ripristina il catalogo completo. Nessun Ctrl/Shift multiselezione per ora. Tooltip IT/EN con nome della categoria, indicatore della selezione, icone di item esistenti, grafica originale in stile vanilla. Il filtro non tocca la ricerca globale, la hotbar salvata, l'inventario giocatore o altre schede. A scale GUI con spazio insufficiente adottare la colonna singola, oppure ripiegare sulla lista completa se anche questa non entra senza coprire slot. Nessun oggetto fittizio, slot separatore o registro nuovo.
+Per la prima iterazione selezione singola; Tutti ripristina il catalogo completo. Nessun Ctrl/Shift multiselezione per ora. Tooltip IT/EN con nome della categoria, indicatore della selezione, icone di item esistenti, grafica originale in stile vanilla. Il filtro non tocca la ricerca globale, la hotbar salvata, l'inventario giocatore o altre schede. A scale GUI con spazio insufficiente ridurre il numero di righe visibili mantenendo le due colonne; se nemmeno questo consente un layout senza sovrapposizioni, ripiegare sulla lista completa. Nessun oggetto fittizio, slot separatore o registro nuovo.
 
 ## 5. Tassonomia piatta proposta (da approvare)
 I 16 pulsanti (Tutti compreso) sono allo stesso livello; i gruppi descrittivi nella tabella non costituiscono gerarchie UI. Le categorie aggregate sono unioni di insiemi di stack, non menu che contengono pulsanti.
 
 | Pulsante | Contenuto completo | Icona proposta |
 |---|---|---|
-| Tutti | Catalogo integrale, ordine attuale | Icona griglia originale |
-| Cibi e ingredienti | Unione di tutti i filtri gastronomici, ogni stack una sola volta | Ciotola di pasta |
-| Blocchi e utilità | Pizza Oven, Cheese Vat, Crushing Tub, Barrel, Brewing Barrel, rastrelliere, gancio, casse, tutti i legni lavorati e derivati, arredo, barche, pali e strumenti; tutte le varianti | Cheese Vat |
-| Natura | Alberi, tronchi naturali, foglie, arboscelli, piante selvatiche, colture, semi e raccolti di tutte le specie | Arboscelli d'ulivo |
-| Ingredienti | Sale, ragù, pesti, crema, pangrattato, sfoglie, frutta e verdure, tagli crudi, cagliata, colture, uvetta, vincotto | Ragù |
-| Formaggi | Freschi, stagionati, affumicati, spicchi, fette, grattugiati, in ordine per famiglia | Parmigiano |
-| Carne e salumi | Salsiccia, preparazioni intermedie, salumi interi e fette | Salame |
-| Pizze | Tutti i preset crudi, cotti e in spicchi, comprese le due pizze miste presenti nel catalogo | Pizza Margherita |
-| Pasta | Pasta, lasagna, pasta al forno, cannelloni, comprese preparazioni e porzioni | Carbonara |
-| Risotti | Tutti i risotti; insalata di riso se scelta anche come primo | Risotto |
-| Secondi | Carne, pesce, frittate, secondi vegetariani, preparazioni piazzabili e porzioni | Frittata |
-| Antipasti e contorni | Bruschette, taglieri, insalate, bresaola e parmigiano | Tagliere misto |
-| Street food e snack | Panini, panzerotti, calzone, arancini, pettole, taralli, grissini; crudi/cotti | Panzerotto |
-| Dolci | Torte, biscotti, cannoli, panettone, pandoro, ciambellone, tiramisù, torrone, cartellate, mandorle al cioccolato e vassoio; preparazioni e porzioni | Panettone |
-| Bevande e liquidi | Secchi, bottiglie, latte, siero, caglio, miele, olio, succhi, vini, aceti, idromele, sidro, cioccolata calda; ordine secchio/bottiglia | Succo d'uva |
-| Piazzabili | Pizze intere, forme di formaggio realmente piazzabili, portate intere, frittate, taglieri, torte e dolci; non gli spicchi o i blocchi tecnici | Lasagna |
+| Tutti | Catalogo integrale, ordine attuale | Pala della pizza — `ModItems.PIZZA_PEEL` |
+| Cibi e ingredienti | Unione di tutti i filtri gastronomici, ogni stack una sola volta | Insalata di mozzarella — `ModItems.MOZZARELLA_SALAD` |
+| Blocchi e utilità | Pizza Oven, Cheese Vat, Crushing Tub, Barrel, Brewing Barrel, rastrelliere, gancio, casse, tutti i legni lavorati e derivati, arredo, barche, pali e strumenti; tutte le varianti | Caldaia — `ModBlocks.CHEESE_VAT` |
+| Natura | Alberi, tronchi naturali, foglie, arboscelli, piante selvatiche, colture, semi e raccolti di tutte le specie | Arboscello d'ulivo — `ModBlocks.OLIVE_SAPLING` |
+| Ingredienti | Sale, ragù, pesti, crema, pangrattato, sfoglie, frutta e verdure, tagli crudi, cagliata, colture, uvetta, vincotto | Ragù — `ModItems.RAGU` |
+| Formaggi | Freschi, stagionati, affumicati, spicchi, fette, grattugiati, in ordine per famiglia | Parmigiano Reggiano — `ModItems.PARMIGIANO_REGGIANO` |
+| Carne e salumi | Salsiccia, preparazioni intermedie, salumi interi e fette | Salame — `ModItems.SALAME` |
+| Pizze | Tutti i preset crudi, cotti e in spicchi, comprese le due pizze miste presenti nel catalogo | Pizza Margherita — `ModItems.COOKED_PIZZA` |
+| Pasta | Pasta, lasagna, pasta al forno, cannelloni, comprese preparazioni e porzioni | Carbonara — `ModItems.PASTA_ALLA_CARBONARA` |
+| Risotti | Tutti i risotti; insalata di riso se scelta anche come primo | Risotto ai funghi — `ModItems.RISOTTO_WITH_MUSHROOM` |
+| Secondi | Carne, pesce, frittate, secondi vegetariani, preparazioni piazzabili e porzioni | Frittata di patate — `ModBlocks.FRITTATA_DI_PATATE` |
+| Antipasti e contorni | Bruschette, taglieri, insalate, bresaola e parmigiano | Tagliere misto — `ModBlocks.MIXED_BOARD` |
+| Street food e snack | Panini, panzerotti, calzone, arancini, pettole, taralli, grissini; crudi/cotti | Panzerotto al forno — `ModItems.BAKED_PANZEROTTO` |
+| Dolci | Torte, biscotti, cannoli, panettone, pandoro, ciambellone, tiramisù, torrone, cartellate, mandorle al cioccolato e vassoio; preparazioni e porzioni | Panettone — `ModBlocks.PANETTONE` |
+| Bevande e liquidi | Secchi, bottiglie, latte, siero, caglio, miele, olio, succhi, vini, aceti, idromele, sidro, cioccolata calda; ordine secchio/bottiglia | Succo d'uva — `ModItems.GRAPE_JUICE_BOTTLE` |
+| Piazzabili | Pizze intere, forme di formaggio realmente piazzabili, portate intere, frittate, taglieri, torte e dolci; non gli spicchi o i blocchi tecnici | Lasagna — `ModBlocks.LASAGNA` |
+
+### Icone dei pulsanti
+Usare gli ItemStack degli oggetti esistenti elencati sopra, verificati nel catalogo creativo o nella sua icona corrente. Per Pizze usare l'aspetto Margherita della pizza cotta già impiegata dalla scheda principale. Per Tutti si propone la pala della pizza al posto di un simbolo grafico personalizzato. Tutte le icone devono essere renderizzate con il renderer item vanilla (senza quantità, senza slot interattivo, senza nuovi sprite di oggetti e senza emoji); il frame e lo stato selezionato sono elementi GUI separati. I singoli abbinamenti sono proposti, non ancora approvati dal maintainer.
 
 ### Tutte le varianti, non un campione
 Ogni filtro contiene tutti gli stack pertinenti già presenti nella scheda principale, senza comprimere le famiglie in un unico item rappresentativo, senza selettori aggiuntivi e senza aprire un menu delle varianti. L'icona del pulsante è solo un simbolo. Esempi: in Blocchi e utilità tutte le 16 varianti di ciascuna attrezzatura in legno dove presenti; in Formaggi tutte le forme, gli stadi e le porzioni; in Carne e salumi ogni stadio e fetta; in Pizze ogni gusto e formato disponibile, anche quando lo stesso registry ID è condiviso; in Secondi tutte e tre le frittate e rispettivi spicchi; in Bevande entrambe le forme secchio e bottiglia dove registrate. Il normale scroll degli item permette di raggiungere tutti gli stack del filtro, anche oltre le prime 45 celle. Non generare nuove combinazioni arbitrarie di pizza o qualità di bevande assenti dal catalogo; se in futuro si aggiungono campioni, devono essere classificati e visibili anch'essi.
@@ -97,13 +100,13 @@ Proporre `client/creative/CreativeFilterController.java` (stato per singola sche
 Filtrare esclusivamente il menu visualizzato, non getDisplayItems(), search index, registry o inventario del server. Aggiornare lista e scroll del menu e dello screen in modo coerente, usando i metodi vanilla compatibili. Consumare la rotellina solo sul pannello e se attivo, mai sulla griglia o sulle schede altrui. Reapplicare il filtro dopo rebuild creativo, reload di tag/feature flags/permessi e resize; in caso di tag mancanti o lista inaspettatamente vuota, Tutti sempre disponibile. Ripulire widget, focus e stato al close/logout; riaprendo default Tutti, passando temporaneamente ad altra scheda mantenere la selezione solo nella medesima schermata. Non aggiungere networking né salvare dati nei mondi. La traduzione IT/EN va in lang, con fallback comprensibile.
 
 ### 6.3 Compatibilità e alternativa
-Testare JEI (overlay, ricerca e ricette), mod che aggiungono creative tab e Filters/altre modifiche GUI. Se due pannelli occupano lo stesso spazio, offrire configurazione client per disabilitare il nostro pannello (in tal caso scheda completa ordinata). Non inviare modifiche al server e non caricare client classes su dedicated server. Se la GUI custom risulta fragile, alternativa a basso rischio: lista completa ordinata senza pannello. La colonna singola scorrevole è l'alternativa di layout, non una gerarchia. La scelta consigliata resta scheda unica + filtri diretti. Evitare dipendenze obbligatorie nuove. 
+Testare JEI (overlay, ricerca e ricette), mod che aggiungono creative tab e Filters/altre modifiche GUI. Se due pannelli occupano lo stesso spazio, offrire configurazione client per disabilitare il nostro pannello (in tal caso scheda completa ordinata). Non inviare modifiche al server e non caricare client classes su dedicated server. Se la GUI custom risulta fragile, alternativa a basso rischio: lista completa ordinata senza pannello. Il layout approvato resta a due colonne; ridurre il numero di righe se necessario. Evitare dipendenze obbligatorie nuove. 
 Porting dopo approvazione su Fabric 26.2, 26.1.2, 1.21.11, 1.21.1, 1.20.1 e nativi Forge 1.20.1 / NeoForge 1.21.1: riusare i tag e le regole, adattare eventi, mapping, rendering, path tags per versioni che usano tags/items e comparazione NBT anziché componenti nella 1.20.1. Nessuna promessa di equivalenza binaria.
 
 ## 7. Piano di implementazione
-1. Confermare UX e tassonomia con maintainer. Decidere icone e appartenenze ambigue.
+1. UX a due colonne e riuso delle icone approvati. Confermare gli abbinamenti delle icone e le appartenenze ambigue.
 2. Estrarre inventario di baseline dal builder esistente, inclusi campioni dinamici. Classificare tutte le voci e generare/validare tag dedicati.
-3. Prototipo client su 26.3: pannello a due colonne, scelta singola, scroll delle righe, fallback a colonna singola, reset e filtro Tutti; collegare ogni filtro direttamente al catalogo.
+3. Prototipo client su 26.3: pannello a due colonne, scelta singola, scroll delle righe, riduzione delle righe visibili mantenendo due colonne, reset e filtro Tutti; collegare ogni filtro direttamente al catalogo.
 4. Verificare gli hook con la build reale; introdurre soltanto mixin/accessor indispensabili. Gestire rebuild, resize, cambio scheda e logout. Aggiungere opzione client di disattivazione.
 5. Rifinire icone, tooltip, testi IT/EN, accessibilità tastiera, contrasto e compatibilità con JEI. Test automatici e in gioco; aggiornare changelog solo dopo implementazione.
 6. Porting separati, dopo stabilizzazione della versione principale.
@@ -123,4 +126,4 @@ Porting dopo approvazione su Fabric 26.2, 26.1.2, 1.21.11, 1.21.1, 1.20.1 e nati
 - [ ] Performance: nessuna scansione registry o rebuild per frame; filtro lineare rispetto alla lista, ricalcolo solo su cambi di selezione o lista; verificare apertura e cambio filtro in gioco.
  
 ## 9. Decisione da prendere
-Vincoli confermati il 12 dicembre: nessun menu di sottocategorie e tutte le varianti dei contenuti visibili nei filtri specifici. Si propone un pannello piatto a due colonne, 16 pulsanti complessivi, con Tutti e Cibi e ingredienti fissi e scroll delle altre righe. Alternativa: colonna singola scorrevole con lo stesso ordine. Restano da approvare disposizione, tassonomia, icone e fallback. Il criterio di completezza vale per tutti i filtri, non solo per le pizze. Nessuna implementazione, prototipo in gioco o compilazione è stata effettuata per questa revisione.
+Vincoli confermati il 12 dicembre: nessun menu di sottocategorie e tutte le varianti dei contenuti visibili nei filtri specifici. Approvato un pannello piatto a due colonne e il riuso esclusivo di oggetti della mod per le icone. Proposta operativa: 16 pulsanti complessivi, con Tutti e Cibi e ingredienti fissi e scroll delle altre righe. La colonna singola è scartata. Restano da confermare gli abbinamenti specifici delle icone, la tassonomia e le misure effettive. Il criterio di completezza vale per tutti i filtri, non solo per le pizze. Nessuna implementazione, prototipo in gioco o compilazione è stata effettuata per questa revisione.
