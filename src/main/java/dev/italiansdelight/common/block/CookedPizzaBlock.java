@@ -208,7 +208,7 @@ public static final IntegerProperty REMAINING = IntegerProperty.create("remainin
         if (!player.addItem(slice) && !slice.isEmpty()) {
             player.drop(slice, false, Prediction.SERVER_ONLY);
         }
-        server.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.6F, 1.0F);
+        server.playSound(null, pos, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")), SoundSource.BLOCKS, 0.6F, 1.0F);
         return InteractionResult.SUCCESS;
     }
 
