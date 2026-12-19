@@ -74,7 +74,7 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 
@@ -787,7 +787,7 @@ public final class ModBlocks {
     public static final Block OLIVE_CRATE = register(
         OLIVE_CRATE_KEY,
         new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-            .strength(2.0F, 3.0F).sound(SoundType.WOOD).setId(OLIVE_CRATE_KEY))
+            .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).setId(OLIVE_CRATE_KEY))
     );
 
     public static final ResourceKey<Block> ALMOND_CRATE_KEY = ResourceKey.create(
@@ -795,7 +795,7 @@ public final class ModBlocks {
     public static final Block ALMOND_CRATE = register(
         ALMOND_CRATE_KEY,
         new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-            .strength(2.0F, 3.0F).sound(SoundType.WOOD).setId(ALMOND_CRATE_KEY))
+            .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).setId(ALMOND_CRATE_KEY))
     );
 
     public static final ResourceKey<Block> CHERRY_CRATE_KEY = ResourceKey.create(
@@ -803,7 +803,7 @@ public final class ModBlocks {
     public static final Block CHERRY_CRATE = register(
         CHERRY_CRATE_KEY,
         new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-            .strength(2.0F, 3.0F).sound(SoundType.WOOD).setId(CHERRY_CRATE_KEY))
+            .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).setId(CHERRY_CRATE_KEY))
     );
 
     public static final ResourceKey<Block> BASIL_CRATE_KEY = ResourceKey.create(
@@ -811,7 +811,7 @@ public final class ModBlocks {
     public static final Block BASIL_CRATE = register(
         BASIL_CRATE_KEY,
         new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-            .strength(2.0F, 3.0F).sound(SoundType.WOOD).setId(BASIL_CRATE_KEY))
+            .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).setId(BASIL_CRATE_KEY))
     );
 
     public static final ResourceKey<Block> CARDOON_CRATE_KEY = ResourceKey.create(
@@ -819,7 +819,7 @@ public final class ModBlocks {
     public static final Block CARDOON_CRATE = register(
         CARDOON_CRATE_KEY,
         new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-            .strength(2.0F, 3.0F).sound(SoundType.WOOD).setId(CARDOON_CRATE_KEY))
+            .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).setId(CARDOON_CRATE_KEY))
     );
 
     public static final ResourceKey<Block> GRAPE_CRATE_KEY = ResourceKey.create(
@@ -827,7 +827,7 @@ public final class ModBlocks {
     public static final Block GRAPE_CRATE = register(
         GRAPE_CRATE_KEY,
         new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-            .strength(2.0F, 3.0F).sound(SoundType.WOOD).setId(GRAPE_CRATE_KEY))
+            .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).setId(GRAPE_CRATE_KEY))
     );
 
     public static final ResourceKey<Block> WHITE_GRAPE_CRATE_KEY = ResourceKey.create(
@@ -835,7 +835,7 @@ public final class ModBlocks {
     public static final Block WHITE_GRAPE_CRATE = register(
         WHITE_GRAPE_CRATE_KEY,
         new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-            .strength(2.0F, 3.0F).sound(SoundType.WOOD).setId(WHITE_GRAPE_CRATE_KEY))
+            .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).setId(WHITE_GRAPE_CRATE_KEY))
     );
 
     // Farmer's Delight-style packed pepper crates (nine items each).
@@ -845,7 +845,7 @@ public final class ModBlocks {
     public static final Block CHILI_PEPPER_CRATE = register(
         CHILI_PEPPER_CRATE_KEY,
         new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-            .strength(2.0F, 3.0F).sound(SoundType.WOOD).setId(CHILI_PEPPER_CRATE_KEY))
+            .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).setId(CHILI_PEPPER_CRATE_KEY))
     );
 
     public static final ResourceKey<Block> GHOST_PEPPER_CRATE_KEY = ResourceKey.create(
@@ -853,7 +853,7 @@ public final class ModBlocks {
     public static final Block GHOST_PEPPER_CRATE = register(
         GHOST_PEPPER_CRATE_KEY,
         new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-            .strength(2.0F, 3.0F).sound(SoundType.WOOD).setId(GHOST_PEPPER_CRATE_KEY))
+            .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).setId(GHOST_PEPPER_CRATE_KEY))
     );
 
     // -------------------- Basil --------------------
@@ -911,7 +911,7 @@ public final class ModBlocks {
     public static final Block CROP_STAKE = register(CROP_STAKE_KEY,
         new CropStakeBlock(Block.Properties.of()
             .setId(CROP_STAKE_KEY).noOcclusion()
-            .forceSolidOff().strength(0.7F).sound(SoundType.WOOD)));
+            .forceSolidOff().strength(0.7F).sound(BlockSoundSets.WOOD)));
 
     // All 15 other wood types (vanilla, 26.3 poplar, and custom orchard woods).
     public static final Block SPRUCE_CROP_STAKE = registerCropStakeVariant("spruce");
@@ -937,14 +937,14 @@ public final class ModBlocks {
     public static final Block HORIZONTAL_ROPE = registerBlockOnly(HORIZONTAL_ROPE_KEY,
         new HorizontalRopeBlock(Block.Properties.of()
             .setId(HORIZONTAL_ROPE_KEY).noCollision().noOcclusion()
-            .instabreak().sound(SoundType.WOOL)));
+            .instabreak().sound(BlockSoundSets.WOOL)));
 
     public static final ResourceKey<Block> STAKED_TOMATOES_KEY = ResourceKey.create(
         BuiltInRegistries.BLOCK.key(), ModRegistries.id("staked_tomatoes"));
     public static final Block STAKED_TOMATOES = registerBlockOnly(STAKED_TOMATOES_KEY,
         new StakedTomatoBlock(Block.Properties.of()
             .setId(STAKED_TOMATOES_KEY).noOcclusion().forceSolidOff()
-            .randomTicks().instabreak().sound(SoundType.CROP)));
+            .randomTicks().instabreak().sound(BlockSoundSets.CROP)));
 
     // Rustic-inspired grapevine and chili plants; seeds are BlockItems with their own IDs.
     // Both crops retain their roots on a successful empty-hand harvest.
@@ -990,14 +990,14 @@ public final class ModBlocks {
     public static final Block BUDDING_CHILI = registerBlockOnly(BUDDING_CHILI_KEY,
         new BuddingChiliBlock(Block.Properties.of()
             .setId(BUDDING_CHILI_KEY).noCollision().noOcclusion().forceSolidOff()
-            .randomTicks().instabreak().sound(SoundType.CROP)));
+            .randomTicks().instabreak().sound(BlockSoundSets.CROP)));
 
     public static final ResourceKey<Block> CHILI_CROP_KEY = ResourceKey.create(
         BuiltInRegistries.BLOCK.key(), ModRegistries.id("chili_crop"));
     public static final Block CHILI_CROP = registerBlockOnly(CHILI_CROP_KEY,
         new ChiliCropBlock(Block.Properties.of()
             .setId(CHILI_CROP_KEY).noOcclusion().noCollision().forceSolidOff()
-            .randomTicks().instabreak().sound(SoundType.CROP)));
+            .randomTicks().instabreak().sound(BlockSoundSets.CROP)));
     public static final ResourceKey<Item> CHILI_PEPPER_SEEDS_KEY = ResourceKey.create(
         BuiltInRegistries.ITEM.key(), ModRegistries.id("chili_pepper_seeds"));
     public static final Item CHILI_PEPPER_SEEDS = Registry.register(BuiltInRegistries.ITEM,
@@ -1009,7 +1009,7 @@ public final class ModBlocks {
     public static final Block CHILI_ON_ROPE = registerBlockOnly(CHILI_ON_ROPE_KEY,
         new HangingChiliBlock(Block.Properties.of()
             .setId(CHILI_ON_ROPE_KEY).noCollision().noOcclusion()
-            .randomTicks().instabreak().sound(SoundType.CROP)));
+            .randomTicks().instabreak().sound(BlockSoundSets.CROP)));
 
     // World representation of Farmer's Delight wheat dough; no additional dough item.
     public static final ResourceKey<Block> PIZZA_DOUGH_KEY = ResourceKey.create(
@@ -1196,7 +1196,7 @@ public final class ModBlocks {
                     .setId(CHEESE_HOOK_KEY)
                     .noOcclusion()
                     .noCollision()
-                    .sound(SoundType.LANTERN)
+                    .sound(BlockSoundSets.LANTERN)
                     .strength(3.0F, 6.0F)
             )
         );
@@ -1476,7 +1476,7 @@ public final class ModBlocks {
             ModRegistries.id(wood + "_crop_stake"));
         return register(key, new CropStakeBlock(Block.Properties.of()
             .setId(key).noOcclusion().forceSolidOff()
-            .strength(0.7F).sound(SoundType.WOOD)));
+            .strength(0.7F).sound(BlockSoundSets.WOOD)));
     }
 
     private static Block registerBrewingBarrelVariant(String wood) {
