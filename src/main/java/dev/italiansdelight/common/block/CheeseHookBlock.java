@@ -217,7 +217,7 @@ private static final VoxelShape HOOK_SHAPE =
                 ItemStack removed = hook.remove(serverLevel);
                 giveRemovedCheeseToInventory(removed, player);
                 if (!removed.isEmpty()) {
-                    serverLevel.playSound(null, pos, SoundEvents.LANTERN_HIT,
+                    serverLevel.playSound(null, pos, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.lantern.hit")),
                             SoundSource.BLOCKS, 0.65F, 1.05F);
                 }
             }
@@ -244,7 +244,7 @@ private static final VoxelShape HOOK_SHAPE =
             if (!player.getAbilities().instabuild) {
                 stack.shrink(1);
             }
-            serverLevel.playSound(null, pos, SoundEvents.LANTERN_PLACE,
+            serverLevel.playSound(null, pos, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.lantern.place")),
                     SoundSource.BLOCKS, 0.65F, 1.0F);
         }
 
@@ -278,7 +278,7 @@ private static final VoxelShape HOOK_SHAPE =
             ItemStack removed = hook.remove(serverLevel);
             giveRemovedCheese(removed, player);
             if (!removed.isEmpty()) {
-                serverLevel.playSound(null, pos, SoundEvents.LANTERN_HIT,
+                serverLevel.playSound(null, pos, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.lantern.hit")),
                         SoundSource.BLOCKS, 0.65F, 1.05F);
             }
         }
