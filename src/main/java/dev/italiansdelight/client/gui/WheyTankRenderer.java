@@ -1,7 +1,7 @@
 package dev.italiansdelight.client.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 /** Draws the same atlas-animated whey in the vat screen and JEI. */
@@ -36,7 +36,7 @@ public final class WheyTankRenderer {
             // 16x16 scale and clip the full tank so changing the amount never
             // stretches the texture or shifts the pattern at the bottom.
             graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 SPRITE,
                 x,
                 y,
