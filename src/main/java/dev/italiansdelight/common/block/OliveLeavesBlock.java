@@ -21,7 +21,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -43,7 +42,7 @@ public final class OliveLeavesBlock extends UntintedParticleLeavesBlock implemen
     private static final int ADVANCE_CHANCE = 5;
 
     public OliveLeavesBlock(Properties properties) {
-        super(0.0F, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+        super(0.0F, ParticleTypes.CHERRY_LEAVES, java.util.Optional.empty(), properties);
         registerDefaultState(defaultBlockState().setValue(STAGE, 0));
     }
 
