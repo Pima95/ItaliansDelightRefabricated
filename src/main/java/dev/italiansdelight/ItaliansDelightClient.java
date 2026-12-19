@@ -1,7 +1,7 @@
 package dev.italiansdelight;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.minecraft.client.registry.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.core.WritableRegistry;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import dev.italiansdelight.common.registry.ModBlocks;
@@ -243,11 +243,11 @@ public class ItaliansDelightClient implements ClientModInitializer {
                                 ? new PizzaPeelItemModel(model) : model));
 
         PizzaDivisionOverlay.register();
-        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInClientRegistries.ENTITY_RENDERER, ModBlockEntities.PIZZA_DOUGH, PizzaToppingRenderer::new);
-        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInClientRegistries.ENTITY_RENDERER, ModBlockEntities.COOKED_PIZZA, CookedPizzaRenderer::new);
-        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInClientRegistries.ENTITY_RENDERER, ModBlockEntities.BARREL, BarrelFluidRenderer::new);
-        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInClientRegistries.ENTITY_RENDERER, ModBlockEntities.CRUSHING_TUB, CrushingTubFluidRenderer::new);
-        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInClientRegistries.ENTITY_RENDERER, ModBlockEntities.FLUID_CAULDRON, FluidCauldronRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.PIZZA_DOUGH, PizzaToppingRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.COOKED_PIZZA, CookedPizzaRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.BARREL, BarrelFluidRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.CRUSHING_TUB, CrushingTubFluidRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.FLUID_CAULDRON, FluidCauldronRenderer::new);
         // Links the server-synchronized MenuType to the client-side screen.
         MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, 
             ModMenuTypes.CHEESE_VAT,
