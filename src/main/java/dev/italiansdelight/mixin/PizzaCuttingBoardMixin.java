@@ -81,7 +81,7 @@ public abstract class PizzaCuttingBoardMixin {
         tool.hurtAndBreak(1, serverLevel, serverPlayer, item -> {});
         serverPlayer.awardStat(Stats.ITEM_USED.get(tool.getItem()));
         board.spawnCuttingParticles(serverLevel, board.getBlockPos(), taken);
-        board.playProcessingSound(null, tool, taken);
+        board.playProcessingSound(serverLevel, null, tool, taken);
         ModAdvancements.USE_CUTTING_BOARD.get().trigger(serverPlayer);
         cir.setReturnValue(true);
     }
