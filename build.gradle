@@ -47,6 +47,10 @@ dependencies {
     // JEI
     implementation "curse.maven:jei-238222:10326706"
 
+    // JEI 32.5.0.10 requires MezzConfig >=0.7.0 and <1.0.0.
+    // Fabric 26.4 build of MezzConfig 0.7.4; development runtime only.
+    runtimeOnly "curse.maven:mezzconfig-1689768:10304565"
+
     // OPTIONAL: Serene Seasons Fabric 26.4, version 26.1.2.0.13.
     // Compile API calls without shipping the mod, and never require it at runtime.
     // Users must install Serene Seasons + GlitchCore separately if desired.
