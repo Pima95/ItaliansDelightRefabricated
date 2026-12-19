@@ -28,7 +28,6 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import vectorwing.farmersdelight.refabricated.block.ReplaceOnRemoval;
 
 /**
  * Rustic vine canopy: center replaces a rope above a mature grape stem;
@@ -36,7 +35,7 @@ import vectorwing.farmersdelight.refabricated.block.ReplaceOnRemoval;
  * Fruit develops only on outer segments with air underneath. Breaking a
  * canopy segment restores the existing FDR rope, never duplicates a rope item.
  */
-public final class GrapeLeavesBlock extends Block implements BonemealableBlock, ReplaceOnRemoval {
+public final class GrapeLeavesBlock extends Block implements BonemealableBlock {
     private final boolean whiteGrapes;
 
     public static final IntegerProperty DISTANCE = IntegerProperty.create("distance", 0, 1);
@@ -189,6 +188,7 @@ public final class GrapeLeavesBlock extends Block implements BonemealableBlock, 
                     : dev.italiansdelight.common.registry.ModItems.GRAPES));
         }
         level.removeBlock(pos, false);
+        restoreRope(level, pos, current);
     }
 
     @Override protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
@@ -230,15 +230,20 @@ public final class GrapeLeavesBlock extends Block implements BonemealableBlock, 
             level.setBlock(pos, advanceFruit(state), Block.UPDATE_CLIENTS);
     }
 
-    @Override public boolean onRemove(BlockState state, BlockState newState,
-            LevelAccessor level, BlockPos pos, int flags) {
-        if (newState.isAir() && !state.is(newState.getBlock())) {
+    private static void restoreRope(ServerLevel level, BlockPos pos, BlockState state) {
+        if (level.getBlockState(pos).isAir()) {
             BlockState rope = HorizontalRopeBlock.withConnections(
                 ModBlocks.HORIZONTAL_ROPE.defaultBlockState()
-                    .setValue(HorizontalRopeBlock.AXIS, state.getValue(AXIS)),
-                level, pos);
-            return level.setBlock(pos, rope, 3);
+                    .setValue(HorizontalRopeBlock.AXIS, state.getValue(AXIS)), level, pos);
+            level.setBlock(pos, rope, Block.UPDATE_ALL);
         }
-        return false;
+    }
+
+    @Override public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (level instanceof ServerLevel server) {
+            BlockPos target = pos.immutable();
+            server.getServer().execute(() -> restoreRope(server, target, state));
+        }
+        return super.playerWillDestroy(level, pos, state, player);
     }
 }
