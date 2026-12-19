@@ -88,7 +88,7 @@ public final class PizzaToppingInteractions {
             held.shrink(1);
         }
         // setComposition() already synchronizes the blockstate and BE packet.
-        server.playSound(null, pos, SoundEvents.WOOL_PLACE,
+        server.playSound(null, pos, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")),
                 SoundSource.BLOCKS, 0.55F, 1.05F);
         return InteractionResult.SUCCESS;
     }
@@ -127,7 +127,7 @@ public final class PizzaToppingInteractions {
                 player.drop(refund, false, Prediction.SERVER_ONLY);
             }
             // BlockEntity.setComposition() already broadcasts once.
-            server.playSound(null, pos, SoundEvents.WOOL_PLACE,
+            server.playSound(null, pos, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")),
                     SoundSource.BLOCKS, 0.55F, 0.8F);
             return InteractionResult.SUCCESS;
         }
@@ -146,7 +146,7 @@ public final class PizzaToppingInteractions {
             if (!player.addItem(refund) && !refund.isEmpty()) {
                 player.drop(refund, false, Prediction.SERVER_ONLY);
             }
-            server.playSound(null, pos, SoundEvents.WOOL_PLACE,
+            server.playSound(null, pos, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")),
                     SoundSource.BLOCKS, 0.55F, 0.8F);
         }
         return InteractionResult.SUCCESS;
