@@ -142,7 +142,7 @@ public final class AgingCheeseItem extends Item {
         serverLevel.playSound(
             null,
             cheesePos,
-            SoundEvents.WOOL_PLACE,
+            net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")),
             SoundSource.BLOCKS,
             0.7F,
             1.0F
