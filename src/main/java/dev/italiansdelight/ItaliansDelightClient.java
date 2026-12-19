@@ -1,6 +1,9 @@
 package dev.italiansdelight;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.registry.BuiltInClientRegistries;
+import net.minecraft.core.WritableRegistry;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import dev.italiansdelight.common.registry.ModBlocks;
 import dev.italiansdelight.common.registry.ModFluids;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
@@ -138,7 +141,6 @@ public class ItaliansDelightClient implements ClientModInitializer {
         // The authored Rustic oil frames are already under textures/block/fluids.
         FluidRenderingRegistry.register(
             ModFluids.OLIVE_OIL_STILL,
-            ModFluids.OLIVE_OIL_FLOWING,
             new FluidModel.Unbaked(
                 new Material(ModRegistries.id("block/fluids/olive_oil_still")),
                 new Material(ModRegistries.id("block/fluids/olive_oil_flow")),
@@ -148,7 +150,6 @@ public class ItaliansDelightClient implements ClientModInitializer {
         );
         FluidRenderingRegistry.register(
             ModFluids.APPLE_JUICE_STILL,
-            ModFluids.APPLE_JUICE_FLOWING,
             new FluidModel.Unbaked(
                 new Material(ModRegistries.id("block/fluids/apple_juice_still")),
                 new Material(ModRegistries.id("block/fluids/apple_juice_flow")),
@@ -216,21 +217,21 @@ public class ItaliansDelightClient implements ClientModInitializer {
             OLIVE_BOAT_LAYER, BoatModel::createBoatModel);
         ModelLayerRegistry.registerModelLayer(
             OLIVE_CHEST_BOAT_LAYER, BoatModel::createChestBoatModel);
-        EntityRenderers.register(ModBoats.OLIVE_BOAT_ENTITY,
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModBoats.OLIVE_BOAT_ENTITY,
             context -> new BoatRenderer(context, OLIVE_BOAT_LAYER));
-        EntityRenderers.register(ModBoats.OLIVE_CHEST_BOAT_ENTITY,
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModBoats.OLIVE_CHEST_BOAT_ENTITY,
             context -> new BoatRenderer(context, OLIVE_CHEST_BOAT_LAYER));
         ModelLayerRegistry.registerModelLayer(ALMOND_BOAT_LAYER, BoatModel::createBoatModel);
         ModelLayerRegistry.registerModelLayer(ALMOND_CHEST_BOAT_LAYER, BoatModel::createChestBoatModel);
-        EntityRenderers.register(ModBoats.ALMOND_BOAT_ENTITY,
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModBoats.ALMOND_BOAT_ENTITY,
             context -> new BoatRenderer(context, ALMOND_BOAT_LAYER));
-        EntityRenderers.register(ModBoats.ALMOND_CHEST_BOAT_ENTITY,
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModBoats.ALMOND_CHEST_BOAT_ENTITY,
             context -> new BoatRenderer(context, ALMOND_CHEST_BOAT_LAYER));
         ModelLayerRegistry.registerModelLayer(FRUIT_CHERRY_BOAT_LAYER, BoatModel::createBoatModel);
         ModelLayerRegistry.registerModelLayer(FRUIT_CHERRY_CHEST_BOAT_LAYER, BoatModel::createChestBoatModel);
-        EntityRenderers.register(ModBoats.FRUIT_CHERRY_BOAT_ENTITY,
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModBoats.FRUIT_CHERRY_BOAT_ENTITY,
             context -> new BoatRenderer(context, FRUIT_CHERRY_BOAT_LAYER));
-        EntityRenderers.register(ModBoats.FRUIT_CHERRY_CHEST_BOAT_ENTITY,
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModBoats.FRUIT_CHERRY_CHEST_BOAT_ENTITY,
             context -> new BoatRenderer(context, FRUIT_CHERRY_CHEST_BOAT_LAYER));
 
         // Wrap ONLY the already-baked peel item model; keep its 3D geometry
@@ -242,24 +243,24 @@ public class ItaliansDelightClient implements ClientModInitializer {
                                 ? new PizzaPeelItemModel(model) : model));
 
         PizzaDivisionOverlay.register();
-        BlockEntityRenderers.register(ModBlockEntities.PIZZA_DOUGH, PizzaToppingRenderer::new);
-        BlockEntityRenderers.register(ModBlockEntities.COOKED_PIZZA, CookedPizzaRenderer::new);
-        BlockEntityRenderers.register(ModBlockEntities.BARREL, BarrelFluidRenderer::new);
-        BlockEntityRenderers.register(ModBlockEntities.CRUSHING_TUB, CrushingTubFluidRenderer::new);
-        BlockEntityRenderers.register(ModBlockEntities.FLUID_CAULDRON, FluidCauldronRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInClientRegistries.ENTITY_RENDERER, ModBlockEntities.PIZZA_DOUGH, PizzaToppingRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInClientRegistries.ENTITY_RENDERER, ModBlockEntities.COOKED_PIZZA, CookedPizzaRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInClientRegistries.ENTITY_RENDERER, ModBlockEntities.BARREL, BarrelFluidRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInClientRegistries.ENTITY_RENDERER, ModBlockEntities.CRUSHING_TUB, CrushingTubFluidRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInClientRegistries.ENTITY_RENDERER, ModBlockEntities.FLUID_CAULDRON, FluidCauldronRenderer::new);
         // Links the server-synchronized MenuType to the client-side screen.
-        MenuScreens.register(
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, 
             ModMenuTypes.CHEESE_VAT,
             CheeseVatScreen::new
         );
 
-        MenuScreens.register(
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, 
             ModMenuTypes.BREWING_BARREL,
             BrewingBarrelScreen::new
         );
 
         // Dedicated pizza-only screen, no vanilla furnace recipe book.
-        MenuScreens.register(
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, 
             ModMenuTypes.PIZZA_OVEN,
             PizzaOvenScreen::new
         );
