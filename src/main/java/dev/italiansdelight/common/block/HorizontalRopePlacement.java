@@ -10,7 +10,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.SoundType;
 
 /**
  * Shift+right-click a horizontal FACE with the original FDR rope to extend
@@ -60,7 +59,7 @@ public final class HorizontalRopePlacement {
                     return InteractionResult.FAIL;
                 }
                 if (!player.getAbilities().instabuild) rope.shrink(1);
-                server.playSound(null, target, SoundType.WOOL.getPlaceSound(),
+                server.playSound(null, target, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")),
                     SoundSource.BLOCKS, 0.8F, 1.0F);
             }
             return InteractionResult.SUCCESS;
