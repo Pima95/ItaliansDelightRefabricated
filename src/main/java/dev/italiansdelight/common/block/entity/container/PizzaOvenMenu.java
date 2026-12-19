@@ -48,7 +48,7 @@ public final class PizzaOvenMenu extends AbstractContainerMenu {
         this.data = data;
         container.startOpen(inventory.player);
 
-        addSlot(new Slot(container, PizzaOvenBlockEntity.INPUT, 56, 17) {
+        addSlot(new Slot(container, PizzaOvenBlockEntity.INPUT, 56, 17, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return container.canPlaceItem(PizzaOvenBlockEntity.INPUT, stack);
@@ -58,13 +58,13 @@ public final class PizzaOvenMenu extends AbstractContainerMenu {
                 return 1;
             }
         });
-        addSlot(new Slot(container, PizzaOvenBlockEntity.FUEL, 56, 53) {
+        addSlot(new Slot(container, PizzaOvenBlockEntity.FUEL, 56, 53, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return container.canPlaceItem(PizzaOvenBlockEntity.FUEL, stack);
             }
         });
-        addSlot(new Slot(container, PizzaOvenBlockEntity.RESULT, 116, 35) {
+        addSlot(new Slot(container, PizzaOvenBlockEntity.RESULT, 116, 35, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
