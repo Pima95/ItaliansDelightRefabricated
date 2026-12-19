@@ -15,6 +15,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.Items;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -499,7 +500,7 @@ public final class BrewingBarrelBlockEntity extends BlockEntity implements Conta
         }
     }
 
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
         return saveWithoutMetadata(provider);
     }
 
