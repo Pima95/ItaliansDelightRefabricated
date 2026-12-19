@@ -99,8 +99,7 @@ public class CheeseVatMenu extends AbstractContainerMenu {
                     container,
                     i,
                     17 + i * 18,
-                    26
-                )
+                    26, Slot.Section.CONTAINER)
             );
         }
 
@@ -110,8 +109,7 @@ public class CheeseVatMenu extends AbstractContainerMenu {
                 container,
                 CheeseVatBlockEntity.CONTAINER_SLOT,
                 79,
-                55
-            )
+                55, Slot.Section.CONTAINER)
         );
 
         // Real output: contains only items that have already been packaged.
@@ -120,8 +118,7 @@ public class CheeseVatMenu extends AbstractContainerMenu {
                 container,
                 CheeseVatBlockEntity.OUTPUT_SLOT,
                 111,
-                55
-            ) {
+                55, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return false;
@@ -144,8 +141,7 @@ public class CheeseVatMenu extends AbstractContainerMenu {
                 container,
                 CheeseVatBlockEntity.WHEY_CONTAINER_SLOT,
                 144,
-                55
-            ) {
+                55, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return stack.is(Items.GLASS_BOTTLE)
@@ -162,12 +158,7 @@ public class CheeseVatMenu extends AbstractContainerMenu {
         // Preview of the cooked product, to the right of the arrow.
         // It can never be picked up or replaced.
         this.addSlot(
-            new Slot(
-                new SimpleContainer(1),
-                0,
-                111,
-                26
-            ) {
+            new Slot(new SimpleContainer(1), 0, 111, 26, Slot.Section.CONTAINER) {
                 @Override
                 public ItemStack getItem() {
                     if (CheeseVatMenu.this.container instanceof CheeseVatBlockEntity vat) {
