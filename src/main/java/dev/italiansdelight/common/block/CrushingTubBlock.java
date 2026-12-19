@@ -183,7 +183,7 @@ public final class CrushingTubBlock extends BaseEntityBlock implements SimpleWat
         ItemStack byproduct = tub.stomp();
         if (byproduct == null) return; // no accepted recipe, fluid space, or fluid identity
         if (!byproduct.isEmpty()) popResource(level, pos.above(), byproduct);
-        level.playSound(null, pos, SoundEvents.SLIME_BLOCK_FALL,
+        level.playSound(null, pos, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.slime_block.fall")),
                 SoundSource.BLOCKS, 0.5f, 1.0f);
     }
 
