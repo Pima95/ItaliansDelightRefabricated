@@ -100,7 +100,7 @@ public final class PizzaPeelInteractions {
                 PizzaPeelItem.setCargo(peel, null);
                 return InteractionResult.FAIL;
             }
-            server.playSound(null, clicked, SoundEvents.WOOL_PLACE,
+            server.playSound(null, clicked, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")),
                     SoundSource.BLOCKS, 0.65F, 1.15F);
             return InteractionResult.SUCCESS;
         }
@@ -169,7 +169,7 @@ public final class PizzaPeelInteractions {
 
         // Commit the release only AFTER the target has its BlockEntity data.
         PizzaPeelItem.setCargo(peel, null);
-        server.playSound(null, target, SoundEvents.WOOL_PLACE,
+        server.playSound(null, target, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")),
                 SoundSource.BLOCKS, 0.7F, 1.0F);
         server.gameEvent(player, GameEvent.BLOCK_PLACE, target);
         return InteractionResult.SUCCESS;
@@ -212,7 +212,7 @@ public final class PizzaPeelInteractions {
             PizzaPeelItem.setCargo(peel, new PizzaPeelCargo(taken));
         }
         if (level instanceof ServerLevel server) {
-            server.playSound(null, pos, SoundEvents.WOOL_PLACE,
+            server.playSound(null, pos, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")),
                     SoundSource.BLOCKS, 0.7F, 1.05F);
         }
         return InteractionResult.SUCCESS;
