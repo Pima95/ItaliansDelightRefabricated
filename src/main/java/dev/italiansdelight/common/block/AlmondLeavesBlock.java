@@ -21,7 +21,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -45,7 +44,7 @@ public final class AlmondLeavesBlock extends UntintedParticleLeavesBlock impleme
     private static final int ADVANCE_SUCCESSES = 2;
 
     public AlmondLeavesBlock(Properties properties) {
-        super(0.0F, ParticleTypes.CHERRY_LEAVES, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+        super(0.0F, ParticleTypes.CHERRY_LEAVES, java.util.Optional.empty(), properties);
         registerDefaultState(defaultBlockState().setValue(STAGE, 0).setValue(SEASONAL_VISUAL, 0));
     }
 
