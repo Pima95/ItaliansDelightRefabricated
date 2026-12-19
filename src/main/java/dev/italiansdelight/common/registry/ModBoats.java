@@ -49,7 +49,7 @@ public final class ModBoats {
     public static final Item OLIVE_BOAT_ITEM = Registry.register(
         BuiltInRegistries.ITEM,
         OLIVE_BOAT_ITEM_KEY,
-        new BoatItem(OLIVE_BOAT_ENTITY, new Item.Properties().stacksTo(1).setId(OLIVE_BOAT_ITEM_KEY))
+        new BoatItem(new Item.Properties().spawns(OLIVE_BOAT_ENTITY).stacksTo(1).setId(OLIVE_BOAT_ITEM_KEY))
     );
 
     public static final ResourceKey<Item> OLIVE_CHEST_BOAT_ITEM_KEY =
@@ -57,7 +57,7 @@ public final class ModBoats {
     public static final Item OLIVE_CHEST_BOAT_ITEM = Registry.register(
         BuiltInRegistries.ITEM,
         OLIVE_CHEST_BOAT_ITEM_KEY,
-        new BoatItem(OLIVE_CHEST_BOAT_ENTITY, new Item.Properties().stacksTo(1).setId(OLIVE_CHEST_BOAT_ITEM_KEY))
+        new BoatItem(new Item.Properties().spawns(OLIVE_CHEST_BOAT_ENTITY).stacksTo(1).setId(OLIVE_CHEST_BOAT_ITEM_KEY))
     );
 
     // Lazy getters avoid illegal Java static forward references while retaining
@@ -95,7 +95,7 @@ public final class ModBoats {
     public static final Item ALMOND_BOAT_ITEM = Registry.register(
         BuiltInRegistries.ITEM,
         ALMOND_BOAT_ITEM_KEY,
-        new BoatItem(ALMOND_BOAT_ENTITY, new Item.Properties().stacksTo(1).setId(ALMOND_BOAT_ITEM_KEY))
+        new BoatItem(new Item.Properties().spawns(ALMOND_BOAT_ENTITY).stacksTo(1).setId(ALMOND_BOAT_ITEM_KEY))
     );
 
     public static final ResourceKey<Item> ALMOND_CHEST_BOAT_ITEM_KEY =
@@ -103,7 +103,7 @@ public final class ModBoats {
     public static final Item ALMOND_CHEST_BOAT_ITEM = Registry.register(
         BuiltInRegistries.ITEM,
         ALMOND_CHEST_BOAT_ITEM_KEY,
-        new BoatItem(ALMOND_CHEST_BOAT_ENTITY, new Item.Properties().stacksTo(1).setId(ALMOND_CHEST_BOAT_ITEM_KEY))
+        new BoatItem(new Item.Properties().spawns(ALMOND_CHEST_BOAT_ENTITY).stacksTo(1).setId(ALMOND_CHEST_BOAT_ITEM_KEY))
     );
 
     // Lazy getters avoid illegal Java static forward references while retaining
@@ -142,7 +142,7 @@ public final class ModBoats {
     public static final Item FRUIT_CHERRY_BOAT_ITEM = Registry.register(
         BuiltInRegistries.ITEM,
         FRUIT_CHERRY_BOAT_ITEM_KEY,
-        new BoatItem(FRUIT_CHERRY_BOAT_ENTITY, new Item.Properties().stacksTo(1).setId(FRUIT_CHERRY_BOAT_ITEM_KEY))
+        new BoatItem(new Item.Properties().spawns(FRUIT_CHERRY_BOAT_ENTITY).stacksTo(1).setId(FRUIT_CHERRY_BOAT_ITEM_KEY))
     );
 
     public static final ResourceKey<Item> FRUIT_CHERRY_CHEST_BOAT_ITEM_KEY =
@@ -150,7 +150,7 @@ public final class ModBoats {
     public static final Item FRUIT_CHERRY_CHEST_BOAT_ITEM = Registry.register(
         BuiltInRegistries.ITEM,
         FRUIT_CHERRY_CHEST_BOAT_ITEM_KEY,
-        new BoatItem(FRUIT_CHERRY_CHEST_BOAT_ENTITY, new Item.Properties().stacksTo(1).setId(FRUIT_CHERRY_CHEST_BOAT_ITEM_KEY))
+        new BoatItem(new Item.Properties().spawns(FRUIT_CHERRY_CHEST_BOAT_ENTITY).stacksTo(1).setId(FRUIT_CHERRY_CHEST_BOAT_ITEM_KEY))
     );
 
     // Lazy getters avoid illegal Java static forward references while retaining
