@@ -77,7 +77,7 @@ public final class BarrelFluidContainers {
             // registered SOURCE fluid's actual bucket item, supporting future fluids.
             for (Fluid fluid : BuiltInRegistries.FLUID) {
                 if (fluid != Fluids.LAVA && fluid.isSource(fluid.defaultFluidState()) &&
-                    fluid.getBucket() == stack.getItem()) {
+                    stack.is(fluid.getBucket())) {
                     Identifier id = BuiltInRegistries.FLUID.getKey(fluid);
                     if (id != null) return new Portion(id.toString(), 1000, Items.BUCKET);
                 }
@@ -127,8 +127,8 @@ public final class BarrelFluidContainers {
         Identifier key = Identifier.tryParse(id);
         if (key == null) return ItemStack.EMPTY;
         Fluid fluid = BuiltInRegistries.FLUID.getValue(key);
-        if (fluid == null || fluid == Fluids.EMPTY || fluid.getBucket() == Items.AIR)
+        if (fluid == null || fluid == Fluids.EMPTY || BuiltInRegistries.ITEM.getValue(fluid.getBucket()) == Items.AIR)
             return ItemStack.EMPTY;
-        return new ItemStack(fluid.getBucket());
+        return new ItemStack(BuiltInRegistries.ITEM.getValue(fluid.getBucket()));
     }
 }
