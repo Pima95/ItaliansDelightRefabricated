@@ -52,7 +52,7 @@ public final class BrewingBarrelMenu extends AbstractContainerMenu {
     }
 
     private void addInputSlot(int index, int x, int y) {
-        addSlot(new Slot(container, index, x, y) {
+        addSlot(new Slot(container, index, x, y, Slot.Section.CONTAINER) {
             @Override public boolean mayPlace(ItemStack stack) {
                 return container.canPlaceItem(index, stack);
             }
@@ -60,7 +60,7 @@ public final class BrewingBarrelMenu extends AbstractContainerMenu {
     }
 
     private void addReturnSlot(int index, int x, int y) {
-        addSlot(new Slot(container, index, x, y) {
+        addSlot(new Slot(container, index, x, y, Slot.Section.CONTAINER) {
             @Override public boolean mayPlace(ItemStack stack) { return false; }
         });
     }
