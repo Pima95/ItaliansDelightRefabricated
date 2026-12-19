@@ -1,6 +1,6 @@
 package dev.italiansdelight.common.fluid;
 
-import java.util.function.Supplier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;
@@ -22,20 +22,17 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Only olive oil and apple juice have flowing world-fluid implementations.
  */
 public final class ContainedFluid extends Fluid {
-    private final Supplier<Item> container;
-
-    public ContainedFluid(Supplier<Item> container) {
-        this.container = container;
+    public ContainedFluid(ResourceKey<Item> container) {
+        super(Fluid.Properties.of().bucketItem(container).explosionResistance(100.0F));
     }
 
-    @Override public Item getBucket() { return container.get(); }
+    @Override public boolean isFalling(FluidState state) { return false; }
     @Override protected boolean canBeReplacedWith(FluidState state, BlockGetter level,
-            BlockPos pos, Fluid other, Direction direction) { return false; }
+            BlockPos pos, FluidState other, Direction direction) { return false; }
     @Override protected Vec3 getFlow(BlockGetter level, BlockPos pos, FluidState state) {
         return Vec3.ZERO;
     }
     @Override public int getTickDelay(LevelReader level) { return 0; }
-    @Override protected float getExplosionResistance() { return 100.0f; }
     @Override public float getHeight(FluidState state, BlockGetter level, BlockPos pos) {
         return 0.0f;
     }
