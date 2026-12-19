@@ -12,6 +12,7 @@ import net.minecraft.world.phys.AABB;
 import dev.italiansdelight.common.registry.ModBlockEntities;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -171,7 +172,7 @@ public final class CrushingTubBlockEntity extends BlockEntity {
         if (amount == 0 || fluidId.isBlank()) { amount = 0; fluidId = ""; }
     }
 
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    @Override public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() {
