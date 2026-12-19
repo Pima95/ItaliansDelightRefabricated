@@ -169,9 +169,9 @@ public final class ModBlocks {
 
     // Fruit cherry vanilla-style derivatives: reuse only approved fruit_cherry_planks art.
     public static final BlockSetType FRUIT_CHERRY_BLOCK_SET_TYPE =
-        BlockSetTypeBuilder.copyOf(BlockSetType.OAK).register(ModRegistries.id("fruit_cherry"));
+        new BlockSetTypeBuilder().blockSoundSet(BlockSoundSets.WOOD).build();
     public static final WoodType FRUIT_CHERRY_WOOD_TYPE =
-        new WoodTypeBuilder().register(ModRegistries.id("fruit_cherry"), FRUIT_CHERRY_BLOCK_SET_TYPE);
+        new WoodTypeBuilder().blockSoundSet(BlockSoundSets.WOOD).build(ModRegistries.id("fruit_cherry"), FRUIT_CHERRY_BLOCK_SET_TYPE);
 
     public static final ResourceKey<Block> FRUIT_CHERRY_STAIRS_KEY = ResourceKey.create(
         BuiltInRegistries.BLOCK.key(), ModRegistries.id("fruit_cherry_stairs")
@@ -279,9 +279,9 @@ public final class ModBlocks {
 
     // Standard wooden building derivatives: only approved almond_planks art.
     public static final BlockSetType ALMOND_BLOCK_SET_TYPE =
-        BlockSetTypeBuilder.copyOf(BlockSetType.OAK).register(ModRegistries.id("almond"));
+        new BlockSetTypeBuilder().blockSoundSet(BlockSoundSets.WOOD).build();
     public static final WoodType ALMOND_WOOD_TYPE =
-        new WoodTypeBuilder().register(ModRegistries.id("almond"), ALMOND_BLOCK_SET_TYPE);
+        new WoodTypeBuilder().blockSoundSet(BlockSoundSets.WOOD).build(ModRegistries.id("almond"), ALMOND_BLOCK_SET_TYPE);
 
     public static final ResourceKey<Block> ALMOND_STAIRS_KEY = ResourceKey.create(
         BuiltInRegistries.BLOCK.key(), ModRegistries.id("almond_stairs")
@@ -363,8 +363,7 @@ public final class ModBlocks {
 
     public static final ResourceKey<Feature> FRUIT_CHERRY_TREE_FEATURE =
         ResourceKey.create(Registries.FEATURE, ModRegistries.id("fruit_cherry_tree"));
-    public static final TreeGrower FRUIT_CHERRY_TREE_GROWER = new TreeGrower(
-        "italiansdelight:fruit_cherry", WeightedList.of(FRUIT_CHERRY_TREE_FEATURE),
+    public static final TreeGrower FRUIT_CHERRY_TREE_GROWER = new TreeGrower( WeightedList.of(FRUIT_CHERRY_TREE_FEATURE),
         WeightedList.of(), WeightedList.of(), null
     );
     public static final ResourceKey<Block> FRUIT_CHERRY_SAPLING_KEY =
@@ -395,8 +394,7 @@ public final class ModBlocks {
 
     public static final ResourceKey<Feature> ALMOND_TREE_FEATURE =
         ResourceKey.create(Registries.FEATURE, ModRegistries.id("almond_tree"));
-    public static final TreeGrower ALMOND_TREE_GROWER = new TreeGrower(
-        "italiansdelight:almond", WeightedList.of(ALMOND_TREE_FEATURE),
+    public static final TreeGrower ALMOND_TREE_GROWER = new TreeGrower( WeightedList.of(ALMOND_TREE_FEATURE),
         WeightedList.of(), WeightedList.of(), null
     );
     public static final ResourceKey<Block> ALMOND_SAPLING_KEY =
@@ -436,8 +434,7 @@ public final class ModBlocks {
         ResourceKey.create(Registries.FEATURE, ModRegistries.id("olive_tree"));
     public static final ResourceKey<Feature> ANCIENT_OLIVE_TREE_FEATURE =
         ResourceKey.create(Registries.FEATURE, ModRegistries.id("ancient_olive_tree"));
-    public static final TreeGrower OLIVE_TREE_GROWER = new TreeGrower(
-        "italiansdelight:olive", WeightedList.of(OLIVE_TREE_FEATURE),
+    public static final TreeGrower OLIVE_TREE_GROWER = new TreeGrower( WeightedList.of(OLIVE_TREE_FEATURE),
         WeightedList.of(ANCIENT_OLIVE_TREE_FEATURE), WeightedList.of(), null
     );
     public static final ResourceKey<Block> OLIVE_SAPLING_KEY =
@@ -461,9 +458,9 @@ public final class ModBlocks {
     // All their block and inventory models reuse the existing olive_planks.png.
     // BlockSetType/WoodType are registered once for future doors and signs.
     public static final BlockSetType OLIVE_BLOCK_SET_TYPE =
-        BlockSetTypeBuilder.copyOf(BlockSetType.OAK).register(ModRegistries.id("olive"));
+        new BlockSetTypeBuilder().blockSoundSet(BlockSoundSets.WOOD).build();
     public static final WoodType OLIVE_WOOD_TYPE =
-        new WoodTypeBuilder().register(ModRegistries.id("olive"), OLIVE_BLOCK_SET_TYPE);
+        new WoodTypeBuilder().blockSoundSet(BlockSoundSets.WOOD).build(ModRegistries.id("olive"), OLIVE_BLOCK_SET_TYPE);
 
     public static final ResourceKey<Block> OLIVE_STAIRS_KEY = ResourceKey.create(
         BuiltInRegistries.BLOCK.key(), ModRegistries.id("olive_stairs")
