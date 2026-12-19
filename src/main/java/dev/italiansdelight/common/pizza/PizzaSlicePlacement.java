@@ -157,6 +157,6 @@ public final class PizzaSlicePlacement {
         if (!player.getAbilities().instabuild) {
             held.shrink(1);
         }
-        server.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.7F, 1.0F);
+        server.playSound(null, pos, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")), SoundSource.BLOCKS, 0.7F, 1.0F);
     }
 }
