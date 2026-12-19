@@ -8,7 +8,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -80,22 +80,12 @@ public class CheeseVatScreen
     }
 
     @Override
-    public void extractBackground(
-        GuiGraphicsExtractor graphics,
-        int mouseX,
-        int mouseY,
-        float delta
-    ) {
-        super.extractBackground(
-            graphics,
-            mouseX,
-            mouseY,
-            delta
-        );
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
         // Main GUI
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             TEXTURE,
             leftPos,
             topPos,
@@ -127,7 +117,7 @@ public class CheeseVatScreen
         if (menu.isHeated()) {
 
             graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 TEXTURE,
                 leftPos + HEAT_X,
                 topPos + HEAT_Y,
@@ -147,7 +137,7 @@ public class CheeseVatScreen
         if (progress > 0) {
 
             graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 TEXTURE,
                 leftPos + PROGRESS_X,
                 topPos + PROGRESS_Y,
@@ -163,7 +153,7 @@ public class CheeseVatScreen
         // the red X only while automatic whey flow from the tank is disabled.
         if (!menu.isWheyFlowEnabled()) {
             graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 TEXTURE,
                 leftPos + WHEY_FLOW_X,
                 topPos + WHEY_FLOW_Y,
@@ -178,16 +168,10 @@ public class CheeseVatScreen
     }
 
     @Override
-    protected void extractTooltip(
-        GuiGraphicsExtractor graphics,
-        int mouseX,
-        int mouseY
-    ) {
-        super.extractTooltip(
-            graphics,
-            mouseX,
-            mouseY
-        );
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
 
         if (
             mouseX >= leftPos + WHEY_TANK_HOVER_X
