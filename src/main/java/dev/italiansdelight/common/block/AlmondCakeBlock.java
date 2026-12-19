@@ -119,7 +119,7 @@ public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZO
                 : level.setBlock(pos, state.setValue(BITES, bites + 1), Block.UPDATE_ALL);
         if (!success) return InteractionResult.FAIL;
         Block.popResource(level, pos.above(), new ItemStack(ModItems.ALMOND_CAKE_SLICE));
-        level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 0.75f, 1.05f);
+        level.playSound(null, pos, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.break")), SoundSource.BLOCKS, 0.75f, 1.05f);
         return InteractionResult.SUCCESS;
     }
 
