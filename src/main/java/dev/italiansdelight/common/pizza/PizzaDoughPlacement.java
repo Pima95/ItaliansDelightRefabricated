@@ -103,7 +103,7 @@ public final class PizzaDoughPlacement {
                                     PizzaQuarterSelection.nearestClockwiseFacing(player.getYRot()));
                     if (updated != current) {
                         pizzaEntity.setComposition(updated);
-                        server.playSound(null, clickedPos, SoundEvents.WOOL_PLACE,
+                        server.playSound(null, clickedPos, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")),
                                 SoundSource.BLOCKS, 0.55F, 1.15F);
                     }
                     return InteractionResult.SUCCESS;
@@ -185,7 +185,7 @@ public final class PizzaDoughPlacement {
                     held.hurtAndBreak(1, player, hand);
                 }
 
-                server.playSound(null, clickedPos, SoundEvents.WOOL_PLACE,
+                server.playSound(null, clickedPos, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")),
                         SoundSource.BLOCKS, 0.55F, rollingPin ? 0.9F : 0.95F);
                 return InteractionResult.SUCCESS;
             }
@@ -235,7 +235,7 @@ public final class PizzaDoughPlacement {
                 if (!player.getAbilities().instabuild) {
                     held.shrink(1);
                 }
-                server.playSound(null, target, SoundEvents.WOOL_PLACE,
+                server.playSound(null, target, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")),
                         SoundSource.BLOCKS, 0.7F, 1.0F);
                 server.gameEvent(player, GameEvent.BLOCK_PLACE, target);
                 return InteractionResult.SUCCESS;
@@ -282,7 +282,7 @@ public final class PizzaDoughPlacement {
                 if (!player.getAbilities().instabuild) {
                     held.shrink(1);
                 }
-                server.playSound(null, target, SoundEvents.WOOL_PLACE,
+                server.playSound(null, target, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")),
                         SoundSource.BLOCKS, 0.7F, 1.0F);
                 server.gameEvent(player, GameEvent.BLOCK_PLACE, target);
                 return InteractionResult.SUCCESS;
@@ -311,7 +311,7 @@ public final class PizzaDoughPlacement {
             if (!player.getAbilities().instabuild) {
                 held.shrink(1);
             }
-            server.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.7F, 1.0F);
+            server.playSound(null, pos, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace("block.wool.place")), SoundSource.BLOCKS, 0.7F, 1.0F);
             server.gameEvent(player, GameEvent.BLOCK_PLACE, pos);
             return InteractionResult.SUCCESS;
         });
