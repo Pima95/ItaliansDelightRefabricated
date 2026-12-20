@@ -2,6 +2,15 @@
 
 All notable changes to Italian's Delight Refabricated are documented here. The latest published GitHub release is **1.1.0**. Version **1.3.0** is being prepared on `feature/1.3.0`; version **1.2.0** retains its separate candidate history. See the [1.2.0 overview](docs/vineyard-chili-1.2.0/README.md) and [1.3.0 Italian changelog](docs/1.3.0/CHANGELOG.it.md).
 
+## 1.3.0 — Minecraft 26.4 port (unreleased)
+
+- Updated Minecraft/Fabric APIs, fluid registrations, rendering, menus, boats and Farmer's Delight integration for 26.4 (Java 25).
+- Fixed JEI development runtime dependency on MezzConfig; pinned Fabric Loom 1.19.7.
+- Corrected obsolete fluid tags and chili loot conditions, preserving the original Ghost Pepper chance.
+- Added legacy tank-fluid ID recovery, bucket guards and Cheese Vat shift-click bounds checking.
+- Added Italian and English translations for the 13 native item tags.
+- Earlier client and dedicated-server smoke tests passed; the final build and save-upgrade checks remain pending. See [porting review](docs/1.3.0/PORTING-26.4.md).
+
 ## 1.3.0 — Christmas Update (release candidate, 10 December 2026)
 
 **Minecraft 26.3 · Fabric · Java 25** — includes the Italian cuisine expansion previously developed for 2.0.0, in addition to the Christmas content.
