@@ -214,7 +214,7 @@ public final class SaltCauldronManager {
                     BlockPos.getX(packed), BlockPos.getY(packed), BlockPos.getZ(packed));
 
             // Unloaded chunks must neither progress nor be force-loaded.
-            if (!level.hasChunkAt(pos)) {
+            if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) {
                 continue;
             }
 
