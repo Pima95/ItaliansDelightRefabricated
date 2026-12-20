@@ -291,6 +291,10 @@ public class CheeseVatMenu extends AbstractContainerMenu {
         Player player,
         int slotIndex
     ) {
+        if (slotIndex < 0 || slotIndex >= this.slots.size()) {
+            return ItemStack.EMPTY;
+        }
+
         Slot slot =
             this.slots.get(slotIndex);
 
