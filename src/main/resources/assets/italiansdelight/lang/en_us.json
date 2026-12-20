@@ -661,5 +661,18 @@
   "item.italiansdelight.pettole": "Pettole",
   "block.italiansdelight.salsiccia_funghi_e_patate": "Sausage, Mushrooms and Potatoes",
   "item.italiansdelight.salsiccia_funghi_e_patate": "Sausage, Mushrooms and Potatoes",
-  "item.italiansdelight.salsiccia_funghi_e_patate_serving": "Serving of Sausage, Mushrooms and Potatoes"
+  "item.italiansdelight.salsiccia_funghi_e_patate_serving": "Serving of Sausage, Mushrooms and Potatoes",
+  "tag.item.italiansdelight.almond_logs": "Almond Logs",
+  "tag.item.italiansdelight.carrot_ingredients": "Carrot Ingredients",
+  "tag.item.italiansdelight.cooked_potato_ingredients": "Cooked Potato Ingredients",
+  "tag.item.italiansdelight.cow_milk": "Cow Milk",
+  "tag.item.italiansdelight.cured_meat_slices": "Cured Meat Slices",
+  "tag.item.italiansdelight.cured_meats": "Cured Meats",
+  "tag.item.italiansdelight.custard_milk": "Milk for Custard",
+  "tag.item.italiansdelight.fruit_cherry_logs": "Fruit Cherry Logs",
+  "tag.item.italiansdelight.olive_logs": "Olive Logs",
+  "tag.item.italiansdelight.raw_potato_ingredients": "Raw Potato Ingredients",
+  "tag.item.italiansdelight.salt": "Salt",
+  "tag.item.italiansdelight.sheep_milk": "Sheep Milk",
+  "tag.item.italiansdelight.stake_logs": "Stake Logs"
 }
