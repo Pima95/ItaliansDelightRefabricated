@@ -9,8 +9,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 
 /** Every bottle displays its own persistent wine-quality component. */
 public final class WineBottleItem extends Item {
@@ -22,9 +20,7 @@ public final class WineBottleItem extends Item {
         return super.finishUsingItem(stack, level, user);
     }
 
-    @Override public void appendHoverText(ItemStack stack, TooltipContext context,
-            TooltipDisplay display, Consumer<Component> consumer, TooltipFlag flag) {
-        super.appendHoverText(stack, context, display, consumer, flag);
+    public void appendCustomTooltip(ItemStack stack, Consumer<Component> consumer) {
         int quality = stack.getOrDefault(ModDataComponents.WINE_QUALITY, 0);
         consumer.accept(Component.translatable("tooltip.italiansdelight.wine_quality", quality)
                 .withStyle(ChatFormatting.GOLD));

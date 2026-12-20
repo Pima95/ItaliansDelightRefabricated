@@ -13,8 +13,6 @@ import org.jspecify.annotations.Nullable;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.utility.TextUtils;
 
@@ -57,12 +55,8 @@ public final class PizzaNamedItem extends Item {
         return data == null ? super.getName(stack) : PizzaDisplayNames.wholeName(data);
     }
 
-    @Override
-    public void appendHoverText(
-            ItemStack stack, TooltipContext context, TooltipDisplay display,
-            Consumer<Component> consumer, TooltipFlag type
-    ) {
-        super.appendHoverText(stack, context, display, consumer, type);
+    public void appendCustomTooltip(ItemStack stack, TooltipContext context,
+            Consumer<Component> consumer) {
         if (slice) {
             PizzaSliceData data = stack.get(ModDataComponents.PIZZA_SLICE_CONTENTS);
             if (data != null) {

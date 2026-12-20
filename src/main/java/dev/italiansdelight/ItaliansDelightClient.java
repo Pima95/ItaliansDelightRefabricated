@@ -1,6 +1,10 @@
 package dev.italiansdelight;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import dev.italiansdelight.common.item.PizzaNamedItem;
+import dev.italiansdelight.common.item.PizzaPeelItem;
+import dev.italiansdelight.common.item.WineBottleItem;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.core.WritableRegistry;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -138,6 +142,18 @@ public class ItaliansDelightClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        // Fabric 26.4: append custom item lines after the base tooltip.
+        ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+            if (lines.isEmpty()) return;
+            if (stack.getItem() instanceof PizzaNamedItem pizza) {
+                pizza.appendCustomTooltip(stack, context, lines::add);
+            } else if (stack.getItem() instanceof PizzaPeelItem peel) {
+                peel.appendCustomTooltip(stack, lines::add);
+            } else if (stack.getItem() instanceof WineBottleItem wine) {
+                wine.appendCustomTooltip(stack, lines::add);
+            }
+        });
+
         // The authored Rustic oil frames are already under textures/block/fluids.
         FluidRenderingRegistry.register(
             ModFluids.OLIVE_OIL_STILL,

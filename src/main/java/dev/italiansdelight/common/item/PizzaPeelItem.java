@@ -15,8 +15,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 
 /**
  * Reusable, nonstackable pizza transport tool.
@@ -80,11 +78,7 @@ public final class PizzaPeelItem extends Item {
         super.inventoryTick(stack, level, owner, slot);
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context,
-                                TooltipDisplay display, Consumer<Component> consumer,
-                                TooltipFlag type) {
-        super.appendHoverText(stack, context, display, consumer, type);
+    public void appendCustomTooltip(ItemStack stack, Consumer<Component> consumer) {
         PizzaPeelCargo cargo = stack.get(ModDataComponents.PEEL_CARGO);
         if (cargo == null) {
             consumer.accept(Component.translatable("item.italiansdelight.pizza_peel.empty")
