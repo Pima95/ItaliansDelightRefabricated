@@ -138,8 +138,8 @@ public final class LiquidSurfaceVisuals {
             || "italiansdelight:white_grape_juice".equals(fluidId);
         final int vertexColor = color;
         queue.submitCustomGeometry(stack,
-            translucent ? RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS)
-                        : RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS),
+            translucent ? RenderTypes.entityTranslucent(sprite.atlasLocation())
+                        : RenderTypes.entityCutout(sprite.atlasLocation()),
             (pose, out) -> {
                 // Counter-clockwise looking from above (upward winding).
                 vertex(pose, out, x0, y, z1, sprite.getU0(), sprite.getV1(), vertexColor, packedLight);
