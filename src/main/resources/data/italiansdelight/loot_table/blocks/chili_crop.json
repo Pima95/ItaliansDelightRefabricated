@@ -31,12 +31,10 @@
             {
               "type": "minecraft:item",
               "name": "italiansdelight:ghost_pepper",
-              "conditions": [
-                {
-                  "condition": "minecraft:random_chance",
-                  "chance": 0.023809523809523808
-                }
-              ]
+              "condition": {
+                "chance": 0.023809523809523808,
+                "type": "minecraft:random_chance"
+              }
             },
             {
               "type": "minecraft:item",
