@@ -68,7 +68,15 @@ public final class CompatibleFluidTank extends SingleFluidStorage {
         return key == null ? "" : key.toString();
     }
 
+    /** Map the two pre-26.4 flowing IDs to their unified registry entries. */
+    public static String canonicalFluidId(String id) {
+        if ("italiansdelight:flowing_olive_oil".equals(id)) return "italiansdelight:olive_oil";
+        if ("italiansdelight:flowing_apple_juice".equals(id)) return "italiansdelight:apple_juice";
+        return id;
+    }
+
     private static FluidVariant known(String fluidId) {
+        fluidId = canonicalFluidId(fluidId);
         if (fluidId == null || fluidId.isBlank()) return FluidVariant.blank();
         Identifier id = Identifier.tryParse(fluidId);
         if (id == null || !BuiltInRegistries.FLUID.containsKey(id))
@@ -81,6 +89,7 @@ public final class CompatibleFluidTank extends SingleFluidStorage {
     public boolean insertMb(String id, int volume) {
         if (!enabled.getAsBoolean() || id == null || id.isBlank() ||
             volume <= 0 || (long) volume * PER_MB > limit - amountDroplets()) return false;
+        id = canonicalFluidId(id);
         FluidVariant fluid = known(id);
         if (!fluid.isBlank()) {
             if (hasVirtualFluid()) return false;
@@ -130,7 +139,7 @@ public final class CompatibleFluidTank extends SingleFluidStorage {
         long requested = input.getLongOr("AmountDroplets", Math.max(0, original) * PER_MB);
         requested = Math.clamp(requested, 0L, limit);
         String fallback = oliveLegacy && original > 0 ? "italiansdelight:olive_oil" : "";
-        String id = input.getStringOr("FluidId", fallback);
+        String id = canonicalFluidId(input.getStringOr("FluidId", fallback));
         // Only undo the briefly introduced non-vanilla cow_milk ID from the
         // previous development build. Never rewrite the historical
         // "minecraft:milk" identifier in existing world saves.
