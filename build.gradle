@@ -52,13 +52,11 @@ dependencies {
 }
 
 // Replaces the version placeholder inside fabric.mod.json during the build.
+def modMetadata = [version: project.version.toString(), minecraft_version: project.minecraft_version.toString(), loader_version: project.loader_version.toString()]
 processResources {
-    inputs.property "version", project.version
-    inputs.property "minecraft_version", project.minecraft_version
-    inputs.property "loader_version", project.loader_version
-
+    inputs.properties(modMetadata)
     filesMatching("fabric.mod.json") {
-        expand "version": project.version, "minecraft_version": project.minecraft_version, "loader_version": project.loader_version
+        expand(modMetadata)
     }
 }
 
@@ -79,9 +77,10 @@ java {
 }
 
 // Includes the license in the final JAR with an artifact-specific name.
+def licenseArchiveSuffix = project.archives_base_name.toString()
 jar {
     from("LICENSE") {
-        rename { "${it}_${project.archives_base_name}" }
+        rename { "${it}_${licenseArchiveSuffix}" }
     }
     // Include upstream notices in the distributed JAR, not just in the Git repo.
     from("NOTICE") {
