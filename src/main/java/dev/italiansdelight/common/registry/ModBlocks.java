@@ -903,6 +903,8 @@ public final class ModBlocks {
             .setId(WILD_WHITE_GRAPE_VINE_KEY)));
 
     // Decorative posts only: the original crop_stake is the oak variant.
+    // Keep forceSolidOff for these collidable posts: their vertical shape is
+    // a full block high and would otherwise be classified as legacy-solid.
     public static final ResourceKey<Block> CROP_STAKE_KEY = ResourceKey.create(
         BuiltInRegistries.BLOCK.key(), ModRegistries.id("crop_stake"));
     public static final Block CROP_STAKE = register(CROP_STAKE_KEY,
@@ -940,7 +942,7 @@ public final class ModBlocks {
         BuiltInRegistries.BLOCK.key(), ModRegistries.id("staked_tomatoes"));
     public static final Block STAKED_TOMATOES = registerBlockOnly(STAKED_TOMATOES_KEY,
         new StakedTomatoBlock(Block.Properties.of()
-            .setId(STAKED_TOMATOES_KEY).noOcclusion().forceSolidOff()
+            .setId(STAKED_TOMATOES_KEY).noOcclusion().noCollision()
             .randomTicks().instabreak().sound(BlockSoundSets.CROP)));
 
     // Rustic-inspired grapevine and chili plants; seeds are BlockItems with their own IDs.
@@ -986,14 +988,14 @@ public final class ModBlocks {
         BuiltInRegistries.BLOCK.key(), ModRegistries.id("budding_chili"));
     public static final Block BUDDING_CHILI = registerBlockOnly(BUDDING_CHILI_KEY,
         new BuddingChiliBlock(Block.Properties.of()
-            .setId(BUDDING_CHILI_KEY).noCollision().noOcclusion().forceSolidOff()
+            .setId(BUDDING_CHILI_KEY).noCollision().noOcclusion()
             .randomTicks().instabreak().sound(BlockSoundSets.CROP)));
 
     public static final ResourceKey<Block> CHILI_CROP_KEY = ResourceKey.create(
         BuiltInRegistries.BLOCK.key(), ModRegistries.id("chili_crop"));
     public static final Block CHILI_CROP = registerBlockOnly(CHILI_CROP_KEY,
         new ChiliCropBlock(Block.Properties.of()
-            .setId(CHILI_CROP_KEY).noOcclusion().noCollision().forceSolidOff()
+            .setId(CHILI_CROP_KEY).noOcclusion().noCollision()
             .randomTicks().instabreak().sound(BlockSoundSets.CROP)));
     public static final ResourceKey<Item> CHILI_PEPPER_SEEDS_KEY = ResourceKey.create(
         BuiltInRegistries.ITEM.key(), ModRegistries.id("chili_pepper_seeds"));
@@ -1468,6 +1470,7 @@ public final class ModBlocks {
         return board;
     }
 
+    // Same legacy non-solid behavior as the original oak post; keep its collision.
     private static Block registerCropStakeVariant(String wood) {
         ResourceKey<Block> key = ResourceKey.create(BuiltInRegistries.BLOCK.key(),
             ModRegistries.id(wood + "_crop_stake"));
