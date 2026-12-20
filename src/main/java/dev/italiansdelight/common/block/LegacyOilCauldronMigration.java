@@ -67,7 +67,7 @@ public final class LegacyOilCauldronMigration {
         if (queue == null) return;
         while (!queue.isEmpty()) {
             BlockPos pos = queue.removeFirst();
-            if (!level.hasChunkAt(pos)) continue;
+            if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) continue;
             BlockState state = level.getBlockState(pos);
             if (!state.is(ModBlocks.OLIVE_OIL_CAULDRON)) continue;
             int levelCount = state.getValue(OliveOilCauldronBlock.LEVEL);
