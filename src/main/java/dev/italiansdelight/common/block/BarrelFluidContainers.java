@@ -1,6 +1,7 @@
 package dev.italiansdelight.common.block;
 
 import dev.italiansdelight.common.registry.ModItems;
+import dev.italiansdelight.common.fluid.CompatibleFluidTank;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -73,10 +74,10 @@ public final class BarrelFluidContainers {
         if (stack.is(ModItems.WHEY_BUCKET))
             return new Portion("italiansdelight:whey", 1000, Items.BUCKET);
         if (stack.getItem() instanceof BucketItem) {
-            // Minecraft 26.2 has no public BucketItem.getFluid(): resolve by the
+            // Resolve by the
             // registered SOURCE fluid's actual bucket item, supporting future fluids.
             for (Fluid fluid : BuiltInRegistries.FLUID) {
-                if (fluid != Fluids.LAVA && fluid.isSource(fluid.defaultFluidState()) &&
+                if (fluid != Fluids.EMPTY && fluid != Fluids.LAVA && fluid.getBucket() != null && fluid.isSource(fluid.defaultFluidState()) &&
                     stack.is(fluid.getBucket())) {
                     Identifier id = BuiltInRegistries.FLUID.getKey(fluid);
                     if (id != null) return new Portion(id.toString(), 1000, Items.BUCKET);
@@ -87,6 +88,8 @@ public final class BarrelFluidContainers {
     }
 
     public static ItemStack makeFilled(String id, int size) {
+        if (id == null || id.isBlank()) return ItemStack.EMPTY;
+        id = CompatibleFluidTank.canonicalFluidId(id);
         if (size == 250) {
             if ("italiansdelight:rennet".equals(id)) return new ItemStack(ModItems.RENNET);
             if ("italiansdelight:apple_cider_vinegar".equals(id)) return new ItemStack(ModItems.APPLE_CIDER_VINEGAR);
@@ -127,7 +130,7 @@ public final class BarrelFluidContainers {
         Identifier key = Identifier.tryParse(id);
         if (key == null) return ItemStack.EMPTY;
         Fluid fluid = BuiltInRegistries.FLUID.getValue(key);
-        if (fluid == null || fluid == Fluids.EMPTY || BuiltInRegistries.ITEM.getValue(fluid.getBucket()) == Items.AIR)
+        if (fluid == null || fluid == Fluids.EMPTY || fluid.getBucket() == null || BuiltInRegistries.ITEM.getValue(fluid.getBucket()) == Items.AIR)
             return ItemStack.EMPTY;
         return new ItemStack(BuiltInRegistries.ITEM.getValue(fluid.getBucket()));
     }
