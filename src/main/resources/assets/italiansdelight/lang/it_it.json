@@ -661,5 +661,18 @@
   "item.italiansdelight.pettole": "Pettole",
   "block.italiansdelight.salsiccia_funghi_e_patate": "Salsiccia, funghi e patate",
   "item.italiansdelight.salsiccia_funghi_e_patate": "Salsiccia, funghi e patate",
-  "item.italiansdelight.salsiccia_funghi_e_patate_serving": "Porzione di salsiccia, funghi e patate"
+  "item.italiansdelight.salsiccia_funghi_e_patate_serving": "Porzione di salsiccia, funghi e patate",
+  "tag.item.italiansdelight.almond_logs": "Tronchi di mandorlo",
+  "tag.item.italiansdelight.carrot_ingredients": "Ingredienti di carota",
+  "tag.item.italiansdelight.cooked_potato_ingredients": "Ingredienti di patate cotte",
+  "tag.item.italiansdelight.cow_milk": "Latte vaccino",
+  "tag.item.italiansdelight.cured_meat_slices": "Fette di salumi",
+  "tag.item.italiansdelight.cured_meats": "Salumi",
+  "tag.item.italiansdelight.custard_milk": "Latte per crema pasticciera",
+  "tag.item.italiansdelight.fruit_cherry_logs": "Tronchi di ciliegio da frutto",
+  "tag.item.italiansdelight.olive_logs": "Tronchi di ulivo",
+  "tag.item.italiansdelight.raw_potato_ingredients": "Ingredienti di patate crude",
+  "tag.item.italiansdelight.salt": "Sale",
+  "tag.item.italiansdelight.sheep_milk": "Latte di pecora",
+  "tag.item.italiansdelight.stake_logs": "Tronchi per tutori"
 }
