@@ -95,7 +95,12 @@ public class ChiliCropBlock extends TomatoBlock {
 
     @Override
     public void climbRopeAbove(ServerLevel level, BlockPos pos) {
-        if (!level.hasChunksAt(pos.offset(-1, -1, -1), pos.offset(1, 1, 1))) return;
+        // Check the entire neighboring chunk rectangle without loading chunks.
+        for (int x = (pos.getX() - 1) >> 4; x <= (pos.getX() + 1) >> 4; x++) {
+            for (int z = (pos.getZ() - 1) >> 4; z <= (pos.getZ() + 1) >> 4; z++) {
+                if (level.getChunkSource().getChunkNow(x, z) == null) return;
+            }
+        }
 
         // FDR's default counter uses 'is(this)' and cannot count a root and
         // a separate hanging subclass together. Count both concrete IDs.
