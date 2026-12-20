@@ -2,7 +2,7 @@
 // Loom prepares the Fabric/Minecraft development environment; maven-publish
 // is available for possible future artifact publishing.
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
     id 'maven-publish'
 }
 
@@ -15,13 +15,7 @@ base {
 
 // Additional repositories required for dependencies not available on Maven Central.
 repositories {
-    // Farmer's Delight Refabricated
-    maven {
-        name = "Cassian's Maven"
-        url = 'https://maven.cassian.cc'
-    }
-
-    // JEI - CurseForge Maven
+    // CurseForge Maven: FDR, JEI, MezzConfig and optional integrations
     maven {
         name = "CurseForge"
         url = "https://www.cursemaven.com"
@@ -72,6 +66,9 @@ processResources {
 // of bytecode or APIs from a different Java version.
 tasks.withType(JavaCompile).configureEach {
     it.options.release = 25
+    if (providers.gradleProperty('portingLint').isPresent()) {
+        options.compilerArgs.addAll(['-Xlint:deprecation', '-Xdiags:verbose'])
+    }
 }
 
 // Source/target toolchain configuration and sources JAR generation.
