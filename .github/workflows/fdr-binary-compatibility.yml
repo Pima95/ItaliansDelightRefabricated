@@ -1,0 +1,93 @@
+name: 1.3.1 packaged JAR compatibility - MC 26.3
+on:
+  push:
+    branches:
+      - feature/mc-26.3
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build once against oldest supported FDR
+        run: bash ./gradlew build --no-daemon --console=plain
+      - name: Verify actual packaged mod and record checksum
+        run: |
+          cd build/libs
+          python3 -c 'import json,zipfile; z=zipfile.ZipFile("italiansdelight-1.3.1-mc26.3.jar"); m=json.loads(z.read("fabric.mod.json")); assert m["version"]=="1.3.1-mc26.3"; assert m["id"]=="italiansdelight"; assert b"ReplaceOnRemoval" not in z.read("dev/italiansdelight/common/block/HangingChiliBlock.class"); assert b"ReplaceOnRemoval" not in z.read("dev/italiansdelight/common/block/GrapeLeavesBlock.class")'
+          sha256sum italiansdelight-1.3.1-mc26.3.jar > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: italiansdelight-1.3.1-mc26.3-candidate
+          path: |
+            build/libs/italiansdelight-1.3.1-mc26.3.jar
+            build/libs/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30
+  binary-test:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        fdr: ['26.3-3.6.30+refabricated', '26.3-3.6.32+refabricated']
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          name: italiansdelight-1.3.1-mc26.3-candidate
+          path: candidate
+      - name: Install same binary in independent Fabric server
+        env:
+          FDR: ${{ matrix.fdr }}
+          FAPI: '0.166.0+26.3'
+        run: |
+          set -euo pipefail
+          (cd candidate && sha256sum -c SHA256SUMS)
+          mkdir -p server/mods
+          cp candidate/*.jar server/mods/
+          curl -fL --retry 3 'https://meta.fabricmc.net/v2/versions/loader/26.3/0.20.1/1.0.3/server/jar' -o server/fabric-server-launch.jar
+          curl -fL --retry 3 "https://maven.cassian.cc/vectorwing/FarmersDelight/$FDR/FarmersDelight-$FDR.jar" -o server/mods/farmersdelight.jar
+          curl -fL --retry 3 "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/$FAPI/fabric-api-$FAPI.jar" -o server/mods/fabric-api.jar
+          printf 'eula=true\n' > server/eula.txt
+          printf 'online-mode=false\nserver-ip=127.0.0.1\n' > server/server.properties
+      - name: Verify real server startup with packaged JAR
+        env:
+          FDR: ${{ matrix.fdr }}
+        run: |
+          set -euo pipefail
+          cd server
+          touch startup.log
+          timeout --signal=INT --kill-after=15s 480s java -Xmx3G -jar fabric-server-launch.jar nogui > startup.log 2>&1 &
+          runner=$!
+          trap 'kill -INT "$runner" 2>/dev/null || true' EXIT
+          for i in $(seq 1 470); do
+            if grep -Eq 'Done \(' startup.log; then
+              grep -F "farmersdelight $FDR" startup.log
+              grep -F 'italiansdelight 1.3.1-mc26.3' startup.log
+              grep -F 'Pronta! Buon appetito.' startup.log
+              exit 0
+            fi
+            if ! kill -0 "$runner" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          tail -n 150 startup.log
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: binary-log-${{ matrix.fdr }}
+          path: server/startup.log
+          if-no-files-found: warn

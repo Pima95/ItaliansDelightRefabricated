@@ -2,6 +2,13 @@
 
 All notable changes to Italian's Delight Refabricated are documented here. The latest published GitHub release is **1.1.0**. Version **1.3.0** is being prepared on `feature/1.3.0`; version **1.2.0** retains its separate candidate history. See the [1.2.0 overview](docs/vineyard-chili-1.2.0/README.md) and [1.3.0 Italian changelog](docs/1.3.0/CHANGELOG.it.md).
 
+## 1.3.1 — Compatibility Update (release candidate)
+
+- Removed dependencies on Farmer's Delight's removed rope-restoration interface and configuration field.
+- Restore chili and grape ropes on player destruction and unsupported growth removal, without replacing occupied blocks.
+- Preserve registry IDs, block states and existing textures. No new gameplay content.
+- Compatibility targets: Minecraft 26.3, Farmer's Delight 3.6.30 and 3.6.32. Manual client and rope-behavior tests remain pending.
+
 ## 1.3.0 — Christmas Update (release candidate, 10 December 2026)
 
 **Minecraft 26.3 · Fabric · Java 25** — includes the Italian cuisine expansion previously developed for 2.0.0, in addition to the Christmas content.
