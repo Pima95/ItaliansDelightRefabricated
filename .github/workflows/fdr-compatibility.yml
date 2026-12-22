@@ -1,0 +1,51 @@
+name: FDR compatibility - Minecraft 26.3
+on:
+  push:
+    branches:
+      - feature/mc-26.3
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        fdr: ['26.3-3.6.30+refabricated', '26.3-3.6.32+refabricated']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build against selected FDR
+        run: bash ./gradlew build "-Pfdrf_version=${{ matrix.fdr }}" --no-daemon --console=plain
+      - name: Start disposable dedicated server
+        run: |
+          set -euo pipefail
+          mkdir -p run
+          printf 'eula=true\n' > run/eula.txt
+          printf 'online-mode=false\n' > run/server.properties
+          timeout --signal=INT --kill-after=15s 360s bash ./gradlew runServer "-Pfdrf_version=${{ matrix.fdr }}" --no-daemon --console=plain > compatibility-server.log 2>&1 &
+          runner=$!
+          trap 'kill -INT "$runner" 2>/dev/null || true' EXIT
+          for i in $(seq 1 350); do
+            if grep -Eq 'Done \(' compatibility-server.log; then
+              grep -F 'farmersdelight ${{ matrix.fdr }}' compatibility-server.log
+              grep -F '[Italian' compatibility-server.log | tail -10
+              exit 0
+            fi
+            if ! kill -0 "$runner" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          tail -n 150 compatibility-server.log
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compatibility-${{ matrix.fdr }}
+          path: compatibility-server.log
+          if-no-files-found: warn
