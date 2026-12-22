@@ -66,7 +66,12 @@ assert "return ModBlocks.CHILI_PEPPER_SEEDS;" in budding
 assert "new BlockItem(BUDDING_CHILI" in registry
 assert 'ModRegistries.id("budding_chili")' in registry
 assert "extends TomatoBlock" in chili
-assert "extends ChiliCropBlock implements ReplaceOnRemoval" in hanging
+assert "extends ChiliCropBlock {" in hanging
+assert "ReplaceOnRemoval" not in hanging
+assert "ENABLE_TOMATO_ROPE_PERMANENCE" not in hanging
+assert "playerWillDestroy(" in hanging
+assert "serverLevel.getBlockState(pos).isAir()" in hanging
+assert "level.destroyBlock(pos, true)" in hanging
 assert "super(properties, true)" in hanging
 for code in (chili, hanging):
     assert "getShape(" not in code, "Use FDR block geometry directly"
