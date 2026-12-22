@@ -855,7 +855,12 @@ for stem,canopy,seed,fruit in (
 assert "removeUnsupportedCanopy(level, pos);" in leaves_code
 assert "private void removeUnsupportedCanopy(ServerLevel level, BlockPos pos)" in leaves_code
 assert "current.getValue(DISTANCE) == 1 && current.getValue(GRAPES)" in leaves_code
-assert "level.removeBlock(pos, false);" in leaves_code
+assert "level.removeBlock(pos, false)" in leaves_code
+assert "ReplaceOnRemoval" not in leaves_code
+assert "playerWillDestroy(" in leaves_code
+assert "restoreRope(level, pos, current)" in leaves_code
+assert "if (!level.getBlockState(pos).isAir()) return;" in leaves_code
+assert ".setValue(HorizontalRopeBlock.AXIS, state.getValue(AXIS))" in leaves_code
 # Worldgen biomes are temperate; both cultivars have the same distribution.
 grape_biomes=worldreg.split("VEGETAL_DECORATION, WILD_GRAPE_VINE_PATCH")[0].split("BiomeSelectors.includeByKey(")[-1]
 white_grape_biomes=worldreg.split("VEGETAL_DECORATION, WILD_WHITE_GRAPE_VINE_PATCH")[0].split("BiomeSelectors.includeByKey(")[-1]
