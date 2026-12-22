@@ -4,21 +4,20 @@ import dev.italiansdelight.common.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.block.HangingTomatoBlock;
-import vectorwing.farmersdelight.refabricated.block.ReplaceOnRemoval;
 
 /**
  * FDR HangingTomatoBlock equivalent. No duplicate rope: a chili replaces
  * one real FDR rope while growing, then optionally restores the same rope
- * when broken, following FDR's own permanence setting.
+ * when broken, without relying on removed FDR internals.
  */
-public final class HangingChiliBlock extends ChiliCropBlock implements ReplaceOnRemoval {
+public final class HangingChiliBlock extends ChiliCropBlock {
     public HangingChiliBlock(Properties properties) {
         super(properties, true);
         registerDefaultState(stateDefinition.any().setValue(CHILI_AGE, 0));
@@ -44,17 +43,22 @@ public final class HangingChiliBlock extends ChiliCropBlock implements ReplaceOn
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         // FDR HangingTomatoBlock does not read ROPELOGGED (not a property of
         // hanging blocks). Its version would throw on an unsupported state.
-        if (!state.canSurvive(level, pos)) level.destroyBlock(pos, true);
+        if (!state.canSurvive(level, pos) && level.destroyBlock(pos, true)
+                && level.getBlockState(pos).isAir()) {
+            HangingTomatoBlock.placeRope(level, pos);
+        }
     }
 
     @Override
-    public boolean onRemove(BlockState state, BlockState next,
-            LevelAccessor level, BlockPos pos, int flags) {
-        if (Configuration.ENABLE_TOMATO_ROPE_PERMANENCE.get()
-                && (flags ^ Block.UPDATE_MOVE_BY_PISTON) != 0
-                && !state.is(next.getBlock()) && next.isAir()) {
-            return HangingTomatoBlock.placeRope(level, pos);
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (level instanceof ServerLevel serverLevel) {
+            // Restore only after vanilla destruction and loot processing.
+            serverLevel.getServer().execute(() -> {
+                if (serverLevel.getBlockState(pos).isAir()) {
+                    HangingTomatoBlock.placeRope(serverLevel, pos);
+                }
+            });
         }
-        return true;
+        return super.playerWillDestroy(level, pos, state, player);
     }
 }
