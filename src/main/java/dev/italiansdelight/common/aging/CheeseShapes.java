@@ -56,27 +56,25 @@ public final class CheeseShapes {
         Block.box(7, 0, 6, 9, 2, 7),
         Block.box(6, 0, 7, 10, 2, 9),
         Block.box(7, 0, 9, 9, 2, 10),
-        Block.box(7, 2, 7, 9, 3, 9),
-        Block.box(6.75, 2, 6.75, 9.25, 6, 9.25)
+        Block.box(7, 2, 7, 9, 3, 9)
     ).optimize();
 
     public static final VoxelShape HANGING_SCAMORZA = Shapes.or(
-        Block.box(7, -3.5, 7, 9, -3, 9),
-        Block.box(7, -3, 6, 9, -2.5, 7),
-        Block.box(6, -3, 7, 10, -2.5, 9),
-        Block.box(7, -3, 9, 9, -2.5, 10),
-        Block.box(6, -2.5, 5, 10, 0.5, 6),
-        Block.box(5, -2.5, 6, 11, 0.5, 10),
-        Block.box(6, -2.5, 10, 10, 0.5, 11),
-        Block.box(7, 0.5, 6, 9, 1.5, 7),
-        Block.box(6, 0.5, 7, 10, 1.5, 9),
-        Block.box(7, 0.5, 9, 9, 1.5, 10),
-        Block.box(7, 1.5, 7, 9, 2.5, 9),
-        Block.box(7, 2.5, 6, 9, 4, 7),
-        Block.box(6, 2.5, 7, 10, 4, 9),
-        Block.box(7, 2.5, 9, 9, 4, 10),
-        Block.box(7, 4, 7, 9, 4.5, 9),
-        Block.box(6.75, 2, 6.75, 9.25, 6, 9.25)
+        Block.box(7, -4, 7, 9, -3, 9),
+        Block.box(7, -3, 6, 9, -2, 7),
+        Block.box(6, -3, 7, 10, -2, 9),
+        Block.box(7, -3, 9, 9, -2, 10),
+        Block.box(6, -2, 5, 10, 1, 6),
+        Block.box(5, -2, 6, 11, 1, 10),
+        Block.box(6, -2, 10, 10, 1, 11),
+        Block.box(7, 1, 6, 9, 2, 7),
+        Block.box(6, 1, 7, 10, 2, 9),
+        Block.box(7, 1, 9, 9, 2, 10),
+        Block.box(7, 2, 7, 9, 3, 9),
+        Block.box(7, 3, 6, 9, 4, 7),
+        Block.box(6, 3, 7, 10, 4, 9),
+        Block.box(7, 3, 9, 9, 4, 10),
+        Block.box(7, 4, 7, 9, 5, 9)
     ).optimize();
 
     public static VoxelShape placed(AgingCheeseType type) {
