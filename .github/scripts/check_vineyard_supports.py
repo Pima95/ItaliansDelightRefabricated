@@ -65,7 +65,12 @@ assert "return ModBlocks.CHILI_PEPPER_SEEDS;" in budding
 assert "new BlockItem(BUDDING_CHILI" in registry
 assert 'ModRegistries.id("budding_chili")' in registry
 assert "extends TomatoBlock" in chili
-assert "extends ChiliCropBlock implements ReplaceOnRemoval" in hanging
+assert "extends ChiliCropBlock {" in hanging
+assert "ReplaceOnRemoval" not in hanging
+assert "ENABLE_TOMATO_ROPE_PERMANENCE" not in hanging
+assert "playerWillDestroy(" in hanging
+assert "serverLevel.getBlockState(pos).isAir()" in hanging
+assert "level.destroyBlock(pos, true)" in hanging
 assert "super(properties, true)" in hanging
 for code in (chili, hanging):
     assert "getShape(" not in code, "Use FDR block geometry directly"
@@ -850,7 +855,12 @@ for stem,canopy,seed,fruit in (
 assert "removeUnsupportedCanopy(level, pos);" in leaves_code
 assert "private void removeUnsupportedCanopy(ServerLevel level, BlockPos pos)" in leaves_code
 assert "current.getValue(DISTANCE) == 1 && current.getValue(GRAPES)" in leaves_code
-assert "level.removeBlock(pos, false);" in leaves_code
+assert "level.removeBlock(pos, false)" in leaves_code
+assert "ReplaceOnRemoval" not in leaves_code
+assert "playerWillDestroy(" in leaves_code
+assert "restoreRope(level, pos, current)" in leaves_code
+assert "if (!level.getBlockState(pos).isAir()) return;" in leaves_code
+assert ".setValue(HorizontalRopeBlock.AXIS, state.getValue(AXIS))" in leaves_code
 # Worldgen biomes are temperate; both cultivars have the same distribution.
 grape_biomes=worldreg.split("VEGETAL_DECORATION, WILD_GRAPE_VINE_PATCH")[0].split("BiomeSelectors.includeByKey(")[-1]
 white_grape_biomes=worldreg.split("VEGETAL_DECORATION, WILD_WHITE_GRAPE_VINE_PATCH")[0].split("BiomeSelectors.includeByKey(")[-1]

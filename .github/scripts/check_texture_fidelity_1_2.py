@@ -12,12 +12,14 @@ shapes={
     "almond_biscuits": "91ef81b4d57ba66a04665dc08ac339ca0f62009dbc358eb587f7177888ced703",
     "grape_cherry_fruit_salad": "94a6f60d060dcdc0395cc44ed7a2fcb958a97008552dc4b451ae3f04439e6825",
     "risotto_with_scamorza_and_olives": "5487e5f0756c33862bc124930544a1dbc9b4d55bf40ffc6284e77a726d0fe9fd",
-    "pasta_with_ricotta_and_pancetta": "eb9bbbc0e582eb073cf1cac6b468aa71400109fd2fcbf4350e90b708feacde99",
 }
 for name, expected in shapes.items():
     rgba=rgba_png(ASSETS / "textures/item" / (name + ".png"))
     alpha=bytes(rgba[3::4])
     assert sha256(alpha).hexdigest()==expected,(name,"outline unexpectedly changed")
+# Pasta silhouette was intentionally unified in 6ec69289; protect the exact approved PNG.
+from check_named_pizza_slices import git_blob_hash
+assert git_blob_hash(ASSETS / "textures/item/pasta_with_ricotta_and_pancetta.png") == "8dc2b8fc237a4832922ec5c898ff1f65793beeb0"
 # At the same time compare directly against unmodified textures in this mod.
 for revised,reference in (
     ("grape_cherry_fruit_salad","mozzarella_salad"),
