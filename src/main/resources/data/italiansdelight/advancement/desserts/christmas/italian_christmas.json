@@ -17,15 +17,23 @@
   },
   "criteria": {
     "panettone": {
-      "trigger": "minecraft:recipe_crafted",
+      "trigger": "minecraft:inventory_changed",
       "conditions": {
-        "recipes": "italiansdelight:panettone"
+        "items": [
+          {
+            "items": "italiansdelight:panettone"
+          }
+        ]
       }
     },
     "pandoro": {
-      "trigger": "minecraft:recipe_crafted",
+      "trigger": "minecraft:inventory_changed",
       "conditions": {
-        "recipes": "italiansdelight:pandoro"
+        "items": [
+          {
+            "items": "italiansdelight:pandoro"
+          }
+        ]
       }
     }
   },

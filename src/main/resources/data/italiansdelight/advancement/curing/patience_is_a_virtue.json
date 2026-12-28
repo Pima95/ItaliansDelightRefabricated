@@ -1,0 +1,62 @@
+{
+  "parent": "italiansdelight:curing/art_of_aging",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:salame"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.curing.patience_is_a_virtue.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.curing.patience_is_a_virtue.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "aged_product": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:prosciutto_crudo",
+              "italiansdelight:prosciutto_crudo_slice",
+              "italiansdelight:salame",
+              "italiansdelight:salame_slice",
+              "italiansdelight:pancetta",
+              "italiansdelight:pancetta_slice",
+              "italiansdelight:guanciale",
+              "italiansdelight:guanciale_slice",
+              "italiansdelight:bresaola",
+              "italiansdelight:bresaola_slice",
+              "italiansdelight:coppa",
+              "italiansdelight:coppa_slice",
+              "italiansdelight:speck",
+              "italiansdelight:speck_slice",
+              "italiansdelight:parmigiano_reggiano",
+              "italiansdelight:parmigiano_reggiano_wedge",
+              "italiansdelight:grated_parmigiano_reggiano",
+              "italiansdelight:pecorino_romano",
+              "italiansdelight:pecorino_romano_wedge",
+              "italiansdelight:grated_pecorino_romano",
+              "italiansdelight:gorgonzola",
+              "italiansdelight:gorgonzola_wedge",
+              "italiansdelight:provolone",
+              "italiansdelight:provolone_slice",
+              "italiansdelight:scamorza",
+              "italiansdelight:scamorza_slice"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "aged_product"
+    ]
+  ]
+}

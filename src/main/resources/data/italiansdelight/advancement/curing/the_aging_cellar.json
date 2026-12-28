@@ -1,0 +1,216 @@
+{
+  "parent": "italiansdelight:curing/the_butcher",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:provolone"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.curing.the_aging_cellar.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.curing.the_aging_cellar.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "prosciutto_crudo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:prosciutto_crudo",
+              "italiansdelight:prosciutto_crudo_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "salame": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:salame",
+              "italiansdelight:salame_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "pancetta": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:pancetta",
+              "italiansdelight:pancetta_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "guanciale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:guanciale",
+              "italiansdelight:guanciale_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "bresaola": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:bresaola",
+              "italiansdelight:bresaola_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "coppa": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:coppa",
+              "italiansdelight:coppa_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "speck": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:speck",
+              "italiansdelight:speck_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "parmigiano_reggiano": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:parmigiano_reggiano",
+              "italiansdelight:parmigiano_reggiano_wedge",
+              "italiansdelight:grated_parmigiano_reggiano"
+            ]
+          }
+        ]
+      }
+    },
+    "pecorino_romano": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:pecorino_romano",
+              "italiansdelight:pecorino_romano_wedge",
+              "italiansdelight:grated_pecorino_romano"
+            ]
+          }
+        ]
+      }
+    },
+    "gorgonzola": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:gorgonzola",
+              "italiansdelight:gorgonzola_wedge"
+            ]
+          }
+        ]
+      }
+    },
+    "provolone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:provolone",
+              "italiansdelight:provolone_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "scamorza": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:scamorza",
+              "italiansdelight:scamorza_slice"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "prosciutto_crudo"
+    ],
+    [
+      "salame"
+    ],
+    [
+      "pancetta"
+    ],
+    [
+      "guanciale"
+    ],
+    [
+      "bresaola"
+    ],
+    [
+      "coppa"
+    ],
+    [
+      "speck"
+    ],
+    [
+      "parmigiano_reggiano"
+    ],
+    [
+      "pecorino_romano"
+    ],
+    [
+      "gorgonzola"
+    ],
+    [
+      "provolone"
+    ],
+    [
+      "scamorza"
+    ]
+  ]
+}

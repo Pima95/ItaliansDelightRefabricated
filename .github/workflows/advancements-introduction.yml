@@ -17,7 +17,7 @@ jobs:
           distribution: temurin
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Check three sections, native counters, layout and vanilla texture
+      - name: Check four sections, possession, migration, native counters and layout
         run: python3 .github/scripts/check_intro_advancements.py
       - name: Build Minecraft 26.3 Fabric candidate
         run: bash ./gradlew build --no-daemon --console=plain

@@ -1,0 +1,38 @@
+{
+  "parent": "italiansdelight:curing/a_matter_of_time",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:smoked_scamorza"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.curing.smoked_to_perfection.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.curing.smoked_to_perfection.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "smoked": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:smoked_scamorza",
+              "italiansdelight:smoked_scamorza_slice"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "smoked"
+    ]
+  ]
+}

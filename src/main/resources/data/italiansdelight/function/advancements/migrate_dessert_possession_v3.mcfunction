@@ -1,0 +1,6 @@
+# One-time retrofit of former recipe criteria using already recorded possession.
+execute if entity @s[advancements={italiansdelight:introduction/tracking/tiramisu=true,italiansdelight:desserts/pick_me_up={tiramisu=false}}] run advancement grant @s only italiansdelight:desserts/pick_me_up tiramisu
+execute if entity @s[advancements={italiansdelight:introduction/tracking/sicilian_cannoli=true,italiansdelight:desserts/from_sicily_with_love={cannoli=false}}] run advancement grant @s only italiansdelight:desserts/from_sicily_with_love cannoli
+execute if entity @s[advancements={italiansdelight:introduction/tracking/panettone=true,italiansdelight:desserts/christmas/italian_christmas={panettone=false}}] run advancement grant @s only italiansdelight:desserts/christmas/italian_christmas panettone
+execute if entity @s[advancements={italiansdelight:introduction/tracking/pandoro=true,italiansdelight:desserts/christmas/italian_christmas={pandoro=false}}] run advancement grant @s only italiansdelight:desserts/christmas/italian_christmas pandoro
+execute if entity @s[advancements={italiansdelight:introduction/tracking/christmas_dessert_platter=true,italiansdelight:desserts/christmas/nothing_is_missing={platter=false}}] run advancement grant @s only italiansdelight:desserts/christmas/nothing_is_missing platter

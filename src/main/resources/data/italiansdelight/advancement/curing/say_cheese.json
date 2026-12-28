@@ -1,0 +1,188 @@
+{
+  "parent": "italiansdelight:curing/the_cheesemaker",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:gorgonzola"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.curing.say_cheese.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.curing.say_cheese.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mozzarella": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:mozzarella",
+              "italiansdelight:mozzarella_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "bocconcino": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:bocconcino"
+          }
+        ]
+      }
+    },
+    "burrata": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:burrata"
+          }
+        ]
+      }
+    },
+    "ricotta": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:ricotta"
+          }
+        ]
+      }
+    },
+    "mascarpone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:mascarpone"
+          }
+        ]
+      }
+    },
+    "parmigiano_reggiano": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:parmigiano_reggiano",
+              "italiansdelight:parmigiano_reggiano_wedge",
+              "italiansdelight:grated_parmigiano_reggiano"
+            ]
+          }
+        ]
+      }
+    },
+    "pecorino_romano": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:pecorino_romano",
+              "italiansdelight:pecorino_romano_wedge",
+              "italiansdelight:grated_pecorino_romano"
+            ]
+          }
+        ]
+      }
+    },
+    "gorgonzola": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:gorgonzola",
+              "italiansdelight:gorgonzola_wedge"
+            ]
+          }
+        ]
+      }
+    },
+    "provolone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:provolone",
+              "italiansdelight:provolone_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "scamorza": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:scamorza",
+              "italiansdelight:scamorza_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "smoked_scamorza": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:smoked_scamorza",
+              "italiansdelight:smoked_scamorza_slice"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mozzarella"
+    ],
+    [
+      "bocconcino"
+    ],
+    [
+      "burrata"
+    ],
+    [
+      "ricotta"
+    ],
+    [
+      "mascarpone"
+    ],
+    [
+      "parmigiano_reggiano"
+    ],
+    [
+      "pecorino_romano"
+    ],
+    [
+      "gorgonzola"
+    ],
+    [
+      "provolone"
+    ],
+    [
+      "scamorza"
+    ],
+    [
+      "smoked_scamorza"
+    ]
+  ]
+}

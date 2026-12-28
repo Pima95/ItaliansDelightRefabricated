@@ -1,0 +1,177 @@
+{
+  "parent": "italiansdelight:introduction/root",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:cheese_hook"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.curing.art_of_aging.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.curing.art_of_aging.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fresh_scamorza": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": "italiansdelight:cheese_hook",
+              "state": {
+                "cheese": "fresh_scamorza"
+              }
+            }
+          }
+        }
+      }
+    },
+    "fresh_provolone": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": "italiansdelight:cheese_hook",
+              "state": {
+                "cheese": "fresh_provolone"
+              }
+            }
+          }
+        }
+      }
+    },
+    "salted_ham": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": "italiansdelight:cheese_hook",
+              "state": {
+                "cheese": "salted_ham"
+              }
+            }
+          }
+        }
+      }
+    },
+    "raw_salame": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": "italiansdelight:cheese_hook",
+              "state": {
+                "cheese": "raw_salame"
+              }
+            }
+          }
+        }
+      }
+    },
+    "prepared_pancetta": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": "italiansdelight:cheese_hook",
+              "state": {
+                "cheese": "prepared_pancetta"
+              }
+            }
+          }
+        }
+      }
+    },
+    "prepared_guanciale": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": "italiansdelight:cheese_hook",
+              "state": {
+                "cheese": "prepared_guanciale"
+              }
+            }
+          }
+        }
+      }
+    },
+    "prepared_bresaola": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": "italiansdelight:cheese_hook",
+              "state": {
+                "cheese": "prepared_bresaola"
+              }
+            }
+          }
+        }
+      }
+    },
+    "prepared_coppa": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": "italiansdelight:cheese_hook",
+              "state": {
+                "cheese": "prepared_coppa"
+              }
+            }
+          }
+        }
+      }
+    },
+    "smoked_prepared_speck": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": "italiansdelight:cheese_hook",
+              "state": {
+                "cheese": "smoked_prepared_speck"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fresh_scamorza",
+      "fresh_provolone",
+      "salted_ham",
+      "raw_salame",
+      "prepared_pancetta",
+      "prepared_guanciale",
+      "prepared_bresaola",
+      "prepared_coppa",
+      "smoked_prepared_speck"
+    ]
+  ]
+}

@@ -17,9 +17,13 @@
   },
   "criteria": {
     "tiramisu": {
-      "trigger": "minecraft:recipe_crafted",
+      "trigger": "minecraft:inventory_changed",
       "conditions": {
-        "recipes": "italiansdelight:tiramisu"
+        "items": [
+          {
+            "items": "italiansdelight:tiramisu"
+          }
+        ]
       }
     }
   },

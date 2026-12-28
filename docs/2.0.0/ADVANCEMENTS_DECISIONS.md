@@ -1,6 +1,6 @@
 # Italian's Delight Refabricated 2.0.0 — Decisioni sugli avanzamenti
 
-**Stato:** specifica di progettazione approvata con le modifiche espresse dal maintainer il 28 dicembre 2026. **Introduzione, Pasta e risotti e Dolci/Natale sono implementate per il collaudo (18 avanzamenti visibili); le altre sezioni non sono implementate.** Vedi [ADVANCEMENTS_INTRODUCTION_TESTING.md](ADVANCEMENTS_INTRODUCTION_TESTING.md).  
+**Stato:** specifica di progettazione approvata con le modifiche espresse dal maintainer il 28 dicembre 2026. **Introduzione, Pasta e risotti, Dolci/Natale e Salumi e formaggi sono implementate per il collaudo (26 avanzamenti visibili); le altre sezioni non sono implementate.** Vedi [ADVANCEMENTS_INTRODUCTION_TESTING.md](ADVANCEMENTS_INTRODUCTION_TESTING.md).  
 **Branch di riferimento:** `feature/2.0.0`.
 
 ## 1. Decisioni vincolanti
@@ -134,7 +134,7 @@ Le voci seguenti provengono dalla proposta precedente e rimangono nel piano, **s
 ## 3. Regole di implementazione
 
 1. **Niente funzionalità inventate:** mappare ogni requisito a registrazioni, ricette ed eventi reali. Eventuali nomi/icone mancanti richiedono un'alternativa già presente oppure una decisione esplicita.
-2. **Trigger corretti:** distinguere ottenere, produrre, piazzare, usare, mangiare, completare stagionatura/fermentazione e ricomporre la pizza. Per azioni non rilevabili con i trigger vanilla, aggiungere criteri personalizzati nel rispetto della compatibilità.
+2. **Trigger corretti:** su richiesta del maintainer, gli avanzamenti di creazione/produzione verificano il possesso dell'oggetto almeno una volta (`inventory_changed`), non il crafting. Distinguere le azioni esplicite di piazzare, usare, mangiare, appendere e ricomporre la pizza. Per azioni non rilevabili con i trigger vanilla, aggiungere criteri personalizzati nel rispetto della compatibilità.
 3. **Progressi multipli:** per “tutti i tipi”, “tutti i piatti” e collezioni, definire un insieme di ID verificato e le condizioni `requirements` prima di scrivere i JSON. Evitare conteggi presunti se il catalogo cambia.
 4. **Rami e presentazione:** una root “Benvenuto in Italia!”, sette rami tematici più l'introduzione; il Natale è un sotto-ramo di Dolci. Solo “Questo è un crimine!” è `hidden`.
 5. **Stile grafico:** usare le icone degli item esistenti e lo sfondo della terracotta vanilla, senza texture custom; verificare resa e leggibilità in gioco.
@@ -146,15 +146,24 @@ Le voci seguenti provengono dalla proposta precedente e rimangono nel piano, **s
 
 - Tutti gli avanzamenti visibili hanno toast e chat abilitati, root inclusa su richiesta del maintainer.
 - Sfondo terracotta vanilla tramite ID di texture `minecraft:block/terracotta`; contatori nativi mediante requisiti separati.
-- Pasta e risotti: 25 tipi di pasta e 14 risotti; porzioni e piatti interi di lasagna/pasta al forno valgono come un tipo nel ramo pasta. I criteri attuali verificano l'ottenimento dei piatti cotti; la verifica di preparazione personale resta da implementare separatamente. Catalogo intro invariato a 113 ID.
+- Pasta e risotti: 25 tipi di pasta e 14 risotti; porzioni e piatti interi di lasagna/pasta al forno valgono come un tipo nel ramo pasta. I criteri verificano l'ottenimento dei piatti cotti, come da decisione del maintainer. Catalogo intro invariato a 113 ID.
 - Migrazione una tantum dei progressi storici dai tracker esistenti.
 
 ### Aggiornamento collaudo — Dolci e Natale
 
 - Mantenuta una sola scheda. I rami Introduzione, Pasta e risotti e Dolci partono dalla root; dentro ciascun ramo massimo due figli per nodo, evitando quattro avanzamenti impilati nella stessa colonna. Il layout rimane quello automatico di Minecraft; trascinare la schermata per vedere i nodi fuori dall'area visibile.
 - Dolci: 16 tipi del catalogo creativo, esclusi i gusci per cannoli e le porzioni come tipi separati. Le porzioni e i piatti interi equivalgono nel ramo Dolci; il catalogo introduttivo resta invariato a 113 ID.
-- Tiramisù, cannolo, panettone, pandoro e vassoio: crafting reale con il trigger vanilla `recipe_crafted` e campo `recipes` (26.3). Il dilemma di Natale richiede consumo reale delle due fette. Primo dolce, Sapori di Puglia e Pasticcere usano ottenimento degli item, in attesa di trigger per ogni lavorazione non vanilla. Pettole e vincotto appartengono alla sezione Puglia, non al catalogo creativo Dolci.
+- Tiramisù, cannolo, panettone, pandoro e vassoio: **possesso dell'oggetto finale almeno una volta**, tramite `inventory_changed`; il criterio `recipe_crafted` è stato rimosso per questi avanzamenti dopo il collaudo. Il dilemma di Natale richiede consumo reale delle due fette. Primo dolce, Sapori di Puglia e Pasticcere usano ottenimento degli item, in attesa di trigger per ogni lavorazione non vanilla. Pettole e vincotto appartengono alla sezione Puglia, non al catalogo creativo Dolci.
 - Nessun nuovo trigger Java, nessuna nuova texture, nessuna modifica alle ricette.
+
+### Aggiornamento collaudo — possesso e Salumi e formaggi
+
+- Tutti gli avanzamenti di creazione già implementati usano criteri persistenti di ottenimento nell'inventario; non richiedono crafting, oggetti simultaneamente nell'inventario o necessariamente nella mano selezionata. Conservati gli ID e i nomi dei criteri esistenti. Il consumo di panettone/pandoro resta reale.
+- Una migrazione invisibile una tantum recupera i cinque criteri dei dolci dai tracker storici esistenti, quando presenti; non può ricostruire oggetti mai registrati.
+- Salumi e formaggi: 8 avanzamenti in un quarto ramo dalla root. L'arte della stagionatura verifica l'interazione su un gancio con uno dei 9 stati di prodotto da lavorare; posare soltanto un gancio non basta.
+- Il salumiere: 7 prodotti effettivamente essiccati tramite gancio. Mortadella, che viene cotta/affumicata e non essiccata, è esclusa dalla raccolta dei salumi stagionati.
+- Dici cheese!: 11 tipi di formaggi finiti, esclusi i precursori freschi come tipi separati. La cantina dei sapori: 7 salumi essiccati + 5 formaggi stagionati/essiccati = 12. Porzioni, spicchi o grattugiato valgono come la rispettiva varietà, non contano due volte.
+- Per gli avanzamenti di produzione/stagionatura il possesso del prodotto finale è il criterio, non la prova che il giocatore abbia personalmente eseguito l'intera stagionatura. Le descrizioni dichiarano l'ottenimento. Nessuna modifica alle ricette, ai timer, ai blocchi, ai modelli, alle hitbox o al codice Java.
 
 ## 4. Esclusioni esplicite
 

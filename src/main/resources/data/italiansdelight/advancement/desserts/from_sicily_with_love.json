@@ -17,9 +17,13 @@
   },
   "criteria": {
     "cannoli": {
-      "trigger": "minecraft:recipe_crafted",
+      "trigger": "minecraft:inventory_changed",
       "conditions": {
-        "recipes": "italiansdelight:sicilian_cannoli"
+        "items": [
+          {
+            "items": "italiansdelight:sicilian_cannoli"
+          }
+        ]
       }
     }
   },

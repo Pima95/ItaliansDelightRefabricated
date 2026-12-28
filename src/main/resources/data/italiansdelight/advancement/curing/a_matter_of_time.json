@@ -1,0 +1,48 @@
+{
+  "parent": "italiansdelight:curing/the_cheesemaker",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:parmigiano_reggiano"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.curing.a_matter_of_time.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.curing.a_matter_of_time.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "aged_cheese": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:parmigiano_reggiano",
+              "italiansdelight:parmigiano_reggiano_wedge",
+              "italiansdelight:grated_parmigiano_reggiano",
+              "italiansdelight:pecorino_romano",
+              "italiansdelight:pecorino_romano_wedge",
+              "italiansdelight:grated_pecorino_romano",
+              "italiansdelight:gorgonzola",
+              "italiansdelight:gorgonzola_wedge",
+              "italiansdelight:provolone",
+              "italiansdelight:provolone_slice",
+              "italiansdelight:scamorza",
+              "italiansdelight:scamorza_slice"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "aged_cheese"
+    ]
+  ]
+}

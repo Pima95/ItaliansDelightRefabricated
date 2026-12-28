@@ -17,9 +17,13 @@
   },
   "criteria": {
     "platter": {
-      "trigger": "minecraft:recipe_crafted",
+      "trigger": "minecraft:inventory_changed",
       "conditions": {
-        "recipes": "italiansdelight:christmas_dessert_platter"
+        "items": [
+          {
+            "items": "italiansdelight:christmas_dessert_platter"
+          }
+        ]
       }
     }
   },

@@ -1,0 +1,134 @@
+{
+  "parent": "italiansdelight:curing/patience_is_a_virtue",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:prosciutto_crudo"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.curing.the_butcher.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.curing.the_butcher.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "prosciutto_crudo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:prosciutto_crudo",
+              "italiansdelight:prosciutto_crudo_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "salame": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:salame",
+              "italiansdelight:salame_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "pancetta": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:pancetta",
+              "italiansdelight:pancetta_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "guanciale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:guanciale",
+              "italiansdelight:guanciale_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "bresaola": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:bresaola",
+              "italiansdelight:bresaola_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "coppa": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:coppa",
+              "italiansdelight:coppa_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "speck": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:speck",
+              "italiansdelight:speck_slice"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "prosciutto_crudo"
+    ],
+    [
+      "salame"
+    ],
+    [
+      "pancetta"
+    ],
+    [
+      "guanciale"
+    ],
+    [
+      "bresaola"
+    ],
+    [
+      "coppa"
+    ],
+    [
+      "speck"
+    ]
+  ]
+}

@@ -1,20 +1,22 @@
-# Advancements — Introduction + Pasta and Risotto + Desserts (2.0.0)
+# Advancements — Introduction + Pasta and Risotto + Desserts + Curing (2.0.0)
 
-Three playable sections only: 18 visible advancements in one tab. The remaining planned branches are not implemented.
+Four playable sections only: 26 visible advancements in one tab. The remaining planned branches are not implemented.
 
 ## Implementation and reference
 
 - Minecraft 26.3 root background references the **vanilla terracotta** texture `minecraft:block/terracotta` directly. Custom terracotta texture removed.
-- All eighteen visible advancements explicitly enable toast and chat. The root is deliberately **not silent**, unlike the usual vanilla/Farmer's Delight root, to address maintainer feedback. Already completed advancements do not replay toast on login.
+- All twenty-six visible advancements explicitly enable toast and chat. The root is deliberately **not silent**, unlike the usual vanilla/Farmer's Delight root, to address maintainer feedback. Already completed advancements do not replay toast on login.
 - Follow the [Farmer's Delight Refabricated 26.3 implementation](https://github.com/MehVahdJukaar/FarmersDelightRefabricated/tree/fabric/latest/26.3/src/generated/resources/data/farmersdelight/advancement/main): `root.json` uses bare texture IDs, `master_chef.json` and `plant_all_crops.json` use one AND requirement for each separate collectible/action. IDR uses the same native advancement progress UI.
 - Master of Italian Cuisine has 113 independent inventory criteria. The previous frozen catalog treats whole and serving forms as separate IDs and cooked pizza as one ID, as before. No catalog expansion in this change.
 - Grandma's Kitchen and Al Dente are arbitrary distinct-count targets, not fixed subsets. Vanilla AND requirements expose 25 and 5 progress slots; hidden per-dish trackers award them through a native reward function. The function derives scores from the actual completed trackers, rather than blindly incrementing a saved score. Same dish repeatedly never adds progress. Pasta counts whole lasagna / serving and whole pasta al forno / serving as alternate forms, once per dish; raw forms do not count.
 - A one-time invisible `minecraft:tick` advancement runs migration from the existing 113 hidden trackers; it restores accumulated intro progress and recognizes previously obtained pasta/risotto. It does not poll every tick after completion. Old artificially granted completions without associated tracker history cannot be reconstructed. Achievements completed during migration may produce the normal toast/chat once; previously completed IDs are not intentionally re-announced.
-- Pasta and risotto branch uses inventory criteria for prepared dishes. This is intentionally a collection test, not proof of personal cooking (Farmer's Delight cooking pots do not reliably use vanilla crafting criteria; the source awards used recipes on taking the result). Text is honest: obtain, not cook. Dedicated cooking action triggers remain to be implemented/approved separately. The six visible names are those approved.
+- Pasta and risotto branch uses inventory criteria for prepared dishes. This is intentionally a collection test, not proof of personal cooking (Farmer's Delight cooking pots do not reliably use vanilla crafting criteria; the source awards used recipes on taking the result). Text is honest: obtain, not cook. The maintainer explicitly requested inventory acquisition for production objectives. The six visible names are those approved.
 - No changes to recipes, item registry, models, hitboxes, GUI rendering code, dependencies or the Farmer's Delight advancement tree.
 
-- Layout: three thematic paths from the existing root, at most two children for any non-root advancement. Vanilla arranges the coordinates; panning is still normal when the tree exceeds the viewport. Existing advancement IDs and criteria remain unchanged.
-- Desserts/Christmas: craft tiramisu, cannoli, panettone, pandoro and the full Christmas platter using the original crafting recipes; 26.3 uses the `recipes` field. Eat both Christmas cake slices through the native consumption trigger. First dessert, three Puglia products and 16 distinct desserts use inventory criteria; whole food and portions are alternate forms. Raw and fried cannoli shells are excluded; the cooked cannolo counts. No historical migration for the new crafting/consumption advancements because prior actions were not recorded.
+- Layout: four thematic paths from the existing root, at most two children for any non-root advancement. Vanilla arranges the coordinates; panning is still normal when the tree exceeds the viewport. Existing advancement IDs remain unchanged; the five recipe criteria below change trigger but retain their criterion names.
+- Desserts/Christmas: obtain the whole tiramisu, cannolo, panettone, pandoro and full Christmas platter. All five former recipe crafting criteria use `inventory_changed`. The item just needs to enter the inventory once; it need not be held in the selected hotbar slot or remain there indefinitely. Eat both Christmas cake slices through the native consumption trigger. First dessert, three Puglia products and 16 distinct desserts use inventory criteria; whole food and portions are alternate forms for the general dessert collection. Raw/fried cannoli shells are excluded.
+- One-time migration `migrate_dessert_possession_v3` restores the five updated criteria from previously completed per-dish trackers. This preserves existing progress and recognizes recorded historic possession. No unrecorded past events can be reconstructed.
+- Curing: actual insertion of one of nine processing products on the hanging hook uses vanilla `item_used_on_block` with a block-state location predicate, following the interaction-based vanilla pattern. Merely owning/placing a hook or removing a product is not the criterion. Collect 7 dried meats, 11 finished cheese types, and 12 matured/dried products (7 meats + 5 cheeses). Whole/portion forms are alternate representations; raw preparations do not count toward finished collections. Cooked mortadella is not a dried meat and smoked scamorza counts as a separate finished cheese but not as a separate aged/dried type. Production goals recognize obtaining finished items, not personal aging or smoking.
 
 ## Manual smoke test
 
@@ -31,14 +33,21 @@ Use a separate temporary world for `/advancement grant @s everything` preview te
 
 ## Dessert and layout smoke test
 
-- Pan the vanilla advancement window; verify Pasta, Introduction and Desserts branch directly from the Italian root and Christmas is a subtree of Desserts. Previous advancement completion must remain intact.
+- Pan the vanilla advancement window; verify Pasta, Introduction, Desserts and Curing branch directly from the Italian root and Christmas is a subtree of Desserts. Previous advancement completion must remain intact.
 - Obtain any prepared dessert: A Little Sweetness unlocks. A raw or fried cannoli shell must not count.
-- Use the crafting table recipes for tiramisu and cannoli; the corresponding achievements should unlock. Merely giving yourself the resulting items should not count for these two crafting achievements.
-- Craft panettone and pandoro independently; Italian Christmas displays 1/2 then completes. Eat both cake slices to unlock Christmas Dilemma (1/2 then complete).
-- Obtain cartellate, pettole, vincotto (3 separate criteria). Craft the full platter using its existing nine-ingredient recipe; that unlocks Nothing Is Missing.
+- Obtain tiramisu and cannoli through `/give`, trading, picking up, or crafting. The corresponding achievements should unlock once each. On an existing world, previously tracked possession should be restored automatically.
+- Obtain panettone and pandoro independently; Italian Christmas displays 1/2 then completes. Eat both cake slices to unlock Christmas Dilemma (1/2 then complete).
+- Obtain cartellate, pettole, vincotto (3 separate criteria). Obtain the full platter without requiring its recipe; that unlocks Nothing Is Missing.
 - Collect the prepared dessert catalog: The Pastry Chef shows 16 native criteria. Collecting a whole cake and its slice cannot count twice. It includes the creative dessert category's hot chocolate and Christmas platter.
 - Rejoin the world to ensure native progress persists.
 
+## Curing smoke test
+
+- Place the hanging hook: this alone must not award The Art of Aging. Hang `raw_salame` on it: expect a toast. Try a mature salame on a fresh hook in a separate world; it is not a processing state and must not unlock The Art of Aging.
+- Obtain `salame`, then `salame_slice`: expect 1/7 for The Butcher and 1/12 for The Aging Cellar, not 2/7 or 2/12. Obtain the other six dried meats separately.
+- Obtain mozzarella or a fresh cheese: The Cheesemaker. Obtain parmigiano reggiano: A Matter of Time. Obtain smoked scamorza: Smoked to Perfection. Test that fresh precursors do not count toward 11 finished cheese varieties.
+- Test the 7/7, 11/11 and 12/12 native counters and toast; use a test world, not forced advancement grants, to validate genuine conditions. Rejoin to check persistence.
+
 ## Automated checks
 
-`python3 .github/scripts/check_intro_advancements.py` validates the 18 visible nodes, actual item IDs, criteria groups and toast flags, threshold slots, distinct catalogs, migrated criteria, translation keys and vanilla background reference, recipe IDs, consume criteria and parent graph. GitHub Actions also builds with Java 25. A successful build alone does not establish in-game rendering or toast behavior.
+`python3 .github/scripts/check_intro_advancements.py` validates the 26 visible nodes, actual item IDs, criteria groups and toast flags, threshold slots, distinct catalogs, migrated criteria, translation keys and vanilla background reference, possession, hanging-state and consume criteria, catalog membership and parent graph. GitHub Actions also builds with Java 25. A successful build alone does not establish in-game rendering or toast behavior.
