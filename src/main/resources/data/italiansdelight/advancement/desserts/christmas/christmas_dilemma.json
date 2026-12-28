@@ -1,0 +1,44 @@
+{
+  "parent": "italiansdelight:desserts/christmas/italian_christmas",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:pandoro"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.desserts.christmas.christmas_dilemma.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.desserts.christmas.christmas_dilemma.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "panettone": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:panettone_slice"
+        }
+      }
+    },
+    "pandoro": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pandoro_slice"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "panettone"
+    ],
+    [
+      "pandoro"
+    ]
+  ]
+}

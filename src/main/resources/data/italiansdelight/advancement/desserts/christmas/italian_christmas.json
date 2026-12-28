@@ -1,0 +1,40 @@
+{
+  "parent": "italiansdelight:desserts/a_little_sweetness",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:panettone"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.desserts.christmas.italian_christmas.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.desserts.christmas.italian_christmas.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "panettone": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "italiansdelight:panettone"
+      }
+    },
+    "pandoro": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "italiansdelight:pandoro"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "panettone"
+    ],
+    [
+      "pandoro"
+    ]
+  ]
+}

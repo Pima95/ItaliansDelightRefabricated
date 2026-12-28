@@ -1,5 +1,5 @@
 {
-  "parent": "italiansdelight:pasta/first_pasta",
+  "parent": "italiansdelight:pasta/roman_tradition",
   "display": {
     "icon": {
       "id": "italiansdelight:lasagna"

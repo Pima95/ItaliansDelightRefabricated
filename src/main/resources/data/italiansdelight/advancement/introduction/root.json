@@ -14,7 +14,7 @@
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false,
-    "background": "italiansdelight:gui/advancements/backgrounds/terracotta"
+    "background": "minecraft:block/terracotta"
   },
   "criteria": {
     "first_ingredient": {

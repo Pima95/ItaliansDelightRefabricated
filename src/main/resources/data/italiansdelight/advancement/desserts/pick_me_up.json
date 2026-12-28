@@ -1,0 +1,31 @@
+{
+  "parent": "italiansdelight:desserts/a_little_sweetness",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:tiramisu"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.desserts.pick_me_up.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.desserts.pick_me_up.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiramisu": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "italiansdelight:tiramisu"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiramisu"
+    ]
+  ]
+}

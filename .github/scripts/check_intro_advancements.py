@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Regression checks for the native introduction and pasta/risotto branches."""
+"""Regression checks for the native introduction, pasta/risotto and dessert branches."""
 import json
-import struct
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -11,6 +11,7 @@ MOD = DATA / "italiansdelight"
 ADV = MOD / "advancement"
 INTRO = ADV / "introduction"
 PASTA = ADV / "pasta"
+DESSERTS = ADV / "desserts"
 FUNC = MOD / "function/advancements"
 
 def read(path):
@@ -55,17 +56,25 @@ tree = {
     "introduction/first_chef": ("introduction/root", "task", 1),
     "introduction/grandmas_kitchen": ("introduction/first_chef", "goal", 25),
     "introduction/master_chef": ("introduction/grandmas_kitchen", "challenge", 113),
-    "pasta/first_pasta": ("introduction/first_chef", "task", 1),
+    "pasta/first_pasta": ("introduction/root", "task", 1),
     "pasta/al_dente": ("pasta/first_pasta", "goal", 5),
-    "pasta/roman_tradition": ("pasta/first_pasta", "goal", 2),
-    "pasta/layer_by_layer": ("pasta/first_pasta", "task", 1),
+    "pasta/roman_tradition": ("pasta/al_dente", "goal", 2),
+    "pasta/layer_by_layer": ("pasta/roman_tradition", "task", 1),
     "pasta/king_of_risotto": ("pasta/first_pasta", "challenge", 14),
     "pasta/pasta_every_day": ("pasta/al_dente", "challenge", 25),
+    "desserts/a_little_sweetness": ("introduction/root", "task", 1),
+    "desserts/pick_me_up": ("desserts/a_little_sweetness", "task", 1),
+    "desserts/from_sicily_with_love": ("desserts/pick_me_up", "task", 1),
+    "desserts/christmas/italian_christmas": ("desserts/a_little_sweetness", "goal", 2),
+    "desserts/christmas/flavors_of_puglia": ("desserts/christmas/italian_christmas", "goal", 3),
+    "desserts/christmas/christmas_dilemma": ("desserts/christmas/italian_christmas", "goal", 2),
+    "desserts/christmas/nothing_is_missing": ("desserts/christmas/flavors_of_puglia", "goal", 1),
+    "desserts/christmas/pastry_chef": ("desserts/christmas/nothing_is_missing", "challenge", 16),
 }
 translations = [read(ASSETS / "lang" / (lang + ".json")) for lang in ("it_it", "en_us")]
 visible = {}
-for branch in (INTRO, PASTA):
-    for path in branch.glob("*.json"):
+for branch in (INTRO, PASTA, DESSERTS):
+    for path in branch.rglob("*.json"):
         obj = read(path)
         if "display" in obj:
             visible[str(path.relative_to(ADV).with_suffix("")).replace("\\", "/")] = obj
@@ -86,13 +95,9 @@ for key, (parent, frame, count) in tree.items():
         assert "background" not in display
     else:
         assert "parent" not in obj
-        # 26.3 resolves bare texture ID directly to textures/<path>.png, not GUI sprites.
-        namespace, path = display["background"].split(":", 1)
-        assert namespace == "italiansdelight"
-        background = ASSETS / "textures" / (path + ".png")
-        blob = background.read_bytes()
-        assert blob.startswith(b"\x89PNG\r\n\x1a\n")
-        assert struct.unpack(">II", blob[16:24]) == (32, 32)
+        assert display["background"] == "minecraft:block/terracotta"
+        assert not (ASSETS / "textures/gui/advancements/backgrounds/terracotta.png").exists()
+        assert not (ASSETS / "textures/gui/sprites/advancements/backgrounds/terracotta.png").exists()
     for strings in translations:
         assert strings.get(display["title"]["translate"])
         assert strings.get(display["description"]["translate"])
@@ -150,4 +155,44 @@ for key, obj in visible.items():
         for item in items_for(condition):
             assert f"execute if entity {has(item)}" in migrate
             assert f"run advancement grant @s only italiansdelight:{key} {criterion}" in migrate
-print("OK: 10 visible advancements, 113 distinct food trackers, native counters, migration, translations and background.")
+# The single root may fan out to thematic branches; avoid wide sibling groups
+# inside the thematic trees. Parent changes must not affect unlock criteria.
+children = Counter(parent for parent, _, _ in tree.values() if parent)
+assert children["introduction/root"] == 3
+assert all(count <= 2 for parent, count in children.items() if parent != "introduction/root")
+for key in tree:
+    seen = set()
+    while key is not None:
+        assert key in tree and key not in seen, key
+        seen.add(key)
+        key = tree[key][0]
+
+dessert_items = read(MOD / "tags/item/creative/desserts.json")["values"]
+desserts = [x for x in dessert_items if not name(x).endswith(("_shell", "_slice", "_serving"))]
+assert len(desserts) == len(set(desserts)) == 16
+
+def dessert_variants(item):
+    return [x for x in dessert_items if x in (item, item + "_slice", item + "_serving")]
+
+def crafted(recipe):
+    recipe_file = MOD / "recipe" / (recipe + ".json")
+    obj = read(recipe_file)
+    assert obj["type"].startswith("minecraft:crafting_")
+    assert obj["result"]["id"] == "italiansdelight:" + recipe
+    return {"trigger": "minecraft:recipe_crafted", "conditions": {"recipes": "italiansdelight:" + recipe}}
+
+def consumed(item):
+    return {"trigger": "minecraft:consume_item", "conditions": {"item": {"items": "italiansdelight:" + item}}}
+
+assert visible["desserts/a_little_sweetness"]["criteria"] == {"dessert": inventory([v for x in desserts for v in dessert_variants(x)])}
+assert visible["desserts/pick_me_up"]["criteria"] == {"tiramisu": crafted("tiramisu")}
+assert visible["desserts/from_sicily_with_love"]["criteria"] == {"cannoli": crafted("sicilian_cannoli")}
+assert visible["desserts/christmas/italian_christmas"]["criteria"] == {"panettone": crafted("panettone"), "pandoro": crafted("pandoro")}
+assert visible["desserts/christmas/flavors_of_puglia"]["criteria"] == {x: inventory(["italiansdelight:" + x]) for x in ("cartellate", "pettole", "vincotto")}
+assert visible["desserts/christmas/christmas_dilemma"]["criteria"] == {"panettone": consumed("panettone_slice"), "pandoro": consumed("pandoro_slice")}
+assert visible["desserts/christmas/nothing_is_missing"]["criteria"] == {"platter": crafted("christmas_dessert_platter")}
+assert visible["desserts/christmas/pastry_chef"]["criteria"] == {name(x): inventory(dessert_variants(x)) for x in desserts}
+for x in dessert_items:
+    assert (ASSETS / "items" / (name(x) + ".json")).is_file(), x
+
+print("OK: 18 visible advancements, 113 distinct food trackers, native counters, recipe/consumption criteria, migration, translations, layout and vanilla background.")

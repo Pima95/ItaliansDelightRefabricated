@@ -2,7 +2,7 @@
   "parent": "italiansdelight:pasta/first_pasta",
   "display": {
     "icon": {
-      "id": "italiansdelight:pasta_with_pesto"
+      "id": "italiansdelight:pasta_sheet"
     },
     "title": {
       "translate": "advancements.italiansdelight.pasta.al_dente.title"

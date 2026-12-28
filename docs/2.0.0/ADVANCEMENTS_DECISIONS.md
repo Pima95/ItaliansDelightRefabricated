@@ -1,6 +1,6 @@
 # Italian's Delight Refabricated 2.0.0 — Decisioni sugli avanzamenti
 
-**Stato:** specifica di progettazione approvata con le modifiche espresse dal maintainer il 28 dicembre 2026. **Introduzione e Pasta e risotti sono implementate per il collaudo (10 avanzamenti visibili); le altre sezioni non sono implementate.** Vedi [ADVANCEMENTS_INTRODUCTION_TESTING.md](ADVANCEMENTS_INTRODUCTION_TESTING.md).  
+**Stato:** specifica di progettazione approvata con le modifiche espresse dal maintainer il 28 dicembre 2026. **Introduzione, Pasta e risotti e Dolci/Natale sono implementate per il collaudo (18 avanzamenti visibili); le altre sezioni non sono implementate.** Vedi [ADVANCEMENTS_INTRODUCTION_TESTING.md](ADVANCEMENTS_INTRODUCTION_TESTING.md).  
 **Branch di riferimento:** `feature/2.0.0`.
 
 ## 1. Decisioni vincolanti
@@ -15,7 +15,7 @@
 - Gli avanzamenti di **Natale** formano una **sottosezione del ramo Dolci**, non un ramo principale autonomo.
 - Prevedere **un solo avanzamento segreto**, «Questo è un crimine! / This Is a Crime!», collegato al tentativo di mettere **ananas sulla pizza**. L'interazione è **da progettare/implementare**: non va considerata già presente; nessun altro segreto.
 - Tipi di avanzamento approvati: **task**, **goal**, **challenge** e **hidden** (quest'ultimo solo per il segreto previsto).
-- Approvati **sfondo personalizzato in stile terracotta italiana** (proposta estetica da definire) e **trigger personalizzati** per azioni reali di stagionatura, fermentazione e composizione delle pizze: evitare di sostituirli indiscriminatamente con il semplice possesso degli item.
+- Approvati **sfondo della terracotta vanilla** (`minecraft:block/terracotta`, senza asset personalizzati) e **trigger personalizzati** per azioni reali di stagionatura, fermentazione e composizione delle pizze: evitare di sostituirli indiscriminatamente con il semplice possesso degli item.
 
 ## 2. Catalogo pianificato
 
@@ -137,7 +137,7 @@ Le voci seguenti provengono dalla proposta precedente e rimangono nel piano, **s
 2. **Trigger corretti:** distinguere ottenere, produrre, piazzare, usare, mangiare, completare stagionatura/fermentazione e ricomporre la pizza. Per azioni non rilevabili con i trigger vanilla, aggiungere criteri personalizzati nel rispetto della compatibilità.
 3. **Progressi multipli:** per “tutti i tipi”, “tutti i piatti” e collezioni, definire un insieme di ID verificato e le condizioni `requirements` prima di scrivere i JSON. Evitare conteggi presunti se il catalogo cambia.
 4. **Rami e presentazione:** una root “Benvenuto in Italia!”, sette rami tematici più l'introduzione; il Natale è un sotto-ramo di Dolci. Solo “Questo è un crimine!” è `hidden`.
-5. **Stile grafico:** usare le icone degli item esistenti e uno sfondo personalizzato ispirato alla terracotta italiana; verificare resa e leggibilità in gioco.
+5. **Stile grafico:** usare le icone degli item esistenti e lo sfondo della terracotta vanilla, senza texture custom; verificare resa e leggibilità in gioco.
 6. **Localizzazione:** nomi e descrizioni in `it_it` e `en_us`; le traduzioni ulteriori saranno gestite secondo la strategia generale delle lingue del progetto.
 7. **Compatibilità:** preservare ID già registrati, comportamento di Farmer's Delight, ricette e modelli/UV/hitbox dei prodotti appesi. Nessuna modifica di gameplay deve derivare automaticamente dalla sola documentazione.
 8. **Collaudo:** compilazione, avvio client e server, progressione di ogni criterio, reload del mondo, salvataggio dei progressi e test delle condizioni segrete, se implementate.
@@ -145,9 +145,16 @@ Le voci seguenti provengono dalla proposta precedente e rimangono nel piano, **s
 ### Aggiornamento collaudo — Introduzione e Pasta e risotti
 
 - Tutti gli avanzamenti visibili hanno toast e chat abilitati, root inclusa su richiesta del maintainer.
-- Sfondo terracotta corretto per il percorso texture di Minecraft 26.3; contatori nativi mediante requisiti separati.
+- Sfondo terracotta vanilla tramite ID di texture `minecraft:block/terracotta`; contatori nativi mediante requisiti separati.
 - Pasta e risotti: 25 tipi di pasta e 14 risotti; porzioni e piatti interi di lasagna/pasta al forno valgono come un tipo nel ramo pasta. I criteri attuali verificano l'ottenimento dei piatti cotti; la verifica di preparazione personale resta da implementare separatamente. Catalogo intro invariato a 113 ID.
 - Migrazione una tantum dei progressi storici dai tracker esistenti.
+
+### Aggiornamento collaudo — Dolci e Natale
+
+- Mantenuta una sola scheda. I rami Introduzione, Pasta e risotti e Dolci partono dalla root; dentro ciascun ramo massimo due figli per nodo, evitando quattro avanzamenti impilati nella stessa colonna. Il layout rimane quello automatico di Minecraft; trascinare la schermata per vedere i nodi fuori dall'area visibile.
+- Dolci: 16 tipi del catalogo creativo, esclusi i gusci per cannoli e le porzioni come tipi separati. Le porzioni e i piatti interi equivalgono nel ramo Dolci; il catalogo introduttivo resta invariato a 113 ID.
+- Tiramisù, cannolo, panettone, pandoro e vassoio: crafting reale con il trigger vanilla `recipe_crafted` e campo `recipes` (26.3). Il dilemma di Natale richiede consumo reale delle due fette. Primo dolce, Sapori di Puglia e Pasticcere usano ottenimento degli item, in attesa di trigger per ogni lavorazione non vanilla. Pettole e vincotto appartengono alla sezione Puglia, non al catalogo creativo Dolci.
+- Nessun nuovo trigger Java, nessuna nuova texture, nessuna modifica alle ricette.
 
 ## 4. Esclusioni esplicite
 

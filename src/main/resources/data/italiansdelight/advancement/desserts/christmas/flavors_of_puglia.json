@@ -1,0 +1,61 @@
+{
+  "parent": "italiansdelight:desserts/christmas/italian_christmas",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:cartellate"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.desserts.christmas.flavors_of_puglia.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.desserts.christmas.flavors_of_puglia.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cartellate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:cartellate"
+          }
+        ]
+      }
+    },
+    "pettole": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pettole"
+          }
+        ]
+      }
+    },
+    "vincotto": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:vincotto"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cartellate"
+    ],
+    [
+      "pettole"
+    ],
+    [
+      "vincotto"
+    ]
+  ]
+}

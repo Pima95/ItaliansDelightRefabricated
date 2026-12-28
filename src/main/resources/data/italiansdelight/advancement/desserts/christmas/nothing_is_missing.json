@@ -1,0 +1,31 @@
+{
+  "parent": "italiansdelight:desserts/christmas/flavors_of_puglia",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:christmas_dessert_platter"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.desserts.christmas.nothing_is_missing.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.desserts.christmas.nothing_is_missing.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "platter": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "italiansdelight:christmas_dessert_platter"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "platter"
+    ]
+  ]
+}

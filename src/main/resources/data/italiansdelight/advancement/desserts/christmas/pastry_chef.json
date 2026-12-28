@@ -1,0 +1,248 @@
+{
+  "parent": "italiansdelight:desserts/christmas/nothing_is_missing",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:almond_cake"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.desserts.christmas.pastry_chef.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.desserts.christmas.pastry_chef.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "grape_cherry_fruit_salad": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:grape_cherry_fruit_salad"
+          }
+        ]
+      }
+    },
+    "cherry_jam_toast": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:cherry_jam_toast"
+          }
+        ]
+      }
+    },
+    "almond_cake": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:almond_cake",
+              "italiansdelight:almond_cake_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "cherry_tart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:cherry_tart",
+              "italiansdelight:cherry_tart_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "almond_biscuits": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:almond_biscuits"
+          }
+        ]
+      }
+    },
+    "cherry_biscuits": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:cherry_biscuits"
+          }
+        ]
+      }
+    },
+    "sicilian_cannoli": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:sicilian_cannoli"
+          }
+        ]
+      }
+    },
+    "tiramisu": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:tiramisu",
+              "italiansdelight:tiramisu_serving"
+            ]
+          }
+        ]
+      }
+    },
+    "panettone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:panettone",
+              "italiansdelight:panettone_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "pandoro": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:pandoro",
+              "italiansdelight:pandoro_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "ciambellone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:ciambellone",
+              "italiansdelight:ciambellone_slice"
+            ]
+          }
+        ]
+      }
+    },
+    "almond_nougat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:almond_nougat"
+          }
+        ]
+      }
+    },
+    "chocolate_almonds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:chocolate_almonds"
+          }
+        ]
+      }
+    },
+    "cartellate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:cartellate"
+          }
+        ]
+      }
+    },
+    "hot_chocolate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:hot_chocolate"
+          }
+        ]
+      }
+    },
+    "christmas_dessert_platter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:christmas_dessert_platter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "grape_cherry_fruit_salad"
+    ],
+    [
+      "cherry_jam_toast"
+    ],
+    [
+      "almond_cake"
+    ],
+    [
+      "cherry_tart"
+    ],
+    [
+      "almond_biscuits"
+    ],
+    [
+      "cherry_biscuits"
+    ],
+    [
+      "sicilian_cannoli"
+    ],
+    [
+      "tiramisu"
+    ],
+    [
+      "panettone"
+    ],
+    [
+      "pandoro"
+    ],
+    [
+      "ciambellone"
+    ],
+    [
+      "almond_nougat"
+    ],
+    [
+      "chocolate_almonds"
+    ],
+    [
+      "cartellate"
+    ],
+    [
+      "hot_chocolate"
+    ],
+    [
+      "christmas_dessert_platter"
+    ]
+  ]
+}

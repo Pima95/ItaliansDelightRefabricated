@@ -1,5 +1,5 @@
 {
-  "parent": "italiansdelight:pasta/first_pasta",
+  "parent": "italiansdelight:pasta/al_dente",
   "display": {
     "icon": {
       "id": "italiansdelight:pasta_alla_carbonara"

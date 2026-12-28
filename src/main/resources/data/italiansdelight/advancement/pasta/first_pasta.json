@@ -1,8 +1,8 @@
 {
-  "parent": "italiansdelight:introduction/first_chef",
+  "parent": "italiansdelight:introduction/root",
   "display": {
     "icon": {
-      "id": "italiansdelight:pasta_with_tomato_sauce"
+      "id": "italiansdelight:pasta_with_pesto"
     },
     "title": {
       "translate": "advancements.italiansdelight.pasta.first_pasta.title"
