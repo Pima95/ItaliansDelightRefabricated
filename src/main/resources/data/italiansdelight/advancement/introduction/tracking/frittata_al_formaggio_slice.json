@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:frittata_al_formaggio_slice"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "italiansdelight:advancements/count_dish"
+  }
+}

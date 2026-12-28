@@ -1,6 +1,6 @@
 # Italian's Delight Refabricated 2.0.0 — Decisioni sugli avanzamenti
 
-**Stato:** specifica di progettazione approvata con le modifiche espresse dal maintainer il 28 dicembre 2026. **Non implementata.**  
+**Stato:** specifica di progettazione approvata con le modifiche espresse dal maintainer il 28 dicembre 2026. **Solo la sezione Introduzione è ora implementata per il collaudo; le altre sezioni non sono implementate.** Vedi [ADVANCEMENTS_INTRODUCTION_TESTING.md](ADVANCEMENTS_INTRODUCTION_TESTING.md).  
 **Branch di riferimento:** `feature/2.0.0`.
 
 ## 1. Decisioni vincolanti

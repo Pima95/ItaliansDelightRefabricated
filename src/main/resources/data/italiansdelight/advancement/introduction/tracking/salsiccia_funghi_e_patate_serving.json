@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:salsiccia_funghi_e_patate_serving"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "italiansdelight:advancements/count_dish"
+  }
+}

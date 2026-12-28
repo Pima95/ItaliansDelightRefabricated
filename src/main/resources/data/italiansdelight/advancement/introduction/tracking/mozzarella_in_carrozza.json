@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:mozzarella_in_carrozza"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "italiansdelight:advancements/count_dish"
+  }
+}

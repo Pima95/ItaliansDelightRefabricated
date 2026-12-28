@@ -1,0 +1,29 @@
+{
+  "parent": "italiansdelight:introduction/first_chef",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:lasagna_serving",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.introduction.grandmas_kitchen.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.introduction.grandmas_kitchen.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "complete"
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:polpette_al_sugo"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "italiansdelight:advancements/count_dish"
+  }
+}

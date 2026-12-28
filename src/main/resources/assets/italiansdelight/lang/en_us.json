@@ -679,5 +679,13 @@
   "creative.italiansdelight.filter.drinks": "Drinks and liquids",
   "creative.italiansdelight.filter.placeable": "Placeable food",
   "creative.italiansdelight.filter.previous": "Previous categories",
-  "creative.italiansdelight.filter.next": "Next categories"
+  "creative.italiansdelight.filter.next": "Next categories",
+  "advancements.italiansdelight.introduction.root.title": "Welcome to Italy!",
+  "advancements.italiansdelight.introduction.root.description": "Obtain an ingredient from Italian's Delight.",
+  "advancements.italiansdelight.introduction.first_chef.title": "A True Chef",
+  "advancements.italiansdelight.introduction.first_chef.description": "Obtain your first prepared Italian's Delight dish.",
+  "advancements.italiansdelight.introduction.grandmas_kitchen.title": "Grandma's Kitchen",
+  "advancements.italiansdelight.introduction.grandmas_kitchen.description": "Discover 25 different Italian's Delight dishes.",
+  "advancements.italiansdelight.introduction.master_chef.title": "Master of Italian Cuisine",
+  "advancements.italiansdelight.introduction.master_chef.description": "Discover every dish in the Italian's Delight catalog."
 }

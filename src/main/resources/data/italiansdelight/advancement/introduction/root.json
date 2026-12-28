@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "italiansdelight:olives",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.introduction.root.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.introduction.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "italiansdelight:gui/advancements/backgrounds/terracotta"
+  },
+  "criteria": {
+    "first_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#italiansdelight:creative/ingredients"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "first_ingredient"
+    ]
+  ]
+}

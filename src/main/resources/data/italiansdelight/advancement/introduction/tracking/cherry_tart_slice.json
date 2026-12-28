@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:cherry_tart_slice"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "italiansdelight:advancements/count_dish"
+  }
+}

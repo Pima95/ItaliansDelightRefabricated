@@ -1,0 +1,36 @@
+{
+  "parent": "italiansdelight:introduction/root",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:pasta_with_tomato_sauce",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.introduction.first_chef.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.introduction.first_chef.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "prepared_dish": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#italiansdelight:advancements/dishes"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "prepared_dish"
+    ]
+  ]
+}

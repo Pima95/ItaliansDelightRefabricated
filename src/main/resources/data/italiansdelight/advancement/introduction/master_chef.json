@@ -1,0 +1,29 @@
+{
+  "parent": "italiansdelight:introduction/grandmas_kitchen",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:pasta_alla_carbonara",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.introduction.master_chef.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.introduction.master_chef.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "complete"
+    ]
+  ]
+}

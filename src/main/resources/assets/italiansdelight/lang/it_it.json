@@ -679,5 +679,13 @@
   "creative.italiansdelight.filter.drinks": "Bevande e liquidi",
   "creative.italiansdelight.filter.placeable": "Piazzabili",
   "creative.italiansdelight.filter.previous": "Categorie precedenti",
-  "creative.italiansdelight.filter.next": "Categorie successive"
+  "creative.italiansdelight.filter.next": "Categorie successive",
+  "advancements.italiansdelight.introduction.root.title": "Benvenuto in Italia!",
+  "advancements.italiansdelight.introduction.root.description": "Ottieni un ingrediente di Italian's Delight.",
+  "advancements.italiansdelight.introduction.first_chef.title": "Un vero chef",
+  "advancements.italiansdelight.introduction.first_chef.description": "Ottieni il tuo primo piatto pronto di Italian's Delight.",
+  "advancements.italiansdelight.introduction.grandmas_kitchen.title": "La cucina della nonna",
+  "advancements.italiansdelight.introduction.grandmas_kitchen.description": "Scopri 25 piatti differenti di Italian's Delight.",
+  "advancements.italiansdelight.introduction.master_chef.title": "Maestro della cucina italiana",
+  "advancements.italiansdelight.introduction.master_chef.description": "Scopri tutti i piatti del catalogo di Italian's Delight."
 }
