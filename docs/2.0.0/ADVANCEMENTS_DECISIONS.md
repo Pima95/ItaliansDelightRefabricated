@@ -1,6 +1,6 @@
 # Italian's Delight Refabricated 2.0.0 — Decisioni sugli avanzamenti
 
-**Stato:** specifica di progettazione approvata con le modifiche espresse dal maintainer il 28 dicembre 2026. **Solo la sezione Introduzione è ora implementata per il collaudo; le altre sezioni non sono implementate.** Vedi [ADVANCEMENTS_INTRODUCTION_TESTING.md](ADVANCEMENTS_INTRODUCTION_TESTING.md).  
+**Stato:** specifica di progettazione approvata con le modifiche espresse dal maintainer il 28 dicembre 2026. **Introduzione e Pasta e risotti sono implementate per il collaudo (10 avanzamenti visibili); le altre sezioni non sono implementate.** Vedi [ADVANCEMENTS_INTRODUCTION_TESTING.md](ADVANCEMENTS_INTRODUCTION_TESTING.md).  
 **Branch di riferimento:** `feature/2.0.0`.
 
 ## 1. Decisioni vincolanti
@@ -141,6 +141,13 @@ Le voci seguenti provengono dalla proposta precedente e rimangono nel piano, **s
 6. **Localizzazione:** nomi e descrizioni in `it_it` e `en_us`; le traduzioni ulteriori saranno gestite secondo la strategia generale delle lingue del progetto.
 7. **Compatibilità:** preservare ID già registrati, comportamento di Farmer's Delight, ricette e modelli/UV/hitbox dei prodotti appesi. Nessuna modifica di gameplay deve derivare automaticamente dalla sola documentazione.
 8. **Collaudo:** compilazione, avvio client e server, progressione di ogni criterio, reload del mondo, salvataggio dei progressi e test delle condizioni segrete, se implementate.
+
+### Aggiornamento collaudo — Introduzione e Pasta e risotti
+
+- Tutti gli avanzamenti visibili hanno toast e chat abilitati, root inclusa su richiesta del maintainer.
+- Sfondo terracotta corretto per il percorso texture di Minecraft 26.3; contatori nativi mediante requisiti separati.
+- Pasta e risotti: 25 tipi di pasta e 14 risotti; porzioni e piatti interi di lasagna/pasta al forno valgono come un tipo nel ramo pasta. I criteri attuali verificano l'ottenimento dei piatti cotti; la verifica di preparazione personale resta da implementare separatamente. Catalogo intro invariato a 113 ID.
+- Migrazione una tantum dei progressi storici dai tracker esistenti.
 
 ## 4. Esclusioni esplicite
 

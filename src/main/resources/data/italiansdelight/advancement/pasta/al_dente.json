@@ -1,0 +1,52 @@
+{
+  "parent": "italiansdelight:pasta/first_pasta",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:pasta_with_pesto"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.pasta.al_dente.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.pasta.al_dente.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dish_01": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_02": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_03": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_04": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_05": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "dish_01"
+    ],
+    [
+      "dish_02"
+    ],
+    [
+      "dish_03"
+    ],
+    [
+      "dish_04"
+    ],
+    [
+      "dish_05"
+    ]
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "parent": "italiansdelight:pasta/al_dente",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:pasta_with_ragu"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.pasta.pasta_every_day.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.pasta.pasta_every_day.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pasta_with_tomato_sauce": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_with_tomato_sauce"
+          }
+        ]
+      }
+    },
+    "pasta_with_pesto": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_with_pesto"
+          }
+        ]
+      }
+    },
+    "pasta_with_almond_pesto": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_with_almond_pesto"
+          }
+        ]
+      }
+    },
+    "pasta_with_almond_pesto_and_speck": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_with_almond_pesto_and_speck"
+          }
+        ]
+      }
+    },
+    "spicy_olive_pasta": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:spicy_olive_pasta"
+          }
+        ]
+      }
+    },
+    "pasta_with_ricotta_and_pancetta": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_with_ricotta_and_pancetta"
+          }
+        ]
+      }
+    },
+    "pasta_alla_carbonara": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_alla_carbonara"
+          }
+        ]
+      }
+    },
+    "pasta_alla_gricia": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_alla_gricia"
+          }
+        ]
+      }
+    },
+    "pasta_all_amatriciana": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_all_amatriciana"
+          }
+        ]
+      }
+    },
+    "pasta_with_speck_and_gorgonzola": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_with_speck_and_gorgonzola"
+          }
+        ]
+      }
+    },
+    "pasta_all_arrabbiata": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_all_arrabbiata"
+          }
+        ]
+      }
+    },
+    "pasta_alla_sorrentina": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_alla_sorrentina"
+          }
+        ]
+      }
+    },
+    "pasta_ai_quattro_formaggi": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_ai_quattro_formaggi"
+          }
+        ]
+      }
+    },
+    "pasta_alla_boscaiola": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_alla_boscaiola"
+          }
+        ]
+      }
+    },
+    "pasta_alla_crudaiola": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_alla_crudaiola"
+          }
+        ]
+      }
+    },
+    "pasta_alla_cenere": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_alla_cenere"
+          }
+        ]
+      }
+    },
+    "pasta_with_mortadella_and_ricotta": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_with_mortadella_and_ricotta"
+          }
+        ]
+      }
+    },
+    "pasta_with_mushroom_and_scamorza": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_with_mushroom_and_scamorza"
+          }
+        ]
+      }
+    },
+    "pasta_with_ragu": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_with_ragu"
+          }
+        ]
+      }
+    },
+    "pasta_alla_puttanesca": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_alla_puttanesca"
+          }
+        ]
+      }
+    },
+    "pasta_with_salmon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_with_salmon"
+          }
+        ]
+      }
+    },
+    "pasta_alla_zozzona": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_alla_zozzona"
+          }
+        ]
+      }
+    },
+    "lasagna": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:lasagna",
+              "italiansdelight:lasagna_serving"
+            ]
+          }
+        ]
+      }
+    },
+    "cannelloni": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:cannelloni"
+          }
+        ]
+      }
+    },
+    "pasta_al_forno": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:pasta_al_forno",
+              "italiansdelight:pasta_al_forno_serving"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pasta_with_tomato_sauce"
+    ],
+    [
+      "pasta_with_pesto"
+    ],
+    [
+      "pasta_with_almond_pesto"
+    ],
+    [
+      "pasta_with_almond_pesto_and_speck"
+    ],
+    [
+      "spicy_olive_pasta"
+    ],
+    [
+      "pasta_with_ricotta_and_pancetta"
+    ],
+    [
+      "pasta_alla_carbonara"
+    ],
+    [
+      "pasta_alla_gricia"
+    ],
+    [
+      "pasta_all_amatriciana"
+    ],
+    [
+      "pasta_with_speck_and_gorgonzola"
+    ],
+    [
+      "pasta_all_arrabbiata"
+    ],
+    [
+      "pasta_alla_sorrentina"
+    ],
+    [
+      "pasta_ai_quattro_formaggi"
+    ],
+    [
+      "pasta_alla_boscaiola"
+    ],
+    [
+      "pasta_alla_crudaiola"
+    ],
+    [
+      "pasta_alla_cenere"
+    ],
+    [
+      "pasta_with_mortadella_and_ricotta"
+    ],
+    [
+      "pasta_with_mushroom_and_scamorza"
+    ],
+    [
+      "pasta_with_ragu"
+    ],
+    [
+      "pasta_alla_puttanesca"
+    ],
+    [
+      "pasta_with_salmon"
+    ],
+    [
+      "pasta_alla_zozzona"
+    ],
+    [
+      "lasagna"
+    ],
+    [
+      "cannelloni"
+    ],
+    [
+      "pasta_al_forno"
+    ]
+  ]
+}

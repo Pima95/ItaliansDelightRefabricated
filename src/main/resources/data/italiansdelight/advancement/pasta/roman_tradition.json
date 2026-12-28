@@ -1,0 +1,48 @@
+{
+  "parent": "italiansdelight:pasta/first_pasta",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:pasta_alla_carbonara"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.pasta.roman_tradition.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.pasta.roman_tradition.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pasta_alla_carbonara": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_alla_carbonara"
+          }
+        ]
+      }
+    },
+    "pasta_all_amatriciana": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:pasta_all_amatriciana"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pasta_alla_carbonara"
+    ],
+    [
+      "pasta_all_amatriciana"
+    ]
+  ]
+}

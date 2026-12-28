@@ -1,0 +1,38 @@
+{
+  "parent": "italiansdelight:pasta/first_pasta",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:lasagna"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.pasta.layer_by_layer.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.pasta.layer_by_layer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lasagna": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:lasagna",
+              "italiansdelight:lasagna_serving"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "lasagna"
+    ]
+  ]
+}

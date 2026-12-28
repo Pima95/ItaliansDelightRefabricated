@@ -1,4 +1,4 @@
-name: 2.0.0 introduction advancements - MC 26.3
+name: 2.0.0 advancements - MC 26.3
 on:
   push:
     branches:
@@ -17,7 +17,7 @@ jobs:
           distribution: temurin
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Check four advancements, 113 distinct food criteria and translations
+      - name: Check both branches, native counters, migration and translations
         run: python3 .github/scripts/check_intro_advancements.py
       - name: Build Minecraft 26.3 Fabric candidate
         run: bash ./gradlew build --no-daemon --console=plain

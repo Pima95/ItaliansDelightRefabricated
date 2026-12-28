@@ -17,13 +17,157 @@
     "hidden": false
   },
   "criteria": {
-    "complete": {
+    "dish_01": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_02": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_03": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_04": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_05": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_06": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_07": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_08": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_09": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_10": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_11": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_12": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_13": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_14": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_15": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_16": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_17": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_18": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_19": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_20": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_21": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_22": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_23": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_24": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_25": {
       "trigger": "minecraft:impossible"
     }
   },
   "requirements": [
     [
-      "complete"
+      "dish_01"
+    ],
+    [
+      "dish_02"
+    ],
+    [
+      "dish_03"
+    ],
+    [
+      "dish_04"
+    ],
+    [
+      "dish_05"
+    ],
+    [
+      "dish_06"
+    ],
+    [
+      "dish_07"
+    ],
+    [
+      "dish_08"
+    ],
+    [
+      "dish_09"
+    ],
+    [
+      "dish_10"
+    ],
+    [
+      "dish_11"
+    ],
+    [
+      "dish_12"
+    ],
+    [
+      "dish_13"
+    ],
+    [
+      "dish_14"
+    ],
+    [
+      "dish_15"
+    ],
+    [
+      "dish_16"
+    ],
+    [
+      "dish_17"
+    ],
+    [
+      "dish_18"
+    ],
+    [
+      "dish_19"
+    ],
+    [
+      "dish_20"
+    ],
+    [
+      "dish_21"
+    ],
+    [
+      "dish_22"
+    ],
+    [
+      "dish_23"
+    ],
+    [
+      "dish_24"
+    ],
+    [
+      "dish_25"
     ]
   ]
 }

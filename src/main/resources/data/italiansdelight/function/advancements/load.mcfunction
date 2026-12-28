@@ -1,3 +1,3 @@
-# Run when a world is loaded or /reload is used.
-# Existing scores persist; this intentionally does not reset player progress.
+# Objectives are derived from tracker progress; reload never clears player data.
 scoreboard objectives add id_dishes dummy
+scoreboard objectives add id_pastas dummy

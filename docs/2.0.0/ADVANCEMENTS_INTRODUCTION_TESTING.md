@@ -1,32 +1,31 @@
-# Advancement introduction — initial playable slice (2.0.0)
+# Advancements — Introduction + Pasta and Risotto (2.0.0)
 
-Implemented **only the Introduction branch**: four visible advancements, plus invisible per-dish tracking data. No other thematic branch has been implemented.
+Two playable branches only: 10 visible advancements in one tab. The remaining planned branches are not implemented.
 
-## Design and verification
+## Implementation and reference
 
-- Native Minecraft 26.3 advancement JSONs in `data/italiansdelight/advancement/introduction/`, translated in Italian and English.
-- Root uses an Italian's Delight olive icon and a pixelated terracotta background. The actual Italian flag is not an existing registered item.
-- First chef uses an existing **prepared pasta dish** icon, never a chef's hat.
-- Farm crops and prepared food are matched using vanilla `minecraft:inventory_changed`; **obtaining an item cannot prove that the player personally cooked it**. First-chef wording is deliberately honest about this; detecting actual pot output requires a separate event hook and is deferred.
-- Each distinct prepared dish has an **invisible, one-time native advancement**. Its reward function increments `id_dishes`. Once the counter reaches 25, Grandma unlocks; once it reaches 113, Master Chef unlocks. No Java, scoreboard polling or ticking is required.
-- The catalog is a **frozen snapshot of 113 unique obtainable prepared dishes** from the 2.0.0 creative tags for pasta, risotti, mains, appetizers, street food, desserts and cooked pizza. Raw dough, shells and ingredients are excluded. Pizza flavors share one cooked-pizza item and count once; servings and whole dishes can be separate item IDs. **Do not silently expand the catalog** without updating tracker JSONs, threshold and test.
-- Existing recipe advancements stay untouched. This is a new root tab separate from Farmer's Delight.
-- No hotfix, texture, hanging food model or hitbox was modified.
+- Minecraft 26.3 root background is a texture ID (not a GUI sprite). The original 32x32 terracotta PNG is now at `assets/italiansdelight/textures/gui/advancements/backgrounds/terracotta.png`; root retains `italiansdelight:gui/advancements/backgrounds/terracotta`.
+- All ten visible advancements explicitly enable toast and chat. The root is deliberately **not silent**, unlike the usual vanilla/Farmer's Delight root, to address maintainer feedback. Already completed advancements do not replay toast on login.
+- Follow the [Farmer's Delight Refabricated 26.3 implementation](https://github.com/MehVahdJukaar/FarmersDelightRefabricated/tree/fabric/latest/26.3/src/generated/resources/data/farmersdelight/advancement/main): `root.json` uses bare texture IDs, `master_chef.json` and `plant_all_crops.json` use one AND requirement for each separate collectible/action. IDR uses the same native advancement progress UI.
+- Master of Italian Cuisine has 113 independent inventory criteria. The previous frozen catalog treats whole and serving forms as separate IDs and cooked pizza as one ID, as before. No catalog expansion in this change.
+- Grandma's Kitchen and Al Dente are arbitrary distinct-count targets, not fixed subsets. Vanilla AND requirements expose 25 and 5 progress slots; hidden per-dish trackers award them through a native reward function. The function derives scores from the actual completed trackers, rather than blindly incrementing a saved score. Same dish repeatedly never adds progress. Pasta counts whole lasagna / serving and whole pasta al forno / serving as alternate forms, once per dish; raw forms do not count.
+- A one-time invisible `minecraft:tick` advancement runs migration from the existing 113 hidden trackers; it restores accumulated intro progress and recognizes previously obtained pasta/risotto. It does not poll every tick after completion. Old artificially granted completions without associated tracker history cannot be reconstructed. Achievements completed during migration may produce the normal toast/chat once; previously completed IDs are not intentionally re-announced.
+- Pasta and risotto branch uses inventory criteria for prepared dishes. This is intentionally a collection test, not proof of personal cooking (Farmer's Delight cooking pots do not reliably use vanilla crafting criteria; the source awards used recipes on taking the result). Text is honest: obtain, not cook. Dedicated cooking action triggers remain to be implemented/approved separately. The six visible names are those approved.
+- No changes to recipes, item registry, models, hitboxes, GUI rendering code, dependencies or the Farmer's Delight advancement tree.
 
 ## Manual smoke test
 
-1. On Java 25 with Minecraft 26.3 and the compatible Farmer's Delight build, launch `gradlew.bat runClient`.
-2. In a **fresh test world**, acquire `italiansdelight:olives`. Open the Advancements screen: the tab with olive icon and terracotta background should appear and **Benvenuto in Italia!** should be earned.
-3. Obtain `italiansdelight:pasta_with_tomato_sauce`. **Un vero chef** should unlock. It reflects obtaining a prepared dish, not the method of preparation.
-4. Check `/scoreboard players get @s id_dishes` in a cheats-enabled test world (or inspect the scoreboard using an operator account). Giving the **same food again must not increase the score**; another different prepared food should increase it by 1.
-5. Obtain 25 different catalog dishes and check **La cucina della nonna**. For a fast layout preview, use `/advancement grant @s only italiansdelight:introduction/grandmas_kitchen` in a separate temporary world.
-6. For **Maestro**, obtain each of the 113 catalog items. The score should reach 113. To preview the frame without collecting everything, use `/advancement grant @s only italiansdelight:introduction/master_chef` in a separate test world.
-7. Save/quit, rejoin and verify that the scoreboard and advancement progress persist. Check client resource reload, English and Italian text, and a dedicated server.
+1. Use Java 25, Minecraft 26.3, the project's compatible Farmer's Delight, and `gradlew.bat runClient`. Test a **fresh** world with cheats enabled, then a previous test world.
+2. Run `/give @s italiansdelight:olives`. Expect the Welcome to Italy toast and chat, and a terracotta background (no magenta checkerboard).
+3. Give `italiansdelight:pasta_with_tomato_sauce`. Expect A True Chef and Pasta, Naturally! to complete. Hover over Grandma's Kitchen, Master of Italian Cuisine and Al Dente: expect 1/25, 1/113 and 1/5 respectively.
+4. Give the same pasta again: counters unchanged. Give `italiansdelight:pasta_with_pesto`, `italiansdelight:pasta_alla_carbonara`, `italiansdelight:pasta_all_amatriciana`, `italiansdelight:pasta_with_ragu`. Expect Roman Tradition and Al Dente notifications, plus progress 5/25 and 5/113. Five pasta types need not be held simultaneously.
+5. Give a cooked lasagna and then a lasagna serving: intro counts each catalog ID, Pasta Every Day counts one logical type. Give a raw lasagna: must not count.
+6. Obtain risottos separately: King of Risotto uses 14 requirements; Pasta Every Day uses 25 prepared pasta types. Grandma's Kitchen completes at 25 unique catalog IDs, Master at 113.
+7. Save/quit, rejoin and verify progress persists. On a previously used world, the migration should recover progress from the legacy trackers; once migration is complete rejoining again must not increase the count. Check English and Italian, resource reload and dedicated server.
+8. For debugging only: `/scoreboard players get @s id_dishes` and `/scoreboard players get @s id_pastas`. No scoreboard display is required.
 
-**Important test note:** `/advancement revoke` does **not** reset the scoreboard nor all the hidden tracking advancements. Use a fresh test world or explicitly revoke the tracking progress and reset scores together. After a resource reload, the `id_dishes` objective may already exist; the harmless create-objective warning does not clear scores.
+Use a separate temporary world for `/advancement grant @s everything` preview tests: that command bypasses conditions and can award hidden tracking progress as well. A fresh world is the reliable reset for this test; revoking only a visible advancement does not reset hidden tracker history.
 
-## Implementation references
+## Automated checks
 
-- Vanilla Minecraft's advancement architecture and criteria, including `requirements`, `rewards.function` and display frame semantics.
-- Farmer's Delight Refabricated generated examples: `main/root.json`, `main/master_chef.json` and `main/place_cooking_pot.json`; this branch follows their separate root + JSON criterion pattern.
-- Minecraft Java Edition 26.3 changes: `recipe_crafted` and `recipe_unlocked` criteria use `recipes`, not legacy `recipe_id` / `recipe`. These are deliberately **not** needed in this first slice.
+`python3 .github/scripts/check_intro_advancements.py` validates the 10 visible nodes, actual item IDs, criteria groups and toast flags, threshold slots, distinct catalogs, migrated criteria, translation keys and physical background path. GitHub Actions also builds with Java 25. A successful build alone does not establish in-game rendering or toast behavior.

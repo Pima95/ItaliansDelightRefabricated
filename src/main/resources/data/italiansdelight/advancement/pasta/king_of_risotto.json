@@ -1,0 +1,204 @@
+{
+  "parent": "italiansdelight:pasta/first_pasta",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:risotto_with_mushroom"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.pasta.king_of_risotto.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.pasta.king_of_risotto.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "risotto_with_tomato_sauce": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:risotto_with_tomato_sauce"
+          }
+        ]
+      }
+    },
+    "risotto_with_mushroom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:risotto_with_mushroom"
+          }
+        ]
+      }
+    },
+    "risotto_with_scamorza_and_olives": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:risotto_with_scamorza_and_olives"
+          }
+        ]
+      }
+    },
+    "risotto_with_parmigiano": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:risotto_with_parmigiano"
+          }
+        ]
+      }
+    },
+    "risotto_with_speck_and_gorgonzola": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:risotto_with_speck_and_gorgonzola"
+          }
+        ]
+      }
+    },
+    "risotto_with_pumpkin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:risotto_with_pumpkin"
+          }
+        ]
+      }
+    },
+    "risotto_ai_quattro_formaggi": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:risotto_ai_quattro_formaggi"
+          }
+        ]
+      }
+    },
+    "risotto_with_almonds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:risotto_with_almonds"
+          }
+        ]
+      }
+    },
+    "risotto_with_pancetta": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:risotto_with_pancetta"
+          }
+        ]
+      }
+    },
+    "risotto_with_ragu": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:risotto_with_ragu"
+          }
+        ]
+      }
+    },
+    "risotto_with_salmon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:risotto_with_salmon"
+          }
+        ]
+      }
+    },
+    "risotto_with_sausage": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:risotto_with_sausage"
+          }
+        ]
+      }
+    },
+    "risotto_with_mushrooms_and_sausage": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:risotto_with_mushrooms_and_sausage"
+          }
+        ]
+      }
+    },
+    "risotto_with_chili_pepper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:risotto_with_chili_pepper"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "risotto_with_tomato_sauce"
+    ],
+    [
+      "risotto_with_mushroom"
+    ],
+    [
+      "risotto_with_scamorza_and_olives"
+    ],
+    [
+      "risotto_with_parmigiano"
+    ],
+    [
+      "risotto_with_speck_and_gorgonzola"
+    ],
+    [
+      "risotto_with_pumpkin"
+    ],
+    [
+      "risotto_ai_quattro_formaggi"
+    ],
+    [
+      "risotto_with_almonds"
+    ],
+    [
+      "risotto_with_pancetta"
+    ],
+    [
+      "risotto_with_ragu"
+    ],
+    [
+      "risotto_with_salmon"
+    ],
+    [
+      "risotto_with_sausage"
+    ],
+    [
+      "risotto_with_mushrooms_and_sausage"
+    ],
+    [
+      "risotto_with_chili_pepper"
+    ]
+  ]
+}
