@@ -1,0 +1,35 @@
+{
+  "parent": "italiansdelight:table/everyone_to_the_table",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:mixed_board"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.table.perfect_appetizer.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.table.perfect_appetizer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "board": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:mixed_board"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "board"
+    ]
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "italiansdelight:beverages/cheers",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:wine_bottle"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.beverages.exceptional_vintage.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.beverages.exceptional_vintage.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "quality": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "quality"
+    ]
+  ]
+}

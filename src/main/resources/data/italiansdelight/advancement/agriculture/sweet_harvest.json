@@ -1,0 +1,35 @@
+{
+  "parent": "italiansdelight:agriculture/green_gold",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:cherries"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.agriculture.sweet_harvest.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.agriculture.sweet_harvest.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cherries": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:cherries"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cherries"
+    ]
+  ]
+}

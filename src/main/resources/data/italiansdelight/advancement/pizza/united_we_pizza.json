@@ -1,0 +1,28 @@
+{
+  "parent": "italiansdelight:pizza/four_flavors",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:pizza_slice"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.pizza.united_we_pizza.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.pizza.united_we_pizza.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "reassembled": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "reassembled"
+    ]
+  ]
+}

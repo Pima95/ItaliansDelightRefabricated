@@ -1,0 +1,35 @@
+{
+  "parent": "italiansdelight:pizza/hands_in_the_dough",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:cooked_pizza"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.pizza.pizza_maker.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.pizza.pizza_maker.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pizza": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:cooked_pizza"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pizza"
+    ]
+  ]
+}

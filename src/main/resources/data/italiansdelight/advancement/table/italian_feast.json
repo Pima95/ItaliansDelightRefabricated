@@ -1,0 +1,82 @@
+{
+  "parent": "italiansdelight:table/everyone_to_the_table",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:lasagna"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.table.italian_feast.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.table.italian_feast.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dish_01": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_02": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_03": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_04": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_05": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_06": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_07": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_08": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_09": {
+      "trigger": "minecraft:impossible"
+    },
+    "dish_10": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "dish_01"
+    ],
+    [
+      "dish_02"
+    ],
+    [
+      "dish_03"
+    ],
+    [
+      "dish_04"
+    ],
+    [
+      "dish_05"
+    ],
+    [
+      "dish_06"
+    ],
+    [
+      "dish_07"
+    ],
+    [
+      "dish_08"
+    ],
+    [
+      "dish_09"
+    ],
+    [
+      "dish_10"
+    ]
+  ]
+}

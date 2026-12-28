@@ -1,0 +1,46 @@
+{
+  "parent": "italiansdelight:beverages/first_press",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:grape_juice_bottle"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.beverages.fresh_juice.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.beverages.fresh_juice.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "juice": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:apple_juice_bottle",
+              "italiansdelight:apple_juice_bucket",
+              "italiansdelight:golden_apple_juice_bottle",
+              "italiansdelight:golden_apple_juice_bucket",
+              "italiansdelight:grape_juice_bottle",
+              "italiansdelight:grape_juice_bucket",
+              "italiansdelight:white_grape_juice_bottle",
+              "italiansdelight:white_grape_juice_bucket",
+              "italiansdelight:cherry_juice_bottle",
+              "italiansdelight:cherry_juice_bucket"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "juice"
+    ]
+  ]
+}

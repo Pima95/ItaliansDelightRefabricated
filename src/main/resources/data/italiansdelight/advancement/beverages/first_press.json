@@ -1,0 +1,28 @@
+{
+  "parent": "italiansdelight:introduction/root",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:crushing_tub"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.beverages.first_press.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.beverages.first_press.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pressed": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "pressed"
+    ]
+  ]
+}

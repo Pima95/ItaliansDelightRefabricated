@@ -1,0 +1,42 @@
+{
+  "parent": "italiansdelight:beverages/art_of_fermentation",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:wine_bottle"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.beverages.cheers.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.beverages.cheers.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:wine_bottle",
+              "italiansdelight:wine_bucket",
+              "italiansdelight:white_wine_bottle",
+              "italiansdelight:white_wine_bucket",
+              "italiansdelight:cherry_wine_bottle",
+              "italiansdelight:cherry_wine_bucket"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wine"
+    ]
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "parent": "italiansdelight:introduction/root",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:grape_seeds"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.agriculture.fertile_soil.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.agriculture.fertile_soil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "plant": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": [
+                "italiansdelight:basil",
+                "italiansdelight:cultivated_cardoon",
+                "italiansdelight:grape_stem",
+                "italiansdelight:white_grape_stem",
+                "italiansdelight:budding_chili",
+                "italiansdelight:olive_sapling",
+                "italiansdelight:almond_sapling",
+                "italiansdelight:fruit_cherry_sapling"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "plant"
+    ]
+  ]
+}

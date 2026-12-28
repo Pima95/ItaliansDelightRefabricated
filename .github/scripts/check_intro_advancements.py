@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression checks for the native introduction, pasta/risotto, dessert and curing branches."""
+"""Regression checks for the native introduction, pasta/risotto, dessert, curing and remaining thematic branches."""
 import json
 from collections import Counter
 from pathlib import Path
@@ -80,9 +80,40 @@ tree = {
     "curing/smoked_to_perfection": ("curing/a_matter_of_time", "task", 1),
     "curing/the_aging_cellar": ("curing/the_butcher", "challenge", 12),
 }
+tree.update({
+    "agriculture/fertile_soil": ("introduction/root", "task", 1),
+    "agriculture/green_gold": ("agriculture/fertile_soil", "task", 1),
+    "agriculture/ancient_olive": ("agriculture/green_gold", "goal", 1),
+    "agriculture/sweet_harvest": ("agriculture/green_gold", "task", 1),
+    "agriculture/almonds_for_everyone": ("agriculture/sweet_harvest", "task", 1),
+    "agriculture/winemaker": ("agriculture/fertile_soil", "task", 1),
+    "agriculture/among_the_vines": ("agriculture/winemaker", "goal", 2),
+    "agriculture/thats_hot": ("agriculture/winemaker", "task", 1),
+    "agriculture/ghost_pepper": ("agriculture/thats_hot", "goal", 1),
+    "agriculture/italian_farmer": ("agriculture/almonds_for_everyone", "challenge", 9),
+    "pizza/hands_in_the_dough": ("introduction/root", "task", 1),
+    "pizza/pizza_maker": ("pizza/hands_in_the_dough", "task", 1),
+    "pizza/simple_margherita": ("pizza/pizza_maker", "goal", 1),
+    "pizza/four_flavors": ("pizza/pizza_maker", "goal", 1),
+    "pizza/united_we_pizza": ("pizza/four_flavors", "task", 1),
+    "pizza/more_than_pizza": ("pizza/hands_in_the_dough", "goal", 2),
+    "pizza/italian_pizzeria": ("pizza/simple_margherita", "challenge", 23),
+    "beverages/first_press": ("introduction/root", "task", 1),
+    "beverages/drop_of_gold": ("beverages/first_press", "task", 1),
+    "beverages/fresh_juice": ("beverages/first_press", "task", 1),
+    "beverages/art_of_fermentation": ("beverages/fresh_juice", "task", 1),
+    "beverages/cheers": ("beverages/art_of_fermentation", "task", 1),
+    "beverages/exceptional_vintage": ("beverages/cheers", "goal", 1),
+    "beverages/italian_cellar": ("beverages/art_of_fermentation", "challenge", 7),
+    "table/everyone_to_the_table": ("introduction/root", "task", 1),
+    "table/perfect_appetizer": ("table/everyone_to_the_table", "task", 1),
+    "table/sunday_lunch": ("table/perfect_appetizer", "goal", 4),
+    "table/italian_feast": ("table/everyone_to_the_table", "challenge", 10),
+    "table/enjoy_your_meal": ("table/sunday_lunch", "challenge", 95),
+})
 translations = [read(ASSETS / "lang" / (lang + ".json")) for lang in ("it_it", "en_us")]
 visible = {}
-for branch in (INTRO, PASTA, DESSERTS, CURING):
+for branch in (INTRO, PASTA, DESSERTS, CURING, ADV / 'agriculture', ADV / 'pizza', ADV / 'beverages', ADV / 'table'):
     for path in branch.rglob("*.json"):
         obj = read(path)
         if "display" in obj:
@@ -170,7 +201,7 @@ for key, obj in visible.items():
 # The single root may fan out to thematic branches; avoid wide sibling groups
 # inside the thematic trees. Parent changes must not affect unlock criteria.
 children = Counter(parent for parent, _, _ in tree.values() if parent)
-assert children["introduction/root"] == 4
+assert children["introduction/root"] == 8
 assert all(count <= 2 for parent, count in children.items() if parent != "introduction/root")
 for key in tree:
     seen = set()
@@ -257,4 +288,59 @@ assert visible["curing/say_cheese"]["criteria"] == grouped(types, cheeses)
 assert visible["curing/smoked_to_perfection"]["criteria"] == {"smoked": inventory(curing_variants("smoked_scamorza", cheeses))}
 assert visible["curing/the_aging_cellar"]["criteria"] == {**grouped(dried, meats), **grouped(aged, cheeses)}
 
-print("OK: 26 visible advancements, native possession/consumption/hanging criteria, 113 trackers, migration, layout and vanilla background.")
+# Remaining themes: immutable catalogs, native counters and trigger contracts.
+import re
+JAVA = ROOT / "src/main/java/dev/italiansdelight"
+def placed(items):
+    return {"trigger": "minecraft:placed_block", "conditions": {"location": {
+        "type": "minecraft:location_check",
+        "predicate": {"block": {"blocks": items[0] if len(items) == 1 else items}}}}}
+def mod(items):
+    return ["italiansdelight:" + item for item in items]
+for key in list(tree)[26:]:
+    for c in visible[key]["criteria"].values():
+        if c["trigger"] == "minecraft:inventory_changed":
+            for item in items_for(c):
+                if item.startswith("italiansdelight:"):
+                    assert (ASSETS / "items" / (name(item) + ".json")).is_file(), item
+        elif c["trigger"] == "minecraft:placed_block":
+            blocks = c["conditions"]["location"]["predicate"]["block"]["blocks"]
+            for block in [blocks] if isinstance(blocks, str) else blocks:
+                assert (ASSETS / "blockstates" / (name(block) + ".json")).is_file(), block
+crops = ["olives","almonds","cherries","grapes","white_grapes","chili_pepper","ghost_pepper","basil","cardoon"]
+assert visible["agriculture/italian_farmer"]["criteria"] == {x: inventory(mod([x])) for x in crops}
+assert visible["agriculture/among_the_vines"]["criteria"] == {"red": placed(mod(["grape_stem"])), "white": placed(mod(["white_grape_stem"]))}
+pizza_source = (JAVA / "common/pizza/PizzaDisplayNames.java").read_text()
+presets = re.findall(r'add\(presets, "([^"]+)"', pizza_source)
+assert len(presets) == len(set(presets)) == 23
+assert set(visible["pizza/italian_pizzeria"]["criteria"]) == set(presets)
+assert all(c == {"trigger": "minecraft:impossible"} for c in visible["pizza/italian_pizzeria"]["criteria"].values())
+events = (JAVA / "common/advancement/AdvancementEvents.java").read_text()
+assert "wholePresetId(data)" in events and "slicePresetId(slice)" in events
+assert "quarters.size() == 4" in events and "WINE_QUALITY, 0) >= 75" in events
+assert len(visible["beverages/italian_cellar"]["criteria"]) == 7
+share = ["cooked_pizza","lasagna","pasta_al_forno","pollo_alla_cacciatora","pollo_alla_diavola","frittata_di_patate","frittata_al_formaggio","frittata_con_pancetta","salsiccia_funghi_e_patate","cold_cuts_board","cheese_board","mixed_board","almond_cake","cherry_tart","tiramisu","panettone","pandoro","ciambellone","christmas_dessert_platter"]
+assert len(share) == len(set(share)) == 19
+assert set(p.stem for p in (ADV / "table/tracking").glob("*.json")) == set(share)
+table_sync = (FUNC / "count_table.mcfunction").read_text()
+assert "scoreboard objectives add id_table dummy" in load
+for item in share:
+    tracker = read(ADV / "table/tracking" / (item + ".json"))
+    assert "display" not in tracker and "parent" not in tracker
+    assert tracker["rewards"] == {"function": "italiansdelight:advancements/count_table"}
+    assert tracker["criteria"] == {"placed": {"trigger": "minecraft:impossible"} if item == "cooked_pizza" else placed(mod([item]))}
+    assert f"@s[advancements={{italiansdelight:table/tracking/{item}=true}}] run scoreboard players add @s id_table 1" in table_sync
+assert table_sync.count("run scoreboard players add @s id_table 1") == 19
+for i in range(1, 11):
+    key = f"dish_{i:02}"
+    assert f"execute if score @s id_table matches {i}.." in table_sync
+    assert f"run advancement grant @s only italiansdelight:table/italian_feast {key}" in table_sync
+edible = ["pasta_with_tomato_sauce","pasta_with_pesto","pasta_with_almond_pesto","pasta_with_almond_pesto_and_speck","spicy_olive_pasta","pasta_with_ricotta_and_pancetta","pasta_alla_carbonara","pasta_alla_gricia","pasta_all_amatriciana","pasta_with_speck_and_gorgonzola","pasta_all_arrabbiata","pasta_alla_sorrentina","pasta_ai_quattro_formaggi","pasta_alla_boscaiola","pasta_alla_crudaiola","pasta_alla_cenere","pasta_with_mortadella_and_ricotta","pasta_with_mushroom_and_scamorza","pasta_with_ragu","pasta_alla_puttanesca","pasta_with_salmon","pasta_alla_zozzona","lasagna_serving","cannelloni","pasta_al_forno_serving","risotto_with_tomato_sauce","risotto_with_mushroom","risotto_with_scamorza_and_olives","risotto_with_parmigiano","risotto_with_speck_and_gorgonzola","risotto_with_pumpkin","risotto_ai_quattro_formaggi","risotto_with_almonds","risotto_with_pancetta","risotto_with_ragu","risotto_with_salmon","risotto_with_sausage","risotto_with_mushrooms_and_sausage","risotto_with_chili_pepper","pollo_alla_cacciatora_serving","pollo_alla_diavola_serving","frittata_di_patate_slice","frittata_al_formaggio_slice","frittata_con_pancetta_slice","spezzatino_con_patate","salsiccia_e_patate","salsiccia_funghi_e_patate_serving","carne_alla_pizzaiola","merluzzo_gratinato","scamorza_alla_pizzaiola","polpette_al_sugo","polpette_di_ricotta","polpette_fritte","involtini_di_carne","cotoletta_alla_milanese","cotoletta_di_pollo","mozzarella_in_carrozza","bruschetta","olive_bruschetta","mushroom_bruschetta","prosciutto_bruschetta","bresaola_and_parmigiano","mozzarella_salad","burrata_salad","potato_salad","rice_salad","mortadella_sandwich","prosciutto_sandwich","speck_sandwich","salame_sandwich","fried_panzerotto","baked_panzerotto","pettole","calzone","arancino_with_ragu","arancino_with_prosciutto","taralli","grissini","grissini_with_prosciutto","grape_cherry_fruit_salad","cherry_jam_toast","almond_cake_slice","cherry_tart_slice","almond_biscuits","cherry_biscuits","sicilian_cannoli","tiramisu_serving","panettone_slice","pandoro_slice","ciambellone_slice","almond_nougat","chocolate_almonds","cartellate","hot_chocolate","pizza_slice"]
+assert len(edible) == len(set(edible)) == 95
+assert visible["table/enjoy_your_meal"]["criteria"] == {x: {"trigger": "minecraft:consume_item", "conditions": {"item": {"items": "italiansdelight:" + x}}} for x in edible}
+assert all((ASSETS / "items" / (x + ".json")).is_file() for x in edible)
+assert len(list(ADV.rglob("*.json"))) >= 55
+mixins = read(ROOT / "src/main/resources/italiansdelight.mixins.json")["mixins"]
+assert {"InventoryChangeTriggerMixin", "PizzaResultSlotMixin", "OliveBoneMealMixin"} <= set(mixins)
+assert read(INTRO / "migrate_remaining_v4.json")["rewards"]["function"] == "italiansdelight:advancements/migrate_remaining_v4"
+print("OK: 55 visible advancements, eight sections, native counters, 19 placement trackers, component criteria, migrations and vanilla background.")

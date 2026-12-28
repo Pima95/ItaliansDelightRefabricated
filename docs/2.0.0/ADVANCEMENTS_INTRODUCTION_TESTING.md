@@ -51,3 +51,34 @@ Use a separate temporary world for `/advancement grant @s everything` preview te
 ## Automated checks
 
 `python3 .github/scripts/check_intro_advancements.py` validates the 26 visible nodes, actual item IDs, criteria groups and toast flags, threshold slots, distinct catalogs, migrated criteria, translation keys and vanilla background reference, possession, hanging-state and consume criteria, catalog membership and parent graph. GitHub Actions also builds with Java 25. A successful build alone does not establish in-game rendering or toast behavior.
+
+
+## Collaudo dei quattro rami aggiunti (55 avanzamenti visibili)
+
+- Agricoltura: pianta entrambe le viti in momenti diversi, controlla il contatore 2/2; raccogli i 9 prodotti. Pianta quattro alberelli d'ulivo 2×2, lascia ampio spazio, usa farina d'ossa fino alla crescita monumentale.
+- Pizza: ottieni impasto, pizza cotta, Margherita intera, quattro quarti diversi; ricomponi quattro fette nella griglia di crafting e prendi il risultato (anche shift-click). Testa gusti duplicati e tutti i 23 gusti, interi o in fetta.
+- Bevande: primo salto valido nella vasca con ingrediente; nessuna attribuzione se vasca piena, vuota o incompatibile. Ottieni olio, succhi e prodotti fermentati. Verifica vino a qualità 74 e 75, nonché idromele a 100 (non è vino). 
+- Tavola: piazza dieci piatti differenti, ripeti lo stesso piatto senza incremento; prova la pizza cotta. Ottieni quattro portate e consuma cibi e porzioni; controlla i progressi dopo riavvio.
+- Tutti i rami: toast/chat, contatori, traduzioni IT/EN, una scheda con sfondo terracotta vanilla.
+
+### Stagionatura accelerata (mondo di prova, comandi abilitati)
+
+```mcfunction
+/give @s italiansdelight:cheese_hook
+/give @s italiansdelight:raw_salame
+```
+
+Piazza il gancio, appendi il salame crudo, mantieni il chunk caricato e lancia:
+
+```mcfunction
+/tick sprint 24020t
+```
+
+Raccogli il salame. Per il Parmigiano conserva lo stesso procedimento su superficie adatta/rastrelliera, usando:
+
+```mcfunction
+/give @s italiansdelight:fresh_parmigiano_reggiano
+/tick sprint 72020t
+```
+
+Esegui il secondo comando soltanto dopo aver posato il formaggio fresco. I tempi delle ricette sono 24000 e 72000 tick rispettivamente; il margine di 20 tick è opzionale. Per aumentare continuamente la velocità: `/tick rate 100`; ripristino `/tick rate 20`, interruzione sprint `/tick sprint stop`, stato `/tick query`. `/time add` e `randomTickSpeed` non accelerano questi timer delle block entity. 

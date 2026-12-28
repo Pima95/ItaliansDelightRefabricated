@@ -1,0 +1,134 @@
+{
+  "parent": "italiansdelight:beverages/art_of_fermentation",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:white_wine_bottle"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.beverages.italian_cellar.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.beverages.italian_cellar.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:wine_bottle",
+              "italiansdelight:wine_bucket"
+            ]
+          }
+        ]
+      }
+    },
+    "white_wine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:white_wine_bottle",
+              "italiansdelight:white_wine_bucket"
+            ]
+          }
+        ]
+      }
+    },
+    "cherry_wine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:cherry_wine_bottle",
+              "italiansdelight:cherry_wine_bucket"
+            ]
+          }
+        ]
+      }
+    },
+    "mead": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:mead_bottle",
+              "italiansdelight:mead_bucket"
+            ]
+          }
+        ]
+      }
+    },
+    "cider": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:cider_bottle",
+              "italiansdelight:cider_bucket"
+            ]
+          }
+        ]
+      }
+    },
+    "apple_cider_vinegar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:apple_cider_vinegar",
+              "italiansdelight:apple_cider_vinegar_bucket"
+            ]
+          }
+        ]
+      }
+    },
+    "red_wine_vinegar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:red_wine_vinegar_bottle",
+              "italiansdelight:red_wine_vinegar_bucket"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wine"
+    ],
+    [
+      "white_wine"
+    ],
+    [
+      "cherry_wine"
+    ],
+    [
+      "mead"
+    ],
+    [
+      "cider"
+    ],
+    [
+      "apple_cider_vinegar"
+    ],
+    [
+      "red_wine_vinegar"
+    ]
+  ]
+}

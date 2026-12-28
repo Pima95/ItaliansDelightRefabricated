@@ -1,0 +1,38 @@
+{
+  "parent": "italiansdelight:agriculture/fertile_soil",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:grapes"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.agriculture.winemaker.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.agriculture.winemaker.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "grapes": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:grapes",
+              "italiansdelight:white_grapes"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "grapes"
+    ]
+  ]
+}

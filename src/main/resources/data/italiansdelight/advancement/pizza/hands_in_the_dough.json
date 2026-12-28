@@ -1,0 +1,38 @@
+{
+  "parent": "italiansdelight:introduction/root",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:raw_pizza"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.pizza.hands_in_the_dough.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.pizza.hands_in_the_dough.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dough": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmersdelight:wheat_dough",
+              "italiansdelight:raw_pizza"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dough"
+    ]
+  ]
+}

@@ -5,7 +5,10 @@
     "LevelMixin",
     "SheepMixin",
     "PizzaVanillaFurnaceMixin",
-    "PizzaCuttingBoardMixin"
+    "PizzaCuttingBoardMixin",
+    "InventoryChangeTriggerMixin",
+    "PizzaResultSlotMixin",
+    "OliveBoneMealMixin"
   ],
   "client": [
     "client.CheeseHookParticlesMixin",

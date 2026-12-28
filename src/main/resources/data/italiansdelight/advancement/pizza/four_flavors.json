@@ -1,0 +1,28 @@
+{
+  "parent": "italiansdelight:pizza/pizza_maker",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:cooked_pizza"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.pizza.four_flavors.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.pizza.four_flavors.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mixed": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "mixed"
+    ]
+  ]
+}

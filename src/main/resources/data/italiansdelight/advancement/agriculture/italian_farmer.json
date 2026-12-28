@@ -1,0 +1,139 @@
+{
+  "parent": "italiansdelight:agriculture/almonds_for_everyone",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:cardoon"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.agriculture.italian_farmer.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.agriculture.italian_farmer.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "olives": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:olives"
+          }
+        ]
+      }
+    },
+    "almonds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:almonds"
+          }
+        ]
+      }
+    },
+    "cherries": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:cherries"
+          }
+        ]
+      }
+    },
+    "grapes": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:grapes"
+          }
+        ]
+      }
+    },
+    "white_grapes": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:white_grapes"
+          }
+        ]
+      }
+    },
+    "chili_pepper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:chili_pepper"
+          }
+        ]
+      }
+    },
+    "ghost_pepper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:ghost_pepper"
+          }
+        ]
+      }
+    },
+    "basil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:basil"
+          }
+        ]
+      }
+    },
+    "cardoon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:cardoon"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "olives"
+    ],
+    [
+      "almonds"
+    ],
+    [
+      "cherries"
+    ],
+    [
+      "grapes"
+    ],
+    [
+      "white_grapes"
+    ],
+    [
+      "chili_pepper"
+    ],
+    [
+      "ghost_pepper"
+    ],
+    [
+      "basil"
+    ],
+    [
+      "cardoon"
+    ]
+  ]
+}

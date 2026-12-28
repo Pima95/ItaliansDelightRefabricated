@@ -1,0 +1,160 @@
+{
+  "parent": "italiansdelight:pizza/simple_margherita",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:cooked_pizza"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.pizza.italian_pizzeria.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.pizza.italian_pizzeria.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bianca": {
+      "trigger": "minecraft:impossible"
+    },
+    "rossa": {
+      "trigger": "minecraft:impossible"
+    },
+    "margherita": {
+      "trigger": "minecraft:impossible"
+    },
+    "caprese_rossa": {
+      "trigger": "minecraft:impossible"
+    },
+    "caprese_bianca": {
+      "trigger": "minecraft:impossible"
+    },
+    "quattro_formaggi_bianca": {
+      "trigger": "minecraft:impossible"
+    },
+    "quattro_formaggi_rossa": {
+      "trigger": "minecraft:impossible"
+    },
+    "prosciutto_crudo": {
+      "trigger": "minecraft:impossible"
+    },
+    "salame": {
+      "trigger": "minecraft:impossible"
+    },
+    "mortadella_ricotta": {
+      "trigger": "minecraft:impossible"
+    },
+    "guanciale_pecorino_rossa": {
+      "trigger": "minecraft:impossible"
+    },
+    "speck_gorgonzola": {
+      "trigger": "minecraft:impossible"
+    },
+    "salmone_ricotta": {
+      "trigger": "minecraft:impossible"
+    },
+    "salmone_scamorza": {
+      "trigger": "minecraft:impossible"
+    },
+    "carne_mozzarella": {
+      "trigger": "minecraft:impossible"
+    },
+    "zucca_speck": {
+      "trigger": "minecraft:impossible"
+    },
+    "patate_speck": {
+      "trigger": "minecraft:impossible"
+    },
+    "orto_disponibile": {
+      "trigger": "minecraft:impossible"
+    },
+    "mediterranea": {
+      "trigger": "minecraft:impossible"
+    },
+    "olive_scamorza_bianca": {
+      "trigger": "minecraft:impossible"
+    },
+    "mortadella_ricotta_mandorle": {
+      "trigger": "minecraft:impossible"
+    },
+    "piccante_olive": {
+      "trigger": "minecraft:impossible"
+    },
+    "principessa": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "bianca"
+    ],
+    [
+      "rossa"
+    ],
+    [
+      "margherita"
+    ],
+    [
+      "caprese_rossa"
+    ],
+    [
+      "caprese_bianca"
+    ],
+    [
+      "quattro_formaggi_bianca"
+    ],
+    [
+      "quattro_formaggi_rossa"
+    ],
+    [
+      "prosciutto_crudo"
+    ],
+    [
+      "salame"
+    ],
+    [
+      "mortadella_ricotta"
+    ],
+    [
+      "guanciale_pecorino_rossa"
+    ],
+    [
+      "speck_gorgonzola"
+    ],
+    [
+      "salmone_ricotta"
+    ],
+    [
+      "salmone_scamorza"
+    ],
+    [
+      "carne_mozzarella"
+    ],
+    [
+      "zucca_speck"
+    ],
+    [
+      "patate_speck"
+    ],
+    [
+      "orto_disponibile"
+    ],
+    [
+      "mediterranea"
+    ],
+    [
+      "olive_scamorza_bianca"
+    ],
+    [
+      "mortadella_ricotta_mandorle"
+    ],
+    [
+      "piccante_olive"
+    ],
+    [
+      "principessa"
+    ]
+  ]
+}

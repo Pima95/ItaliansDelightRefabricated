@@ -1,6 +1,6 @@
 # Italian's Delight Refabricated 2.0.0 — Decisioni sugli avanzamenti
 
-**Stato:** specifica di progettazione approvata con le modifiche espresse dal maintainer il 28 dicembre 2026. **Introduzione, Pasta e risotti, Dolci/Natale e Salumi e formaggi sono implementate per il collaudo (26 avanzamenti visibili); le altre sezioni non sono implementate.** Vedi [ADVANCEMENTS_INTRODUCTION_TESTING.md](ADVANCEMENTS_INTRODUCTION_TESTING.md).  
+**Stato:** specifica di progettazione approvata con le modifiche espresse dal maintainer il 28 dicembre 2026. **Tutte le otto sezioni visibili sono implementate per il collaudo (55 avanzamenti); l'unico segreto resta da implementare quando esisterà l'interazione con l'ananas.** Vedi [ADVANCEMENTS_INTRODUCTION_TESTING.md](ADVANCEMENTS_INTRODUCTION_TESTING.md).  
 **Branch di riferimento:** `feature/2.0.0`.
 
 ## 1. Decisioni vincolanti
@@ -164,6 +164,15 @@ Le voci seguenti provengono dalla proposta precedente e rimangono nel piano, **s
 - Il salumiere: 7 prodotti effettivamente essiccati tramite gancio. Mortadella, che viene cotta/affumicata e non essiccata, è esclusa dalla raccolta dei salumi stagionati.
 - Dici cheese!: 11 tipi di formaggi finiti, esclusi i precursori freschi come tipi separati. La cantina dei sapori: 7 salumi essiccati + 5 formaggi stagionati/essiccati = 12. Porzioni, spicchi o grattugiato valgono come la rispettiva varietà, non contano due volte.
 - Per gli avanzamenti di produzione/stagionatura il possesso del prodotto finale è il criterio, non la prova che il giocatore abbia personalmente eseguito l'intera stagionatura. Le descrizioni dichiarano l'ottenimento. Nessuna modifica alle ricette, ai timer, ai blocchi, ai modelli, alle hitbox o al codice Java.
+
+### Aggiornamento collaudo — completamento delle sezioni visibili
+
+- Agricoltura: 10 avanzamenti; nove prodotti distinti; piantagione reale delle viti, crescita monumentale mediante farina d'ossa verificata sul tronco 2×2. La crescita spontanea non attribuisce l'azione a un giocatore.
+- Pizza: 7 avanzamenti; 23 gusti canonici ricavati dai componenti effettivi delle pizze intere o delle fette, Margherita intera, quattro quarti distinti e ricomposizione reale nella griglia di crafting. La creazione generica continua a richiedere ottenimento, non crafting.
+- Bevande: 7 avanzamenti; prima spremitura attribuita al giocatore solo se il volume aumenta davvero, 7 prodotti fermentati (5 bevande e 2 aceti); qualità >=75 su vino rosso, bianco o di ciliegia in bottiglia/secchio.
+- Tavola: 5 avanzamenti; 19 piatti condivisibili disponibili, contatore nativo 10 con tracker persistenti (anche pizza piazzata tramite interazione custom), 4 portate ottenute indipendentemente, 95 cibi/bevande direttamente consumabili. Piatti interi non commestibili sono rappresentati dalle porzioni; i quattro taglieri/vassoi compositi non sono cibi consumabili direttamente.
+- Migrazione una tantum dei nuovi criteri di possesso quando il precedente tracker dei 113 piatti lo consente; nessuna ricostruzione di componenti o azioni non registrate.
+- Nessun ananas, ricetta, asset o avanzamento segreto fittizio introdotto; attesa della meccanica prevista.
 
 ## 4. Esclusioni esplicite
 

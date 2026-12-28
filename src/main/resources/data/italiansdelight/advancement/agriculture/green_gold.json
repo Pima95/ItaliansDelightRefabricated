@@ -1,0 +1,35 @@
+{
+  "parent": "italiansdelight:agriculture/fertile_soil",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:olives"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.agriculture.green_gold.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.agriculture.green_gold.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "olives": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:olives"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "olives"
+    ]
+  ]
+}

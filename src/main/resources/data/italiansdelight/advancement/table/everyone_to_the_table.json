@@ -1,0 +1,57 @@
+{
+  "parent": "italiansdelight:introduction/root",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:lasagna"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.table.everyone_to_the_table.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.table.everyone_to_the_table.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "place_dish": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": [
+                "italiansdelight:lasagna",
+                "italiansdelight:pasta_al_forno",
+                "italiansdelight:pollo_alla_cacciatora",
+                "italiansdelight:pollo_alla_diavola",
+                "italiansdelight:frittata_di_patate",
+                "italiansdelight:frittata_al_formaggio",
+                "italiansdelight:frittata_con_pancetta",
+                "italiansdelight:salsiccia_funghi_e_patate",
+                "italiansdelight:cold_cuts_board",
+                "italiansdelight:cheese_board",
+                "italiansdelight:mixed_board",
+                "italiansdelight:almond_cake",
+                "italiansdelight:cherry_tart",
+                "italiansdelight:tiramisu",
+                "italiansdelight:panettone",
+                "italiansdelight:pandoro",
+                "italiansdelight:ciambellone",
+                "italiansdelight:christmas_dessert_platter"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "place_dish"
+    ]
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "parent": "italiansdelight:beverages/first_press",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:olive_oil_bottle"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.beverages.drop_of_gold.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.beverages.drop_of_gold.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "oil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:olive_oil_bottle",
+              "italiansdelight:olive_oil_bucket"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "oil"
+    ]
+  ]
+}

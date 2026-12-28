@@ -1,0 +1,50 @@
+{
+  "parent": "italiansdelight:beverages/fresh_juice",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:brewing_barrel"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.beverages.art_of_fermentation.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.beverages.art_of_fermentation.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fermented": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:wine_bottle",
+              "italiansdelight:wine_bucket",
+              "italiansdelight:white_wine_bottle",
+              "italiansdelight:white_wine_bucket",
+              "italiansdelight:cherry_wine_bottle",
+              "italiansdelight:cherry_wine_bucket",
+              "italiansdelight:mead_bottle",
+              "italiansdelight:mead_bucket",
+              "italiansdelight:cider_bottle",
+              "italiansdelight:cider_bucket",
+              "italiansdelight:apple_cider_vinegar",
+              "italiansdelight:apple_cider_vinegar_bucket",
+              "italiansdelight:red_wine_vinegar_bottle",
+              "italiansdelight:red_wine_vinegar_bucket"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fermented"
+    ]
+  ]
+}

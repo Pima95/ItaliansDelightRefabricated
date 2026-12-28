@@ -1,0 +1,28 @@
+{
+  "parent": "italiansdelight:agriculture/green_gold",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:olive_sapling"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.agriculture.ancient_olive.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.agriculture.ancient_olive.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "grown": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "grown"
+    ]
+  ]
+}

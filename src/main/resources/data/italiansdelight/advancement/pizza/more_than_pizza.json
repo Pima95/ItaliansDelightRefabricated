@@ -1,0 +1,51 @@
+{
+  "parent": "italiansdelight:pizza/hands_in_the_dough",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:calzone"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.pizza.more_than_pizza.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.pizza.more_than_pizza.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "calzone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:calzone"
+          }
+        ]
+      }
+    },
+    "panzerotto": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "italiansdelight:fried_panzerotto",
+              "italiansdelight:baked_panzerotto"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "calzone"
+    ],
+    [
+      "panzerotto"
+    ]
+  ]
+}

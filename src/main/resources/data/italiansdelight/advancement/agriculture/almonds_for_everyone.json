@@ -1,0 +1,35 @@
+{
+  "parent": "italiansdelight:agriculture/sweet_harvest",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:almonds"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.agriculture.almonds_for_everyone.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.agriculture.almonds_for_everyone.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "almonds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:almonds"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "almonds"
+    ]
+  ]
+}

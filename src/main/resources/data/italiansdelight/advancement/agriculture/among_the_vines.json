@@ -1,0 +1,54 @@
+{
+  "parent": "italiansdelight:agriculture/winemaker",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:white_grapes"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.agriculture.among_the_vines.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.agriculture.among_the_vines.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "red": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": "italiansdelight:grape_stem"
+            }
+          }
+        }
+      }
+    },
+    "white": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": "italiansdelight:white_grape_stem"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "red"
+    ],
+    [
+      "white"
+    ]
+  ]
+}

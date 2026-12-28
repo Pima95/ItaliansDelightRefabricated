@@ -1,6 +1,8 @@
 package dev.italiansdelight.common.block.entity;
 
 import dev.italiansdelight.common.block.CrushingTubRecipes;
+import dev.italiansdelight.common.advancement.AdvancementEvents;
+import net.minecraft.server.level.ServerPlayer;
 import dev.italiansdelight.common.block.CrushingTubBlock;
 import java.util.HashMap;
 import java.util.Map;
@@ -123,7 +125,11 @@ public final class CrushingTubBlockEntity extends BlockEntity {
                        Math.abs(feetY - BASIN_FLOOR_Y) <= 1.0 / 16.0) {
                 Long armedAt = tub.airborneInside.remove(entity.getUUID());
                 if (armedAt != null && now - armedAt <= 20) {
+                    int before = tub.amount;
                     CrushingTubBlock.finishStomp(level, pos, tub);
+                    if (tub.amount > before && entity instanceof ServerPlayer player) {
+                        AdvancementEvents.award(player, "beverages/first_press", "pressed");
+                    }
                     if (tub.input.isEmpty()) break;
                 }
             }

@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": "italiansdelight:salsiccia_funghi_e_patate"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "placed"
+    ]
+  ],
+  "rewards": {
+    "function": "italiansdelight:advancements/count_table"
+  }
+}

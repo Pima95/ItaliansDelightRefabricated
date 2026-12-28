@@ -1,0 +1,1067 @@
+{
+  "parent": "italiansdelight:table/sunday_lunch",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:mixed_board"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.table.enjoy_your_meal.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.table.enjoy_your_meal.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pasta_with_tomato_sauce": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_with_tomato_sauce"
+        }
+      }
+    },
+    "pasta_with_pesto": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_with_pesto"
+        }
+      }
+    },
+    "pasta_with_almond_pesto": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_with_almond_pesto"
+        }
+      }
+    },
+    "pasta_with_almond_pesto_and_speck": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_with_almond_pesto_and_speck"
+        }
+      }
+    },
+    "spicy_olive_pasta": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:spicy_olive_pasta"
+        }
+      }
+    },
+    "pasta_with_ricotta_and_pancetta": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_with_ricotta_and_pancetta"
+        }
+      }
+    },
+    "pasta_alla_carbonara": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_alla_carbonara"
+        }
+      }
+    },
+    "pasta_alla_gricia": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_alla_gricia"
+        }
+      }
+    },
+    "pasta_all_amatriciana": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_all_amatriciana"
+        }
+      }
+    },
+    "pasta_with_speck_and_gorgonzola": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_with_speck_and_gorgonzola"
+        }
+      }
+    },
+    "pasta_all_arrabbiata": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_all_arrabbiata"
+        }
+      }
+    },
+    "pasta_alla_sorrentina": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_alla_sorrentina"
+        }
+      }
+    },
+    "pasta_ai_quattro_formaggi": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_ai_quattro_formaggi"
+        }
+      }
+    },
+    "pasta_alla_boscaiola": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_alla_boscaiola"
+        }
+      }
+    },
+    "pasta_alla_crudaiola": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_alla_crudaiola"
+        }
+      }
+    },
+    "pasta_alla_cenere": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_alla_cenere"
+        }
+      }
+    },
+    "pasta_with_mortadella_and_ricotta": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_with_mortadella_and_ricotta"
+        }
+      }
+    },
+    "pasta_with_mushroom_and_scamorza": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_with_mushroom_and_scamorza"
+        }
+      }
+    },
+    "pasta_with_ragu": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_with_ragu"
+        }
+      }
+    },
+    "pasta_alla_puttanesca": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_alla_puttanesca"
+        }
+      }
+    },
+    "pasta_with_salmon": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_with_salmon"
+        }
+      }
+    },
+    "pasta_alla_zozzona": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_alla_zozzona"
+        }
+      }
+    },
+    "lasagna_serving": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:lasagna_serving"
+        }
+      }
+    },
+    "cannelloni": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:cannelloni"
+        }
+      }
+    },
+    "pasta_al_forno_serving": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pasta_al_forno_serving"
+        }
+      }
+    },
+    "risotto_with_tomato_sauce": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:risotto_with_tomato_sauce"
+        }
+      }
+    },
+    "risotto_with_mushroom": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:risotto_with_mushroom"
+        }
+      }
+    },
+    "risotto_with_scamorza_and_olives": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:risotto_with_scamorza_and_olives"
+        }
+      }
+    },
+    "risotto_with_parmigiano": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:risotto_with_parmigiano"
+        }
+      }
+    },
+    "risotto_with_speck_and_gorgonzola": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:risotto_with_speck_and_gorgonzola"
+        }
+      }
+    },
+    "risotto_with_pumpkin": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:risotto_with_pumpkin"
+        }
+      }
+    },
+    "risotto_ai_quattro_formaggi": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:risotto_ai_quattro_formaggi"
+        }
+      }
+    },
+    "risotto_with_almonds": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:risotto_with_almonds"
+        }
+      }
+    },
+    "risotto_with_pancetta": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:risotto_with_pancetta"
+        }
+      }
+    },
+    "risotto_with_ragu": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:risotto_with_ragu"
+        }
+      }
+    },
+    "risotto_with_salmon": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:risotto_with_salmon"
+        }
+      }
+    },
+    "risotto_with_sausage": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:risotto_with_sausage"
+        }
+      }
+    },
+    "risotto_with_mushrooms_and_sausage": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:risotto_with_mushrooms_and_sausage"
+        }
+      }
+    },
+    "risotto_with_chili_pepper": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:risotto_with_chili_pepper"
+        }
+      }
+    },
+    "pollo_alla_cacciatora_serving": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pollo_alla_cacciatora_serving"
+        }
+      }
+    },
+    "pollo_alla_diavola_serving": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pollo_alla_diavola_serving"
+        }
+      }
+    },
+    "frittata_di_patate_slice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:frittata_di_patate_slice"
+        }
+      }
+    },
+    "frittata_al_formaggio_slice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:frittata_al_formaggio_slice"
+        }
+      }
+    },
+    "frittata_con_pancetta_slice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:frittata_con_pancetta_slice"
+        }
+      }
+    },
+    "spezzatino_con_patate": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:spezzatino_con_patate"
+        }
+      }
+    },
+    "salsiccia_e_patate": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:salsiccia_e_patate"
+        }
+      }
+    },
+    "salsiccia_funghi_e_patate_serving": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:salsiccia_funghi_e_patate_serving"
+        }
+      }
+    },
+    "carne_alla_pizzaiola": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:carne_alla_pizzaiola"
+        }
+      }
+    },
+    "merluzzo_gratinato": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:merluzzo_gratinato"
+        }
+      }
+    },
+    "scamorza_alla_pizzaiola": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:scamorza_alla_pizzaiola"
+        }
+      }
+    },
+    "polpette_al_sugo": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:polpette_al_sugo"
+        }
+      }
+    },
+    "polpette_di_ricotta": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:polpette_di_ricotta"
+        }
+      }
+    },
+    "polpette_fritte": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:polpette_fritte"
+        }
+      }
+    },
+    "involtini_di_carne": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:involtini_di_carne"
+        }
+      }
+    },
+    "cotoletta_alla_milanese": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:cotoletta_alla_milanese"
+        }
+      }
+    },
+    "cotoletta_di_pollo": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:cotoletta_di_pollo"
+        }
+      }
+    },
+    "mozzarella_in_carrozza": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:mozzarella_in_carrozza"
+        }
+      }
+    },
+    "bruschetta": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:bruschetta"
+        }
+      }
+    },
+    "olive_bruschetta": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:olive_bruschetta"
+        }
+      }
+    },
+    "mushroom_bruschetta": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:mushroom_bruschetta"
+        }
+      }
+    },
+    "prosciutto_bruschetta": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:prosciutto_bruschetta"
+        }
+      }
+    },
+    "bresaola_and_parmigiano": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:bresaola_and_parmigiano"
+        }
+      }
+    },
+    "mozzarella_salad": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:mozzarella_salad"
+        }
+      }
+    },
+    "burrata_salad": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:burrata_salad"
+        }
+      }
+    },
+    "potato_salad": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:potato_salad"
+        }
+      }
+    },
+    "rice_salad": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:rice_salad"
+        }
+      }
+    },
+    "mortadella_sandwich": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:mortadella_sandwich"
+        }
+      }
+    },
+    "prosciutto_sandwich": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:prosciutto_sandwich"
+        }
+      }
+    },
+    "speck_sandwich": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:speck_sandwich"
+        }
+      }
+    },
+    "salame_sandwich": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:salame_sandwich"
+        }
+      }
+    },
+    "fried_panzerotto": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:fried_panzerotto"
+        }
+      }
+    },
+    "baked_panzerotto": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:baked_panzerotto"
+        }
+      }
+    },
+    "pettole": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pettole"
+        }
+      }
+    },
+    "calzone": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:calzone"
+        }
+      }
+    },
+    "arancino_with_ragu": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:arancino_with_ragu"
+        }
+      }
+    },
+    "arancino_with_prosciutto": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:arancino_with_prosciutto"
+        }
+      }
+    },
+    "taralli": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:taralli"
+        }
+      }
+    },
+    "grissini": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:grissini"
+        }
+      }
+    },
+    "grissini_with_prosciutto": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:grissini_with_prosciutto"
+        }
+      }
+    },
+    "grape_cherry_fruit_salad": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:grape_cherry_fruit_salad"
+        }
+      }
+    },
+    "cherry_jam_toast": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:cherry_jam_toast"
+        }
+      }
+    },
+    "almond_cake_slice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:almond_cake_slice"
+        }
+      }
+    },
+    "cherry_tart_slice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:cherry_tart_slice"
+        }
+      }
+    },
+    "almond_biscuits": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:almond_biscuits"
+        }
+      }
+    },
+    "cherry_biscuits": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:cherry_biscuits"
+        }
+      }
+    },
+    "sicilian_cannoli": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:sicilian_cannoli"
+        }
+      }
+    },
+    "tiramisu_serving": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:tiramisu_serving"
+        }
+      }
+    },
+    "panettone_slice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:panettone_slice"
+        }
+      }
+    },
+    "pandoro_slice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pandoro_slice"
+        }
+      }
+    },
+    "ciambellone_slice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:ciambellone_slice"
+        }
+      }
+    },
+    "almond_nougat": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:almond_nougat"
+        }
+      }
+    },
+    "chocolate_almonds": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:chocolate_almonds"
+        }
+      }
+    },
+    "cartellate": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:cartellate"
+        }
+      }
+    },
+    "hot_chocolate": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:hot_chocolate"
+        }
+      }
+    },
+    "pizza_slice": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "italiansdelight:pizza_slice"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pasta_with_tomato_sauce"
+    ],
+    [
+      "pasta_with_pesto"
+    ],
+    [
+      "pasta_with_almond_pesto"
+    ],
+    [
+      "pasta_with_almond_pesto_and_speck"
+    ],
+    [
+      "spicy_olive_pasta"
+    ],
+    [
+      "pasta_with_ricotta_and_pancetta"
+    ],
+    [
+      "pasta_alla_carbonara"
+    ],
+    [
+      "pasta_alla_gricia"
+    ],
+    [
+      "pasta_all_amatriciana"
+    ],
+    [
+      "pasta_with_speck_and_gorgonzola"
+    ],
+    [
+      "pasta_all_arrabbiata"
+    ],
+    [
+      "pasta_alla_sorrentina"
+    ],
+    [
+      "pasta_ai_quattro_formaggi"
+    ],
+    [
+      "pasta_alla_boscaiola"
+    ],
+    [
+      "pasta_alla_crudaiola"
+    ],
+    [
+      "pasta_alla_cenere"
+    ],
+    [
+      "pasta_with_mortadella_and_ricotta"
+    ],
+    [
+      "pasta_with_mushroom_and_scamorza"
+    ],
+    [
+      "pasta_with_ragu"
+    ],
+    [
+      "pasta_alla_puttanesca"
+    ],
+    [
+      "pasta_with_salmon"
+    ],
+    [
+      "pasta_alla_zozzona"
+    ],
+    [
+      "lasagna_serving"
+    ],
+    [
+      "cannelloni"
+    ],
+    [
+      "pasta_al_forno_serving"
+    ],
+    [
+      "risotto_with_tomato_sauce"
+    ],
+    [
+      "risotto_with_mushroom"
+    ],
+    [
+      "risotto_with_scamorza_and_olives"
+    ],
+    [
+      "risotto_with_parmigiano"
+    ],
+    [
+      "risotto_with_speck_and_gorgonzola"
+    ],
+    [
+      "risotto_with_pumpkin"
+    ],
+    [
+      "risotto_ai_quattro_formaggi"
+    ],
+    [
+      "risotto_with_almonds"
+    ],
+    [
+      "risotto_with_pancetta"
+    ],
+    [
+      "risotto_with_ragu"
+    ],
+    [
+      "risotto_with_salmon"
+    ],
+    [
+      "risotto_with_sausage"
+    ],
+    [
+      "risotto_with_mushrooms_and_sausage"
+    ],
+    [
+      "risotto_with_chili_pepper"
+    ],
+    [
+      "pollo_alla_cacciatora_serving"
+    ],
+    [
+      "pollo_alla_diavola_serving"
+    ],
+    [
+      "frittata_di_patate_slice"
+    ],
+    [
+      "frittata_al_formaggio_slice"
+    ],
+    [
+      "frittata_con_pancetta_slice"
+    ],
+    [
+      "spezzatino_con_patate"
+    ],
+    [
+      "salsiccia_e_patate"
+    ],
+    [
+      "salsiccia_funghi_e_patate_serving"
+    ],
+    [
+      "carne_alla_pizzaiola"
+    ],
+    [
+      "merluzzo_gratinato"
+    ],
+    [
+      "scamorza_alla_pizzaiola"
+    ],
+    [
+      "polpette_al_sugo"
+    ],
+    [
+      "polpette_di_ricotta"
+    ],
+    [
+      "polpette_fritte"
+    ],
+    [
+      "involtini_di_carne"
+    ],
+    [
+      "cotoletta_alla_milanese"
+    ],
+    [
+      "cotoletta_di_pollo"
+    ],
+    [
+      "mozzarella_in_carrozza"
+    ],
+    [
+      "bruschetta"
+    ],
+    [
+      "olive_bruschetta"
+    ],
+    [
+      "mushroom_bruschetta"
+    ],
+    [
+      "prosciutto_bruschetta"
+    ],
+    [
+      "bresaola_and_parmigiano"
+    ],
+    [
+      "mozzarella_salad"
+    ],
+    [
+      "burrata_salad"
+    ],
+    [
+      "potato_salad"
+    ],
+    [
+      "rice_salad"
+    ],
+    [
+      "mortadella_sandwich"
+    ],
+    [
+      "prosciutto_sandwich"
+    ],
+    [
+      "speck_sandwich"
+    ],
+    [
+      "salame_sandwich"
+    ],
+    [
+      "fried_panzerotto"
+    ],
+    [
+      "baked_panzerotto"
+    ],
+    [
+      "pettole"
+    ],
+    [
+      "calzone"
+    ],
+    [
+      "arancino_with_ragu"
+    ],
+    [
+      "arancino_with_prosciutto"
+    ],
+    [
+      "taralli"
+    ],
+    [
+      "grissini"
+    ],
+    [
+      "grissini_with_prosciutto"
+    ],
+    [
+      "grape_cherry_fruit_salad"
+    ],
+    [
+      "cherry_jam_toast"
+    ],
+    [
+      "almond_cake_slice"
+    ],
+    [
+      "cherry_tart_slice"
+    ],
+    [
+      "almond_biscuits"
+    ],
+    [
+      "cherry_biscuits"
+    ],
+    [
+      "sicilian_cannoli"
+    ],
+    [
+      "tiramisu_serving"
+    ],
+    [
+      "panettone_slice"
+    ],
+    [
+      "pandoro_slice"
+    ],
+    [
+      "ciambellone_slice"
+    ],
+    [
+      "almond_nougat"
+    ],
+    [
+      "chocolate_almonds"
+    ],
+    [
+      "cartellate"
+    ],
+    [
+      "hot_chocolate"
+    ],
+    [
+      "pizza_slice"
+    ]
+  ]
+}

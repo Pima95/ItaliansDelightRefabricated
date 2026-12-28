@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": "italiansdelight:pollo_alla_diavola"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "placed"
+    ]
+  ],
+  "rewards": {
+    "function": "italiansdelight:advancements/count_table"
+  }
+}

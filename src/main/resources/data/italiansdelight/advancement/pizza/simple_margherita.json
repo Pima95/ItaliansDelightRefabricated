@@ -1,0 +1,28 @@
+{
+  "parent": "italiansdelight:pizza/pizza_maker",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:cooked_pizza"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.pizza.simple_margherita.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.pizza.simple_margherita.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "margherita": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "margherita"
+    ]
+  ]
+}

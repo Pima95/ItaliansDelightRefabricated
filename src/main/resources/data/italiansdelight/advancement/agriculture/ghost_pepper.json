@@ -1,0 +1,35 @@
+{
+  "parent": "italiansdelight:agriculture/thats_hot",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:ghost_pepper"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.agriculture.ghost_pepper.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.agriculture.ghost_pepper.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pepper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:ghost_pepper"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pepper"
+    ]
+  ]
+}

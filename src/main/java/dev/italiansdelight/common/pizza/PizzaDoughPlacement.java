@@ -1,6 +1,8 @@
 package dev.italiansdelight.common.pizza;
 
 import dev.italiansdelight.common.registry.ModBlocks;
+import dev.italiansdelight.common.advancement.AdvancementEvents;
+import net.minecraft.server.level.ServerPlayer;
 import dev.italiansdelight.common.block.PizzaDoughBlock;
 import dev.italiansdelight.common.block.CookedPizzaBlock;
 import dev.italiansdelight.common.block.entity.PizzaDoughBlockEntity;
@@ -232,6 +234,7 @@ public final class PizzaDoughPlacement {
                     return InteractionResult.FAIL;
                 }
                 cooked.setPizza(baked);
+                if (player instanceof ServerPlayer serverPlayer) AdvancementEvents.pizzaPlaced(serverPlayer);
                 if (!player.getAbilities().instabuild) {
                     held.shrink(1);
                 }

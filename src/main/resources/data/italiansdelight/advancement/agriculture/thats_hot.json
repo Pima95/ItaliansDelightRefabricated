@@ -1,0 +1,35 @@
+{
+  "parent": "italiansdelight:agriculture/winemaker",
+  "display": {
+    "icon": {
+      "id": "italiansdelight:chili_pepper"
+    },
+    "title": {
+      "translate": "advancements.italiansdelight.agriculture.thats_hot.title"
+    },
+    "description": {
+      "translate": "advancements.italiansdelight.agriculture.thats_hot.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pepper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "italiansdelight:chili_pepper"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pepper"
+    ]
+  ]
+}
