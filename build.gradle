@@ -22,6 +22,9 @@ repositories {
         url = 'https://maven.cassian.cc'
     }
 
+    // Published Farmer's Delight Refabricated releases
+    maven { url = "https://api.modrinth.com/maven" }
+
     // JEI - CurseForge Maven
     maven {
         name = "CurseForge"
@@ -42,7 +45,7 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     // Farmer's Delight Refabricated
-    modImplementation("vectorwing:FarmersDelight:${project.fdrf_version}") {
+    modImplementation("maven.modrinth:farmers-delight-refabricated:${project.fdrf_version.replace('+refabricated', '')}") {
         exclude(group: "net.fabricmc")
     }
 
