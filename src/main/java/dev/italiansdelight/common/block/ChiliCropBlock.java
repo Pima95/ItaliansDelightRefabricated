@@ -94,7 +94,8 @@ public class ChiliCropBlock extends TomatoBlock {
     }
 
     @Override
-    public void climbRopeAbove(ServerLevel level, BlockPos pos) {
+    public void climbRopeAbove(Level world, BlockPos pos) {
+        if (!(world instanceof ServerLevel level)) return;
         if (!level.hasChunksAt(pos.offset(-1, -1, -1), pos.offset(1, 1, 1))) return;
 
         // FDR's default counter uses 'is(this)' and cannot count a root and
