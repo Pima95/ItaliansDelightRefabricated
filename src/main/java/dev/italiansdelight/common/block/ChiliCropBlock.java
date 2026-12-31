@@ -94,7 +94,8 @@ public class ChiliCropBlock extends TomatoBlock {
     }
 
     @Override
-    public void climbRopeAbove(ServerLevel level, BlockPos pos) {
+    public void climbRopeAbove(Level world, BlockPos pos) {
+        if (!(world instanceof ServerLevel level)) return;
         // Check the entire neighboring chunk rectangle without loading chunks.
         for (int x = (pos.getX() - 1) >> 4; x <= (pos.getX() + 1) >> 4; x++) {
             for (int z = (pos.getZ() - 1) >> 4; z <= (pos.getZ() + 1) >> 4; z++) {
