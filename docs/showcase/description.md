@@ -56,6 +56,10 @@ Available releases cover Fabric, NeoForge and Forge. Requirements and supported 
 
 [Browse available versions](https://www.curseforge.com/minecraft/mc-mods/italians-delight-refabricated/files)
 
+## 🌐 Community & Downloads
+
+[Modrinth](https://modrinth.com/mod/italians-delight-refabricated) · [Discord](https://discord.gg/bv6yXuHVET)
+
 ## ❤️ Credits & Inspiration
 
 Special thanks to the creators of the mods that inspired this project:
